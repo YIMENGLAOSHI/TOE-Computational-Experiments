@@ -19,7 +19,9 @@ from toe_cx.contract import CONTRACT_SCHEMA, RECEIPT_SCHEMA, Contract   # noqa: 
 from toe_cx.hashing import sha256_json                            # noqa: E402
 from toe_cx.schema_validator import validate                      # noqa: E402
 
-PREREG = Path(__file__).resolve().parents[1] / "experiments" / "E01" / "PREREGISTRATION.md"
+#: One pre-registration per experiment; a receipt is checked against the file whose hash it
+#: carries (globbed, so adding E03.. does not need edits here).
+PREREG_GLOB = "experiments/*/PREREGISTRATION.md"
 
 
 def verify(directory: Path) -> dict:
@@ -42,9 +44,11 @@ def verify(directory: Path) -> dict:
             bad.append({"receipt": p.name, "why": "contract_sha256 does not match the sidecar"})
             continue
         want = contract.get("prediction_freeze", {}).get("preregistration_sha256")
-        if want and PREREG.exists() and sha256_file(PREREG) != want:
+        files = [Path(f) for f in Path(__file__).resolve().parents[1].glob(PREREG_GLOB)]
+        if want and not any(sha256_file(f) == want for f in files):
             bad.append({"receipt": p.name,
-                        "why": "PREREGISTRATION.md changed after these receipts were frozen"})
+                        "why": "no PREREGISTRATION.md matches the frozen hash "
+                               "(changed or untracked after these receipts were frozen)"})
             continue
         ok += 1
     return {"verified": ok, "failed": bad, "dir": str(directory)}

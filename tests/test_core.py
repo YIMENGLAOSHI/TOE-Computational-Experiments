@@ -159,9 +159,19 @@ class TestEvidence(unittest.TestCase):
             self.ev.build_receipt(bad)
 
     def test_tampered_prereg_refuses_receipt(self):
-        self.c.prereg_path.write_text(self.c.prereg_path.read_text("utf-8") + "\nx\n", "utf-8")
-        with self.assertRaises(Exception):
-            self.ev.build_receipt(_sample_receipt(self.c.sha256()))
+        """Tamper a COPY of the frozen file. Touching the real PREREGISTRATION.md here would
+        poison every future receipt - which is exactly what happened once and the offline
+        verifier caught it (append-only discipline applies to tests too)."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            copy = Path(d) / "PREREGISTRATION.md"
+            copy.write_text(self.c.prereg_path.read_text("utf-8") + "\nx\n", "utf-8")
+            from toe_cx.contract import Contract
+            tampered = Contract(data=json.loads(json.dumps(self.c.data)), prereg_path=copy)
+            ev = EvidenceAdapter(tampered, falsified_dir=Path(d) / "FC",
+                                  negative_ledger=Path(d) / "neg.jsonl")
+            with self.assertRaises(Exception):
+                ev.build_receipt(_sample_receipt(tampered.sha256()))
 
 
 def _sample_receipt(contract_sha):

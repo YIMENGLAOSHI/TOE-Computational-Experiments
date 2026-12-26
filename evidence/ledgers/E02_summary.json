@@ -1,0 +1,114 @@
+{
+ "contract_sha256": "d07ad8a4979b9c33aad3071b56a97a6c4bcdd761839a0a81b8dcc836b3f9ec8d",
+ "controls": {
+  "independent_assembly": {
+   "max_abs_diff": 5.684341886080802e-14,
+   "mesh": "n=9 (declared in rev2)",
+   "pass": true,
+   "rel_diff": 1.4210854715201992e-16,
+   "tol": 1e-08
+  },
+  "nr_vs_linear_max": 0.0,
+  "swapped": {
+   "expect": "p_L2 < 1.6 or non-positive order",
+   "fired": true,
+   "orders": [
+    -1.0525,
+    -1.0242
+   ]
+  },
+  "tension_only": {
+   "expect": "T_min > 0 and |NR-linear| <= 1e-6",
+   "nr_vs_linear_max": 0.0,
+   "pass": true,
+   "tension_min": 12.50000000000001
+  },
+  "unloaded": {
+   "expect": "w == 0 identically",
+   "pass": true,
+   "w_max": 0.0
+  }
+ },
+ "generated_at_utc": "2026-12-26T04:43:03Z",
+ "judgement": {
+  "A": {
+   "independent_assembly": {
+    "max_abs_diff": 5.684341886080802e-14,
+    "mesh": "n=9 (declared in rev2)",
+    "pass": true,
+    "rel_diff": 1.4210854715201992e-16,
+    "tol": 1e-08
+   },
+   "negative_control": {
+    "expect": "p_L2 < 1.6 or non-positive order",
+    "fired": true,
+    "orders": [
+     -1.0525,
+     -1.0242
+    ]
+   },
+   "nr_vs_linear_max": 0.0,
+   "state": "PASS",
+   "tension_only": {
+    "expect": "T_min > 0 and |NR-linear| <= 1e-6",
+    "nr_vs_linear_max": 0.0,
+    "pass": true,
+    "tension_min": 12.50000000000001
+   },
+   "zero_control": {
+    "expect": "w == 0 identically",
+    "pass": true,
+    "w_max": 0.0
+   }
+  },
+  "B": {
+   "chain_1d": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "e_L2_fine": 3.7438451536265553e-07,
+    "e_energy_fine": 3.098627288855435e-05,
+    "e_freq_fine": 0.00010039578382306322,
+    "p_L2_per_pair": [
+     2.0496,
+     2.0236,
+     2.0115
+    ],
+    "state": "PASS"
+   },
+   "net_2d": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "e_L2_fine": 3.4379892843550856e-06,
+    "e_energy_fine": 0.0008417133241058115,
+    "e_freq_fine": null,
+    "p_L2_per_pair": [
+     2.0731,
+     2.0557
+    ],
+    "state": "PASS"
+   }
+  },
+  "C": {
+   "c1_separated": true,
+   "separation_fine": {
+    "net_2d|drop20": "INCONCLUSIVE",
+    "net_2d|drop20_unsolvable": 0.667,
+    "net_2d|rewire": 1237.79,
+    "net_2d|rewire_p": 0.046
+   },
+   "state": "PASS",
+   "why": null
+  }
+ },
+ "overall": {
+  "ceiling_note": "numerical-implementation level only - this validates the model class, not any TOE claim",
+  "classification": "supported",
+  "reason": "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+  "state": "PASS"
+ },
+ "preregistration_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16"
+}

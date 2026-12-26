@@ -1,0 +1,314 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "uniform load (superconvergence/exactness)",
+   "point load",
+   "full tension-only active-set vs linearised"
+  ],
+  "baselines": [
+   "1D analytic quartic-deflection solution",
+   "2D fine-grid FD reference (257x257, frozen)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "missing 1/l assembly must break convergence",
+   "unloaded net must stay at w=0",
+   "schema validator must reject an unlocked-seed contract"
+  ],
+  "null_models": [
+   "drop20 bars",
+   "degree-preserving rewire",
+   "empty net (zero load)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "criteria applied after the matrix completed",
+   "calibration": "none - all parameters analytic",
+   "grouping_key": "family x mesh level",
+   "validation": "median over 30 seeds for stochastic null families"
+  }
+ },
+ "identity": {
+  "commit_sha": "09fe19981d9c44318be1fc42a9a95f517d17ef2c",
+  "executor": "QwenWork(agent, session 2026-12-25)",
+  "experiment_id": "E02-CONTINUUM-LIMIT",
+  "git_tag": null,
+  "model_id": "e02.membrane_net",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-26T04:43:02Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E02-discrete-continuum-limit"
+ },
+ "math_definition": {
+  "assumptions": [
+   "small deflections: the transverse operator is the geometric-stiffness term K_sigma only",
+   "material (axial) stiffness contribution is second order; its inclusion is a declared ablation, not silently dropped",
+   "2D reference is a fine-grid FD solve of the SAME continuum equation, not an experiment",
+   "1D parametrises by fixed bar tension t0; 2D by fixed tau = T_bar/h (rev2)",
+   "hessian cross-check runs at n=9 only (declared); larger meshes share the same coefficient table"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "w = 0 on all boundaries (pinned)"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci",
+    "text": "uniform load (exactness ablation)"
+   },
+   {
+    "id": "ci2",
+    "text": "point load (ablation, not adjudicated)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "text": "tau grad^2 w = -p(x), w|bdy = 0 (discrete: K = sum_b T0/l (e_v-e_u)(e_v-e_u)^T)"
+   },
+   {
+    "id": "eq2",
+    "text": "1D analytic: w(x) = -q0/T0 (x^2/2 + x^4/(12 L^2) - 7 L x /12) for q(x) = q0 (1+(x/L)^2)"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "static problem: w(0) = 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "tau_2d",
+    "provenance": "analytic",
+    "source": "k*eps with k=1e4, eps=0.01",
+    "unit": "N/m",
+    "value": 100.0
+   },
+   {
+    "kind": "defined",
+    "name": "t0_1d",
+    "provenance": "analytic",
+    "unit": "N",
+    "value": 100.0
+   },
+   {
+    "kind": "defined",
+    "name": "k_bar",
+    "provenance": "analytic",
+    "unit": "N/m",
+    "value": 10000.0
+   },
+   {
+    "kind": "defined",
+    "name": "load_q0",
+    "provenance": "analytic",
+    "unit": "N/m",
+    "value": 10.0
+   },
+   {
+    "kind": "defined",
+    "name": "load_shape",
+    "provenance": "analytic",
+    "source": "rev2: uniform/linear loads are superconvergent (exact at nodes)",
+    "unit": "-",
+    "value": "q0*(1+(x/L)^2)"
+   },
+   {
+    "kind": "defined",
+    "name": "ref_grid",
+    "provenance": "assumed",
+    "source": "frozen; must not be refined to shrink error",
+    "unit": "-",
+    "value": 257
+   },
+   {
+    "kind": "defined",
+    "name": "mu",
+    "provenance": "analytic",
+    "unit": "kg/m",
+    "value": 1.0
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "w",
+    "symbols": "w_i",
+    "text": "transverse displacement w per node"
+   }
+  ]
+ },
+ "notes": "E02: does the discrete net reproduce its membrane continuum limit at the frozen order? sim_only, ceiling E4.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    9.0,
+    17.0,
+    33.0
+   ],
+   "variable": "mesh size h = L/(N-1)"
+  },
+  "independent_implementation": "assemble_hessian (FD of strain energy) vs assemble_direct; full tension-only vs linearised",
+  "parallel": "none",
+  "runtime_budget_s": 900.0,
+  "solver": "direct dense solve of the assembled transverse operator; active-set tension-only variant as independent path",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.02
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "FD truncation O(h^2), measured by order",
+   "reference interpolation O(h_ref^2) with h_ref frozen",
+   "seed sampling error, bootstrap-free (median reported)"
+  ],
+  "measurement_model": "identity on nodal displacements; no sensor noise",
+  "observables": [
+   {
+    "definition": "sqrt(mean((w_disc - w_ref)^2)) / scale",
+    "estimator": "relative L2 error vs reference at common nodes",
+    "fit_window": null,
+    "name": "e_L2",
+    "unit": "-"
+   },
+   {
+    "definition": "observed convergence order per adjacent level pair",
+    "estimator": "log2(e_L2(h)/e_L2(h/2))",
+    "fit_window": null,
+    "name": "p_L2",
+    "unit": "-"
+   },
+   {
+    "definition": "1D fundamental frequency error",
+    "estimator": "|omega1_num - omega1_analytic| / omega1",
+    "fit_window": null,
+    "name": "e_freq",
+    "unit": "-"
+   },
+   {
+    "definition": "strain-energy consistency",
+    "estimator": "|1/2 f.w_disc - 1/2 f.w_ref| / |1/2 f.w_ref|",
+    "fit_window": null,
+    "name": "e_energy",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds for stochastic null families"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "stochastic families with unsolvable samples are reported; if >10% unsolvable the cell is INCONCLUSIVE"
+  ],
+  "frozen_at_utc": "2026-12-26T04:43:02Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E02-A1",
+    "operator": "<",
+    "quantity": "swapped_control_order",
+    "threshold": 1.6,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-A2",
+    "operator": "==",
+    "quantity": "unloaded_w_max",
+    "threshold": 0.0,
+    "unit": "m"
+   },
+   {
+    "claim_id": "E02-A3",
+    "operator": ">",
+    "quantity": "tension_min",
+    "threshold": 0.0,
+    "unit": "N"
+   },
+   {
+    "claim_id": "E02-A4",
+    "operator": "<=",
+    "quantity": "assembly_rel_diff",
+    "threshold": 1e-08,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-B1",
+    "operator": ">=",
+    "quantity": "p_L2_min",
+    "threshold": 1.6,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-B1b",
+    "operator": "<=",
+    "quantity": "p_L2_max",
+    "threshold": 2.4,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-B2",
+    "operator": "<=",
+    "quantity": "e_L2_fine",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-B3",
+    "operator": "<=",
+    "quantity": "e_freq_fine",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-B4",
+    "operator": "<=",
+    "quantity": "e_energy_fine",
+    "threshold": 0.08,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E02-C1",
+    "operator": ">=",
+    "quantity": "null_separation_fine",
+    "threshold": 3.0,
+    "unit": "x"
+   }
+  ],
+  "preregistration_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+  "stop_conditions": [
+   "A-level control not firing -> quarantine all",
+   "1D (analytic) not converging -> FAIL immediately, do not tune"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

@@ -63,13 +63,18 @@ tests/       unittest（stdlib），含反向对照
 `d_s` 有两条独立实现：归一化拉普拉斯全谱（numpy 快路）与纯标准库的分布精确推进，
 两者在测试夹具上吻合到 `1e-15`（`benchmarks/ds_known_graphs.json`）。
 
+**E01 裁决：rejected**（冻结判据下尺度稳定性不成立，已入 `FALSIFIED_CLAIMS/`）。
+**E02 裁决：supported**（1D 链与 2D 网均以实测 O(h²) 收敛到膜方程参考解；
+零模型分离 330×/1250×；漏 1/ℓ 装配负对照确实触发）。细节见 `reports/`。
+
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v          # 83 项，含反向对照
-python -m experiments.E01.run_e01 --mode quick   # 小矩阵，不落回执
-python -m experiments.E01.run_e01 --mode full    # 全矩阵 + 回执 + 报告
-python -m toe_cx.gatekeeper --self-test          # 检查器自检（必须能拒绝坏输入）
+python -m unittest discover -s tests -v               # 96 项，含反向对照
+python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
+python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
+python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
+python -m toe_cx.gatekeeper --self-test               # 检查器自检（必须能拒绝坏输入）
 python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
 ```
 
