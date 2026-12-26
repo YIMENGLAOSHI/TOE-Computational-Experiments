@@ -1,6 +1,6 @@
 # E01 正式回执索引
 
-- 来源目录：`/workspace/31bebaac-182b-406e-b3ae-1b3a09da444d/work/output/TOE-Computational-Experiments/evidence/receipts`（索引只由磁盘上的回执推导，不重跑实验）
+- 来源目录：`evidence/receipts`（索引只由磁盘上的回执推导，不重跑实验）
 - 回执数：**40** · 裁决分布：`{'FAIL': 40}`
 - 契约 SHA-256（同批）：`4587f302e3aa006d4549cb2f1a0a1c8b609afb6ccba0771c308fc1f2cf85f23a`
 - 预注册 SHA-256（同批）：`561f449f1d077c4e19a21f0ca8953dd37e58a459136e3437c3ec735a1726cdc3`

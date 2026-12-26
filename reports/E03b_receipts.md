@@ -1,6 +1,6 @@
 # E03b 正式回执索引
 
-- 来源目录：`/workspace/31bebaac-182b-406e-b3ae-1b3a09da444d/work/output/TOE-Computational-Experiments/evidence/receipts`（索引只由磁盘上的回执推导，不重跑实验）
+- 来源目录：`evidence/receipts`（索引只由磁盘上的回执推导，不重跑实验）
 - 回执数：**15** · 裁决分布：`{'INCONCLUSIVE': 15}`
 - 契约 SHA-256（同批）：`e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab`
 - 预注册 SHA-256（同批）：`8bc7a30e1fd6a7c97e3385a2158f2dd9b3a1b6a33c9e427e18c47373f5706177`

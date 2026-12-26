@@ -25,6 +25,13 @@ from toe_cx.schema_validator import validate                      # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _rel(p: Path) -> str:
+    try:
+        return str(p.resolve().relative_to(ROOT))
+    except Exception:
+        return p.name
+
+
 def build(directory: Path, experiment: str) -> dict:
     items, problems = [], []
     # filenames are <contract8>_<cell_id>.json, and cell ids start with the experiment tag
@@ -69,7 +76,9 @@ def build(directory: Path, experiment: str) -> dict:
     verdicts: dict[str, int] = {}
     for it in items:
         verdicts[it["verdict"]] = verdicts.get(it["verdict"], 0) + 1
-    return {"experiment": experiment, "generated_from": str(directory),
+    return {"experiment": experiment,
+            # repo-relative: an absolute sandbox path would leak a session id into a public repo
+            "generated_from": _rel(directory),
             "n_receipts": len(items), "verdict_tally": verdicts,
             "problems": problems, "receipts": items}
 
