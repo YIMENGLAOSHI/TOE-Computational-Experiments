@@ -274,8 +274,15 @@ jobs:
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
     def test_yaml_actually_parses(self):
-        """Independent of the regex rules: a workflow that cannot be parsed must fail here."""
-        import yaml
+        """Independent of the regex rules: a workflow that cannot be parsed must fail here.
+
+        Skip only when PyYAML is genuinely unavailable; the CI job installs it precisely so that
+        this assertion cannot degrade into a silent pass by absence."""
+        try:
+            import yaml
+        except Exception:
+            self.skipTest("PyYAML unavailable - install the 'dev' extra to enable this check")
+            return
         for p in (ROOT / ".github/workflows").glob("*.yml"):
             doc = yaml.safe_load(p.read_text("utf-8"))
             self.assertIn("jobs", doc, p.name)

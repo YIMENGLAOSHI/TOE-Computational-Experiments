@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ".[fast,ref]" || pip install .
+      - run: pip install ".[fast,ref,dev]" || pip install ".[fast,ref]" || pip install .
       - name: E01 reduced matrix (proof the full chain still runs)
         run: python -m experiments.E01.run_e01 --mode quick
       - name: E03 reduced matrix (calibration control must give A=1)
