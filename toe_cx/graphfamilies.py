@@ -28,7 +28,8 @@ from typing import Callable
 class DAG:
     """Finite DAG with a strict topological `rank` and a coarse causal `layer`."""
 
-    __slots__ = ("n", "rank", "layers", "pos", "out", "inn", "edges", "dim", "_und")
+    __slots__ = ("n", "rank", "layers", "pos", "out", "inn", "edges", "dim", "_und",
+                 "period")
 
     def __init__(self, n: int, rank: list[int], layers: list[int] | None = None,
                  pos: list[tuple[float, ...]] | None = None, dim: int = 1):
@@ -40,6 +41,9 @@ class DAG:
         self.inn: list[list[int]] = [[] for _ in range(n)]
         self.edges: list[tuple[int, int]] = []
         self.dim = dim
+        #: period of the embedding per spatial direction (None = not periodic). Needed because
+        #: a torus has no global "left/right": the projection must be wrap-aware.
+        self.period: list[float | None] = [None] * max(1, dim)
 
     def add_edge(self, u: int, v: int) -> None:
         if not self.rank[v] > self.rank[u]:
@@ -147,6 +151,37 @@ def bucket_count(n: int, dim: int) -> int:
 
 
 # ---------------------------------------------------------------- family A
+def lattice_dag_open(spatial_dim: int = 1, n_total: int = 64,
+                     extent: int | None = None, n_buckets: int | None = None) -> DAG:
+    """Same cone construction as lattice_dag but with OPEN boundaries (no MIC wrap).
+
+    E03 needs it: a signed directional front is not definable on a ring, because a signal that
+    travels right and comes back around the far side enters the "left" projection half. Using
+    the periodic family for anisotropy would measure wrap-around, not direction (rev4)."""
+    if spatial_dim < 1:
+        raise ValueError("spatial_dim must be >= 1")
+    ext = extent or max(2, round(n_total ** (1.0 / (spatial_dim + 1))))
+    L = n_buckets or max(3, round(n_total ** (1.0 / (spatial_dim + 1))))
+    sites = list(product(range(ext), repeat=spatial_dim))
+    idx = {s: k for k, s in enumerate(sites)}
+    rank, layers, pos = [], [], []
+    for t in range(L):
+        for a, s in enumerate(sites):
+            rank.append(t * len(sites) + a)
+            layers.append(t)
+            pos.append(tuple(float(x) for x in s))
+    g = DAG(len(sites) * L, rank, layers, pos, spatial_dim)      # period stays None
+    for t in range(L - 1):
+        for a, s in enumerate(sites):
+            u = t * len(sites) + a
+            for delta in product((0, 1, -1), repeat=spatial_dim):
+                nb = tuple(s[k] + delta[k] for k in range(spatial_dim))
+                if any(c < 0 or c >= ext for c in nb):
+                    continue                                     # open edge: simply absent
+                g.add_edge(u, (t + 1) * len(sites) + idx[nb])
+    return g.finalize()
+
+
 def lattice_dag(spatial_dim: int = 1, n_total: int = 64, extent: int | None = None,
                 n_buckets: int | None = None) -> DAG:
     """Z^d with periodic (MIC) boundary layered in causal buckets; cone edges
@@ -164,6 +199,7 @@ def lattice_dag(spatial_dim: int = 1, n_total: int = 64, extent: int | None = No
             layers.append(t)
             pos.append(tuple(float(x) for x in s))
     g = DAG(len(sites) * L, rank, layers, pos, spatial_dim)
+    g.period = [float(ext)] * spatial_dim          # MIC torus: wrap-aware projections
     for t in range(L - 1):
         for a, s in enumerate(sites):
             u = t * len(sites) + a
@@ -311,6 +347,16 @@ def _f_lat2(n: int, seed: int = 0, **kw) -> DAG:
 @_register("lattice_dag_d3")
 def _f_lat3(n: int, seed: int = 0, **kw) -> DAG:
     return lattice_dag(3, n)
+
+
+@_register("lattice_open_d1")
+def _f_op1(n: int, seed: int = 0, **kw) -> DAG:
+    return lattice_dag_open(1, n)
+
+
+@_register("lattice_open_d2")
+def _f_op2(n: int, seed: int = 0, **kw) -> DAG:
+    return lattice_dag_open(2, n)
 
 
 @_register("random_layered")

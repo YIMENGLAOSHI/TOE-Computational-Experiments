@@ -63,17 +63,26 @@ tests/       unittest（stdlib），含反向对照
 `d_s` 有两条独立实现：归一化拉普拉斯全谱（numpy 快路）与纯标准库的分布精确推进，
 两者在测试夹具上吻合到 `1e-15`（`benchmarks/ds_known_graphs.json`）。
 
-**E01 裁决：rejected**（冻结判据下尺度稳定性不成立，已入 `FALSIFIED_CLAIMS/`）。
-**E02 裁决：supported**（1D 链与 2D 网均以实测 O(h²) 收敛到膜方程参考解；
-零模型分离 330×/1250×；漏 1/ℓ 装配负对照确实触发）。细节见 `reports/`。
+| 实验 | 问题 | 裁决 |
+|---|---|---|
+| E01 | 有限局域因果网络的传播锥、尺度稳定性、有效维数 | **rejected**（冻结判据下尺度稳定性不成立，已入否证台账） |
+| E02 | 离散索网是否按 O(h²) 收敛到膜方程连续极限 | **supported**（实测阶 2.01；零模型分离 330×/1250×） |
+| E03 | 植入方向性(ρ)的因果传播：有效速度、各向异性、锥界、上游泄漏 | **rejected**（A 层 7/7 全过、标定控制精确给 A=1.0000；但持续前沿幅值随尺度漂移，B 层未过；C3 未与度分布解耦） |
+
+三条实验的预注册都记录了自己的修订：E01 把收敛主指标从"末端振幅"改成"暂态到达时间"
+（显式 Euler 的不动点与步长无关，用它做收敛判据等于自证通过）；E02 修正了 1D/2D 的参数化
+不变量并改用四次型载荷（均布/线性载荷超收敛到机器精度，测不出阶）；E03 的标定控制
+（各向同性必须给 A=1）先否掉了节点数反推 extent 与 MIC 环面两种设计，才把范围收窄到
+`lat_open_d1`——**这些都是在跑正式矩阵之前发生的，且逐条写进了预注册**。
 
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 96 项，含反向对照
+python -m unittest discover -s tests -v               # 109 项，含反向对照
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
+python -m experiments.E03.run_e03 --mode full         # E03：方向性因果传播
 python -m toe_cx.gatekeeper --self-test               # 检查器自检（必须能拒绝坏输入）
 python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
 ```

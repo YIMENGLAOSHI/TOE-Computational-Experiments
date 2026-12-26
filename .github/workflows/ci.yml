@@ -47,8 +47,14 @@ jobs:
       - run: pip install ".[fast,ref]" || pip install .
       - name: E01 reduced matrix (proof the full chain still runs)
         run: python -m experiments.E01.run_e01 --mode quick
+      - name: E03 reduced matrix (calibration control must give A=1)
+        run: python -m experiments.E03.run_e03 --mode quick
+      - name: E02 reduced matrix
+        run: python -m experiments.E02.run_e02 --mode quick
       - name: Verify the committed receipts still validate against their contracts
         run: python ci/verify_receipts.py --dir evidence/receipts
+      - name: Backward-compatibility probe (model edits must not move E01 numbers)
+        run: python ci/check_no_drift.py
 
   gate:
     needs: [sanity, e01-smoke]

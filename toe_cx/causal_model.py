@@ -64,6 +64,14 @@ class LocalCausalDAG(PhysicsModel):
         self._ddist = g.directed_dist(self._src)
         self._hops = g.hops_from(self._src)
         self._order = sorted(range(g.n), key=lambda i: (g.rank[i], i))
+        rho = float(p.get("rho", 1.0))
+        # w_uv = rho for left-moving edges, 1 otherwise. rho defaults to 1.0, in which case the
+        # factors are exactly 1.0 and E01's arithmetic is bit-for-bit unchanged.
+        if rho == 1.0 or g.pos is None or g.dim == 0:
+            self._innw = [[(u, 1.0) for u in g.inn[v]] for v in range(g.n)]
+        else:
+            self._innw = [[(u, rho if (g.pos[v][0] - g.pos[u][0]) < -1e-12 else 1.0)
+                          for u in g.inn[v]] for v in range(g.n)]
         self._m = 1
         x0 = [0.0] * g.n
         x0[self._src] = min(1.0, float(p.get("perturbation", 1.0)))
@@ -113,8 +121,10 @@ class LocalCausalDAG(PhysicsModel):
                         cur[v] = min(1.0, float(p.get("perturbation", 1.0)))
                     continue
                 xv = state.x[v]
-                parents = state.x if broken else lag
-                drive = w * sum(parents[u] for u in inn[v]) * (1.0 - xv)
+                if broken:   # NEGATIVE CONTROL: unweighted, instantaneous parents
+                    drive = w * sum(state.x[u] for u in inn[v]) * (1.0 - xv)
+                else:
+                    drive = w * sum(f * lag[u] for u, f in self._innw[v]) * (1.0 - xv)
                 nv = xv + ds * (drive - lam * xv)
                 if noise:
                     nv += ds * noise * (rng.random() - 0.5)
@@ -147,6 +157,13 @@ class LocalCausalDAG(PhysicsModel):
         return best
 
     def observables(self, state: CascadeState) -> dict[str, float | None]:
+        g, p = self.graph, self.p
+        out = self._observables_core(state)
+        if p.get("anisotropy"):
+            out.update(self._directional_observables(state, p))
+        return out
+
+    def _observables_core(self, state: CascadeState) -> dict[str, float | None]:
         g, p = self.graph, self.p
         reach = g.reach(self._src)
         influenced = [v for v, a in state.onset.items() if a is not None and v != self._src]
@@ -186,6 +203,68 @@ class LocalCausalDAG(PhysicsModel):
             "peak_inventory": float(max(sum(s) for s in state.hist)),
             "source_reach_fraction": len(reach) / max(g.n - 1, 1),
         }
+    def _directional_observables(self, state: CascadeState, p: Mapping[str, Any]):
+        """E03: signed projection fronts (plan 六 E03: 因果锥、各向异性、有效速度).
+
+        v_+ / v_- are OLS slopes of the extremal positive / negative x-projection reached by
+        the onset front; A = v_+ / v_- is dimensionless, so it is a property of the rule+graph
+        and not of the embedding units. upstream_leak counts responses among nodes the source
+        cannot influence at all - it must be exactly zero (A2)."""
+        g = self.graph
+        t_end = float(p.get("t_end", 8))
+        lo, hi = p.get("front_window") or (0.25 * t_end, 0.9 * t_end)
+        k = int(p.get("front_steps", 24))
+        if g.pos is None:
+            proj = [float(g.layers[v] - g.layers[self._src]) for v in range(g.n)]
+        else:
+            per = (g.period[0] if g.period else None)
+            proj = []
+            for v in range(g.n):
+                d = g.pos[v][0] - g.pos[self._src][0]
+                if per:                            # shortest signed displacement on a ring
+                    d = (d + per / 2.0) % per - per / 2.0
+                proj.append(d)
+
+        field = state.act if p.get("front_key", "act") == "act" else state.onset
+
+        def extremal(t, sign, src_field=None):
+            fld = src_field if src_field is not None else field
+            best = None
+            for v, a in fld.items():
+                if a is None or v == self._src:
+                    continue
+                pv = sign * proj[v]
+                if pv <= 1e-12:
+                    continue
+                if a <= t + 1e-12:
+                    best = pv if best is None else max(best, pv)
+            return best
+
+        def slope(sign, fld=None):
+            pts = []
+            for i in range(k + 1):
+                t = lo + (hi - lo) * i / k
+                r = extremal(t, sign, fld)
+                if r:
+                    pts.append((t, r))
+            return _ols(pts)
+
+        vp, vm = slope(1.0), slope(-1.0)
+        # support (epsilon-onset) fronts: these ride the graph light cone by construction and
+        # are reported as the CONE measurement, not as the anisotropy measurement.
+        sp = slope(1.0, state.onset)
+        sm = slope(-1.0, state.onset)
+        ancestors = {u for u in range(g.n) if self._ddist[u] == math.inf}
+        leak = sum(1 for v, a in state.onset.items()
+                    if a is not None and v in ancestors and v != self._src)
+        hop_v = self._observables_core(state).get("v_eff")
+        return {"v_plus": vp, "v_minus": vm,
+            "v_plus_support": sp, "v_minus_support": sm,
+            "support_cone_speed": max([x for x in (sp, sm) if x is not None], default=None),
+                "anisotropy": None if (vm in (None, 0) or vp is None) else vp / vm,
+                "upstream_leak": float(leak),
+                "cone_slack": None if hop_v is None else 1.0 - hop_v,
+                "hop_front_speed": hop_v}
 
     def constraints(self, state: CascadeState) -> dict[str, float | None]:
         o = self.observables(state)

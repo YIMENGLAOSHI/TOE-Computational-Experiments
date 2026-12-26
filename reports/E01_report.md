@@ -1,8 +1,8 @@
 # E01 执行报告 · 有限局域因果网络的传播锥 / 尺度稳定性 / 有效维数
 
-- 契约 SHA-256：`159001993a9d1e4eb368aeb8fbdb2548b99fc526f4d651d3fa4f1b16166209d2`
+- 契约 SHA-256：`4587f302e3aa006d4549cb2f1a0a1c8b609afb6ccba0771c308fc1f2cf85f23a`
 - 预注册 SHA-256：`561f449f1d077c4e19a21f0ca8953dd37e58a459136e3437c3ec735a1726cdc3`（运行时磁盘哈希一致：True）
-- 生成时间：2026-12-26T03:46:21Z
+- 生成时间：2026-12-26T06:46:43Z
 - **总裁决：FAIL / claim=rejected**
 - 理由：at least one family failed the frozen scale-stability criteria (see 4b: one FAIL component is a criterion-definition defect)
 - 证据上限：E4_local_numeric（合成图 + sim_only；本实验不构成 TOE 独立预言）

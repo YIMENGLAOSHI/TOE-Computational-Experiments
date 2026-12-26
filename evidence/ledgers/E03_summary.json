@@ -1,0 +1,158 @@
+{
+ "contract_sha256": "5d7b602447f31bcb9e87e8eee189f6460a75592ae762770d338ea2342d776b2b",
+ "controls": {
+  "empty": {
+   "influence_fraction": 0.0,
+   "pass": true,
+   "v_minus": null,
+   "v_plus": null
+  },
+  "inplace_broken": {
+   "fired": true,
+   "premature_onset_rate": 0.9790209790209791,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0
+  }
+ },
+ "generated_at_utc": "2026-12-26T06:47:37Z",
+ "judgement": {
+  "A": {
+   "calibration": {
+    "12": 0.0,
+    "16": 0.0,
+    "24": 0.0,
+    "32": 0.0,
+    "8": 0.0
+   },
+   "calibration_ok": true,
+   "cone_bound_ok": true,
+   "cone_respected": true,
+   "convergence_ok": true,
+   "negative_control_fired": true,
+   "no_upstream_leak": true,
+   "state": "PASS",
+   "zero_control_ok": true
+  },
+  "B": {
+   "lat_open_d1@rho0.35": {
+    "b1": false,
+    "b2": false,
+    "b3": true,
+    "b4": true,
+    "ci_rel": {},
+    "low_seed_levels": [],
+    "spread_anisotropy": 0.164,
+    "spread_v_minus": 0.3376,
+    "spread_v_plus": 0.1563,
+    "state": "FAIL"
+   },
+   "lat_open_d1@rho0.7": {
+    "b1": false,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "ci_rel": {},
+    "low_seed_levels": [],
+    "spread_anisotropy": 0.0851,
+    "spread_v_minus": 0.1165,
+    "spread_v_plus": 0.1563,
+    "state": "FAIL"
+   },
+   "lat_open_d1@rho1.0": {
+    "b1": false,
+    "b2": false,
+    "b3": true,
+    "b4": true,
+    "ci_rel": {},
+    "low_seed_levels": [],
+    "spread_anisotropy": 0.0,
+    "spread_v_minus": 0.1563,
+    "spread_v_plus": 0.1563,
+    "state": "FAIL"
+   },
+   "lat_open_d1|degree_preserving@rho0.35": {
+    "spread_v_plus": null,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "lat_open_d1|shuffled_links@rho0.35": {
+    "spread_v_plus": 2.5455,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "lat_open_d2@rho0.35": {
+    "spread_v_plus": 6.7081,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "lat_open_d2@rho1.0": {
+    "spread_v_plus": 6.7081,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "random_layered@rho1.0": {
+    "spread_v_plus": 1.3078,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "sprinkling_d1@rho1.0": {
+    "spread_v_plus": 6.1107,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "sprinkling_d1|degree_preserving@rho0.35": {
+    "spread_v_plus": 7.957,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "sprinkling_d1|shuffled_links@rho0.35": {
+    "spread_v_plus": 11.1584,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   },
+   "sprinkling_d2@rho1.0": {
+    "spread_v_plus": 45.0846,
+    "state": "REPORTED",
+    "why": "rev8: outside the estimator's validity domain"
+   }
+  },
+  "C": {
+   "anisotropy_by_rho": {
+    "0.35": 1.4385,
+    "0.7": 1.0925,
+    "1.0": 1.0
+   },
+   "c1_monotone": true,
+   "c2_ci_excludes_one": null,
+   "c2_magnitude": true,
+   "c3_decoupled": false,
+   "c3_null_deviation": {
+    "lat_open_d1|degree_preserving": 0.314,
+    "lat_open_d1|shuffled_links": 0.8035
+   },
+   "lat_open_d2_reported": {
+    "T12@rho0.35": 0.422,
+    "T12@rho1.0": 1.0,
+    "T16@rho0.35": 0.4056,
+    "T16@rho1.0": 1.0,
+    "T24@rho0.35": 0.3309,
+    "T24@rho1.0": 1.0,
+    "T32@rho0.35": 0.2,
+    "T32@rho1.0": 1.0,
+    "T8@rho0.35": 0.2895,
+    "T8@rho1.0": 1.0
+   },
+   "side_evidence_median": {
+    "sprinkling_d1|degree_preserving": 0.2739,
+    "sprinkling_d1|shuffled_links": 0.3453
+   },
+   "state": "FAIL"
+  }
+ },
+ "overall": {
+  "classification": "rejected",
+  "reason": "scale-stability failed for: lat_open_d1@rho=0.35, lat_open_d1@rho=0.7, lat_open_d1@rho=1.0",
+  "state": "FAIL"
+ },
+ "preregistration_sha256": "4b0bba7d82b254e0a973f92f1c29f0441a7799986d151baec0624f437bccfa48"
+}

@@ -1,5 +1,5 @@
 {
- "contract_sha256": "d07ad8a4979b9c33aad3071b56a97a6c4bcdd761839a0a81b8dcc836b3f9ec8d",
+ "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
  "controls": {
   "independent_assembly": {
    "max_abs_diff": 5.684341886080802e-14,
@@ -29,7 +29,7 @@
    "w_max": 0.0
   }
  },
- "generated_at_utc": "2026-12-26T04:43:03Z",
+ "generated_at_utc": "2026-12-26T06:46:46Z",
  "judgement": {
   "A": {
    "independent_assembly": {

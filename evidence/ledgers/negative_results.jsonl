@@ -1,1 +1,2 @@
-{"at":"2026-12-26T03:46:21Z","cell_id":"E01-lattice_dag_d1-N64","falsified_id":"FC-159001993a","state":"FAIL"}
+{"at":"2026-12-26T06:46:43Z","cell_id":"E01-lattice_dag_d1-N64","falsified_id":"FC-4587f302e3","state":"FAIL"}
+{"at":"2026-12-26T06:46:47Z","cell_id":"E03-lat_open_d1@T8@rho0.35","falsified_id":"FC-5d7b602447","state":"FAIL"}

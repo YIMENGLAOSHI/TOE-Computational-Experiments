@@ -1,8 +1,8 @@
 # E02 执行报告 · 离散索网的连续极限（位移 / 能量 / 频率）
 
-- 契约 SHA-256：`d07ad8a4979b9c33aad3071b56a97a6c4bcdd761839a0a81b8dcc836b3f9ec8d`
+- 契约 SHA-256：`2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7`
 - 预注册 SHA-256：`aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16`（磁盘一致：True）
-- 生成时间：2026-12-26T04:43:03Z
+- 生成时间：2026-12-26T06:46:46Z
 - **总裁决：PASS / claim=supported**
 - 理由：discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric
 - 证据上限：E4_local_numeric；本实验只证明「该离散模型按 O(h^2) 收敛到其膜极限」。
