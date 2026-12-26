@@ -1,8 +1,8 @@
 # E03b 执行报告 · 渐近复验 + 符号计数保持零模型
 
-- 契约 SHA-256：`4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6`
+- 契约 SHA-256：`e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab`
 - 预注册 SHA-256：`8bc7a30e1fd6a7c97e3385a2158f2dd9b3a1b6a33c9e427e18c47373f5706177`（磁盘一致：True）
-- 生成时间：2026-12-26T08:51:07Z
+- 生成时间：2026-12-26T09:06:01Z
 - **总裁决：INCONCLUSIVE / claim=inconclusive**
 - 理由：C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)
 - 证据上限 E4_local_numeric；E03 的回执与否证台账原样保留，本实验改变的是被判对象（T 档、窗、零模型）。
@@ -13,7 +13,7 @@
   - cone=True cone_bound=True upstream=True
   - 标定 A−1 偏差 `{'24': 0.0, '32': 0.0, '48': 0.0}` → True
   - zero=True negative=True integrity=True
-- **A7 渐近诊断**（log-log 斜率，限制 v+≤0.15 / A≤0.1）：{'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}} → True
+- **A7 渐近诊断**（log-log 斜率，限制 v+≤0.15 / A≤0.1）：{'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None} → True
 - **A8 零模型有效性**：{"sign_preserving": {"census_kept": true}, "degree_preserving": {"census_drift": 0.38}, "pass": true} → True
 - **A 层状态：PASS**
 

@@ -1,5 +1,5 @@
 {
- "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+ "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
  "controls": {
   "empty": {
    "influence_fraction": 0.0,
@@ -21,18 +21,21 @@
    }
   }
  },
- "generated_at_utc": "2026-12-26T08:51:07Z",
+ "generated_at_utc": "2026-12-26T09:06:01Z",
  "judgement": {
   "A": {
    "asymptotic": {
+    "gradeable": true,
     "limits": {
      "anisotropy": 0.1,
      "v_plus": 0.15
     },
+    "note": null,
     "slope_anisotropy": 0.0,
     "slope_v_hop": -0.0498,
     "slope_v_plus": 0.0045
    },
+   "asymptotic_gradeable": true,
    "asymptotic_ok": true,
    "calibration": {
     "24": 0.0,

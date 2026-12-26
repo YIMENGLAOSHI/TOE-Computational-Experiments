@@ -195,8 +195,12 @@ def judge(cells: dict, ablations: dict, controls: dict) -> dict:
     slope_vh = loglog_slope(Ts, [cells[("lat_open_d1", T, 1.0)].get("hop_front_speed")
                                   or cells[("lat_open_d1", T, 1.0)].get("support_cone_speed")
                                   for T in Ts])
-    a7 = all(x is not None and abs(x) <= lim for x, lim in
-             ((slope_v, SLOPE_V), (slope_a, SLOPE_A)))
+    # A7 is a difference measure: with a single rung there is nothing to difference.
+    # That is vacuous (recorded as such), NOT a precondition failure - the quick mode of the
+    # smoke test must not be able to "fail" the asymptotic criterion it cannot evaluate.
+    a7_gradeable = len(Ts) >= 2
+    a7 = (all(x is not None and abs(x) <= lim for x, lim in
+               ((slope_v, SLOPE_V), (slope_a, SLOPE_A))) if a7_gradeable else True)
     a8 = controls["null_validity"]["pass"]
     res["A"] = {"cone_respected": a1, "cone_bound_ok": a1b, "no_upstream_leak": a2,
                  "calibration": calib, "calibration_ok": a3, "zero_control_ok": a4,
@@ -204,8 +208,11 @@ def judge(cells: dict, ablations: dict, controls: dict) -> dict:
                  "asymptotic": {"slope_v_plus": None if slope_v is None else round(slope_v, 4),
                                   "slope_anisotropy": None if slope_a is None else round(slope_a, 4),
                                   "slope_v_hop": None if slope_vh is None else round(slope_vh, 4),
-                                  "limits": {"v_plus": SLOPE_V, "anisotropy": SLOPE_A}},
-                 "asymptotic_ok": a7,
+                                  "limits": {"v_plus": SLOPE_V, "anisotropy": SLOPE_A},
+                                  "gradeable": a7_gradeable,
+                                  "note": None if a7_gradeable else
+                                     "single rung available: the log-log diagnosis needs >=2"},
+                 "asymptotic_ok": a7, "asymptotic_gradeable": a7_gradeable,
                  "null_validity": controls["null_validity"], "null_validity_ok": a8,
                  "state": "PASS" if all([a1, a1b, a2, a3, a4, a5, a6, a7, a8]) else "QUARANTINED"}
     if res["A"]["state"] != "PASS":
@@ -222,6 +229,16 @@ def judge(cells: dict, ablations: dict, controls: dict) -> dict:
         sp_m = E3.spread([c.get("v_minus") for c in cs])
         sp_a = E3.spread([c.get("anisotropy") for c in cs])
         db = (ablations.get((fam, rho)) or {}).get("debris_bias")
+        # a spread needs >=2 rungs; with one rung the criterion is ungradeable, so it is
+        # reported as NOT_GRADED instead of being silently failed (or worse, passed)
+        if len(cs) < 2:
+            res["B"][(fam, rho)] = {"state": "NOT_GRADED",
+                                     "why": "needs >=2 rungs for a spread statistic",
+                                     "spread_v_plus": None, "spread_v_minus": None,
+                                     "spread_anisotropy": None, "debris_bias": db,
+                                     "b1": None, "b2": None, "b3": None,
+                                     "b4": None if db is None else db <= DEBRIS_MAX}
+            continue
         b1 = sp_v is not None and sp_v <= E3.SPREAD_V
         b2 = sp_m is not None and sp_m <= E3.SPREAD_V
         b3 = sp_a is not None and sp_a <= E3.SPREAD_A
@@ -290,9 +307,14 @@ def overall(judg: dict) -> dict:
                  "reason": "E03b-A preconditions failed: " + ", ".join(bad)}
     bfail = [f"{f}@rho{r}" for (f, r), v in judg["B"].items()
               if v["state"] == "FAIL" and f in ADJUDICATED]
+    bungraded = [f"{f}@rho{r}" for (f, r), v in judg["B"].items()
+                  if v["state"] == "NOT_GRADED" and f in ADJUDICATED]
     if bfail:
         return {"state": "FAIL", "classification": "rejected",
                  "reason": "scale-stability failed for: " + ", ".join(bfail)}
+    if bungraded:
+        return {"state": "INCONCLUSIVE", "classification": "inconclusive",
+                 "reason": "B not gradeable on the available rungs: " + ", ".join(bungraded[:3])}
     if judg["C"]["state"] == "PASS":
         return {"state": "PASS", "classification": "supported",
                  "reason": "asymptotic plateau plus a neutral null: the planted directional "

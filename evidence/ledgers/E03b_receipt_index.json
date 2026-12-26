@@ -7,7 +7,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T24-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -61,10 +61,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.35]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T24-rho0.35.json",
-   "receipt_sha256": "96025080bcbb228033cf66e87bcee4c1b7c746a72e5d9caaf5510f52db3d51d5",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T24-rho0.35.json",
+   "receipt_sha256": "a866bff8e5301f492b244c1c6806a41b20c04f52b252f7d4fbbcdc366f91245e",
    "runtime_ms": 8109.3,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -72,7 +72,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T24-rho0.7",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -126,10 +126,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.7]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T24-rho0.7.json",
-   "receipt_sha256": "f6fd9439e6ffdadcca6b1fa3854a16cf074ac488d792fe3c766e1539c582f4fc",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T24-rho0.7.json",
+   "receipt_sha256": "c97012c0c36641649e4e692a0c055e703b8f6f29d89a712116b1240c526f347f",
    "runtime_ms": 8174.1,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -137,7 +137,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T24-rho1.0",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -191,10 +191,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho1.0]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T24-rho1.0.json",
-   "receipt_sha256": "7e4eb27f4b811eb9d78989db7d54fa4bcb1cc3450520abbb445876a7bdbf6a76",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T24-rho1.0.json",
+   "receipt_sha256": "c95dbba906097040e07b5a66a79d3c081de44606d27bab6febed3b7cafe86fcb",
    "runtime_ms": 8364.5,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -202,7 +202,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T32-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -256,10 +256,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.35]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T32-rho0.35.json",
-   "receipt_sha256": "0f1ddcedd1f11f074e2451ef776ff04b184d4e3d71ee3edb8c04652fdec29ee7",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T32-rho0.35.json",
+   "receipt_sha256": "de9cef47593741b5731be409c96b79195b3308cabd1d2f1aca7aa220e34400ae",
    "runtime_ms": 19995.0,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -267,7 +267,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T32-rho0.7",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -321,10 +321,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.7]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T32-rho0.7.json",
-   "receipt_sha256": "d5a79bb3ab4150198b2a5ced4c9746df1195ed231ac940e6428af49fd5e0f858",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T32-rho0.7.json",
+   "receipt_sha256": "306165ec45f35367ee0258146389a8338c2bd9ebbc4a6f33a010b2b0e434b78b",
    "runtime_ms": 20245.5,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -332,7 +332,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T32-rho1.0",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -386,10 +386,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho1.0]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T32-rho1.0.json",
-   "receipt_sha256": "1ac68307f008bdcb11c9437ba9dd523c673637b5a94e31de254a1148da16adb5",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T32-rho1.0.json",
+   "receipt_sha256": "9f63b9e7f4139b4efd03760062b91be999eb7d38db4ca66b8c1992cab1f2019a",
    "runtime_ms": 20621.5,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -397,7 +397,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T48-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -451,10 +451,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.35]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T48-rho0.35.json",
-   "receipt_sha256": "0269fe0f68e9cf01e503f8becbaf21066677dae8d36087c7875eaedfe154f230",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T48-rho0.35.json",
+   "receipt_sha256": "777c512cc4ce429785f42fcf5bde89dcec3ce16aa476a66827fc22ca82cad428",
    "runtime_ms": 71774.6,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -462,7 +462,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T48-rho0.7",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -516,10 +516,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.7]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T48-rho0.7.json",
-   "receipt_sha256": "40ce63277316b13a4b2032ac0dc592380961e0f245e2a9cbc571a7c21bffef73",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T48-rho0.7.json",
+   "receipt_sha256": "dd87ecf10ffbdc2e3467c2c1ccaefe02593e543ceddd02bc2fe24cf4179ef335",
    "runtime_ms": 72530.8,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -527,7 +527,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T48-rho1.0",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -581,10 +581,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho1.0]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T48-rho1.0.json",
-   "receipt_sha256": "9bd6de727ffe801356cd7cdbc82d7845c957704cc0b4acf33358b3a77a9f6da5",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T48-rho1.0.json",
+   "receipt_sha256": "c497d24072106a0122e6837be179224eae696c604fee88ac64657d75cda8a03f",
    "runtime_ms": 74111.9,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -592,7 +592,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T64-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -646,10 +646,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho0.35]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T64-rho0.35.json",
-   "receipt_sha256": "1f82d43b1df0d7b2c7ddf88b72e1acac1a4fb9dfe6170824cf045a212aec4e6c",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T64-rho0.35.json",
+   "receipt_sha256": "1771d47066d0981bfa27130235cf84e586bcb489810da73a181ba6a4f0585d5d",
    "runtime_ms": 181827.7,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -657,7 +657,7 @@
   {
    "cell_id": "E03b-lat_open_d1-T64-rho1.0",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1",
    "grade_allowed": "E4_local_numeric",
@@ -711,10 +711,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1@rho1.0]=PASS",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1-T64-rho1.0.json",
-   "receipt_sha256": "835ebd9e7099f89866c55cbf6bee6a2896c1f4db76383c68c126c0bc38d48e59",
+   "receipt": "e7c9d728_E03b-lat_open_d1-T64-rho1.0.json",
+   "receipt_sha256": "4e21ed2f14d25949fda391a1ff59c5a54a6daea254689f74cba05217057958d7",
    "runtime_ms": 183095.2,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -722,7 +722,7 @@
   {
    "cell_id": "E03b-lat_open_d1_degree_preserving-T48-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1|degree_preserving",
    "grade_allowed": "E4_local_numeric",
@@ -776,10 +776,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1|degree_preserving@rho0.35]=None",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1_degree_preserving-T48-rho0.35.json",
-   "receipt_sha256": "06e13be8460ac78b5fe8b96c6336e92469c82ab34e1ad346555f4d6218248cc6",
+   "receipt": "e7c9d728_E03b-lat_open_d1_degree_preserving-T48-rho0.35.json",
+   "receipt_sha256": "265ba84ec9a1f1c8dffa8c8cdeb1bbbebcbc17c1b5eaa6552c3550abbfad6624",
    "runtime_ms": 133074.8,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -787,7 +787,7 @@
   {
    "cell_id": "E03b-lat_open_d1_empty-T48-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1|empty",
    "grade_allowed": "E4_local_numeric",
@@ -841,10 +841,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1|empty@rho0.35]=None",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1_empty-T48-rho0.35.json",
-   "receipt_sha256": "56b274d047f9f1aa2c705f30ee47458c0a28ac86ae4de4cbb61e5ea498da09cf",
+   "receipt": "e7c9d728_E03b-lat_open_d1_empty-T48-rho0.35.json",
+   "receipt_sha256": "ce30fd59a32a517fbf69ee61db3c953877362fc56490f16d40399cc200624db0",
    "runtime_ms": 46599.7,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -852,7 +852,7 @@
   {
    "cell_id": "E03b-lat_open_d1_shuffled_links-T48-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1|shuffled_links",
    "grade_allowed": "E4_local_numeric",
@@ -906,10 +906,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1|shuffled_links@rho0.35]=None",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1_shuffled_links-T48-rho0.35.json",
-   "receipt_sha256": "a34d54d648a9ff654f6c286bc697f79108ea0654180b1e5f1b5698c9e0b48a16",
+   "receipt": "e7c9d728_E03b-lat_open_d1_shuffled_links-T48-rho0.35.json",
+   "receipt_sha256": "6c22b516203bc78597c74fedfc7be99558789a0d3073894a6dc1225b8e86273d",
    "runtime_ms": 326879.2,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
@@ -917,7 +917,7 @@
   {
    "cell_id": "E03b-lat_open_d1_sign_preserving-T48-rho0.35",
    "classification": "inconclusive",
-   "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+   "contract_sha256": "e7c9d728bb97d2239129bdfe85f9400d380cbe3006a6c741fdea8b7f33b847ab",
    "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
    "family": "lat_open_d1|sign_preserving",
    "grade_allowed": "E4_local_numeric",
@@ -971,10 +971,10 @@
     "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
     "B[lat_open_d1|sign_preserving@rho0.35]=None",
     "C=FAIL",
-    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}}"
+    "A7 slopes={'slope_v_plus': 0.0045, 'slope_anisotropy': 0.0, 'slope_v_hop': -0.0498, 'limits': {'v_plus': 0.15, 'anisotropy': 0.1}, 'gradeable': True, 'note': None}"
    ],
-   "receipt": "4bf46d8f_E03b-lat_open_d1_sign_preserving-T48-rho0.35.json",
-   "receipt_sha256": "ba3d71d21805a4c6708ff0ccf295f40f30368a2bf5369e6811ef3ee7bb0badbd",
+   "receipt": "e7c9d728_E03b-lat_open_d1_sign_preserving-T48-rho0.35.json",
+   "receipt_sha256": "47a6052d77d7172f66aa4c55bc4563fb703f58693632d4aab3d480044048fbd4",
    "runtime_ms": 133993.5,
    "seeds": 1,
    "verdict": "INCONCLUSIVE"
