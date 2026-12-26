@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/YIMENGLAOSHI/TOE-Computational-Experiments/schemas/experiment_contract.schema.json",
+  "title": "TOE Experiment Contract v0.1",
+  "description": "Machine-checkable manifest for every run admitted to L1-L4. Field groups follow plan sections 5.2 (identity / math / numerics / evidence design / observables-uncertainty / prediction freeze) and 4.1 (env+seed lock, kill threshold frozen before results, immutable artifact references).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "identity", "math_definition", "numerics",
+    "evidence_design", "observation_and_error", "prediction_freeze"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "notes": { "type": "string", "maxLength": 4000 },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experiment_id", "theory_claim_id", "model_id", "repo", "commit_sha",
+                   "model_version", "executor", "reviewer", "ran_at_utc"],
+      "properties": {
+        "experiment_id": { "type": "string", "pattern": "^E[0-9]{2}[-A-Z0-9.]*$" },
+        "theory_claim_id": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "claim_ref": { "type": "string", "maxLength": 200 },
+        "model_id": { "type": "string", "pattern": "^[a-z0-9_.-]+\\.[a-z0-9_.-]+$" },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "commit_sha": { "type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64}|untracked:[0-9a-f]{16})$" },
+        "git_tag": { "type": ["string", "null"] },
+        "model_version": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "executor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reviewer": { "$comment": "self-approval forbidden: reviewer must differ from executor", "type": "string", "minLength": 1, "maxLength": 120 },
+        "ran_at_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python_version", "os_arch", "seeds_locked", "lockfile_sha256"],
+      "properties": {
+        "python_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+        "lean_toolchain": { "type": ["string", "null"] },
+        "os_arch": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "seeds_locked": { "const": true },
+        "seed_list_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "lockfile_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "deps": {
+          "type": "array", "maxItems": 40,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["name", "version"],
+            "properties": { "name": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    },
+    "math_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_variables", "equations", "parameters", "assumptions",
+                   "initial_conditions", "boundary_conditions", "control_inputs"],
+      "properties": {
+        "state_variables": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/term" } },
+        "equations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/term" } },
+        "parameters": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "value", "unit", "provenance", "kind"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "value": { "type": ["number", "string", "boolean", "array", "object", "null"] },
+              "unit": { "type": "string", "maxLength": 40 },
+              "kind": { "enum": ["defined", "measured_input", "fitted"],
+                        "$comment": "plan 7.5: distinguish defined / measured-input / fitted parameters" },
+              "provenance": { "enum": ["analytic", "literature", "assumed", "calibrated", "synthetic"],
+                              "$comment": "plan 10: parameter provenance must be explicit; 'assumed' blocks promotion above E4" },
+              "source": { "type": ["string", "null"], "maxLength": 300 },
+              "distribution": { "type": ["string", "object", "null"] },
+              "uncertainty": { "type": ["number", "object", "null"] }
+            }
+          }
+        },
+        "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8, "maxLength": 600 } },
+        "initial_conditions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/term" } },
+        "boundary_conditions": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+        "control_inputs": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+        "coord_frame": { "enum": ["NED", "ENU", "FLU", "not_applicable"],
+                         "$comment": "plan 4.1: mandatory whenever spatial motion is involved" }
+      }
+    },
+    "numerics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver", "solver_version", "discretization", "tolerances",
+                   "convergence_suite", "independent_implementation"],
+      "properties": {
+        "solver": { "type": "string", "minLength": 1 },
+        "solver_version": { "type": "string", "minLength": 1 },
+        "discretization": {
+          "type": "object", "additionalProperties": false,
+          "required": ["levels"],
+          "properties": {
+            "levels": { "type": "array", "minItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+            "variable": { "type": "string" }
+          }
+        },
+        "tolerances": {
+          "type": "object", "additionalProperties": { "type": ["number", "null"] },
+          "required": ["numerical_tolerance"],
+          "properties": { "numerical_tolerance": { "type": "number", "exclusiveMinimum": 0 } }
+        },
+        "convergence_suite": { "const": true, "$comment": "plan 10: at least two step sizes / grids" },
+        "independent_implementation": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "parallel": { "type": ["string", "null"] },
+        "runtime_budget_s": { "type": ["number", "null"] }
+      }
+    },
+    "evidence_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baselines", "null_models", "negative_controls", "ablations",
+                   "splits", "evidence_level", "sim_only", "self_grading_forbidden"],
+       "properties": {
+        "baselines": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "null_models": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "negative_controls": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "ablations": { "type": "array", "items": { "type": "string" } },
+        "splits": {
+          "type": "object", "additionalProperties": false,
+          "required": ["calibration", "validation", "blind"],
+          "properties": {
+            "calibration": { "type": "string" },
+            "validation": { "type": "string" },
+            "blind": { "type": "string" },
+            "grouping_key": { "type": "string", "$comment": "plan 10: split by batch/sample/time to avoid surrogate leakage" }
+          }
+        },
+        "evidence_level": { "enum": ["E1_analytic", "E2_rig", "E3_instrument", "E4_local_numeric", "E5_literature"],
+                             "$comment": "evidence-schema five-level scale" },
+        "sim_only": { "type": "boolean" },
+        "self_grading_forbidden": { "const": true }
+      }
+    },
+    "observation_and_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observables", "measurement_model", "error_budget", "statistics"],
+      "properties": {
+        "observables": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["name", "estimator", "unit", "definition"],
+            "properties": {
+              "name": { "type": "string" },
+              "estimator": { "type": "string", "$comment": "plan 7.4: name the estimator, do not leave 'effective dimension' ambiguous" },
+              "unit": { "type": "string" },
+              "definition": { "type": "string", "maxLength": 600 },
+              "fit_window": { "type": ["array", "null"], "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+            }
+          }
+        },
+        "measurement_model": { "type": "string", "minLength": 8 },
+        "error_budget": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "statistics": { "type": "string", "minLength": 8 }
+      }
+    },
+    "prediction_freeze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frozen_before_run", "predictions", "exclusion_rules", "stop_conditions",
+                   "preregistration_sha256", "frozen_at_utc"],
+      "properties": {
+        "frozen_before_run": { "const": true },
+        "preregistration_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "frozen_at_utc": { "type": "string" },
+        "deadline_utc": { "type": ["string", "null"] },
+        "predictions": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["claim_id", "quantity", "operator", "threshold", "unit"],
+            "properties": {
+              "claim_id": { "type": "string" },
+              "quantity": { "type": "string" },
+              "operator": { "enum": ["<", "<=", ">", ">=", "==", "in_range"] },
+              "threshold": { "type": ["number", "array", "string"] },
+              "unit": { "type": "string" },
+              "kill_threshold": { "type": ["number", "null"], "$comment": "frozen KILL line, may not be relaxed after seeing results" }
+            }
+          }
+        },
+        "exclusion_rules": { "type": "array", "items": { "type": "string" } },
+        "stop_conditions": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "artifact_refs": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "inputs_sha256": { "type": "array", "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" } },
+        "surrogate_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "raw_dir": { "type": "string" },
+        "derived_dir": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "term": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": { "id": { "type": "string" }, "text": { "type": "string", "maxLength": 600 },
+                      "symbols": { "type": "string", "maxLength": 200 } }
+    }
+  }
+}

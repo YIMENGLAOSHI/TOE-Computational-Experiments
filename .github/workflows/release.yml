@@ -1,0 +1,59 @@
+name: release
+
+# Publish path is deliberately narrow. Plan 4.5: a release requires conformance green +
+# actionlint/scan green + receipt verifiability, and must never be reachable by
+# continue-on-error or by a workflow template rendered with python str.format()
+# (that bug turned `${{ secrets.X }}` into an empty credential in four repositories).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ".[fast]" || pip install .
+      - name: Tests + reverse controls
+        run: python -m unittest discover -s tests -v
+      - name: Workflow hazard scan
+        run: python ci/scan_workflows.py --paths .github/workflows --fail
+      - name: Receipts must re-verify offline
+        run: python ci/verify_receipts.py --dir evidence/receipts
+      - name: H10 admission gate
+        run: python -m toe_cx.gatekeeper --dir evidence/receipts --out reports/gate.json
+      - name: Fail on any RED dimension instead of publishing
+        run: |
+          python - <<'PYEOF'
+          import json, sys
+          rep = json.load(open("reports/gate.json"))
+          print("gate:", rep["verdict"])
+          sys.exit(0 if rep["verdict"] == "GREEN" else 1)
+          PYEOF
+
+  publish:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ghcr.io/${{ github.repository }}:${{ github.ref_name }} .
+      - name: Login (secret quoted, no templating of this block anywhere)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Push
+        run: docker push ghcr.io/${{ github.repository }}:${{ github.ref_name }}

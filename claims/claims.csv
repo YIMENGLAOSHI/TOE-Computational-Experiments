@@ -1,0 +1,11 @@
+claim_id,statement_short,parent,source_of_truth,role,evidence_ceiling,notes
+TOE-CNFC-E01-local-causal-cone,"有限 DAG 上局域更新的光锥一致性与尺度稳定性",E01,本仓预注册,E4_local_numeric,不得升级为 CNF/TOE 预言
+TOE-SYLVA:PG1,"零模态边界/内部划分的最小反例",L1,TOE-SYLVA + CDSI 猜想文档,E4_local_numeric,adapter 仅报秩与残差计数；零模不得称规范自由度
+TOE-SYLVA:PG2,"约束代数封闭与整性（闭合残差 <1e-12）",L1,TOE-SYLVA + CDSI,E4_local_numeric,三角格 4 结点 6 绳最小单例已在 adapters/cdsi.py 复核
+TOE-SYLVA:PG3,"粗粒化半群性（等块 D<1e-12）",L2,CDSI,E4_local_numeric,当前仅有块图闭合偏差夹具；不宣称 RG 流
+TOE-SYLVA:PG4,"临界索网谱维数双极限 d_u=2 与 1/ln 修正",L2,CDSI,E4_local_numeric,d_s 是图性质；E01 已给出不支持该候选的否证证据
+TOE-SYLVA:PG5,"对数修正系数 c=f(d_u,A)",L2,CDSI,E5_literature,未在本仓复算
+TOE-SYLVA:PG6,"归一化振幅不变量 A",L2,CDSI,E5_literature,未在本仓复算
+TOE-SYLVA:PA1,四模块 41 定理可编译性,L1,TOE-SYLVA,E1_analytic,以 CI 回执为准
+TOE-SYLVA:PA2,3.91% 证明率的千禧年公理污染审计,L1,TOE-SYLVA,E1_analytic,由 sylva-compile-baseline / toe-verification 维护
+TOE-SYLVA:PA5,因果锥拟等距常数 K<=2,L1/L2,E01+TOE-SYLVA,E4_local_numeric,E01 的 v_eff<=1 hop/Δ 是必要条件而非该命题本身

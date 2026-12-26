@@ -1,0 +1,438 @@
+{
+ "contract_sha256": "d8d0573a0b85e5ec0aa8f3418e348212932a1ff79cc2a71248a449d5f8e796fc",
+ "controls": {
+  "empty_graph": {
+   "expect": "influence_fraction <= 0.02",
+   "influence_fraction": 0.0,
+   "pass": true
+  },
+  "inplace_broken": {
+   "cone_violation_depth": 8.0,
+   "expect": "at least one of the cone rates > 0",
+   "fired": true,
+   "premature_onset_rate": 0.9666666666666667,
+   "violation_rate": 0.0
+  }
+ },
+ "generated_at_utc": "2026-12-25T15:56:29Z",
+ "judgement": {
+  "A": {
+   "cells": [
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d1:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d1:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d1:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d1:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d1:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d2:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d2:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d2:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d2:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "lattice_dag_d2:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "random_layered:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "random_layered:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "random_layered:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "random_layered:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "random_layered:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|degree_preserving:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|degree_preserving:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|degree_preserving:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|degree_preserving:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|degree_preserving:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|shuffled_links:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|shuffled_links:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|shuffled_links:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|shuffled_links:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d1|shuffled_links:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2|degree_preserving:N=1024",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2|degree_preserving:N=128",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2|degree_preserving:N=256",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2|degree_preserving:N=512",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    },
+    {
+     "acyclic_all": true,
+     "cell": "sprinkling_d2|degree_preserving:N=64",
+     "pass": true,
+     "premature": 0,
+     "violation": 0
+    }
+   ],
+   "convergence_pass": true,
+   "ds_independent_pass": true,
+   "negative_control": {
+    "cone_violation_depth": 8.0,
+    "expect": "at least one of the cone rates > 0",
+    "fired": true,
+    "premature_onset_rate": 0.9666666666666667,
+    "violation_rate": 0.0
+   },
+   "pass": true,
+   "state": "PASS",
+   "zero_control": {
+    "expect": "influence_fraction <= 0.02",
+    "influence_fraction": 0.0,
+    "pass": true
+   }
+  },
+  "B": {
+   "lattice_dag_d1": {
+    "b1": false,
+    "b2": true,
+    "b3": false,
+    "ci_rel": {},
+    "spread_gain": 0.0003,
+    "spread_v_eff": 0.9423,
+    "state": "FAIL",
+    "under_powered_sizes": [],
+    "why": "scale instability of the declared estimators"
+   },
+   "lattice_dag_d2": {
+    "b1": false,
+    "b2": false,
+    "b3": false,
+    "ci_rel": {},
+    "spread_gain": 0.6624,
+    "spread_v_eff": 27.0833,
+    "state": "FAIL",
+    "under_powered_sizes": [],
+    "why": "scale instability of the declared estimators"
+   },
+   "random_layered": {
+    "b1": false,
+    "b2": false,
+    "b3": false,
+    "ci_rel": {
+     "1024": 0.0043,
+     "128": 0.1181,
+     "256": 0.0061,
+     "512": 0.0064,
+     "64": 0.3369
+    },
+    "spread_gain": 6.2275,
+    "spread_v_eff": 1.3573,
+    "state": "FAIL",
+    "under_powered_sizes": [
+     1024
+    ],
+    "why": "scale instability of the declared estimators"
+   },
+   "sprinkling_d1": {
+    "b1": true,
+    "b2": false,
+    "b3": true,
+    "ci_rel": {
+     "1024": 0.017,
+     "128": 0.0137,
+     "256": 0.0153,
+     "512": 0.0177,
+     "64": 0.0088
+    },
+    "spread_gain": 0.2391,
+    "spread_v_eff": 0.1141,
+    "state": "FAIL",
+    "under_powered_sizes": [
+     1024
+    ],
+    "why": "scale instability of the declared estimators"
+   },
+   "sprinkling_d2": {
+    "b1": false,
+    "b2": true,
+    "b3": false,
+    "ci_rel": {
+     "1024": 0.0135,
+     "128": 0.2287,
+     "256": 0.1524,
+     "512": 0.0402,
+     "64": 0.3463
+    },
+    "spread_gain": 0.1379,
+    "spread_v_eff": 5.963,
+    "state": "FAIL",
+    "under_powered_sizes": [
+     1024
+    ],
+    "why": "scale instability of the declared estimators"
+   }
+  },
+  "C": {
+   "lattice_dag_d1": {
+    "state": "NOT_REACHED",
+    "why": "E01-B failed for this family"
+   },
+   "lattice_dag_d2": {
+    "state": "NOT_REACHED",
+    "why": "E01-B failed for this family"
+   },
+   "random_layered": {
+    "state": "NOT_APPLICABLE",
+    "why": "non-geometric family: no expected continuum dimension"
+   },
+   "sprinkling_d1": {
+    "state": "NOT_REACHED",
+    "why": "E01-B failed for this family"
+   },
+   "sprinkling_d2": {
+    "state": "NOT_REACHED",
+    "why": "E01-B failed for this family"
+   }
+  },
+  "order": "A gates B gates C"
+ },
+ "overall": {
+  "classification": "rejected",
+  "families_fail": [
+   "lattice_dag_d1",
+   "lattice_dag_d2",
+   "random_layered",
+   "sprinkling_d1",
+   "sprinkling_d2"
+  ],
+  "families_pass": [],
+  "reason": "at least one family failed the frozen scale-stability criteria (see 4b: one FAIL component is a criterion-definition defect)",
+  "state": "FAIL"
+ },
+ "preregistration_sha256": "1f621240f3abf82046c6fb40f3fa57f45d5c131d3cf22ce60e348bd584a3d044"
+}

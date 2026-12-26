@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toe-cx"
+version = "0.1.0"
+description = "TOE Computational Experiments: unified experiment contract, runner, evidence adapter and the E01 finite local causal-network experiment"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "YIMENGLAOSHI" }]
+dependencies = []
+
+[project.optional-dependencies]
+# Core SDK (toe_cx.*) is stdlib-only. numpy is used ONLY by the E01 spectral
+# observable fast path; a pure-stdlib second implementation always runs alongside
+# it so results can be cross-checked without numpy.
+fast = ["numpy>=1.24,<3"]
+domain = ["scipy>=1.10", "mujoco>=3.0"]
+
+[project.scripts]
+toe-gatekeeper = "toe_cx.gatekeeper:main"
+toe-run-e01 = "experiments.E01.run_e01:main"
+
+[tool.setuptools.packages.find]
+include = ["toe_cx*"]
+
+[tool.toe_cx]
+contract_schema = "schemas/experiment_contract.schema.json"
+receipt_schema = "schemas/result_receipt.schema.json"

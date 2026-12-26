@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.eggs/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.tox/
+.venv/
+data/raw/*
+!data/raw/README.md
+data/derived/*
+!data/derived/README.md
+!data/derived/E01_cells.json
+!data/derived/E01_rows.json
+reports/gate.json

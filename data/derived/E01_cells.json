@@ -1,0 +1,3655 @@
+{
+ "lattice_dag_d1:N=1024": {
+  "activation_depth_max": 29.0,
+  "activation_fraction": 0.6744868035190615,
+  "acyclic_all": true,
+  "buckets": 32,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8453880960668291,
+     "value": 2.28125
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8612600069613643,
+     "value": 2.0989583333333335
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.8788026453184823,
+     "value": 2.0104166666666665
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8788026453184823,
+     "value": 1.9720052083333333
+    }
+   ],
+   "max_relative_change": 0.019478375701551632,
+   "pass": true,
+   "richardson_residual": 0.019865319865319826,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "lattice_dag_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.7390029325513197,
+  "log_gain_slope": 0.010664781138046232,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024,
+  "n_seeds": 1,
+  "n_target": 1024,
+  "onset_delay_mean": 2.0104166666666665,
+  "peak_inventory": 673.0606657380122,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 9403.6,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.8788026453184823,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d1:N=128": {
+  "activation_depth_max": 10.0,
+  "activation_fraction": 0.75,
+  "acyclic_all": true,
+  "buckets": 11,
+  "closure_dev": 1.3626774648286581,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8608101957214382,
+     "value": 2.28125
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8455166135639508,
+     "value": 2.0989583333333335
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.8061902594446972,
+     "value": 2.0104166666666665
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8127446517979061,
+     "value": 1.9720052083333333
+    }
+   ],
+   "max_relative_change": 0.019478375701551632,
+   "pass": true,
+   "richardson_residual": 0.019865319865319826,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.6466712153544982,
+  "d_s": 2.140529782308927,
+  "d_s_cg": 0.7778523174802687,
+  "d_s_independent": 2.140529782308921,
+  "ds_agree_abs": 5.773159728050814e-15,
+  "edge_retention": null,
+  "family": "lattice_dag_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.75,
+  "log_gain_slope": 0.01066586649634393,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 5.773159728050814e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 121,
+  "n_seeds": 1,
+  "n_target": 128,
+  "onset_delay_mean": 2.0104166666666665,
+  "peak_inventory": 88.65251641223844,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 439.8,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.8061902594446972,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d1:N=256": {
+  "activation_depth_max": 15.0,
+  "activation_fraction": 0.7490196078431373,
+  "acyclic_all": true,
+  "buckets": 16,
+  "closure_dev": 1.3626490848898882,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.885207100591716,
+     "value": 2.28125
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8788954635108481,
+     "value": 2.0989583333333335
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.88836291913215,
+     "value": 2.0104166666666665
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8946745562130178,
+     "value": 1.9720052083333333
+    }
+   ],
+   "max_relative_change": 0.019478375701551632,
+   "pass": true,
+   "richardson_residual": 0.019865319865319826,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.6893134205200937,
+  "d_s": 2.1405301037629854,
+  "d_s_cg": 0.7778810188730971,
+  "d_s_independent": 2.140530103762985,
+  "ds_agree_abs": 4.440892098500626e-16,
+  "edge_retention": null,
+  "family": "lattice_dag_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.7490196078431373,
+  "log_gain_slope": 0.010664789833449224,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 4.440892098500626e-16,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256,
+  "n_seeds": 1,
+  "n_target": 256,
+  "onset_delay_mean": 2.0104166666666665,
+  "peak_inventory": 184.7335816822431,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 1211.2,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.88836291913215,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d1:N=512": {
+  "activation_depth_max": 21.0,
+  "activation_fraction": 0.7026515151515151,
+  "acyclic_all": true,
+  "buckets": 23,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.847526627218935,
+     "value": 2.28125
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8782011834319526,
+     "value": 2.0989583333333335
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.8918343195266272,
+     "value": 2.0104166666666665
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8941065088757397,
+     "value": 1.9720052083333333
+    }
+   ],
+   "max_relative_change": 0.019478375701551632,
+   "pass": true,
+   "richardson_residual": 0.019865319865319826,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "lattice_dag_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.75,
+  "log_gain_slope": 0.010664781148122134,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 529,
+  "n_seeds": 1,
+  "n_target": 512,
+  "onset_delay_mean": 2.0104166666666665,
+  "peak_inventory": 362.04571653719296,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 3291.0,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.8918343195266272,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d1:N=64": {
+  "activation_depth_max": 7.0,
+  "activation_fraction": 0.746031746031746,
+  "acyclic_all": true,
+  "buckets": 8,
+  "closure_dev": 1.4386993405674153,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.527810650887574,
+     "value": 2.2282608695652173
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.4899408284023668,
+     "value": 2.0489130434782608
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.4591715976331361,
+     "value": 1.9592391304347827
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.4591715976331361,
+     "value": 1.921875
+    }
+   ],
+   "max_relative_change": 0.019441498762813765,
+   "pass": true,
+   "richardson_residual": 0.019826964671953908,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.5716555255252438,
+  "d_s": 2.1396130767091526,
+  "d_s_cg": 0.7009137361417374,
+  "d_s_independent": 2.139613076709151,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "lattice_dag_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.746031746031746,
+  "log_gain_slope": 0.010667630211444441,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 1.7763568394002505e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64,
+  "n_seeds": 1,
+  "n_target": 64,
+  "onset_delay_mean": 1.9592391304347827,
+  "peak_inventory": 46.80612946068395,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 311.1,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.4591715976331361,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d2:N=1024": {
+  "activation_depth_max": 9.0,
+  "activation_fraction": 0.6646646646646647,
+  "acyclic_all": true,
+  "buckets": 10,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8331360946745562,
+     "value": 2.635670731707317
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.821301775147929,
+     "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.7976331360946746,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8,
+     "value": 2.287157012195122
+    }
+   ],
+   "max_relative_change": 0.020244938765308706,
+   "pass": true,
+   "richardson_residual": 0.020663265306122485,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "lattice_dag_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6646646646646647,
+  "log_gain_slope": 0.014392261010934604,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1000,
+  "n_seeds": 1,
+  "n_target": 1024,
+  "onset_delay_mean": 2.3334603658536586,
+  "peak_inventory": 658.4654447497506,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 4764.7,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.7976331360946746,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d2:N=128": {
+  "activation_depth_max": 4.0,
+  "activation_fraction": 0.6774193548387096,
+  "acyclic_all": true,
+  "buckets": 5,
+  "closure_dev": 2.972973236832895,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.0544378698224852,
+     "value": 2.1339285714285716
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.02840236686390532,
+     "value": 1.9598214285714286
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.02840236686390532,
+     "value": 1.8727678571428572
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.02840236686390532,
+     "value": 1.8292410714285714
+    }
+   ],
+   "max_relative_change": 0.023794996949359416,
+   "pass": true,
+   "richardson_residual": 0.024375000000000056,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": 3.5087914327139087,
+  "d_s_cg": 0.5358181958810136,
+  "d_s_independent": 3.5087914327139074,
+  "ds_agree_abs": 1.3322676295501878e-15,
+  "edge_retention": null,
+  "family": "lattice_dag_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6774193548387096,
+  "log_gain_slope": 0.014392261010934604,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 1.3322676295501878e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 125,
+  "n_seeds": 1,
+  "n_target": 128,
+  "onset_delay_mean": 1.8727678571428572,
+  "peak_inventory": 83.58493562180688,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 587.3,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.02840236686390532,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d2:N=256": {
+  "activation_depth_max": 5.0,
+  "activation_fraction": 0.6604651162790698,
+  "acyclic_all": true,
+  "buckets": 6,
+  "closure_dev": 3.0946144200427677,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.17278106508875737,
+     "value": 2.3007075471698113
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.1467455621301775,
+     "value": 2.1173349056603774
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.12781065088757396,
+     "value": 2.0256485849056602
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.12781065088757396,
+     "value": 1.9798054245283019
+    }
+   ],
+   "max_relative_change": 0.023155386791750363,
+   "pass": true,
+   "richardson_residual": 0.023704268292682858,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": 3.7018962448204906,
+  "d_s_cg": 0.6072818247777227,
+  "d_s_independent": 3.7018962448204875,
+  "ds_agree_abs": 3.1086244689504383e-15,
+  "edge_retention": null,
+  "family": "lattice_dag_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6604651162790698,
+  "log_gain_slope": 0.014392261010934604,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 3.1086244689504383e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 216,
+  "n_seeds": 1,
+  "n_target": 256,
+  "onset_delay_mean": 2.0256485849056602,
+  "peak_inventory": 141.0973391387224,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 1013.4,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.12781065088757396,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d2:N=512": {
+  "activation_depth_max": 7.0,
+  "activation_fraction": 0.6634050880626223,
+  "acyclic_all": true,
+  "buckets": 8,
+  "closure_dev": 3.0541321767248375,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.527810650887574,
+     "value": 2.5357142857142856
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.4899408284023668,
+     "value": 2.3392857142857144
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.45443786982248513,
+     "value": 2.2410714285714284
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.45443786982248513,
+     "value": 2.193452380952381
+    }
+   ],
+   "max_relative_change": 0.02170963364993208,
+   "pass": true,
+   "richardson_residual": 0.022191400832177452,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.5641971910456274,
+  "d_s": 3.7550459128665747,
+  "d_s_cg": 0.7009137361417374,
+  "d_s_independent": 3.755045912866573,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "lattice_dag_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6634050880626223,
+  "log_gain_slope": 0.014392261010934604,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 1.7763568394002505e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512,
+  "n_seeds": 1,
+  "n_target": 512,
+  "onset_delay_mean": 2.2410714285714284,
+  "peak_inventory": 336.24424713145464,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 2848.9,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.45443786982248513,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "lattice_dag_d2:N=64": {
+  "activation_depth_max": 3.0,
+  "activation_fraction": 0.6507936507936508,
+  "acyclic_all": true,
+  "buckets": 4,
+  "closure_dev": 2.4000212091715207,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.0,
+     "value": 1.4420731707317074
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.0,
+     "value": 1.3064024390243902
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.0,
+     "value": 1.2385670731707317
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.0,
+     "value": 1.2046493902439024
+    }
+   ],
+   "max_relative_change": 0.02815564694716863,
+   "pass": true,
+   "richardson_residual": 0.02897135416666668,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": 2.784400838881676,
+  "d_s_cg": 0.3843796297101553,
+  "d_s_independent": 2.784400838881681,
+  "ds_agree_abs": 5.329070518200751e-15,
+  "edge_retention": null,
+  "family": "lattice_dag_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6507936507936508,
+  "log_gain_slope": 0.02392587919770093,
+  "log_gain_slope_ci95": null,
+  "max_ds_agree_abs": 5.329070518200751e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64,
+  "n_seeds": 1,
+  "n_target": 64,
+  "onset_delay_mean": 1.2385670731707317,
+  "peak_inventory": 41.232282509383055,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 280.1,
+  "seeds": [
+   20261225
+  ],
+  "v_eff": 0.0,
+  "v_eff_ci95": null,
+  "violation_rate": 0.0
+ },
+ "random_layered:N=1024": {
+  "activation_depth_max": 30.0,
+  "activation_fraction": 0.8822091886608016,
+  "acyclic_all": true,
+  "buckets": 32.0,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 20,
+     "v_eff": 0.8562478245736164,
+     "value": 2.301630434782609
+    },
+    {
+     "level": 16,
+     "src": 20,
+     "v_eff": 0.8846501914375217,
+     "value": 2.1182065217391304
+    },
+    {
+     "level": 32,
+     "src": 20,
+     "v_eff": 0.8955099199443091,
+     "value": 2.026494565217391
+    },
+    {
+     "level": 64,
+     "src": 20,
+     "v_eff": 0.9105464671075529,
+     "value": 1.986413043478261
+    }
+   ],
+   "max_relative_change": 0.02017783857729124,
+   "pass": true,
+   "richardson_residual": 0.020593368237347146,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "random_layered",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.916911045943304,
+  "log_gain_slope": 0.014807067739255483,
+  "log_gain_slope_ci95": [
+   0.014553,
+   0.01536
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024.0,
+  "n_seeds": 12,
+  "n_target": 1024,
+  "onset_delay_mean": 2.0427958394472974,
+  "peak_inventory": 879.5528389628282,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 33320.7,
+  "seeds": [
+   20263345,
+   20263346,
+   20263347,
+   20263348,
+   20263349,
+   20263350,
+   20263351,
+   20263352,
+   20263353,
+   20263354,
+   20263355,
+   20263356
+  ],
+  "v_eff": 0.8955099199443091,
+  "v_eff_ci95": [
+   0.891681,
+   0.89551
+  ],
+  "violation_rate": 0.0
+ },
+ "random_layered:N=128": {
+  "activation_depth_max": 9.0,
+  "activation_fraction": 0.40551181102362205,
+  "acyclic_all": true,
+  "buckets": 11.0,
+  "closure_dev": 0.8699864046074753,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 16,
+     "v_eff": 0.740646335912608,
+     "value": 2.125
+    },
+    {
+     "level": 16,
+     "src": 16,
+     "v_eff": 0.7122439690487027,
+     "value": 1.9513888888888888
+    },
+    {
+     "level": 32,
+     "src": 16,
+     "v_eff": 0.6882111970869367,
+     "value": 1.8680555555555556
+    },
+    {
+     "level": 64,
+     "src": 16,
+     "v_eff": 0.6816568047337277,
+     "value": 1.8321759259259258
+    }
+   ],
+   "max_relative_change": 0.01958307012002534,
+   "pass": true,
+   "richardson_residual": 0.019974226804123786,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.6246716582468443,
+  "d_s": 1.647838722087744,
+  "d_s_cg": 0.7778523174802687,
+  "d_s_independent": null,
+  "ds_agree_abs": null,
+  "edge_retention": null,
+  "family": "random_layered",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.4566929133858268,
+  "log_gain_slope": 0.010394630349505173,
+  "log_gain_slope_ci95": [
+   0.007359,
+   0.010487
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 128.0,
+  "n_seeds": 30,
+  "n_target": 128,
+  "onset_delay_mean": 1.9578598484848484,
+  "peak_inventory": 49.381932994130764,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 3664.1,
+  "seeds": [
+   20263255,
+   20263256,
+   20263257,
+   20263258,
+   20263259,
+   20263260,
+   20263261,
+   20263262,
+   20263263,
+   20263264,
+   20263265,
+   20263266,
+   20263267,
+   20263268,
+   20263269,
+   20263270,
+   20263271,
+   20263272,
+   20263273,
+   20263274,
+   20263275,
+   20263276,
+   20263277,
+   20263278,
+   20263279,
+   20263280,
+   20263281,
+   20263282,
+   20263283,
+   20263284
+  ],
+  "v_eff": 0.7974510696404187,
+  "v_eff_ci95": [
+   0.691561,
+   0.785726
+  ],
+  "violation_rate": 0.0
+ },
+ "random_layered:N=256": {
+  "activation_depth_max": 14.0,
+  "activation_fraction": 0.611764705882353,
+  "acyclic_all": true,
+  "buckets": 16.0,
+  "closure_dev": 1.3260332646796258,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 2,
+     "v_eff": 0.8315581854043393,
+     "value": 2.413793103448276
+    },
+    {
+     "level": 16,
+     "src": 2,
+     "v_eff": 0.8220907297830375,
+     "value": 2.2241379310344827
+    },
+    {
+     "level": 32,
+     "src": 2,
+     "v_eff": 0.8426035502958581,
+     "value": 2.136853448275862
+    },
+    {
+     "level": 64,
+     "src": 2,
+     "v_eff": 0.8473372781065089,
+     "value": 2.099676724137931
+    }
+   ],
+   "max_relative_change": 0.017705927636643578,
+   "pass": true,
+   "richardson_residual": 0.018025078369905963,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.548627632561789,
+  "d_s": 2.103914283552723,
+  "d_s_cg": 0.7778810188730971,
+  "d_s_independent": null,
+  "ds_agree_abs": null,
+  "edge_retention": null,
+  "family": "random_layered",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6901960784313725,
+  "log_gain_slope": 0.012321642678174004,
+  "log_gain_slope_ci95": [
+   0.011446,
+   0.012771
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256.0,
+  "n_seeds": 30,
+  "n_target": 256,
+  "onset_delay_mean": 2.0180802168447514,
+  "peak_inventory": 149.0003050060963,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 9940.2,
+  "seeds": [
+   20263285,
+   20263286,
+   20263287,
+   20263288,
+   20263289,
+   20263290,
+   20263291,
+   20263292,
+   20263293,
+   20263294,
+   20263295,
+   20263296,
+   20263297,
+   20263298,
+   20263299,
+   20263300,
+   20263301,
+   20263302,
+   20263303,
+   20263304,
+   20263305,
+   20263306,
+   20263307,
+   20263308,
+   20263309,
+   20263310,
+   20263311,
+   20263312,
+   20263313,
+   20263314
+  ],
+  "v_eff": 0.8489151873767259,
+  "v_eff_ci95": [
+   0.846391,
+   0.851598
+  ],
+  "violation_rate": 0.0
+ },
+ "random_layered:N=512": {
+  "activation_depth_max": 21.0,
+  "activation_fraction": 0.776908023483366,
+  "acyclic_all": true,
+  "buckets": 23.0,
+  "closure_dev": 1.7958375744252517,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 4,
+     "v_eff": 0.8384378698224852,
+     "value": 2.1721311475409837
+    },
+    {
+     "level": 16,
+     "src": 4,
+     "v_eff": 0.8702485207100593,
+     "value": 1.9959016393442623
+    },
+    {
+     "level": 32,
+     "src": 4,
+     "v_eff": 0.8804733727810652,
+     "value": 1.9093237704918034
+    },
+    {
+     "level": 64,
+     "src": 4,
+     "v_eff": 0.88501775147929,
+     "value": 1.8714139344262295
+    }
+   ],
+   "max_relative_change": 0.020257322748425996,
+   "pass": true,
+   "richardson_residual": 0.020676166526962886,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.2816838669370045,
+  "d_s": 2.5737185932983477,
+  "d_s_cg": 0.7778810188730961,
+  "d_s_independent": 2.5523353127137343,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "random_layered",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8356164383561644,
+  "log_gain_slope": 0.014157498034612312,
+  "log_gain_slope_ci95": [
+   0.013733,
+   0.014438
+  ],
+  "max_ds_agree_abs": 1.7763568394002505e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512.0,
+  "n_seeds": 30,
+  "n_target": 512,
+  "onset_delay_mean": 2.02045380611581,
+  "peak_inventory": 383.9820342412594,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 30323.1,
+  "seeds": [
+   20263315,
+   20263316,
+   20263317,
+   20263318,
+   20263319,
+   20263320,
+   20263321,
+   20263322,
+   20263323,
+   20263324,
+   20263325,
+   20263326,
+   20263327,
+   20263328,
+   20263329,
+   20263330,
+   20263331,
+   20263332,
+   20263333,
+   20263334,
+   20263335,
+   20263336,
+   20263337,
+   20263338,
+   20263339,
+   20263340,
+   20263341,
+   20263342,
+   20263343,
+   20263344
+  ],
+  "v_eff": 0.8804733727810652,
+  "v_eff_ci95": [
+   0.877595,
+   0.883238
+  ],
+  "violation_rate": 0.0
+ },
+ "random_layered:N=64": {
+  "activation_depth_max": 6.5,
+  "activation_fraction": 0.2222222222222222,
+  "acyclic_all": true,
+  "buckets": 8.0,
+  "closure_dev": 0.43822892917756584,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.527810650887574,
+     "value": 2.1640625
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.4923076923076923,
+     "value": 1.98828125
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.4710059171597633,
+     "value": 1.904296875
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.4710059171597633,
+     "value": 1.8681640625
+    }
+   ],
+   "max_relative_change": 0.01934134866701516,
+   "pass": true,
+   "richardson_residual": 0.019722814498933903,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.32636766611953,
+  "d_s": 1.1391426653193033,
+  "d_s_cg": 0.7009137361417374,
+  "d_s_independent": null,
+  "ds_agree_abs": null,
+  "edge_retention": null,
+  "family": "random_layered",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.2222222222222222,
+  "log_gain_slope": -0.002048711747340853,
+  "log_gain_slope_ci95": [
+   -0.001645,
+   0.001506
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64.0,
+  "n_seeds": 30,
+  "n_target": 64,
+  "onset_delay_mean": 1.716796875,
+  "peak_inventory": 14.057452140026538,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 1575.5,
+  "seeds": [
+   20263225,
+   20263226,
+   20263227,
+   20263228,
+   20263229,
+   20263230,
+   20263231,
+   20263232,
+   20263233,
+   20263234,
+   20263235,
+   20263236,
+   20263237,
+   20263238,
+   20263239,
+   20263240,
+   20263241,
+   20263242,
+   20263243,
+   20263244,
+   20263245,
+   20263246,
+   20263247,
+   20263248,
+   20263249,
+   20263250,
+   20263251,
+   20263252,
+   20263253,
+   20263254
+  ],
+  "v_eff": 0.37988165680473374,
+  "v_eff_ci95": [
+   0.226824,
+   0.354793
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1:N=1024": {
+  "activation_depth_max": 25.0,
+  "activation_fraction": 0.3998044965786901,
+  "acyclic_all": true,
+  "buckets": 32.0,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.7534980856247824,
+     "value": 2.46875
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.7702053602506089,
+     "value": 2.2760416666666665
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.7693699965193177,
+     "value": 2.181770833333333
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.7869126348764357,
+     "value": 2.144270833333333
+    }
+   ],
+   "max_relative_change": 0.01748846247267432,
+   "pass": true,
+   "richardson_residual": 0.017799752781211417,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "sprinkling_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.4579667644183773,
+  "log_gain_slope": 0.013931680359439086,
+  "log_gain_slope_ci95": [
+   0.013261,
+   0.014624
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024.0,
+  "n_seeds": 12,
+  "n_target": 1024,
+  "onset_delay_mean": 2.1970238095238095,
+  "peak_inventory": 401.408054673063,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 51638.7,
+  "seeds": [
+   20264345,
+   20264346,
+   20264347,
+   20264348,
+   20264349,
+   20264350,
+   20264351,
+   20264352,
+   20264353,
+   20264354,
+   20264355,
+   20264356
+  ],
+  "v_eff": 0.7860772711451444,
+  "v_eff_ci95": [
+   0.780647,
+   0.794013
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1:N=128": {
+  "activation_depth_max": 9.0,
+  "activation_fraction": 0.4448818897637795,
+  "acyclic_all": true,
+  "buckets": 11.0,
+  "closure_dev": 0.9624711889601625,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.8586253982703685,
+     "value": 1.9583333333333333
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.880473372781065,
+     "value": 1.7939814814814814
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.8629949931725078,
+     "value": 1.7118055555555556
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.8782885753299954,
+     "value": 1.6747685185185186
+    }
+   ],
+   "max_relative_change": 0.022114720110573565,
+   "pass": true,
+   "richardson_residual": 0.022614840989399258,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.0214886143081687,
+  "d_s": 1.7264733489640909,
+  "d_s_cg": 0.7778523174802687,
+  "d_s_independent": 1.7264733489640944,
+  "ds_agree_abs": 2.4424906541753444e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6023622047244095,
+  "log_gain_slope": 0.01203260598680913,
+  "log_gain_slope_ci95": [
+   0.011085,
+   0.012323
+  ],
+  "max_ds_agree_abs": 7.549516567451064e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 128.0,
+  "n_seeds": 30,
+  "n_target": 128,
+  "onset_delay_mean": 1.9804934210526315,
+  "peak_inventory": 54.737911978427235,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 6150.6,
+  "seeds": [
+   20264255,
+   20264256,
+   20264257,
+   20264258,
+   20264259,
+   20264260,
+   20264261,
+   20264262,
+   20264263,
+   20264264,
+   20264265,
+   20264266,
+   20264267,
+   20264268,
+   20264269,
+   20264270,
+   20264271,
+   20264272,
+   20264273,
+   20264274,
+   20264275,
+   20264276,
+   20264277,
+   20264278,
+   20264279,
+   20264280,
+   20264281,
+   20264282,
+   20264283,
+   20264284
+  ],
+  "v_eff": 0.8477014110150204,
+  "v_eff_ci95": [
+   0.838525,
+   0.850105
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1:N=256": {
+  "activation_depth_max": 13.0,
+  "activation_fraction": 0.44313725490196076,
+  "acyclic_all": true,
+  "buckets": 16.0,
+  "closure_dev": 1.1700706203869866,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.8315581854043393,
+     "value": 2.6
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.8268244575936885,
+     "value": 2.4
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.8410256410256411,
+     "value": 2.3114583333333334
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.8489151873767259,
+     "value": 2.2703125
+    }
+   ],
+   "max_relative_change": 0.018123422803395222,
+   "pass": true,
+   "richardson_residual": 0.01845794392523359,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.0783621095259035,
+  "d_s": 1.9479516392600837,
+  "d_s_cg": 0.7778810188730971,
+  "d_s_independent": 1.9479516392600815,
+  "ds_agree_abs": 1.5543122344752192e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.5647058823529412,
+  "log_gain_slope": 0.012420595970191097,
+  "log_gain_slope_ci95": [
+   0.011974,
+   0.01287
+  ],
+  "max_ds_agree_abs": 5.773159728050814e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256.0,
+  "n_seeds": 30,
+  "n_target": 256,
+  "onset_delay_mean": 1.9749710648148149,
+  "peak_inventory": 109.72886130610269,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 15171.7,
+  "seeds": [
+   20264285,
+   20264286,
+   20264287,
+   20264288,
+   20264289,
+   20264290,
+   20264291,
+   20264292,
+   20264293,
+   20264294,
+   20264295,
+   20264296,
+   20264297,
+   20264298,
+   20264299,
+   20264300,
+   20264301,
+   20264302,
+   20264303,
+   20264304,
+   20264305,
+   20264306,
+   20264307,
+   20264308,
+   20264309,
+   20264310,
+   20264311,
+   20264312,
+   20264313,
+   20264314
+  ],
+  "v_eff": 0.8276134122287969,
+  "v_eff_ci95": [
+   0.817041,
+   0.829717
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1:N=512": {
+  "activation_depth_max": 18.0,
+  "activation_fraction": 0.4060665362035225,
+  "acyclic_all": true,
+  "buckets": 23.0,
+  "closure_dev": 1.26531161898471,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.7384615384615385,
+     "value": 2.3068181818181817
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.7634556213017751,
+     "value": 2.1231060606060606
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.7827692307692309,
+     "value": 2.0359848484848486
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.7861775147928994,
+     "value": 1.9985795454545454
+    }
+   ],
+   "max_relative_change": 0.018715944089078507,
+   "pass": true,
+   "richardson_residual": 0.019072911636890483,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.132147107261661,
+  "d_s": 2.043192637857806,
+  "d_s_cg": 0.7778810188730961,
+  "d_s_independent": 2.043192637857806,
+  "ds_agree_abs": 2.55351295663786e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.4911937377690802,
+  "log_gain_slope": 0.013324083381222006,
+  "log_gain_slope_ci95": [
+   0.012643,
+   0.013516
+  ],
+  "max_ds_agree_abs": 8.659739592076221e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512.0,
+  "n_seeds": 30,
+  "n_target": 512,
+  "onset_delay_mean": 2.0834603658536586,
+  "peak_inventory": 203.23338067177224,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 46247.7,
+  "seeds": [
+   20264315,
+   20264316,
+   20264317,
+   20264318,
+   20264319,
+   20264320,
+   20264321,
+   20264322,
+   20264323,
+   20264324,
+   20264325,
+   20264326,
+   20264327,
+   20264328,
+   20264329,
+   20264330,
+   20264331,
+   20264332,
+   20264333,
+   20264334,
+   20264335,
+   20264336,
+   20264337,
+   20264338,
+   20264339,
+   20264340,
+   20264341,
+   20264342,
+   20264343,
+   20264344
+  ],
+  "v_eff": 0.7918579881656804,
+  "v_eff_ci95": [
+   0.788563,
+   0.802575
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1:N=64": {
+  "activation_depth_max": 9.0,
+  "activation_fraction": 0.5952380952380952,
+  "acyclic_all": true,
+  "buckets": 8.0,
+  "closure_dev": 0.8679031995951414,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8449704142011834,
+     "value": 2.515625
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8591715976331361,
+     "value": 2.3203125
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.8520710059171597,
+     "value": 2.234375
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8520710059171597,
+     "value": 2.193359375
+    }
+   ],
+   "max_relative_change": 0.018699910952804988,
+   "pass": true,
+   "richardson_residual": 0.019056261343012703,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.006788619324165,
+  "d_s": 1.5688169357368786,
+  "d_s_cg": 0.7009137361417374,
+  "d_s_independent": 1.5688169357368777,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8174603174603174,
+  "log_gain_slope": 0.011243728237723872,
+  "log_gain_slope_ci95": [
+   0.009559,
+   0.011443
+  ],
+  "max_ds_agree_abs": 6.439293542825908e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64.0,
+  "n_seeds": 30,
+  "n_target": 64,
+  "onset_delay_mean": 1.8293619791666667,
+  "peak_inventory": 37.26719384339171,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 2777.0,
+  "seeds": [
+   20264225,
+   20264226,
+   20264227,
+   20264228,
+   20264229,
+   20264230,
+   20264231,
+   20264232,
+   20264233,
+   20264234,
+   20264235,
+   20264236,
+   20264237,
+   20264238,
+   20264239,
+   20264240,
+   20264241,
+   20264242,
+   20264243,
+   20264244,
+   20264245,
+   20264246,
+   20264247,
+   20264248,
+   20264249,
+   20264250,
+   20264251,
+   20264252,
+   20264253,
+   20264254
+  ],
+  "v_eff": 0.8757396449704141,
+  "v_eff_ci95": [
+   0.86359,
+   0.871321
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|degree_preserving:N=1024": {
+  "activation_depth_max": 24.0,
+  "activation_fraction": 0.48826979472140764,
+  "acyclic_all": true,
+  "buckets": 32.0,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 3,
+     "v_eff": 0.7108945353289244,
+     "value": 2.7291666666666665
+    },
+    {
+     "level": 16,
+     "src": 3,
+     "v_eff": 0.7225896275670031,
+     "value": 2.521990740740741
+    },
+    {
+     "level": 32,
+     "src": 3,
+     "v_eff": 0.7259310824921684,
+     "value": 2.4270833333333335
+    },
+    {
+     "level": 64,
+     "src": 3,
+     "v_eff": 0.7326139923424991,
+     "value": 2.388888888888889
+    }
+   ],
+   "max_relative_change": 0.01598837209302334,
+   "pass": true,
+   "richardson_residual": 0.016248153618907028,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "sprinkling_d1|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.5801564027370479,
+  "log_gain_slope": 0.0028761039381850696,
+  "log_gain_slope_ci95": [
+   0.002126,
+   0.007733
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024.0,
+  "n_seeds": 12,
+  "n_target": 1024,
+  "onset_delay_mean": 2.217990451388889,
+  "peak_inventory": 490.1360323652554,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 54839.4,
+  "seeds": [
+   20264345,
+   20264346,
+   20264347,
+   20264348,
+   20264349,
+   20264350,
+   20264351,
+   20264352,
+   20264353,
+   20264354,
+   20264355,
+   20264356
+  ],
+  "v_eff": 0.76143404107205,
+  "v_eff_ci95": [
+   0.751688,
+   0.76937
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|degree_preserving:N=128": {
+  "activation_depth_max": 9.0,
+  "activation_fraction": 0.547244094488189,
+  "acyclic_all": true,
+  "buckets": 11.0,
+  "closure_dev": 1.1519788520502687,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8324078288575328,
+     "value": 2.3046875
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8455166135639508,
+     "value": 2.12109375
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.8280382339553937,
+     "value": 2.0322265625
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8236686390532543,
+     "value": 1.9931640625
+    }
+   ],
+   "max_relative_change": 0.019598236158745713,
+   "pass": true,
+   "richardson_residual": 0.01999000499750125,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.2041481122520765,
+  "d_s": 1.898989518092978,
+  "d_s_cg": 0.7351026757638,
+  "d_s_independent": 1.8989895180929801,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8267716535433071,
+  "log_gain_slope": 0.0054584994079588224,
+  "log_gain_slope_ci95": [
+   0.004324,
+   0.008107
+  ],
+  "max_ds_agree_abs": 4.440892098500626e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 128.0,
+  "n_seeds": 30,
+  "n_target": 128,
+  "onset_delay_mean": 2.018954190340909,
+  "peak_inventory": 68.6598766700227,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 7776.8,
+  "seeds": [
+   20264255,
+   20264256,
+   20264257,
+   20264258,
+   20264259,
+   20264260,
+   20264261,
+   20264262,
+   20264263,
+   20264264,
+   20264265,
+   20264266,
+   20264267,
+   20264268,
+   20264269,
+   20264270,
+   20264271,
+   20264272,
+   20264273,
+   20264274,
+   20264275,
+   20264276,
+   20264277,
+   20264278,
+   20264279,
+   20264280,
+   20264281,
+   20264282,
+   20264283,
+   20264284
+  ],
+  "v_eff": 0.8149294492489758,
+  "v_eff_ci95": [
+   0.793664,
+   0.820246
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|degree_preserving:N=256": {
+  "activation_depth_max": 13.0,
+  "activation_fraction": 0.5607843137254902,
+  "acyclic_all": true,
+  "buckets": 16.0,
+  "closure_dev": 1.2505262977576164,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.7873767258382643,
+     "value": 2.575892857142857
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.8,
+     "value": 2.377232142857143
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.7889546351084813,
+     "value": 2.291294642857143
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.7968441814595661,
+     "value": 2.2494419642857144
+    }
+   ],
+   "max_relative_change": 0.018605805011163396,
+   "pass": true,
+   "richardson_residual": 0.018958543983821952,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.2344904109346793,
+  "d_s": 1.9633206334754596,
+  "d_s_cg": 0.72833623219738,
+  "d_s_independent": 1.96332063347546,
+  "ds_agree_abs": 2.1094237467877974e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.7156862745098039,
+  "log_gain_slope": 0.002975816392491641,
+  "log_gain_slope_ci95": [
+   0.003119,
+   0.006325
+  ],
+  "max_ds_agree_abs": 7.993605777301127e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256.0,
+  "n_seeds": 30,
+  "n_target": 256,
+  "onset_delay_mean": 2.0429166666666667,
+  "peak_inventory": 140.66594846162172,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 17889.1,
+  "seeds": [
+   20264285,
+   20264286,
+   20264287,
+   20264288,
+   20264289,
+   20264290,
+   20264291,
+   20264292,
+   20264293,
+   20264294,
+   20264295,
+   20264296,
+   20264297,
+   20264298,
+   20264299,
+   20264300,
+   20264301,
+   20264302,
+   20264303,
+   20264304,
+   20264305,
+   20264306,
+   20264307,
+   20264308,
+   20264309,
+   20264310,
+   20264311,
+   20264312,
+   20264313,
+   20264314
+  ],
+  "v_eff": 0.7968441814595661,
+  "v_eff_ci95": [
+   0.786009,
+   0.802577
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|degree_preserving:N=512": {
+  "activation_depth_max": 18.0,
+  "activation_fraction": 0.5,
+  "acyclic_all": true,
+  "buckets": 23.0,
+  "closure_dev": 1.4616277094019912,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 3,
+     "v_eff": 0.7384615384615385,
+     "value": 2.275
+    },
+    {
+     "level": 16,
+     "src": 3,
+     "v_eff": 0.7770887573964498,
+     "value": 2.0930555555555554
+    },
+    {
+     "level": 32,
+     "src": 3,
+     "v_eff": 0.783905325443787,
+     "value": 2.009027777777778
+    },
+    {
+     "level": 64,
+     "src": 3,
+     "v_eff": 0.7998106508875741,
+     "value": 1.971875
+    }
+   ],
+   "max_relative_change": 0.018841345307272425,
+   "pass": true,
+   "richardson_residual": 0.01920315865039485,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.223211872740575,
+  "d_s": 2.2004728375575984,
+  "d_s_cg": 0.7148176191935003,
+  "d_s_independent": 2.2004728375576006,
+  "ds_agree_abs": 2.4424906541753444e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6223091976516635,
+  "log_gain_slope": 0.005779373470421449,
+  "log_gain_slope_ci95": [
+   0.005779,
+   0.009552
+  ],
+  "max_ds_agree_abs": 5.329070518200751e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512.0,
+  "n_seeds": 30,
+  "n_target": 512,
+  "onset_delay_mean": 2.2178193573667713,
+  "peak_inventory": 249.73432666893763,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 52800.4,
+  "seeds": [
+   20264315,
+   20264316,
+   20264317,
+   20264318,
+   20264319,
+   20264320,
+   20264321,
+   20264322,
+   20264323,
+   20264324,
+   20264325,
+   20264326,
+   20264327,
+   20264328,
+   20264329,
+   20264330,
+   20264331,
+   20264332,
+   20264333,
+   20264334,
+   20264335,
+   20264336,
+   20264337,
+   20264338,
+   20264339,
+   20264340,
+   20264341,
+   20264342,
+   20264343,
+   20264344
+  ],
+  "v_eff": 0.7753846153846154,
+  "v_eff_ci95": [
+   0.772355,
+   0.784738
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|degree_preserving:N=64": {
+  "activation_depth_max": 8.0,
+  "activation_fraction": 0.7142857142857143,
+  "acyclic_all": true,
+  "buckets": 8.0,
+  "closure_dev": 0.9886044098720944,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8449704142011834,
+     "value": 2.4411764705882355
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8591715976331361,
+     "value": 2.25
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.837869822485207,
+     "value": 2.1636029411764706
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8615384615384615,
+     "value": 2.1222426470588234
+    }
+   ],
+   "max_relative_change": 0.01948895625812046,
+   "pass": true,
+   "richardson_residual": 0.019876325088339288,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.1773425812972929,
+  "d_s": 1.5695908468565247,
+  "d_s_cg": 0.6226233126688607,
+  "d_s_independent": 1.5695908468565234,
+  "ds_agree_abs": 1.4432899320127035e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.9603174603174602,
+  "log_gain_slope": 0.004389987051850909,
+  "log_gain_slope_ci95": [
+   0.003418,
+   0.007163
+  ],
+  "max_ds_agree_abs": 6.661338147750939e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64.0,
+  "n_seeds": 30,
+  "n_target": 64,
+  "onset_delay_mean": 1.9495918615984404,
+  "peak_inventory": 43.880768928284404,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 5383.6,
+  "seeds": [
+   20264225,
+   20264226,
+   20264227,
+   20264228,
+   20264229,
+   20264230,
+   20264231,
+   20264232,
+   20264233,
+   20264234,
+   20264235,
+   20264236,
+   20264237,
+   20264238,
+   20264239,
+   20264240,
+   20264241,
+   20264242,
+   20264243,
+   20264244,
+   20264245,
+   20264246,
+   20264247,
+   20264248,
+   20264249,
+   20264250,
+   20264251,
+   20264252,
+   20264253,
+   20264254
+  ],
+  "v_eff": 0.837869822485207,
+  "v_eff_ci95": [
+   0.804497,
+   0.842367
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|shuffled_links:N=1024": {
+  "activation_depth_max": 17.0,
+  "activation_fraction": 0.8533724340175953,
+  "acyclic_all": true,
+  "buckets": 32.0,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 30,
+     "v_eff": 0.35085276714235986,
+     "value": 2.7957317073170733
+    },
+    {
+     "level": 16,
+     "src": 30,
+     "v_eff": 0.3216150365471632,
+     "value": 2.584857723577236
+    },
+    {
+     "level": 32,
+     "src": 30,
+     "v_eff": 0.3216150365471632,
+     "value": 2.4890752032520327
+    },
+    {
+     "level": 64,
+     "src": 30,
+     "v_eff": 0.31493212669683257,
+     "value": 2.4490599593495936
+    }
+   ],
+   "max_relative_change": 0.016339021733492408,
+   "pass": true,
+   "richardson_residual": 0.01661041974267033,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "sprinkling_d1|shuffled_links",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8533724340175953,
+  "log_gain_slope": 0.014546004600858305,
+  "log_gain_slope_ci95": [
+   0.012298,
+   0.014919
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024.0,
+  "n_seeds": 12,
+  "n_target": 1024,
+  "onset_delay_mean": 2.42011526440978,
+  "peak_inventory": 852.192856868721,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 120322.1,
+  "seeds": [
+   20264345,
+   20264346,
+   20264347,
+   20264348,
+   20264349,
+   20264350,
+   20264351,
+   20264352,
+   20264353,
+   20264354,
+   20264355,
+   20264356
+  ],
+  "v_eff": 0.3775844065436825,
+  "v_eff_ci95": [
+   0.340828,
+   0.374382
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|shuffled_links:N=128": {
+  "activation_depth_max": 6.0,
+  "activation_fraction": 0.6417322834645669,
+  "acyclic_all": true,
+  "buckets": 11.0,
+  "closure_dev": 1.696001904190967,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 8,
+     "v_eff": 0.2665452890304961,
+     "value": 2.3537735849056602
+    },
+    {
+     "level": 16,
+     "src": 8,
+     "v_eff": 0.22940373236231218,
+     "value": 2.167452830188679
+    },
+    {
+     "level": 32,
+     "src": 8,
+     "v_eff": 0.1966317705962676,
+     "value": 2.078419811320755
+    },
+    {
+     "level": 64,
+     "src": 8,
+     "v_eff": 0.1966317705962676,
+     "value": 2.0412735849056602
+    }
+   ],
+   "max_relative_change": 0.01819757365684587,
+   "pass": true,
+   "richardson_residual": 0.01853486319505749,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.380300001942448,
+  "d_s": 2.524147223489635,
+  "d_s_cg": 0.8281453192986677,
+  "d_s_independent": 2.5267845020140975,
+  "ds_agree_abs": 8.881784197001252e-16,
+  "edge_retention": null,
+  "family": "sprinkling_d1|shuffled_links",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.6417322834645669,
+  "log_gain_slope": 0.013330663440932405,
+  "log_gain_slope_ci95": [
+   0.010823,
+   0.013213
+  ],
+  "max_ds_agree_abs": 4.884981308350689e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 128.0,
+  "n_seeds": 30,
+  "n_target": 128,
+  "onset_delay_mean": 2.1752653301886795,
+  "peak_inventory": 79.64487360852826,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 7864.0,
+  "seeds": [
+   20264255,
+   20264256,
+   20264257,
+   20264258,
+   20264259,
+   20264260,
+   20264261,
+   20264262,
+   20264263,
+   20264264,
+   20264265,
+   20264266,
+   20264267,
+   20264268,
+   20264269,
+   20264270,
+   20264271,
+   20264272,
+   20264273,
+   20264274,
+   20264275,
+   20264276,
+   20264277,
+   20264278,
+   20264279,
+   20264280,
+   20264281,
+   20264282,
+   20264283,
+   20264284
+  ],
+  "v_eff": 0.1966317705962676,
+  "v_eff_ci95": [
+   0.245134,
+   0.30041
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|shuffled_links:N=256": {
+  "activation_depth_max": 9.0,
+  "activation_fraction": 0.7294117647058823,
+  "acyclic_all": true,
+  "buckets": 16.0,
+  "closure_dev": 1.8340551363780262,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 19,
+     "v_eff": 0.2571992110453649,
+     "value": 2.5839285714285714
+    },
+    {
+     "level": 16,
+     "src": 19,
+     "v_eff": 0.21459566074950692,
+     "value": 2.3848214285714286
+    },
+    {
+     "level": 32,
+     "src": 19,
+     "v_eff": 0.20197238658777122,
+     "value": 2.29375
+    },
+    {
+     "level": 64,
+     "src": 19,
+     "v_eff": 0.20197238658777122,
+     "value": 2.2540178571428573
+    }
+   ],
+   "max_relative_change": 0.01762725292137058,
+   "pass": true,
+   "richardson_residual": 0.017943548387096785,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.332043644085072,
+  "d_s": 2.6779484918017618,
+  "d_s_cg": 0.8438933554237352,
+  "d_s_independent": 2.6779484918017618,
+  "ds_agree_abs": 1.3322676295501878e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1|shuffled_links",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.7294117647058823,
+  "log_gain_slope": 0.013469072012908409,
+  "log_gain_slope_ci95": [
+   0.010581,
+   0.013147
+  ],
+  "max_ds_agree_abs": 2.6645352591003757e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256.0,
+  "n_seeds": 30,
+  "n_target": 256,
+  "onset_delay_mean": 2.248677107115677,
+  "peak_inventory": 181.20814827994005,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 22050.9,
+  "seeds": [
+   20264285,
+   20264286,
+   20264287,
+   20264288,
+   20264289,
+   20264290,
+   20264291,
+   20264292,
+   20264293,
+   20264294,
+   20264295,
+   20264296,
+   20264297,
+   20264298,
+   20264299,
+   20264300,
+   20264301,
+   20264302,
+   20264303,
+   20264304,
+   20264305,
+   20264306,
+   20264307,
+   20264308,
+   20264309,
+   20264310,
+   20264311,
+   20264312,
+   20264313,
+   20264314
+  ],
+  "v_eff": 0.31558185404339256,
+  "v_eff_ci95": [
+   0.283182,
+   0.31474
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|shuffled_links:N=512": {
+  "activation_depth_max": 12.0,
+  "activation_fraction": 0.8023483365949119,
+  "acyclic_all": true,
+  "buckets": 23.0,
+  "closure_dev": 2.0620606721796486,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 6,
+     "v_eff": 0.3419644970414201,
+     "value": 2.65625
+    },
+    {
+     "level": 16,
+     "src": 6,
+     "v_eff": 0.32605917159763315,
+     "value": 2.453125
+    },
+    {
+     "level": 32,
+     "src": 6,
+     "v_eff": 0.3112899408284024,
+     "value": 2.359375
+    },
+    {
+     "level": 64,
+     "src": 6,
+     "v_eff": 0.3056094674556213,
+     "value": 2.32015625
+    }
+   ],
+   "max_relative_change": 0.01690349518486087,
+   "pass": true,
+   "richardson_residual": 0.017194136183038708,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.062528685743643,
+  "d_s": 2.905954808984915,
+  "d_s_cg": 0.843894136805266,
+  "d_s_independent": 2.896281397328028,
+  "ds_agree_abs": 8.881784197001252e-16,
+  "edge_retention": null,
+  "family": "sprinkling_d1|shuffled_links",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8023483365949119,
+  "log_gain_slope": 0.014146238373050778,
+  "log_gain_slope_ci95": [
+   0.011955,
+   0.013966
+  ],
+  "max_ds_agree_abs": 3.1086244689504383e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512.0,
+  "n_seeds": 30,
+  "n_target": 512,
+  "onset_delay_mean": 2.314814814814815,
+  "peak_inventory": 399.66773170323006,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 74718.0,
+  "seeds": [
+   20264315,
+   20264316,
+   20264317,
+   20264318,
+   20264319,
+   20264320,
+   20264321,
+   20264322,
+   20264323,
+   20264324,
+   20264325,
+   20264326,
+   20264327,
+   20264328,
+   20264329,
+   20264330,
+   20264331,
+   20264332,
+   20264333,
+   20264334,
+   20264335,
+   20264336,
+   20264337,
+   20264338,
+   20264339,
+   20264340,
+   20264341,
+   20264342,
+   20264343,
+   20264344
+  ],
+  "v_eff": 0.31469822485207105,
+  "v_eff_ci95": [
+   0.332308,
+   0.362414
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d1|shuffled_links:N=64": {
+  "activation_depth_max": 5.0,
+  "activation_fraction": 0.5714285714285714,
+  "acyclic_all": true,
+  "buckets": 8.0,
+  "closure_dev": 1.4448161663980135,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.17278106508875737,
+     "value": 1.9870689655172413
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.1467455621301775,
+     "value": 1.8211206896551724
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.12781065088757396,
+     "value": 1.738146551724138
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.12781065088757396,
+     "value": 1.703125
+    }
+   ],
+   "max_relative_change": 0.020563112938943355,
+   "pass": true,
+   "richardson_residual": 0.020994832041343652,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.067095983479937,
+  "d_s": 2.0851217603107615,
+  "d_s_cg": 0.6403055939127481,
+  "d_s_independent": 2.0821791095128916,
+  "ds_agree_abs": 1.3322676295501878e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d1|shuffled_links",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.5714285714285714,
+  "log_gain_slope": 0.01277340434437689,
+  "log_gain_slope_ci95": [
+   0.010733,
+   0.01301
+  ],
+  "max_ds_agree_abs": 5.329070518200751e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64.0,
+  "n_seeds": 30,
+  "n_target": 64,
+  "onset_delay_mean": 2.0327010019550342,
+  "peak_inventory": 35.50457054076007,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 4069.2,
+  "seeds": [
+   20264225,
+   20264226,
+   20264227,
+   20264228,
+   20264229,
+   20264230,
+   20264231,
+   20264232,
+   20264233,
+   20264234,
+   20264235,
+   20264236,
+   20264237,
+   20264238,
+   20264239,
+   20264240,
+   20264241,
+   20264242,
+   20264243,
+   20264244,
+   20264245,
+   20264246,
+   20264247,
+   20264248,
+   20264249,
+   20264250,
+   20264251,
+   20264252,
+   20264253,
+   20264254
+  ],
+  "v_eff": 0.12781065088757396,
+  "v_eff_ci95": [
+   0.113294,
+   0.148008
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2:N=1024": {
+  "activation_depth_max": 10.0,
+  "activation_fraction": 0.8299120234604106,
+  "acyclic_all": true,
+  "buckets": 10.0,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 6,
+     "v_eff": 0.8875739644970413,
+     "value": 2.4674107142857142
+    },
+    {
+     "level": 16,
+     "src": 6,
+     "v_eff": 0.9159763313609467,
+     "value": 2.2747767857142858
+    },
+    {
+     "level": 32,
+     "src": 6,
+     "v_eff": 0.8899408284023668,
+     "value": 2.1800223214285714
+    },
+    {
+     "level": 64,
+     "src": 6,
+     "v_eff": 0.9254437869822485,
+     "value": 2.136328125
+    }
+   ],
+   "max_relative_change": 0.0204529425593606,
+   "pass": true,
+   "richardson_residual": 0.02088000000000005,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "sprinkling_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.956989247311828,
+  "log_gain_slope": 0.015432944795216874,
+  "log_gain_slope_ci95": [
+   0.01536,
+   0.015493
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024.0,
+  "n_seeds": 12,
+  "n_target": 1024,
+  "onset_delay_mean": 2.1335553920861714,
+  "peak_inventory": 844.8843137975414,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 45018.7,
+  "seeds": [
+   20265345,
+   20265346,
+   20265347,
+   20265348,
+   20265349,
+   20265350,
+   20265351,
+   20265352,
+   20265353,
+   20265354,
+   20265355,
+   20265356
+  ],
+  "v_eff": 0.8899408284023668,
+  "v_eff_ci95": [
+   0.889941,
+   0.901972
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2:N=128": {
+  "activation_depth_max": 6.0,
+  "activation_fraction": 0.905511811023622,
+  "acyclic_all": true,
+  "buckets": 5.0,
+  "closure_dev": 2.5582886103929026,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.3431952662721893,
+     "value": 2.191576086956522
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.30769230769230765,
+     "value": 2.014266304347826
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.2887573964497041,
+     "value": 1.9273097826086956
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.2769230769230769,
+     "value": 1.8884171195652173
+    }
+   ],
+   "max_relative_change": 0.020595377282129693,
+   "pass": true,
+   "richardson_residual": 0.021028466483011946,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.3635517549527316,
+  "d_s": 3.012390507116188,
+  "d_s_cg": 0.45379401991530194,
+  "d_s_independent": 3.012390507116182,
+  "ds_agree_abs": 2.4424906541753444e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.905511811023622,
+  "log_gain_slope": 0.014608413253381802,
+  "log_gain_slope_ci95": [
+   0.014489,
+   0.01524
+  ],
+  "max_ds_agree_abs": 9.325873406851315e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 128.0,
+  "n_seeds": 30,
+  "n_target": 128,
+  "onset_delay_mean": 1.9879715008002328,
+  "peak_inventory": 114.11200586436809,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 9260.6,
+  "seeds": [
+   20265255,
+   20265256,
+   20265257,
+   20265258,
+   20265259,
+   20265260,
+   20265261,
+   20265262,
+   20265263,
+   20265264,
+   20265265,
+   20265266,
+   20265267,
+   20265268,
+   20265269,
+   20265270,
+   20265271,
+   20265272,
+   20265273,
+   20265274,
+   20265275,
+   20265276,
+   20265277,
+   20265278,
+   20265279,
+   20265280,
+   20265281,
+   20265282,
+   20265283,
+   20265284
+  ],
+  "v_eff": 0.2887573964497041,
+  "v_eff_ci95": [
+   0.32142,
+   0.387456
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2:N=256": {
+  "activation_depth_max": 7.0,
+  "activation_fraction": 0.9254901960784314,
+  "acyclic_all": true,
+  "buckets": 6.0,
+  "closure_dev": 3.037400240915219,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 7,
+     "v_eff": 0.527810650887574,
+     "value": 2.504496402877698
+    },
+    {
+     "level": 16,
+     "src": 7,
+     "v_eff": 0.4899408284023668,
+     "value": 2.3098021582733814
+    },
+    {
+     "level": 32,
+     "src": 7,
+     "v_eff": 0.4591715976331361,
+     "value": 2.214253597122302
+    },
+    {
+     "level": 64,
+     "src": 7,
+     "v_eff": 0.4591715976331361,
+     "value": 2.1724370503597124
+    }
+   ],
+   "max_relative_change": 0.019248680533995557,
+   "pass": true,
+   "richardson_residual": 0.019626464070908418,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.4698744962773773,
+  "d_s": 3.5638875801784473,
+  "d_s_cg": 0.5191888098027919,
+  "d_s_independent": 3.5638875801784478,
+  "ds_agree_abs": 2.220446049250313e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.9254901960784314,
+  "log_gain_slope": 0.015033832578104905,
+  "log_gain_slope_ci95": [
+   0.014936,
+   0.015085
+  ],
+  "max_ds_agree_abs": 6.661338147750939e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256.0,
+  "n_seeds": 30,
+  "n_target": 256,
+  "onset_delay_mean": 2.082975539942753,
+  "peak_inventory": 234.0852466446342,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 21677.6,
+  "seeds": [
+   20265285,
+   20265286,
+   20265287,
+   20265288,
+   20265289,
+   20265290,
+   20265291,
+   20265292,
+   20265293,
+   20265294,
+   20265295,
+   20265296,
+   20265297,
+   20265298,
+   20265299,
+   20265300,
+   20265301,
+   20265302,
+   20265303,
+   20265304,
+   20265305,
+   20265306,
+   20265307,
+   20265308,
+   20265309,
+   20265310,
+   20265311,
+   20265312,
+   20265313,
+   20265314
+  ],
+  "v_eff": 0.4591715976331361,
+  "v_eff_ci95": [
+   0.50856,
+   0.57854
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2:N=512": {
+  "activation_depth_max": 9.5,
+  "activation_fraction": 0.9393346379647749,
+  "acyclic_all": true,
+  "buckets": 8.0,
+  "closure_dev": 3.3484035939969905,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.8875739644970413,
+     "value": 2.412087912087912
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.8946745562130177,
+     "value": 2.2225274725274726
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.8899408284023668,
+     "value": 2.1294642857142856
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.8970414201183431,
+     "value": 2.086366758241758
+    }
+   ],
+   "max_relative_change": 0.020656736071105214,
+   "pass": true,
+   "richardson_residual": 0.021092436974789866,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.381400681239136,
+  "d_s": 4.024100156752508,
+  "d_s_cg": 0.634221461870495,
+  "d_s_independent": 4.0241001567525085,
+  "ds_agree_abs": 1.5543122344752192e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.9393346379647749,
+  "log_gain_slope": 0.015248065276045053,
+  "log_gain_slope_ci95": [
+   0.015185,
+   0.015307
+  ],
+  "max_ds_agree_abs": 9.769962616701378e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512.0,
+  "n_seeds": 30,
+  "n_target": 512,
+  "onset_delay_mean": 2.1185064935064934,
+  "peak_inventory": 475.5518776492715,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 56921.3,
+  "seeds": [
+   20265315,
+   20265316,
+   20265317,
+   20265318,
+   20265319,
+   20265320,
+   20265321,
+   20265322,
+   20265323,
+   20265324,
+   20265325,
+   20265326,
+   20265327,
+   20265328,
+   20265329,
+   20265330,
+   20265331,
+   20265332,
+   20265333,
+   20265334,
+   20265335,
+   20265336,
+   20265337,
+   20265338,
+   20265339,
+   20265340,
+   20265341,
+   20265342,
+   20265343,
+   20265344
+  ],
+  "v_eff": 0.8792899408284023,
+  "v_eff_ci95": [
+   0.828245,
+   0.86359
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2:N=64": {
+  "activation_depth_max": 5.0,
+  "activation_fraction": 0.8809523809523809,
+  "acyclic_all": true,
+  "buckets": 4.0,
+  "closure_dev": 2.3631787798847483,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 2,
+     "v_eff": 0.3431952662721893,
+     "value": 2.375
+    },
+    {
+     "level": 16,
+     "src": 2,
+     "v_eff": 0.30769230769230765,
+     "value": 2.1875
+    },
+    {
+     "level": 32,
+     "src": 2,
+     "v_eff": 0.2887573964497041,
+     "value": 2.0989583333333335
+    },
+    {
+     "level": 64,
+     "src": 2,
+     "v_eff": 0.2769230769230769,
+     "value": 2.0595703125
+    }
+   ],
+   "max_relative_change": 0.019124387545440248,
+   "pass": true,
+   "richardson_residual": 0.01949726071543675,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.1310149628734778,
+  "d_s": 2.5917240951834177,
+  "d_s_cg": 0.20130670705300527,
+  "d_s_independent": 2.591724095183417,
+  "ds_agree_abs": 2.220446049250313e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8809523809523809,
+  "log_gain_slope": 0.013563062122034494,
+  "log_gain_slope_ci95": [
+   0.013452,
+   0.013928
+  ],
+  "max_ds_agree_abs": 7.549516567451064e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64.0,
+  "n_seeds": 30,
+  "n_target": 64,
+  "onset_delay_mean": 1.8562939326674066,
+  "peak_inventory": 55.35963963083067,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 5475.5,
+  "seeds": [
+   20265225,
+   20265226,
+   20265227,
+   20265228,
+   20265229,
+   20265230,
+   20265231,
+   20265232,
+   20265233,
+   20265234,
+   20265235,
+   20265236,
+   20265237,
+   20265238,
+   20265239,
+   20265240,
+   20265241,
+   20265242,
+   20265243,
+   20265244,
+   20265245,
+   20265246,
+   20265247,
+   20265248,
+   20265249,
+   20265250,
+   20265251,
+   20265252,
+   20265253,
+   20265254
+  ],
+  "v_eff": 0.12781065088757396,
+  "v_eff_ci95": [
+   0.116607,
+   0.160868
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2|degree_preserving:N=1024": {
+  "activation_depth_max": 7.0,
+  "activation_fraction": 0.9667644183773216,
+  "acyclic_all": true,
+  "buckets": 10.0,
+  "closure_dev": null,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 13,
+     "v_eff": 0.527810650887574,
+     "value": 2.497621107266436
+    },
+    {
+     "level": 16,
+     "src": 13,
+     "v_eff": 0.4899408284023668,
+     "value": 2.3033088235294117
+    },
+    {
+     "level": 32,
+     "src": 13,
+     "v_eff": 0.4591715976331361,
+     "value": 2.20907223183391
+    },
+    {
+     "level": 64,
+     "src": 13,
+     "v_eff": 0.4591715976331361,
+     "value": 2.167820069204152
+    }
+   ],
+   "max_relative_change": 0.019029329608938727,
+   "pass": true,
+   "richardson_residual": 0.01939846947855509,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": null,
+  "d_s_cg": null,
+  "d_s_independent": null,
+  "edge_retention": null,
+  "family": "sprinkling_d2|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.9667644183773216,
+  "log_gain_slope": 0.0006214178680053629,
+  "log_gain_slope_ci95": [
+   0.000464,
+   0.001079
+  ],
+  "max_ds_agree_abs": null,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 1024.0,
+  "n_seeds": 12,
+  "n_target": 1024,
+  "onset_delay_mean": 2.2459788520316435,
+  "peak_inventory": 982.7787052333827,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 54236.8,
+  "seeds": [
+   20265345,
+   20265346,
+   20265347,
+   20265348,
+   20265349,
+   20265350,
+   20265351,
+   20265352,
+   20265353,
+   20265354,
+   20265355,
+   20265356
+  ],
+  "v_eff": 0.4591715976331361,
+  "v_eff_ci95": [
+   0.463116,
+   0.552268
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2|degree_preserving:N=128": {
+  "activation_depth_max": 5.0,
+  "activation_fraction": 0.905511811023622,
+  "acyclic_all": true,
+  "buckets": 5.0,
+  "closure_dev": 2.8878660816974193,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 3,
+     "v_eff": 0.17278106508875737,
+     "value": 1.9659090909090908
+    },
+    {
+     "level": 16,
+     "src": 3,
+     "v_eff": 0.1467455621301775,
+     "value": 1.8011363636363635
+    },
+    {
+     "level": 32,
+     "src": 3,
+     "v_eff": 0.12781065088757396,
+     "value": 1.71875
+    },
+    {
+     "level": 64,
+     "src": 3,
+     "v_eff": 0.12781065088757396,
+     "value": 1.6799715909090909
+    }
+   ],
+   "max_relative_change": 0.023082776697387355,
+   "pass": true,
+   "richardson_residual": 0.023628180716634955,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 1.7217031126635784,
+  "d_s": 3.132219081579478,
+  "d_s_cg": 0.23219750506674186,
+  "d_s_independent": 3.1322190815794775,
+  "ds_agree_abs": 2.6645352591003757e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.905511811023622,
+  "log_gain_slope": 0.0012801655448831948,
+  "log_gain_slope_ci95": [
+   0.000786,
+   0.002775
+  ],
+  "max_ds_agree_abs": 5.773159728050814e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 128.0,
+  "n_seeds": 30,
+  "n_target": 128,
+  "onset_delay_mean": 1.9395140664961636,
+  "peak_inventory": 114.26503229843382,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 10425.2,
+  "seeds": [
+   20265255,
+   20265256,
+   20265257,
+   20265258,
+   20265259,
+   20265260,
+   20265261,
+   20265262,
+   20265263,
+   20265264,
+   20265265,
+   20265266,
+   20265267,
+   20265268,
+   20265269,
+   20265270,
+   20265271,
+   20265272,
+   20265273,
+   20265274,
+   20265275,
+   20265276,
+   20265277,
+   20265278,
+   20265279,
+   20265280,
+   20265281,
+   20265282,
+   20265283,
+   20265284
+  ],
+  "v_eff": 0.12781065088757396,
+  "v_eff_ci95": [
+   0.064852,
+   0.110769
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2|degree_preserving:N=256": {
+  "activation_depth_max": 5.0,
+  "activation_fraction": 0.9411764705882353,
+  "acyclic_all": true,
+  "buckets": 6.0,
+  "closure_dev": 3.4395633171086715,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.17278106508875737,
+     "value": 2.5328054298642533
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.1467455621301775,
+     "value": 2.3365384615384617
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.12781065088757396,
+     "value": 2.241233031674208
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.12781065088757396,
+     "value": 2.200014140271493
+    }
+   ],
+   "max_relative_change": 0.018735739306488426,
+   "pass": true,
+   "richardson_residual": 0.019093469574900122,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.1788238514590548,
+  "d_s": 3.8085775606871977,
+  "d_s_cg": 0.3528270704176171,
+  "d_s_independent": 3.808577560687195,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.9411764705882353,
+  "log_gain_slope": 0.0007683616919578564,
+  "log_gain_slope_ci95": [
+   0.000748,
+   0.001516
+  ],
+  "max_ds_agree_abs": 6.217248937900877e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 256.0,
+  "n_seeds": 30,
+  "n_target": 256,
+  "onset_delay_mean": 2.1881962256929524,
+  "peak_inventory": 237.95057388255313,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 23749.7,
+  "seeds": [
+   20265285,
+   20265286,
+   20265287,
+   20265288,
+   20265289,
+   20265290,
+   20265291,
+   20265292,
+   20265293,
+   20265294,
+   20265295,
+   20265296,
+   20265297,
+   20265298,
+   20265299,
+   20265300,
+   20265301,
+   20265302,
+   20265303,
+   20265304,
+   20265305,
+   20265306,
+   20265307,
+   20265308,
+   20265309,
+   20265310,
+   20265311,
+   20265312,
+   20265313,
+   20265314
+  ],
+  "v_eff": 0.12781065088757396,
+  "v_eff_ci95": [
+   0.123235,
+   0.167416
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2|degree_preserving:N=512": {
+  "activation_depth_max": 6.0,
+  "activation_fraction": 0.9530332681017613,
+  "acyclic_all": true,
+  "buckets": 8.0,
+  "closure_dev": 3.666875104182952,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 1,
+     "v_eff": 0.3431952662721893,
+     "value": 2.8652871621621623
+    },
+    {
+     "level": 16,
+     "src": 1,
+     "v_eff": 0.30769230769230765,
+     "value": 2.6505489864864864
+    },
+    {
+     "level": 32,
+     "src": 1,
+     "v_eff": 0.2887573964497041,
+     "value": 2.54761402027027
+    },
+    {
+     "level": 64,
+     "src": 1,
+     "v_eff": 0.2769230769230769,
+     "value": 2.5056482263513513
+    }
+   ],
+   "max_relative_change": 0.016748477889902434,
+   "pass": true,
+   "richardson_residual": 0.017033767569420613,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": 2.2090408086706144,
+  "d_s": 4.194749911730284,
+  "d_s_cg": 0.5410607456102274,
+  "d_s_independent": 4.194749911730284,
+  "ds_agree_abs": 1.7763568394002505e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.9530332681017613,
+  "log_gain_slope": 0.000613316589575266,
+  "log_gain_slope_ci95": [
+   0.000578,
+   0.001085
+  ],
+  "max_ds_agree_abs": 6.217248937900877e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 512.0,
+  "n_seeds": 30,
+  "n_target": 512,
+  "onset_delay_mean": 2.285151234567901,
+  "peak_inventory": 483.3540906259482,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 65908.6,
+  "seeds": [
+   20265315,
+   20265316,
+   20265317,
+   20265318,
+   20265319,
+   20265320,
+   20265321,
+   20265322,
+   20265323,
+   20265324,
+   20265325,
+   20265326,
+   20265327,
+   20265328,
+   20265329,
+   20265330,
+   20265331,
+   20265332,
+   20265333,
+   20265334,
+   20265335,
+   20265336,
+   20265337,
+   20265338,
+   20265339,
+   20265340,
+   20265341,
+   20265342,
+   20265343,
+   20265344
+  ],
+  "v_eff": 0.2887573964497041,
+  "v_eff_ci95": [
+   0.274477,
+   0.320079
+  ],
+  "violation_rate": 0.0
+ },
+ "sprinkling_d2|degree_preserving:N=64": {
+  "activation_depth_max": 4.0,
+  "activation_fraction": 0.8809523809523809,
+  "acyclic_all": true,
+  "buckets": 4.0,
+  "closure_dev": 2.5603645661103247,
+  "cone_violation_depth": 0.0,
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "src": 0,
+     "v_eff": 0.0544378698224852,
+     "value": 1.9863636363636363
+    },
+    {
+     "level": 16,
+     "src": 0,
+     "v_eff": 0.02840236686390532,
+     "value": 1.8204545454545455
+    },
+    {
+     "level": 32,
+     "src": 0,
+     "v_eff": 0.02840236686390532,
+     "value": 1.7375
+    },
+    {
+     "level": 64,
+     "src": 0,
+     "v_eff": 0.02840236686390532,
+     "value": 1.7002840909090908
+    }
+   ],
+   "max_relative_change": 0.02188805346700091,
+   "pass": true,
+   "richardson_residual": 0.022377861291424744,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "d_B": null,
+  "d_s": 2.6773103842952057,
+  "d_s_cg": 0.10813135973751489,
+  "d_s_independent": 2.6773103842952057,
+  "ds_agree_abs": 1.3322676295501878e-15,
+  "edge_retention": null,
+  "family": "sprinkling_d2|degree_preserving",
+  "front_monotonic": 1.0,
+  "influence_fraction": 0.8809523809523809,
+  "log_gain_slope": -3.600755724819656e-05,
+  "log_gain_slope_ci95": [
+   -0.001712,
+   0.00126
+  ],
+  "max_ds_agree_abs": 7.105427357601002e-15,
+  "max_premature_rate": 0,
+  "max_violation_rate": 0,
+  "n_actual": 64.0,
+  "n_seeds": 30,
+  "n_target": 64,
+  "onset_delay_mean": 1.6513103070175439,
+  "peak_inventory": 55.303655698039826,
+  "premature_onset_rate": 0.0,
+  "runtime_ms": 5947.9,
+  "seeds": [
+   20265225,
+   20265226,
+   20265227,
+   20265228,
+   20265229,
+   20265230,
+   20265231,
+   20265232,
+   20265233,
+   20265234,
+   20265235,
+   20265236,
+   20265237,
+   20265238,
+   20265239,
+   20265240,
+   20265241,
+   20265242,
+   20265243,
+   20265244,
+   20265245,
+   20265246,
+   20265247,
+   20265248,
+   20265249,
+   20265250,
+   20265251,
+   20265252,
+   20265253,
+   20265254
+  ],
+  "v_eff": 0.02840236686390532,
+  "v_eff_ci95": [
+   0.023669,
+   0.046864
+  ],
+  "violation_rate": 0.0
+ }
+}

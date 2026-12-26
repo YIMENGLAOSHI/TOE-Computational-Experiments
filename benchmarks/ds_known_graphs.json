@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "Fixed inputs with analytically known answers. A dimension estimator that fails here is a tool defect, not a physical finding, and any E01 number derived from it is void.",
+  "estimator": "d_s = -2 * OLS_slope[ln P(t), ln t] over the frozen window, lazy random walk on the undirected projection",
+  "tolerance_policy": "ranges are chosen from continuum theory for the given graph family at intermediate times, not copied from an earlier run of this code",
+  "cases": [
+    {
+      "id": "ring_40",
+      "graph": {"kind": "cycle", "n": 40},
+      "window": [3, 15],
+      "expected": {"d_s": [0.80, 1.20], "reason": "1-regular undirected graph = 1D lattice"},
+      "implementations": ["eigen", "stdlib_walk"],
+      "cross_agreement_tol": 1e-6
+    },
+    {
+      "id": "torus_6x6",
+      "graph": {"kind": "torus", "linear": 6},
+      "window": [3, 12],
+      "expected": {"d_s": [1.75, 2.25], "reason": "Z^2 periodic lattice: d_s -> 2 before finite-size roll-off at t ~ L^2"},
+      "implementations": ["eigen", "stdlib_walk"],
+      "cross_agreement_tol": 1e-6
+    },
+    {
+      "id": "torus_12x12",
+      "graph": {"kind": "torus", "linear": 12},
+      "window": [3, 15],
+      "expected": {"d_s": [1.85, 2.15], "reason": "larger lattice, longer accessible 2D plateau"},
+      "implementations": ["eigen", "stdlib_walk"],
+      "cross_agreement_tol": 1e-6
+    },
+    {
+      "id": "hypercube_4",
+      "graph": {"kind": "hypercube", "dim": 4},
+      "window": [2, 6],
+      "expected": {"d_s": [1.60, 2.60], "reason": "Q4: anomalous short-time spectral dimension, log-periodic oscillation; range is deliberately loose and the value must NOT be read as a manifold dimension"},
+      "implementations": ["eigen", "stdlib_walk"],
+      "cross_agreement_tol": 1e-6
+    },
+    {
+      "id": "star_64",
+      "graph": {"kind": "star", "n": 64},
+      "window": [2, 8],
+      "expected": {"d_s": [-0.4, 1.0], "reason": "tree-like, return probability dominated by the hub: a degree profile artefact, which is exactly why E01-C requires the degree-preserving null"},
+      "implementations": ["eigen", "stdlib_walk"],
+      "cross_agreement_tol": 1e-6
+    }
+  ],
+  "ball_growth_cases": [
+    {"id": "torus_16_ball", "graph": {"kind": "torus", "linear": 16}, "window": [2, 5],
+     "expected": {"d_B": [1.6, 2.4], "reason": "log-log volume growth on Z^2"}},
+    {"id": "tree_ball", "graph": {"kind": "binary_tree", "levels": 6}, "window": [2, 4],
+     "expected": {"d_B": [1.5, 3.6], "reason": "exponential volume growth; finite depth truncates it"}}
+  ],
+  "negative_cases": [
+    {"id": "isolated_node", "graph": {"kind": "with_isolated", "n": 6},
+     "expected": {"result": "None", "reason": "degenerate return probability must be reported as unavailable, never as d_s = 0"}}
+  ]
+}
