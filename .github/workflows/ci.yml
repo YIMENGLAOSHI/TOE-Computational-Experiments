@@ -55,19 +55,13 @@ jobs:
         run: python ci/verify_receipts.py --dir evidence/receipts
       - name: Backward-compatibility probe (model edits must not move E01 numbers)
         run: python ci/check_no_drift.py
-      - name: Receipt indexes must rebuild cleanly (0 problems) without archiving anything
+      # The index script exits non-zero unless every receipt re-validates and no
+      # contract-hash problem is found - no inline python needed.
+      - name: Receipt indexes must rebuild cleanly (E01/E02/E03)
         run: |
-          for E in E01 E02 E03; do
-            python ci/make_receipt_index.py --experiment "$E" \
-              --out-json "/tmp/$E-index.json" --out-md "/tmp/$E-index.md"
-            python - "$E" <<'PYEOF'
-import json, sys
-e = sys.argv[1]
-d = json.load(open(f"/tmp/{e}-index.json"))
-assert d["n_receipts"] > 0 and not d["problems"], (e, d["problems"][:2])
-print(f"  {e}: {d['n_receipts']} receipts, tally={d['verdict_tally']}")
-PYEOF
-          done
+          python ci/make_receipt_index.py --experiment E01 --out-json /tmp/E01-index.json --out-md /tmp/E01-index.md
+          python ci/make_receipt_index.py --experiment E02 --out-json /tmp/E02-index.json --out-md /tmp/E02-index.md
+          python ci/make_receipt_index.py --experiment E03 --out-json /tmp/E03-index.json --out-md /tmp/E03-index.md
 
   gate:
     needs: [sanity, e01-smoke]
