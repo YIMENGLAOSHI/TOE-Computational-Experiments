@@ -1,0 +1,188 @@
+{
+ "contract_sha256": "4bf46d8f913341a987b7e6b747b045b55629768dd811506b500551875a8581e6",
+ "controls": {
+  "empty": {
+   "influence_fraction": 0.0,
+   "pass": true
+  },
+  "inplace_broken": {
+   "fired": true,
+   "premature_onset_rate": 0.97,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.97
+  },
+  "null_validity": {
+   "degree_preserving": {
+    "census_drift": 0.38
+   },
+   "pass": true,
+   "sign_preserving": {
+    "census_kept": true
+   }
+  }
+ },
+ "generated_at_utc": "2026-12-26T08:51:07Z",
+ "judgement": {
+  "A": {
+   "asymptotic": {
+    "limits": {
+     "anisotropy": 0.1,
+     "v_plus": 0.15
+    },
+    "slope_anisotropy": 0.0,
+    "slope_v_hop": -0.0498,
+    "slope_v_plus": 0.0045
+   },
+   "asymptotic_ok": true,
+   "calibration": {
+    "24": 0.0,
+    "32": 0.0,
+    "48": 0.0
+   },
+   "calibration_ok": true,
+   "cone_bound_ok": true,
+   "cone_respected": true,
+   "integrity_ok": true,
+   "negative_control_fired": true,
+   "no_upstream_leak": true,
+   "null_validity": {
+    "degree_preserving": {
+     "census_drift": 0.38
+    },
+    "pass": true,
+    "sign_preserving": {
+     "census_kept": true
+    }
+   },
+   "null_validity_ok": true,
+   "state": "PASS",
+   "zero_control_ok": true
+  },
+  "B": {
+   "lat_open_d1@rho0.35": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "debris_bias": 0.031156,
+    "spread_anisotropy": 0.0574,
+    "spread_v_minus": 0.0341,
+    "spread_v_plus": 0.0225,
+    "state": "PASS"
+   },
+   "lat_open_d1@rho0.7": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "debris_bias": 0.033399,
+    "spread_anisotropy": 0.0289,
+    "spread_v_minus": 0.0359,
+    "spread_v_plus": 0.0225,
+    "state": "PASS"
+   },
+   "lat_open_d1@rho1.0": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "debris_bias": 0.0,
+    "spread_anisotropy": 0.0,
+    "spread_v_minus": 0.0225,
+    "spread_v_plus": 0.0225,
+    "state": "PASS"
+   }
+  },
+  "C": {
+   "ablation_detail": {
+    "lat_open_d1@rho0.35": {
+     "debris_bias": 0.031156,
+     "w0.2-0.9": 1.463986599664992,
+     "w0.45-0.9": 1.4872448979591837,
+     "w0.6-0.9": 1.4423076923076925,
+     "windows": [
+      [
+       0.2,
+       0.9
+      ],
+      [
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.9
+      ]
+     ]
+    },
+    "lat_open_d1@rho0.7": {
+     "debris_bias": 0.033399,
+     "w0.2-0.9": 1.1105463786531133,
+     "w0.45-0.9": 1.1476377952755905,
+     "w0.6-0.9": 1.122754491017964,
+     "windows": [
+      [
+       0.2,
+       0.9
+      ],
+      [
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.9
+      ]
+     ]
+    },
+    "lat_open_d1@rho1.0": {
+     "debris_bias": 0.0,
+     "w0.2-0.9": 1.0,
+     "w0.45-0.9": 1.0,
+     "w0.6-0.9": 1.0,
+     "windows": [
+      [
+       0.2,
+       0.9
+      ],
+      [
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.9
+      ]
+     ]
+    }
+   },
+   "anisotropy_by_rho": {
+    "0.35": 1.4361,
+    "0.7": 1.1476,
+    "1.0": 1.0
+   },
+   "c1_monotone": true,
+   "c2_magnitude": true,
+   "c3_budget_abs": 0.2181,
+   "c3_c4_gradeable": false,
+   "c3_decoupled": false,
+   "c3_null_deviation": {},
+   "c4_attribution_separable": false,
+   "c4_tol": 0.02,
+   "census_drift": {},
+   "extrapolation_T64": {
+    "rho0.35": 1.4131812420785805,
+    "rho1.0": 1.0
+   },
+   "null_sustains": {},
+   "state": "FAIL",
+   "ungradeable_reason": "the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)"
+  }
+ },
+ "overall": {
+  "classification": "inconclusive",
+  "reason": "C-layer undetermined: c1=True c2=True c3=False c4=False | the census-preserving null sustains no front, so A is undefined there and C3/C4 cannot be graded (reported, not passed)",
+  "state": "INCONCLUSIVE"
+ },
+ "preregistration_sha256": "8bc7a30e1fd6a7c97e3385a2158f2dd9b3a1b6a33c9e427e18c47373f5706177"
+}

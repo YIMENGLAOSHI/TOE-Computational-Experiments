@@ -1,0 +1,419 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "inplace_broken (parents read at t, not t-DELTA) must break the cone",
+   "empty graph must give zero influence and no speed",
+   "calibration cell must give A=1 within 0.05",
+   "sign_preserving must keep degree sequence and sign census while being non-isomorphic",
+   "degree_preserving census_drift must be > 0 (proves the old anchor was not neutral)"
+  ],
+  "null_models": [
+   "lat_open_d1|sign_preserving (primary anchor)",
+   "lat_open_d1|degree_preserving (old anchor, census drifts)",
+   "lat_open_d1|shuffled_links",
+   "lat_open_d1|empty"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "8703eb9e6ef9839ca64e657fce4787ba5f96c9f9",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E03B-ASYMPTOTE-AND-NEUTRAL-NULL",
+  "git_tag": null,
+  "model_id": "e03b.directed_delay_cascade",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-26T08:51:06Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E03b-effective-propagation-speed"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "E03b exists because E03 named two residuals; E03's receipts and falsification entry are untouched (append-only)",
+   "the sign_preserving null holds the degree sequence AND the {dx<0,dx=0,dx>0} edge census, so a residual A there cannot be blamed on census drift",
+   "T=64 is an extrapolation check on rho in {1.0, 0.35} and never enters the spread statistic (compute cap declared before the run)",
+   "no window may be selected after seeing numbers: all three declared windows are recorded and their spread is graded"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "rho_values",
+    "provenance": "analytic",
+    "source": "frozen triple, rev5",
+    "unit": "-",
+    "value": [
+     1.0,
+     0.7,
+     0.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_levels",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION 2 (adjudicated ladder)",
+    "unit": "DELTA",
+    "value": [
+     24,
+     32,
+     48
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_extrapolation",
+    "provenance": "analytic",
+    "source": "reported only; excluded from S() per PREREGISTRATION 6",
+    "unit": "DELTA",
+    "value": 64.0
+   },
+   {
+    "kind": "defined",
+    "name": "aspect_rule",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": "E = 2*ceil(1.25T)+1"
+   },
+   {
+    "kind": "defined",
+    "name": "fit_window",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION 2 (moved back vs E03)",
+    "unit": "fraction of t_end",
+    "value": [
+     0.45,
+     0.9
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "ablative_windows",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION 3 (debris_bias)",
+    "unit": "-",
+    "value": [
+     [
+      0.2,
+      0.9
+     ],
+     [
+      0.45,
+      0.9
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E03b: asymptotic re-test of the E03 propagation claims with a neutral (sign-census-preserving) null and window-debris grading.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "deterministic replay of the onset field with fresh graph/model objects (max |diff| must be 0)",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "T=64 is reported as an extrapolation check and excluded from the B spread",
+   "deterministic cells have no seed variance; the CI clause stays waived (E03 rev5) and window debris covers non-noise"
+  ],
+  "frozen_at_utc": "2026-12-26T08:51:06Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E03b-A1",
+    "kill_threshold": 1e-09,
+    "operator": "==",
+    "quantity": "violation_rate",
+    "threshold": 0.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-A2",
+    "operator": "==",
+    "quantity": "upstream_leak",
+    "threshold": 0.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-A3",
+    "operator": "<=",
+    "quantity": "abs_anisotropy_minus_one_at_rho1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-A7",
+    "operator": "<=",
+    "quantity": "abs_loglog_slope_v_plus",
+    "threshold": 0.15,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-A7b",
+    "operator": "<=",
+    "quantity": "abs_loglog_slope_anisotropy",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-A8",
+    "operator": "==",
+    "quantity": "sign_preserving_null_neutral",
+    "threshold": 1.0,
+    "unit": "bool"
+   },
+   {
+    "claim_id": "E03b-B1",
+    "operator": "<=",
+    "quantity": "spread_v_plus",
+    "threshold": 0.15,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-B3",
+    "operator": "<=",
+    "quantity": "spread_anisotropy",
+    "threshold": 0.2,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-B4",
+    "operator": "<=",
+    "quantity": "debris_bias",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-C2",
+    "operator": ">=",
+    "quantity": "anisotropy_at_rho_0.35",
+    "threshold": 1.15,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-C3",
+    "operator": "<=",
+    "quantity": "sign_preserving_anisotropy_deviation",
+    "threshold": -1.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03b-C4",
+    "operator": ">",
+    "quantity": "census_drift_degree_preserving",
+    "threshold": 0.0,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "8bc7a30e1fd6a7c97e3385a2158f2dd9b3a1b6a33c9e427e18c47373f5706177",
+  "stop_conditions": [
+   "A8 fails -> the null is not neutral: quarantine, do not fall back to the old anchor",
+   "A7 slopes show continued drift -> do NOT keep doubling T; report INCONCLUSIVE with the decay exponent",
+   "debris_bias over budget -> definition_wrong, the criterion depends on the window"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

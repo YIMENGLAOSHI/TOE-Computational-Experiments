@@ -99,6 +99,8 @@ def make_graph(family: str, T: int, seed: int, stochastic: bool = None):
             g = gf.degree_preserving_rewire(g, seed=seed)
         elif kind == "shuffled_links":
             g = gf.shuffled_links(g, seed=seed)
+        elif kind == "sign_preserving":
+            g = gf.sign_preserving_rewire(g, seed=seed)   # E03b null: holds degree AND sign census
         else:
             raise KeyError(f"unknown transform {kind!r}")
     return g
@@ -123,10 +125,12 @@ def centered_source(g) -> int:
     return min(cand, key=lambda i: (abs(g.pos[i][0] - ctr), g.rank[i]))
 
 
-def run_one(g, family: str, T: int, seed: int, m: int, rho: float, variant: str = "reference"):
+def run_one(g, family: str, T: int, seed: int, m: int, rho: float, variant: str = "reference",
+            window: tuple[float, float] | None = None):
     t_end = max(12, T + 2)
+    win = list(window) if window else [0.2 * t_end, 0.8 * t_end]
     p = dict(PARAMS, family=family, n=g.n, seed=seed, m_substeps=m, rho=rho, variant=variant,
-             t_end=t_end, front_window=[0.2 * t_end, 0.8 * t_end],
+             t_end=t_end, front_window=win,
              cone_slack_tol=2.0 / m, anisotropy=True,
              source=centered_source(g))
     mod = LocalCausalDAG(g)
@@ -136,7 +140,8 @@ def run_one(g, family: str, T: int, seed: int, m: int, rho: float, variant: str 
     return mod, st, mod.observables(st)
 
 
-def eval_cell(family: str, T: int, rho: float) -> dict:
+def eval_cell(family: str, T: int, rho: float,
+              window: tuple[float, float] | None = None) -> dict:
     stochastic = family.split("|")[0] not in LATTICE_BASES
     t0 = time.perf_counter()
     rows, conv, replay = [], [], None
@@ -145,15 +150,15 @@ def eval_cell(family: str, T: int, rho: float) -> dict:
         if j == 0:
             for m in M_LEVELS:
                 g2 = make_graph(family, T, sd, stochastic)
-                _, _, o = run_one(g2, family, T, sd, m, rho)
+                _, _, o = run_one(g2, family, T, sd, m, rho, window=window)
                 conv.append({"level": m, "value": o.get("onset_delay_mean")})
             gA = make_graph(family, T, sd, stochastic)
-            _, stA, oA = run_one(gA, family, T, sd, M_PRIMARY, rho)
+            _, stA, oA = run_one(gA, family, T, sd, M_PRIMARY, rho, window=window)
             gB = make_graph(family, T, sd, stochastic)
-            _, stB, _ = run_one(gB, family, T, sd, M_PRIMARY, rho)
+            _, stB, _ = run_one(gB, family, T, sd, M_PRIMARY, rho, window=window)
             replay = max((abs((stA.onset.get(k) or 0.0) - (stB.onset.get(k) or 0.0))
                           for k in set(stA.onset) | set(stB.onset)), default=0.0)
-        _, _, o = run_one(g, family, T, sd, M_PRIMARY, rho)
+        _, _, o = run_one(g, family, T, sd, M_PRIMARY, rho, window=window)
         rows.append({**{k: o.get(k) for k in METRICS},
                       "seed": sd, "n_nodes": g.n, "bars": len(g.edges),
                       "buckets": g.n_buckets(), "acyclic": g.is_acyclic()})

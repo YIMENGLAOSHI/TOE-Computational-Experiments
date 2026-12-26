@@ -20,6 +20,7 @@ empty / shuffled   no links / random forward links, same count         null mode
 from __future__ import annotations
 
 import math
+from collections import Counter
 from itertools import product
 from random import Random
 from typing import Callable
@@ -29,7 +30,7 @@ class DAG:
     """Finite DAG with a strict topological `rank` and a coarse causal `layer`."""
 
     __slots__ = ("n", "rank", "layers", "pos", "out", "inn", "edges", "dim", "_und",
-                 "period")
+                 "period", "note")
 
     def __init__(self, n: int, rank: list[int], layers: list[int] | None = None,
                  pos: list[tuple[float, ...]] | None = None, dim: int = 1):
@@ -41,6 +42,9 @@ class DAG:
         self.inn: list[list[int]] = [[] for _ in range(n)]
         self.edges: list[tuple[int, int]] = []
         self.dim = dim
+        #: provenance remark for transforms (e.g. "sign census held fixed"), so a receipt can
+        #: state WHICH rewire produced a null instead of trusting the caller's label.
+        self.note: str | None = None
         #: period of the embedding per spatial direction (None = not periodic). Needed because
         #: a torus has no global "left/right": the projection must be wrap-aware.
         self.period: list[float | None] = [None] * max(1, dim)
@@ -374,6 +378,66 @@ def _f_sp2(n: int, seed: int = 0, **kw) -> DAG:
     return poisson_sprinkling(n, 2, seed)
 
 
+def sign_preserving_rewire(g: DAG, seed: int = 0, sweeps: int = 60) -> DAG:
+    """Degree-preserving edge swaps that ALSO hold the signed-displacement multiset fixed.
+
+    Why this exists (E03b): plain degree_preserving_rewire lets a swap turn a left-moving bar
+    into a right-moving one, so the null's directional flux changes together with its
+    arrangement. Then 'A did not return to 1' cannot be attributed to the planted geometry -
+    the null moves on a different axis than the model. This variant accepts a swap only when
+    the counts of (dx<0, dx=0, dx>0) edges are exactly unchanged, i.e. it randomises WHERE the
+    directed structure sits while holding both the degree profile and the direction census
+    fixed. A remains non-neutral here would mean the census, not the arrangement, carries it.
+
+    Requires g.pos; falls back to plain rewire (with a recorded note) when absent."""
+    if not g.pos or g.dim == 0:
+        out = degree_preserving_rewire(g, seed=seed, sweeps=sweeps)
+        g.note = "sign census unavailable (no embedding): fell back to degree-only rewire"
+        return out
+    rng = Random(seed)
+
+    def sig(u, v):
+        d = g.pos[v][0] - g.pos[u][0]
+        return -1 if d < -1e-12 else (1 if d > 1e-12 else 0)
+
+    present = set(g.edges)
+    if len(present) < 2:
+        return g
+    census = Counter(sig(u, v) for u, v in present)
+    lst = sorted(present)
+    n_e = len(lst)
+    accepted = 0
+    for _ in range(sweeps * n_e):
+        i, j = rng.randrange(n_e), rng.randrange(n_e)
+        if i == j:
+            continue
+        (u1, v1), (u2, v2) = lst[i], lst[j]
+        a, b = (u1, v2), (u2, v1)
+        if u1 == u2 or v1 == v2 or u1 == v2 or u2 == v1:
+            continue
+        if not (g.rank[v2] > g.rank[u1] and g.rank[v1] > g.rank[u2]
+                and g.layers[v2] >= g.layers[u1] and g.layers[v1] >= g.layers[u2]):
+            continue
+        if a in present or b in present:
+            continue
+        before = Counter((sig(u1, v1), sig(u2, v2)))
+        after = Counter((sig(*a), sig(*b)))
+        if before != after:                       # direction census must be untouched
+            continue
+        present -= {(u1, v1), (u2, v2)}
+        present |= {a, b}
+        lst[i], lst[j] = a, b
+        accepted += 1
+    out = DAG(g.n, list(g.rank), list(g.layers), list(g.pos) if g.pos else None, g.dim)
+    out.period = list(g.period) if g.period else [None] * max(1, g.dim)
+    for u, v in sorted(present):
+        out.add_edge(u, v)
+    out = out.finalize()
+    assert Counter(sig(u, v) for u, v in out.edges) == census, "sign census drifted"
+    out.note = f"sign-census held fixed; {accepted} accepted swaps"
+    return out
+
+
 def with_transform(family: str, n: int, seed: int, kind: str, **kw) -> DAG:
     """Null-model variants (family B/D/E of plan 7.3) built on top of a base graph."""
     g = build(family, n, seed, **kw)
@@ -381,6 +445,8 @@ def with_transform(family: str, n: int, seed: int, kind: str, **kw) -> DAG:
         return empty_graph(g)
     if kind == "degree_preserving":
         return degree_preserving_rewire(g, seed=seed)
+    if kind == "sign_preserving":
+        return sign_preserving_rewire(g, seed=seed)
     if kind == "shuffled_links":
         return shuffled_links(g, seed=seed)
     raise KeyError(f"unknown transform {kind!r}")
