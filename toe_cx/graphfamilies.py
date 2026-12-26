@@ -438,6 +438,90 @@ def sign_preserving_rewire(g: DAG, seed: int = 0, sweeps: int = 60) -> DAG:
     return out
 
 
+def local_sign_preserving_rewire(g: "DAG", seed: int = 0, swap_fraction: float = 0.1,
+                                 radius: float | None = None, max_tries_factor: int = 200):
+    """E03c null: perturb the ARRANGEMENT locally, holding degree sequence, the
+    {dx<0, dx=0, dx=1} sign census, and percolation.
+
+    Why a second rewire exists: the global sign_preserving_rewire is unbiased but destroys the
+    connected lattice, so at rho=0.35 it sustains NO front (v+=v-=0) and the anisotropy ratio
+    is undefined there - E03b therefore had to report INCONCLUSIVE, and that failure mode was
+    recorded in its pre-registration section 8 (iii). Restricting swaps to spatial neighbours
+    keeps a locally ordered medium (so transport survives) while the long-range arrangement -
+    the thing the planted anisotropy acts on - is scrambled.
+
+    swap_fraction ~ fraction of bars relocated; radius ~ half-width of the allowed displacement
+    in embedding units (default: one bucket step, the finest possible non-trivial scramble).
+    """
+    if not g.pos or g.dim == 0:
+        raise ValueError("local rewire needs an embedding (g.pos, g.dim)")
+    rng = Random(seed)
+    xs = sorted({p0[0] for p0 in g.pos})
+    h = (xs[1] - xs[0]) if len(xs) > 1 else 1.0          # embedding grid step
+    span = (xs[-1] - xs[0]) + h                          # extent of the embedding axis
+    per = g.period[0] if (g.period and g.period[0]) else span
+
+    def sig(u, v):
+        d = g.pos[v][0] - g.pos[u][0]
+        return -1 if d < -1e-12 else (1 if d > 1e-12 else 0)
+
+    periodic = bool(g.period and g.period[0])
+
+    def xdist(u, v):
+        """Spatial displacement used for the locality bound.
+
+        Wrapped shortest distance is ONLY meaningful on a periodic embedding. On an open
+        lattice (period=None) wrapping made a bar spanning the whole sheet look local - the
+        test caught a 39-site 'local' bar. Non-local swaps silently destroy percolation, which
+        is precisely the E03b failure mode this null exists to avoid."""
+        d = g.pos[v][0] - g.pos[u][0]
+        if periodic:
+            return abs((d + per / 2) % per - per / 2)
+        return abs(d)
+
+    # default locality: one spatial site per causal bucket -> swaps stay geometrically local,
+    # so the medium keeps its connected, ordered character (that is the whole point of E03c)
+    half = radius if radius is not None else max(h, per / max(g.n_buckets(), 1))
+    present = set(g.edges)
+    census0 = Counter(sig(u, v) for u, v in present)
+    n_swap = max(1, int(round(swap_fraction * len(present))))
+    moved, tries, i = 0, 0, 0
+    lst = sorted(present)
+    while moved < 2 * n_swap and tries < max_tries_factor * max(len(present), 1):
+        tries += 1
+        i = rng.randrange(len(lst))
+        j = rng.randrange(len(lst))
+        (u1, v1), (u2, v2) = lst[i], lst[j]
+        if u1 == u2 or v1 == v2 or u1 == v2 or u2 == v1:
+            continue
+        a, b = (u1, v2), (u2, v1)
+        if a in present or b in present:
+            continue
+        if not (g.rank[v2] > g.rank[u1] and g.rank[v1] > g.rank[u2]
+                 and g.layers[v2] >= g.layers[u1] and g.layers[v1] >= g.layers[u2]):
+            continue
+        # locality: each new endpoint pair must stay within half of a bucket step
+        if xdist(u1, v2) > half + 1e-9 or xdist(u2, v1) > half + 1e-9:
+            continue
+        if Counter((sig(*a), sig(*b))) != Counter((sig(u1, v1), sig(u2, v2))):
+            continue
+        present -= {(u1, v1), (u2, v2)}
+        present |= {a, b}
+        # keep the index list in sync with the set: leaving lst[j] stale would later remove an
+        # edge that no longer exists, silently changing the bar count (caught by the assert)
+        lst[i], lst[j] = a, b
+        moved += 2
+    out = DAG(g.n, list(g.rank), list(g.layers), list(g.pos), g.dim)
+    out.period = list(g.period)
+    for u, v in sorted(present):
+        out.add_edge(u, v)
+    out = out.finalize()
+    assert Counter(sig(u, v) for u, v in out.edges) == census0, "sign census drifted"
+    out.note = (f"local sign-preserving rewire: fraction={swap_fraction} radius={half:.3g} "
+                 f"moved={moved} tries={tries}")
+    return out
+
+
 def with_transform(family: str, n: int, seed: int, kind: str, **kw) -> DAG:
     """Null-model variants (family B/D/E of plan 7.3) built on top of a base graph."""
     g = build(family, n, seed, **kw)
@@ -447,6 +531,9 @@ def with_transform(family: str, n: int, seed: int, kind: str, **kw) -> DAG:
         return degree_preserving_rewire(g, seed=seed)
     if kind == "sign_preserving":
         return sign_preserving_rewire(g, seed=seed)
+    if kind.startswith("local_sign"):
+        frac = float(kind.split(":")[1]) if ":" in kind else 0.1
+        return local_sign_preserving_rewire(g, seed=seed, swap_fraction=frac)
     if kind == "shuffled_links":
         return shuffled_links(g, seed=seed)
     raise KeyError(f"unknown transform {kind!r}")

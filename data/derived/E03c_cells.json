@@ -1,0 +1,1222 @@
+{
+ "T24": {
+  "T": 24,
+  "aspect_E": 61,
+  "model": {
+   "census_ok": true,
+   "ref": {
+    "activation_fraction": 0.3239917976760082,
+    "anisotropy": 1.0,
+    "bars": 4163,
+    "buckets": 24,
+    "census": {
+     "-1": 1380,
+     "0": 1403,
+     "1": 1380
+    },
+    "cone_slack": 0.11479289940828419,
+    "influence_fraction": 0.38345864661654133,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "n_nodes": 1464,
+    "note": null,
+    "onset_delay_mean": 2.0104166666666665,
+    "premature_onset_rate": 0.0,
+    "seed": 20261227,
+    "t_end": 26,
+    "upstream_leak": 0.0,
+    "v_minus": 0.6879684418145956,
+    "v_minus_support": 0.7384615384615384,
+    "v_plus": 0.6879684418145956,
+    "v_plus_support": 0.7384615384615384,
+    "viable": true,
+    "violation_rate": 0.0
+   },
+   "treat": {
+    "activation_fraction": 0.2638414217361586,
+    "anisotropy": 1.406451612903226,
+    "bars": 4163,
+    "buckets": 24,
+    "census": {
+     "-1": 1380,
+     "0": 1403,
+     "1": 1380
+    },
+    "cone_slack": 0.15108481262327422,
+    "influence_fraction": 0.35543403964456594,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "n_nodes": 1464,
+    "note": null,
+    "onset_delay_mean": 2.0208333333333335,
+    "premature_onset_rate": 0.0,
+    "seed": 20261227,
+    "t_end": 26,
+    "upstream_leak": 0.0,
+    "v_minus": 0.48915187376725827,
+    "v_minus_support": 0.5175542406311636,
+    "v_plus": 0.6879684418145956,
+    "v_plus_support": 0.7384615384615384,
+    "viable": true,
+    "violation_rate": 0.0
+   }
+  },
+  "nulls": {
+   "0.2@r1": {
+    "A_ref": 1.010149,
+    "A_treat": 1.434856,
+    "act_treat": 0.34859876965140124,
+    "census_kept": true,
+    "dA": 0.424707,
+    "dA_ci95": [
+     0.410908,
+     0.495163
+    ],
+    "dA_per_seed_median": 0.446231,
+    "degseq_invariant": true,
+    "fraction": 0.2,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "nonisomorphic": true,
+    "null_bias_at_ref": 0.010149,
+    "radius": 1,
+    "rows": [
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3868762816131237,
+       "anisotropy": 0.9730941704035875,
+       "v_minus": 0.7037475345167652,
+       "v_plus": 0.6848126232741617,
+       "viable": true
+      },
+      "seed": 20261227,
+      "treat": {
+       "activation_fraction": 0.3492822966507177,
+       "anisotropy": 1.4136807817589578,
+       "v_minus": 0.48441814595660737,
+       "v_plus": 0.6848126232741617,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.40123034859876966,
+       "anisotropy": 1.0272108843537415,
+       "v_minus": 0.6958579881656803,
+       "v_plus": 0.7147928994082839,
+       "viable": true
+      },
+      "seed": 20261228,
+      "treat": {
+       "activation_fraction": 0.3547505126452495,
+       "anisotropy": 1.4245283018867925,
+       "v_minus": 0.501775147928994,
+       "v_plus": 0.7147928994082839,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3773069036226931,
+       "anisotropy": 1.0746268656716418,
+       "v_minus": 0.6343195266272189,
+       "v_plus": 0.6816568047337278,
+       "viable": true
+      },
+      "seed": 20261229,
+      "treat": {
+       "activation_fraction": 0.3438140806561859,
+       "anisotropy": 1.5265017667844525,
+       "v_minus": 0.44654832347140033,
+       "v_plus": 0.6816568047337278,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.37320574162679426,
+       "anisotropy": 1.020833333333333,
+       "v_minus": 0.6816568047337278,
+       "v_plus": 0.6958579881656803,
+       "viable": true
+      },
+      "seed": 20261230,
+      "treat": {
+       "activation_fraction": 0.33287764866712233,
+       "anisotropy": 1.4134615384615383,
+       "v_minus": 0.4923076923076923,
+       "v_plus": 0.6958579881656803,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3923444976076555,
+       "anisotropy": 0.9862385321100917,
+       "v_minus": 0.6879684418145956,
+       "v_plus": 0.6785009861932938,
+       "viable": true
+      },
+      "seed": 20261231,
+      "treat": {
+       "activation_fraction": 0.34791524265208473,
+       "anisotropy": 1.34375,
+       "v_minus": 0.5049309664694279,
+       "v_plus": 0.6785009861932938,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.39302802460697195,
+       "anisotropy": 1.0114678899082568,
+       "v_minus": 0.6879684418145956,
+       "v_plus": 0.6958579881656803,
+       "viable": true
+      },
+      "seed": 20261232,
+      "treat": {
+       "activation_fraction": 0.3547505126452495,
+       "anisotropy": 1.4451827242524915,
+       "v_minus": 0.4749506903353057,
+       "v_plus": 0.6863905325443785,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.38414217361585784,
+       "anisotropy": 0.9390519187358917,
+       "v_minus": 0.6990138067061142,
+       "v_plus": 0.6564102564102563,
+       "viable": true
+      },
+      "seed": 20261233,
+      "treat": {
+       "activation_fraction": 0.3417634996582365,
+       "anisotropy": 1.4101694915254237,
+       "v_minus": 0.4654832347140039,
+       "v_plus": 0.6564102564102563,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.39917976760082025,
+       "anisotropy": 0.9426605504587157,
+       "v_minus": 0.6879684418145956,
+       "v_plus": 0.6485207100591716,
+       "viable": true
+      },
+      "seed": 20261234,
+      "treat": {
+       "activation_fraction": 0.3533834586466165,
+       "anisotropy": 1.3173076923076923,
+       "v_minus": 0.4923076923076923,
+       "v_plus": 0.6485207100591716,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3923444976076555,
+       "anisotropy": 1.1031175059952036,
+       "v_minus": 0.6579881656804734,
+       "v_plus": 0.7258382642998026,
+       "viable": true
+      },
+      "seed": 20261235,
+      "treat": {
+       "activation_fraction": 0.3492822966507177,
+       "anisotropy": 1.5862068965517242,
+       "v_minus": 0.457593688362919,
+       "v_plus": 0.7258382642998026,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3820915926179084,
+       "anisotropy": 1.0229885057471266,
+       "v_minus": 0.6863905325443785,
+       "v_plus": 0.7021696252465482,
+       "viable": true
+      },
+      "seed": 20261236,
+      "treat": {
+       "activation_fraction": 0.342447026657553,
+       "anisotropy": 1.51,
+       "v_minus": 0.4733727810650887,
+       "v_plus": 0.7147928994082839,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3902939166097061,
+       "anisotropy": 1.0088300220750552,
+       "v_minus": 0.7147928994082839,
+       "v_plus": 0.7211045364891518,
+       "viable": true
+      },
+      "seed": 20261237,
+      "treat": {
+       "activation_fraction": 0.34791524265208473,
+       "anisotropy": 1.4647435897435899,
+       "v_minus": 0.4923076923076923,
+       "v_plus": 0.7211045364891518,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3875598086124402,
+       "anisotropy": 1.0022988505747128,
+       "v_minus": 0.6863905325443785,
+       "v_plus": 0.6879684418145956,
+       "viable": true
+      },
+      "seed": 20261238,
+      "treat": {
+       "activation_fraction": 0.35064935064935066,
+       "anisotropy": 1.6641221374045803,
+       "v_minus": 0.41341222879684414,
+       "v_plus": 0.6879684418145956,
+       "viable": true
+      }
+     }
+    ],
+    "seeds": 12,
+    "support_ratio_ref": 0.73767258382643,
+    "support_ratio_treat": 0.73767258382643,
+    "v_minus_ref": 0.6879684418145956,
+    "v_minus_treat": 0.4796844181459565,
+    "v_plus_ref": 0.6919132149901379,
+    "v_plus_treat": 0.6871794871794871,
+    "viable_fraction": 1.0,
+    "worst_span": 1.0
+   },
+   "0.2@r3": {
+    "A_ref": 1.293893,
+    "A_treat": 1.388211,
+    "act_treat": 0.5317840054682159,
+    "census_kept": true,
+    "dA": 0.094318,
+    "dA_ci95": [
+     -10.833216,
+     -0.381198
+    ],
+    "dA_per_seed_median": -0.240265,
+    "degseq_invariant": true,
+    "fraction": 0.2,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "nonisomorphic": true,
+    "null_bias_at_ref": 0.293893,
+    "radius": 3,
+    "rows": [
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.595352016404648,
+       "anisotropy": 1.1480362537764348,
+       "v_minus": 1.0445759368836292,
+       "v_plus": 1.1992110453648912,
+       "viable": true
+      },
+      "seed": 20261227,
+      "treat": {
+       "activation_fraction": 0.5604921394395078,
+       "anisotropy": 1.3486725663716814,
+       "v_minus": 0.8915187376725837,
+       "v_plus": 1.2023668639053253,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.556390977443609,
+       "anisotropy": 2.533557046979866,
+       "v_minus": 0.4702169625246548,
+       "v_plus": 1.1913214990138066,
+       "viable": true
+      },
+      "seed": 20261228,
+      "treat": {
+       "activation_fraction": 0.5413533834586466,
+       "anisotropy": 1.3363148479427551,
+       "v_minus": 0.8820512820512818,
+       "v_plus": 1.1786982248520708,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5352016404647983,
+       "anisotropy": 36.2608695652174,
+       "v_minus": 0.03629191321499013,
+       "v_plus": 1.3159763313609467,
+       "viable": true
+      },
+      "seed": 20261229,
+      "treat": {
+       "activation_fraction": 0.5290498974709501,
+       "anisotropy": 2.102827763496144,
+       "v_minus": 0.6138067061143984,
+       "v_plus": 1.2907297830374753,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.4613807245386193,
+       "anisotropy": null,
+       "v_minus": 0.0,
+       "v_plus": 1.1408284023668638,
+       "viable": false
+      },
+      "seed": 20261230,
+      "treat": {
+       "activation_fraction": 0.45727956254272045,
+       "anisotropy": null,
+       "v_minus": 0.0,
+       "v_plus": 1.1408284023668638,
+       "viable": false
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5632262474367737,
+       "anisotropy": 1.1042735042735041,
+       "v_minus": 0.9230769230769229,
+       "v_plus": 1.0193293885601575,
+       "viable": true
+      },
+      "seed": 20261231,
+      "treat": {
+       "activation_fraction": 0.5345181134654818,
+       "anisotropy": 1.1639639639639638,
+       "v_minus": 0.875739644970414,
+       "v_plus": 1.0193293885601575,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.557758031442242,
+       "anisotropy": 1.0906200317965022,
+       "v_minus": 0.9925049309664694,
+       "v_plus": 1.0824457593688361,
+       "viable": true
+      },
+      "seed": 20261232,
+      "treat": {
+       "activation_fraction": 0.5146958304853042,
+       "anisotropy": 1.3882113821138213,
+       "v_minus": 0.7763313609467455,
+       "v_plus": 1.0777120315581854,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5051264524948735,
+       "anisotropy": 8.3,
+       "v_minus": 0.12623274161735698,
+       "v_plus": 1.047731755424063,
+       "viable": true
+      },
+      "seed": 20261233,
+      "treat": {
+       "activation_fraction": 0.4955570745044429,
+       "anisotropy": 1.9008498583569409,
+       "v_minus": 0.5570019723865877,
+       "v_plus": 1.0587771203155818,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5461380724538619,
+       "anisotropy": 1.2938931297709924,
+       "v_minus": 0.8268244575936883,
+       "v_plus": 1.0698224852071005,
+       "viable": true
+      },
+      "seed": 20261234,
+      "treat": {
+       "activation_fraction": 0.5010252904989747,
+       "anisotropy": 1.053627760252366,
+       "v_minus": 1.000394477317554,
+       "v_plus": 1.0540433925049308,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5228981544771019,
+       "anisotropy": 1.9852507374631267,
+       "v_minus": 0.5349112426035503,
+       "v_plus": 1.0619329388560157,
+       "viable": true
+      },
+      "seed": 20261235,
+      "treat": {
+       "activation_fraction": 0.508544087491456,
+       "anisotropy": 1.3274509803921568,
+       "v_minus": 0.8047337278106508,
+       "v_plus": 1.0682445759368835,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5666438824333562,
+       "anisotropy": 1.2474526928675398,
+       "v_minus": 1.0840236686390532,
+       "v_plus": 1.3522682445759366,
+       "viable": true
+      },
+      "seed": 20261236,
+      "treat": {
+       "activation_fraction": 0.5352016404647983,
+       "anisotropy": 1.6653543307086613,
+       "v_minus": 0.8015779092702169,
+       "v_plus": 1.33491124260355,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5987696514012304,
+       "anisotropy": 1.2615156017830609,
+       "v_minus": 1.0619329388560157,
+       "v_plus": 1.339644970414201,
+       "viable": true
+      },
+      "seed": 20261237,
+      "treat": {
+       "activation_fraction": 0.5529733424470267,
+       "anisotropy": 1.566420664206642,
+       "v_minus": 0.8552268244575936,
+       "v_plus": 1.339644970414201,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5857826384142174,
+       "anisotropy": 8.941176470588236,
+       "v_minus": 0.13412228796844178,
+       "v_plus": 1.1992110453648912,
+       "viable": true
+      },
+      "seed": 20261238,
+      "treat": {
+       "activation_fraction": 0.5768967874231032,
+       "anisotropy": 1.9095477386934672,
+       "v_minus": 0.628007889546351,
+       "v_plus": 1.1992110453648912,
+       "viable": true
+      }
+     }
+    ],
+    "seeds": 12,
+    "support_ratio_ref": 1.2181459566074948,
+    "support_ratio_treat": 1.1999999999999997,
+    "v_minus_ref": 0.6808678500986193,
+    "v_minus_treat": 0.8031558185404338,
+    "v_plus_ref": 1.1660749506903352,
+    "v_plus_treat": 1.1597633136094672,
+    "viable_fraction": 0.9167,
+    "worst_span": 3.0
+   }
+  },
+  "runtime_ms": 91845.2
+ },
+ "T32": {
+  "T": 32,
+  "aspect_E": 81,
+  "model": {
+   "census_ok": true,
+   "ref": {
+    "activation_fraction": 0.30760324199150907,
+    "anisotropy": 1.0,
+    "bars": 7471,
+    "buckets": 32,
+    "census": {
+     "-1": 2480,
+     "0": 2511,
+     "1": 2480
+    },
+    "cone_slack": 0.12277526395173466,
+    "influence_fraction": 0.36549594751061365,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "n_nodes": 2592,
+    "note": null,
+    "onset_delay_mean": 2.0104166666666665,
+    "premature_onset_rate": 0.0,
+    "seed": 20261227,
+    "t_end": 34,
+    "upstream_leak": 0.0,
+    "v_minus": 0.7034690799396681,
+    "v_minus_support": 0.7167420814479637,
+    "v_plus": 0.7034690799396681,
+    "v_plus_support": 0.7167420814479637,
+    "viable": true,
+    "violation_rate": 0.0
+   },
+   "treat": {
+    "activation_fraction": 0.2558857583944423,
+    "anisotropy": 1.4872448979591837,
+    "bars": 7471,
+    "buckets": 32,
+    "census": {
+     "-1": 2480,
+     "0": 2511,
+     "1": 2480
+    },
+    "cone_slack": 0.14811463046757178,
+    "influence_fraction": 0.3269008104978773,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "n_nodes": 2592,
+    "note": null,
+    "onset_delay_mean": 2.0208333333333335,
+    "premature_onset_rate": 0.0,
+    "seed": 20261227,
+    "t_end": 34,
+    "upstream_leak": 0.0,
+    "v_minus": 0.47300150829562587,
+    "v_minus_support": 0.5212669683257918,
+    "v_plus": 0.7034690799396681,
+    "v_plus_support": 0.7167420814479637,
+    "viable": true,
+    "violation_rate": 0.0
+   }
+  },
+  "nulls": {
+   "0.2@r1": {
+    "A_ref": 0.992882,
+    "A_treat": 1.415808,
+    "act_treat": 0.3359706676958703,
+    "census_kept": true,
+    "dA": 0.422926,
+    "dA_ci95": [
+     0.384983,
+     0.439874
+    ],
+    "dA_per_seed_median": 0.419345,
+    "degseq_invariant": true,
+    "fraction": 0.2,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "nonisomorphic": true,
+    "null_bias_at_ref": 0.007118,
+    "radius": 1,
+    "rows": [
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3712852180625241,
+       "anisotropy": 1.0,
+       "v_minus": 0.6986425339366514,
+       "v_plus": 0.6986425339366514,
+       "viable": true
+      },
+      "seed": 20261227,
+      "treat": {
+       "activation_fraction": 0.3241991509069857,
+       "anisotropy": 1.5157068062827224,
+       "v_minus": 0.4609351432880844,
+       "v_plus": 0.6986425339366514,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3801620995754535,
+       "anisotropy": 0.9872958257713247,
+       "v_minus": 0.6648567119155354,
+       "v_plus": 0.6564102564102563,
+       "viable": true
+      },
+      "seed": 20261228,
+      "treat": {
+       "activation_fraction": 0.34002315708220765,
+       "anisotropy": 1.34320987654321,
+       "v_minus": 0.48868778280542974,
+       "v_plus": 0.6564102564102563,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.378618294094944,
+       "anisotropy": 0.9519725557461407,
+       "v_minus": 0.7034690799396681,
+       "v_plus": 0.669683257918552,
+       "viable": true
+      },
+      "seed": 20261229,
+      "treat": {
+       "activation_fraction": 0.3323041296796604,
+       "anisotropy": 1.3805970149253732,
+       "v_minus": 0.48506787330316736,
+       "v_plus": 0.669683257918552,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.36781165573137786,
+       "anisotropy": 1.0106007067137808,
+       "v_minus": 0.6829562594268476,
+       "v_plus": 0.6901960784313724,
+       "viable": true
+      },
+      "seed": 20261230,
+      "treat": {
+       "activation_fraction": 0.3269008104978773,
+       "anisotropy": 1.4591836734693877,
+       "v_minus": 0.47300150829562587,
+       "v_plus": 0.6901960784313724,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3832497105364724,
+       "anisotropy": 0.9893428063943162,
+       "v_minus": 0.6793363499245851,
+       "v_plus": 0.6720965309200603,
+       "viable": true
+      },
+      "seed": 20261231,
+      "treat": {
+       "activation_fraction": 0.3450405248938634,
+       "anisotropy": 1.4209183673469388,
+       "v_minus": 0.47300150829562587,
+       "v_plus": 0.6720965309200603,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.37514473176379776,
+       "anisotropy": 0.9965034965034966,
+       "v_minus": 0.6901960784313724,
+       "v_plus": 0.6877828054298641,
+       "viable": true
+      },
+      "seed": 20261232,
+      "treat": {
+       "activation_fraction": 0.33037437282902354,
+       "anisotropy": 1.417910447761194,
+       "v_minus": 0.48506787330316736,
+       "v_plus": 0.6877828054298641,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.37630258587417986,
+       "anisotropy": 0.9964221824686943,
+       "v_minus": 0.6745098039215685,
+       "v_plus": 0.6720965309200603,
+       "viable": true
+      },
+      "seed": 20261233,
+      "treat": {
+       "activation_fraction": 0.3392512543419529,
+       "anisotropy": 1.4137055837563453,
+       "v_minus": 0.47541478129713416,
+       "v_plus": 0.6720965309200603,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3693554612118873,
+       "anisotropy": 0.9199318568994889,
+       "v_minus": 0.7082956259426847,
+       "v_plus": 0.6515837104072397,
+       "viable": true
+      },
+      "seed": 20261234,
+      "treat": {
+       "activation_fraction": 0.3269008104978773,
+       "anisotropy": 1.3775510204081634,
+       "v_minus": 0.47300150829562587,
+       "v_plus": 0.6515837104072397,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.38247780779621765,
+       "anisotropy": 1.0971428571428574,
+       "v_minus": 0.6334841628959275,
+       "v_plus": 0.6950226244343891,
+       "viable": true
+      },
+      "seed": 20261235,
+      "treat": {
+       "activation_fraction": 0.3543033577769201,
+       "anisotropy": 1.481675392670157,
+       "v_minus": 0.4609351432880844,
+       "v_plus": 0.6829562594268475,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3855654187572366,
+       "anisotropy": 0.9822380106571935,
+       "v_minus": 0.6793363499245851,
+       "v_plus": 0.6672699849170436,
+       "viable": true
+      },
+      "seed": 20261236,
+      "treat": {
+       "activation_fraction": 0.3438826707834813,
+       "anisotropy": 1.3790523690773067,
+       "v_minus": 0.4838612368024132,
+       "v_plus": 0.6672699849170436,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.37244307217290623,
+       "anisotropy": 0.9590316573556796,
+       "v_minus": 0.6479638009049773,
+       "v_plus": 0.621417797888386,
+       "viable": true
+      },
+      "seed": 20261237,
+      "treat": {
+       "activation_fraction": 0.3415669625627171,
+       "anisotropy": 1.2622549019607843,
+       "v_minus": 0.4923076923076922,
+       "v_plus": 0.621417797888386,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.3790042454650714,
+       "anisotropy": 1.043243243243243,
+       "v_minus": 0.669683257918552,
+       "v_plus": 0.6986425339366514,
+       "viable": true
+      },
+      "seed": 20261238,
+      "treat": {
+       "activation_fraction": 0.3326900810497877,
+       "anisotropy": 1.4402985074626864,
+       "v_minus": 0.48506787330316736,
+       "v_plus": 0.6986425339366514,
+       "viable": true
+      }
+     }
+    ],
+    "seeds": 12,
+    "support_ratio_ref": 0.7288084464555051,
+    "support_ratio_treat": 0.7288084464555051,
+    "v_minus_ref": 0.6793363499245851,
+    "v_minus_treat": 0.4796380090497737,
+    "v_plus_ref": 0.6720965309200603,
+    "v_plus_treat": 0.6720965309200603,
+    "viable_fraction": 1.0,
+    "worst_span": 1.0
+   },
+   "0.2@r3": {
+    "A_ref": 1.585041,
+    "A_treat": 1.462616,
+    "act_treat": 0.5401389424932459,
+    "census_kept": true,
+    "dA": -0.122425,
+    "dA_ci95": [
+     -1.962398,
+     -0.138378
+    ],
+    "dA_per_seed_median": -0.26726,
+    "degseq_invariant": true,
+    "fraction": 0.2,
+    "max_premature_rate": 0.0,
+    "max_upstream_leak": 0.0,
+    "max_violation_rate": 0.0,
+    "nonisomorphic": true,
+    "null_bias_at_ref": 0.585041,
+    "radius": 3,
+    "rows": [
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5735237360092629,
+       "anisotropy": 1.4789550072568942,
+       "v_minus": 0.8313725490196077,
+       "v_plus": 1.2295625942684765,
+       "viable": true
+      },
+      "seed": 20261227,
+      "treat": {
+       "activation_fraction": 0.5511385565418757,
+       "anisotropy": 1.3035714285714286,
+       "v_minus": 0.9460030165912517,
+       "v_plus": 1.233182503770739,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.6063296024700888,
+       "anisotropy": 1.691126279863481,
+       "v_minus": 0.7070889894419305,
+       "v_plus": 1.1957767722473602,
+       "viable": true
+      },
+      "seed": 20261228,
+      "treat": {
+       "activation_fraction": 0.5897336935546121,
+       "anisotropy": 1.331989247311828,
+       "v_minus": 0.8977375565610858,
+       "v_plus": 1.1957767722473602,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5422616750289464,
+       "anisotropy": 4.650246305418719,
+       "v_minus": 0.244947209653092,
+       "v_plus": 1.1390648567119155,
+       "viable": true
+      },
+      "seed": 20261229,
+      "treat": {
+       "activation_fraction": 0.5329988421458897,
+       "anisotropy": 1.55702479338843,
+       "v_minus": 0.7300150829562593,
+       "v_plus": 1.1366515837104072,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5179467387109224,
+       "anisotropy": null,
+       "v_minus": 0.0,
+       "v_plus": 1.266968325791855,
+       "viable": false
+      },
+      "seed": 20261230,
+      "treat": {
+       "activation_fraction": 0.5086839058278657,
+       "anisotropy": 2.934659090909091,
+       "v_minus": 0.42473604826545996,
+       "v_plus": 1.2464555052790345,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.6171362408336549,
+       "anisotropy": 1.0585635359116023,
+       "v_minus": 1.0920060331825034,
+       "v_plus": 1.1559577677224735,
+       "viable": true
+      },
+      "seed": 20261231,
+      "treat": {
+       "activation_fraction": 0.575839444230027,
+       "anisotropy": 1.167082294264339,
+       "v_minus": 0.9677224736048264,
+       "v_plus": 1.1294117647058821,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5912774990351216,
+       "anisotropy": 1.2753441802252816,
+       "v_minus": 0.9641025641025639,
+       "v_plus": 1.2295625942684765,
+       "viable": true
+      },
+      "seed": 20261232,
+      "treat": {
+       "activation_fraction": 0.5700501736781166,
+       "anisotropy": 1.3682065217391306,
+       "v_minus": 0.8880844645550526,
+       "v_plus": 1.2150829562594267,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5615592435353145,
+       "anisotropy": 1.4773060029282579,
+       "v_minus": 0.8241327300150828,
+       "v_plus": 1.217496229260935,
+       "viable": true
+      },
+      "seed": 20261233,
+      "treat": {
+       "activation_fraction": 0.5472790428406021,
+       "anisotropy": 1.6476345840130502,
+       "v_minus": 0.7396681749622925,
+       "v_plus": 1.218702865761689,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.487842531840988,
+       "anisotropy": null,
+       "v_minus": 0.0,
+       "v_plus": 1.1933634992458522,
+       "viable": false
+      },
+      "seed": 20261234,
+      "treat": {
+       "activation_fraction": 0.48552682362022387,
+       "anisotropy": 6.44078947368421,
+       "v_minus": 0.18340874811463045,
+       "v_plus": 1.1812971342383105,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5739096873793902,
+       "anisotropy": 1.3839732888146914,
+       "v_minus": 0.7227752639517344,
+       "v_plus": 1.0003016591251885,
+       "viable": true
+      },
+      "seed": 20261235,
+      "treat": {
+       "activation_fraction": 0.5638749517560787,
+       "anisotropy": 1.2972972972972974,
+       "v_minus": 0.7589743589743588,
+       "v_plus": 0.9846153846153844,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5414897722886917,
+       "anisotropy": 1.8248587570621468,
+       "v_minus": 0.6407239819004524,
+       "v_plus": 1.169230769230769,
+       "viable": true
+      },
+      "seed": 20261236,
+      "treat": {
+       "activation_fraction": 0.5214203010420687,
+       "anisotropy": 1.2249357326478147,
+       "v_minus": 0.9387631975867269,
+       "v_plus": 1.1499245852187026,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.4990351215746816,
+       "anisotropy": 3.5171232876712333,
+       "v_minus": 0.3523378582202111,
+       "v_plus": 1.2392156862745096,
+       "viable": true
+      },
+      "seed": 20261237,
+      "treat": {
+       "activation_fraction": 0.4913160941721343,
+       "anisotropy": 1.693979933110368,
+       "v_minus": 0.7215686274509803,
+       "v_plus": 1.2223227752639516,
+       "viable": true
+      }
+     },
+     {
+      "census_kept": true,
+      "degseq_invariant": true,
+      "nonisomorphic": true,
+      "ref": {
+       "activation_fraction": 0.5117715167888846,
+       "anisotropy": 5.758169934640522,
+       "v_minus": 0.1846153846153846,
+       "v_plus": 1.063046757164404,
+       "viable": true
+      },
+      "seed": 20261238,
+      "treat": {
+       "activation_fraction": 0.5059822462369742,
+       "anisotropy": 1.599264705882353,
+       "v_minus": 0.6564102564102563,
+       "v_plus": 1.0497737556561084,
+       "viable": true
+      }
+     }
+    ],
+    "seeds": 12,
+    "support_ratio_ref": 1.21025641025641,
+    "support_ratio_treat": 1.2132730015082953,
+    "v_minus_ref": 0.6739064856711915,
+    "v_minus_treat": 0.7493212669683257,
+    "v_plus_ref": 1.194570135746606,
+    "v_plus_treat": 1.1885369532428354,
+    "viable_fraction": 0.8333,
+    "worst_span": 3.0
+   }
+  },
+  "runtime_ms": 218802.9
+ }
+}

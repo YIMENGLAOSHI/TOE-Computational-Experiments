@@ -1,0 +1,218 @@
+{
+ "contract_sha256": "e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c",
+ "extras": {
+  "controls": {
+   "empty": {
+    "influence_fraction": 0.0,
+    "pass": true,
+    "v_minus": null,
+    "v_plus": null
+   },
+   "inplace_broken": {
+    "fired": true,
+    "premature_onset_rate": 0.9790209790209791,
+    "upstream_leak": 0.0,
+    "violation_rate": 0.0
+   }
+  },
+  "convergence": {
+   "levels": [
+    {
+     "level": 8,
+     "value": 2.28125
+    },
+    {
+     "level": 16,
+     "value": 2.1041666666666665
+    },
+    {
+     "level": 32,
+     "value": 2.0208333333333335
+    },
+    {
+     "level": 64,
+     "value": 1.9837239583333333
+    }
+   ],
+   "max_relative_change": 0.018707,
+   "pass": true,
+   "richardson_residual": 0.019064,
+   "richardson_tolerance": 0.03,
+   "tolerance": 0.05
+  },
+  "replay_diff": 0.0
+ },
+ "generated_at_utc": "2026-12-26T11:39:20Z",
+ "judgement": {
+  "A": {
+   "calibration": {
+    "24": 0.0,
+    "32": 0.0
+   },
+   "calibration_ok": true,
+   "cone_respected": true,
+   "replay_ok": true,
+   "state": "PASS"
+  },
+  "B": {
+   "b1": true,
+   "model_dA": {
+    "24": 0.406452,
+    "32": 0.487245
+   },
+   "per_cell": {
+    "T24|fr0.2@r1": {
+     "R": 1.0449,
+     "bias_ok": true,
+     "call": "arrangement-independent",
+     "dA_model": 0.406452,
+     "dA_null": 0.424707,
+     "dA_null_ci95": [
+      0.410908,
+      0.495163
+     ],
+     "note": "",
+     "null_bias_at_ref": 0.010149,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 1.0
+    },
+    "T24|fr0.2@r3": {
+     "R": null,
+     "bias_ok": false,
+     "call": null,
+     "dA_model": 0.406452,
+     "dA_null": 0.094318,
+     "dA_null_ci95": [
+      -10.833216,
+      -0.381198
+     ],
+     "note": "A10 not met: estimator bias on the null exceeds the limit, DiD premise void",
+     "null_bias_at_ref": 0.293893,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 0.9167
+    },
+    "T32|fr0.2@r1": {
+     "R": 0.868,
+     "bias_ok": true,
+     "call": "band",
+     "dA_model": 0.487245,
+     "dA_null": 0.422926,
+     "dA_null_ci95": [
+      0.384983,
+      0.439874
+     ],
+     "note": "",
+     "null_bias_at_ref": 0.007118,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 1.0
+    },
+    "T32|fr0.2@r3": {
+     "R": null,
+     "bias_ok": false,
+     "call": null,
+     "dA_model": 0.487245,
+     "dA_null": -0.122425,
+     "dA_null_ci95": [
+      -1.962398,
+      -0.138378
+     ],
+     "note": "A10 not met: estimator bias on the null exceeds the limit, DiD premise void",
+     "null_bias_at_ref": 0.585041,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 0.8333
+    }
+   },
+   "state": "PASS"
+  },
+  "C": {
+   "R_median": 0.9565,
+   "R_values": {
+    "T24|fr0.2@r1": 1.0449,
+    "T32|fr0.2@r1": 0.868
+   },
+   "calls": [
+    "arrangement-independent",
+    "band"
+   ],
+   "concordant_calls": false,
+   "per_cell": {
+    "T24|fr0.2@r1": {
+     "R": 1.0449,
+     "bias_ok": true,
+     "call": "arrangement-independent",
+     "dA_model": 0.406452,
+     "dA_null": 0.424707,
+     "dA_null_ci95": [
+      0.410908,
+      0.495163
+     ],
+     "note": "",
+     "null_bias_at_ref": 0.010149,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 1.0
+    },
+    "T24|fr0.2@r3": {
+     "R": null,
+     "bias_ok": false,
+     "call": null,
+     "dA_model": 0.406452,
+     "dA_null": 0.094318,
+     "dA_null_ci95": [
+      -10.833216,
+      -0.381198
+     ],
+     "note": "A10 not met: estimator bias on the null exceeds the limit, DiD premise void",
+     "null_bias_at_ref": 0.293893,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 0.9167
+    },
+    "T32|fr0.2@r1": {
+     "R": 0.868,
+     "bias_ok": true,
+     "call": "band",
+     "dA_model": 0.487245,
+     "dA_null": 0.422926,
+     "dA_null_ci95": [
+      0.384983,
+      0.439874
+     ],
+     "note": "",
+     "null_bias_at_ref": 0.007118,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 1.0
+    },
+    "T32|fr0.2@r3": {
+     "R": null,
+     "bias_ok": false,
+     "call": null,
+     "dA_model": 0.487245,
+     "dA_null": -0.122425,
+     "dA_null_ci95": [
+      -1.962398,
+      -0.138378
+     ],
+     "note": "A10 not met: estimator bias on the null exceeds the limit, DiD premise void",
+     "null_bias_at_ref": 0.585041,
+     "null_integrity": true,
+     "viable": true,
+     "viable_fraction": 0.8333
+    }
+   },
+   "state": "INCONCLUSIVE",
+   "verdict_label": null
+  }
+ },
+ "overall": {
+  "classification": "inconclusive",
+  "reason": "R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding",
+  "state": "INCONCLUSIVE"
+ },
+ "preregistration_sha256": "19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e"
+}

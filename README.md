@@ -84,12 +84,13 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 126 项，含反向对照
+python -m unittest discover -s tests -v               # 138 项，含反向对照
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
 python -m experiments.E03.run_e03 --mode full         # E03：方向性因果传播
 python -m experiments.E03b.run_e03b --mode full        # E03b：渐近复验 + 中性零模型
+python -m experiments.E03c.run_e03c --mode full        # E03c：双重差分归因（局部/中程零模型）
 python -m toe_cx.gatekeeper --self-test               # 检查器自检（必须能拒绝坏输入）
 python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
 ```
