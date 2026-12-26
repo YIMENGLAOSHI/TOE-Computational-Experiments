@@ -110,3 +110,27 @@ $m_{substeps}\in\{8,16,32,64\}$，主值 m=32；**seeds=30**（零模型与随�
 复核：`python ci/verify_receipts.py --dir evidence/receipts`、
 `python -m toe_cx.gatekeeper --dir evidence/receipts`、
 `python ci/make_receipt_index.py --experiment E03c`。
+
+---
+
+## 7. 执行后记录（只记账，不改 §3 的任何判据）
+
+- 契约 SHA-256：`e9cfc42dfaa2e38b…` · 预注册 SHA-256：`19d64ecac9f9cdb4…`
+- A 层：PASS（标定偏差 `{'24': 0.0, '32': 0.0}`，
+  重放差 0.0，收敛阶梯通过，锥/上游全零）
+- 每档 DiD：
+  - `T24|fr0.2@r1`：可测率=1.0，A_null(ρ=1) 偏置=True，dA_model=0.406452，dA_null=0.424707，R=1.0449，落点=arrangement-independent
+  - `T24|fr0.2@r3`：可测率=0.9167，A_null(ρ=1) 偏置=False，dA_model=0.406452，dA_null=0.094318，R=None，落点=None，A10 not met: estimator bias on the null exceeds the limit, DiD premise void
+  - `T32|fr0.2@r1`：可测率=1.0，A_null(ρ=1) 偏置=True，dA_model=0.487245，dA_null=0.422926，R=0.868，落点=band
+  - `T32|fr0.2@r3`：可测率=0.8333，A_null(ρ=1) 偏置=False，dA_model=0.487245，dA_null=-0.122425，R=None，落点=None，A10 not met: estimator bias on the null exceeds the limit, DiD premise void
+- R 中位 **0.9565**，两档判定一致：False → **C 层 INCONCLUSIVE**，
+  总裁决 **INCONCLUSIVE / inconclusive**。
+- 按停止线 3：R 落在 (0.5, 1.0) 且 r=1 两档分别给出 `arrangement-independent` 与 `band` 时，
+  **不选边、不追加 swap_fraction、不动 R 的分带边界**。
+- 已知局限（写清楚，不留白）：
+  1. 严格局部零模型（最大杆跨度 1.0）几乎等同模型本身，因此 R≈1 只能说明
+     "再局部的重排也保得住响应"，**不能**升格为"响应与排列无关"；
+  2. 中程零模型（r=3）的 A_null(ρ=1) 偏置 0.29/0.59 已被 A10 判为不可用，
+     所以"中程排列是否携带响应"在本代**没有答案**，不是答案为零；
+  3. DiD 只消去与 ρ 无关的加性偏置；r=3 的偏置明显与 ρ 相互作用（ΔA_null 变号），
+     这正是必须剔除它而不是套公式的理由。

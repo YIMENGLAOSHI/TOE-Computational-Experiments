@@ -52,3 +52,18 @@ python ci/scan_workflows.py --github YIMENGLAOSHI --out /tmp/workflow_findings.j
 - 预注册文件哈希写进契约，写回执时重新计算磁盘哈希；改阈值即拒收。
 - `reviewer == executor` 直接判契约无效（自证通过被代码拒绝，而不是靠自觉）。
 - 负对照必须"确实开火"：`inplace_broken` / 空图 / schema 坏样本任一未触发 → QUARANTINED。
+
+## 5. 补充：F8 = 连 job 都不会启动的失败（本仓真实踩过两次）
+
+`startup_failure` 的特征是 **run 结束、jobs 列表为空**：CI 没跑任何测试，却显示 failure，
+很容易被当成"测试挂了"而没人去看 YAML。两个真实来源：
+
+| 触发 | 现场 | 修法 |
+|---|---|---|
+| 步骤名里有未加引号的冒号 | `- name: E03c reduced matrix (DiD null: neutral AND percolating)` | 改名用破折号，或整体加引号 |
+| 步骤名里写了裸 `${{ }}` | 守卫步骤自己用了 `${{ ... }}` 示例 | 名称里不要放表达式（本仓曾因此在 CI 上直接 startup failure） |
+| `run: \|` 块里有顶格正文 | heredoc 内容退回第 0 列，块被截断 | 保持块内缩进 ≥ 块缩进 |
+
+`ci/scan_workflows.py` 的 F8 规则 + `tests/test_core.TestWorkflowScanner`（含真实 yaml 解析）
+把这三类变成会红灯的检查——**而且必须在自己的仓上先生效**：本仓的 `--paths .github/workflows --fail`
+现在每次 CI 都跑。

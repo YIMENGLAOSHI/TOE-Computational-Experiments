@@ -53,7 +53,7 @@ jobs:
         run: python -m experiments.E02.run_e02 --mode quick
       - name: E03b reduced matrix (neutral null + unit guard)
         run: python -u -m experiments.E03b.run_e03b --mode quick
-      - name: E03c reduced matrix (DiD null: neutral AND percolating)
+      - name: E03c reduced matrix (DiD null - neutral AND percolating)
         run: python -u -m experiments.E03c.run_e03c --mode quick
       - name: Verify the committed receipts still validate against their contracts
         run: python ci/verify_receipts.py --dir evidence/receipts

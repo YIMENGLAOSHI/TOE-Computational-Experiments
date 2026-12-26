@@ -52,6 +52,14 @@ def check(text: str, name: str) -> list[dict]:
                             "why": "python formatting inside a heredoc that also contains ${{ }} "
                                    "- the braces get eaten; use .replace() or Jinja2",
                             "sample": block.strip().splitlines()[0][:120]})
+    for m in re.finditer(r"^\s*-\s*name:\s*(?P<q>['\"]?)(?P<v>[^\n]*)$", text, re.M):
+        q, v = m.group("q"), m.group("v")
+        if not q and (":" in v or v.strip().startswith("&") or v.strip().startswith("*")):
+            out.append({"rule": "F8_unquoted_step_name_breaks_yaml", "file": name,
+                         "why": "an unquoted ':' (or a leading &/*) in a step name makes the "
+                                "workflow fail to parse, which GitHub reports as a startup "
+                                "failure with no jobs - the CI never runs at all",
+                         "sample": v.strip()[:120]})
     if CONTINUE_ON_ERROR.search(text):
         out.append({"rule": "F2_continue_on_error", "file": name,
                     "why": "masks a failing check; plan 4.5 forbids this"})

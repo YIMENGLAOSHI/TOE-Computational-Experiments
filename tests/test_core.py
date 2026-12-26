@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from toe_cx import gatekeeper, schema_validator as sv          # noqa: E402
+from ci.scan_workflows import check as sv_check  # noqa: E402                          # noqa: E402
 from toe_cx.contract import Contract, CONTRACT_SCHEMA, build_contract, environment  # noqa: E402
 from toe_cx.evidence import Classification, EvidenceAdapter, State                # noqa: E402
 sys.path.insert(0, str(ROOT / "experiments" / "E01"))
@@ -224,6 +225,61 @@ class TestGatekeeper(unittest.TestCase):
         rep = gatekeeper.d5_honesty([{"cell_id": "x", "contract": c, "receipt": None,
                                        "readme": "no banner here"}], ROOT)
         self.assertFalse(rep["pass"])
+
+
+
+class TestWorkflowScanner(unittest.TestCase):
+    """Guards the failure class that produced two real startup failures in this repo:
+    a workflow that never starts reports 'failure' with ZERO jobs, which is invisible unless
+    someone actually parses the file."""
+
+    BAD = """name: ci
+on: push
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reduced matrix (DiD null: neutral AND percolating)
+        run: python -m x
+"""
+    GOOD = """name: ci
+on: push
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Reduced matrix (DiD null: neutral AND percolating)"
+        run: python -m x
+      - name: Reduced matrix - neutral AND percolating
+        run: python -m x
+"""
+    QUOTED = 'name: ci\non: push\njobs:\n  a:\n    runs-on: x\n    steps:\n      - name: "ok: quoted"\n        run: true\n'
+
+    def test_detects_unquoted_colon_in_step_name(self):
+        hits = sv_check(self.BAD, "bad.yml")
+        self.assertTrue(any(h["rule"] == "F8_unquoted_step_name_breaks_yaml" for h in hits),
+                         [h["rule"] for h in hits])
+
+    def test_does_not_fire_on_quoted_or_dash_names(self):
+        rules = {h["rule"] for h in sv_check(self.GOOD, "good.yml")}
+        self.assertNotIn("F8_unquoted_step_name_breaks_yaml", rules)
+        rules = {h["rule"] for h in sv_check(self.QUOTED, "q.yml")}
+        self.assertNotIn("F8_unquoted_step_name_breaks_yaml", rules)
+
+    def test_the_repos_own_workflows_pass_every_rule(self):
+        out = subprocess.run([sys.executable, "ci/scan_workflows.py",
+                               "--paths", ".github/workflows", "--fail"],
+                             cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_yaml_actually_parses(self):
+        """Independent of the regex rules: a workflow that cannot be parsed must fail here."""
+        import yaml
+        for p in (ROOT / ".github/workflows").glob("*.yml"):
+            doc = yaml.safe_load(p.read_text("utf-8"))
+            self.assertIn("jobs", doc, p.name)
+            self.assertTrue(doc["jobs"], f"{p.name} has no jobs")
 
 
 if __name__ == "__main__":
