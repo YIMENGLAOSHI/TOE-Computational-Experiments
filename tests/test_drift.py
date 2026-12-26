@@ -5,6 +5,7 @@ If it does not, the estimator is measuring something else (boundary saturation, 
 off-centre drive, or a wrapped ring) and every anisotropy conclusion is void.
 """
 
+import json
 import math
 import random
 import sys
@@ -91,6 +92,53 @@ class TestInvariants(unittest.TestCase):
         c = R.eval_cell("lat_open_d1", 12, 0.35)
         self.assertTrue(c["convergence"]["pass"], c["convergence"])
         self.assertLessEqual(c["convergence"]["richardson_residual"], R.RICH_TOL)
+
+
+class TestScopeEnforcement(unittest.TestCase):
+    """rev6/rev8 must live in the grader, not only in the prose."""
+
+    def _cells(self):
+        d = json.loads((ROOT / "data" / "derived" / "E03_cells.json").read_text("utf-8"))
+        cells = {}
+        for k, v in d.items():
+            fam, _, rest = k.partition("@T")
+            T, _, rho = rest.partition("@rho")
+            cells[(fam, int(T), float(rho))] = v
+        return cells
+
+    def test_reported_families_never_drive_the_verdict(self):
+        cells = self._cells()
+        ctl = R.run_controls()
+        j = R.judge(cells, ctl)
+        for (fam, rho), b in j["B"].items():
+            if fam not in R.ADJUDICATED:
+                self.assertEqual(b["state"], "REPORTED", f"{fam}@{rho} must not be graded")
+        reason = R.overall(j)["reason"] or ""
+        for ghost in ("random_layered", "sprinkling_d1", "sprinkling_d2", "lat_open_d2"):
+            self.assertNotIn(ghost, reason,
+                             f"rev8: {ghost} is side evidence and must not enter the verdict")
+
+    def test_b4_waiver_is_recorded_not_silent(self):
+        j = R.judge(self._cells(), R.run_controls())
+        for (fam, rho), b in j["B"].items():
+            if fam in R.ADJUDICATED:
+                self.assertIn("b4", b)
+                self.assertTrue(b["b4"], "deterministic cells: CI waiver must be explicit")
+
+    def test_stochastic_rungs_follow_rev6_two_rung_rule(self):
+        plan = R.build_matrix("full")
+        # compare on the base family: "lat_open_d1|empty" is a lattice-derived zero control
+        # that legitimately runs on every rung (adjudicated by A4, not by B)
+        stoch_T = sorted({T for f, T, r in plan if f.split("|")[0] not in R.LATTICE_BASES})
+        self.assertEqual(stoch_T, sorted(R.T_STOCH))
+        self.assertNotIn(("sprinkling_d1", 32, 1.0), plan)
+
+    def test_receipt_index_matches_the_ledger_generation(self):
+        idx = json.loads((ROOT / "evidence" / "ledgers" / "E03_receipt_index.json").read_text("utf-8"))
+        summary = json.loads((ROOT / "evidence" / "ledgers" / "E03_summary.json").read_text("utf-8"))
+        self.assertEqual(idx["receipts"][0]["contract_sha256"], summary["contract_sha256"])
+        self.assertEqual(idx["problems"], [])
+        self.assertGreater(idx["n_receipts"], 0)
 
 
 class TestContract(unittest.TestCase):
