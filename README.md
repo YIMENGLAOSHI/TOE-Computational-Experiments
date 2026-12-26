@@ -1,0 +1,90 @@
+# TOE-Computational-Experiments
+
+**SIMULATION_ONLY** — 本仓所有数值结论均为合成图 / 本地数值实验（证据等级上限 `E4_local_numeric`）。
+本仓不声称验证了万物理论（TOE），不为任何物理主张提供外部经验证据，也不得接入实体控制回路。
+
+计算实验的**编排与证据总入口**：统一实验契约、runner、五维验收闸、否证台账，以及首项实验 E01。
+它不复制领域真源——索网归 CDSI、系留绳归 hoptether / cavewire、治理图归 garden-simulator。
+
+## 为什么存在
+
+两份审查方案的结论一致：仿真资产已经很多，但**没有一个地方规定"一次计算实验要交什么"**。
+于是同一句"仿真显示……"在不同仓里含义完全不同。本仓把方案 §5 的接口规范落成可执行代码，
+并让 CI 成为唯一有牙齿的裁判。
+
+| 层 | 承载 | 严禁 |
+|---|---|---|
+| L1 理论 / 离散模型 | TOE-SYLVA、CDSI 猜想（PG/PA）、`toe_cx/adapters/cdsi.py` | 把 0 sorry 当物理成立 |
+| L2 物理求解 | CDSI BarNet、hoptether RK4、garden-memristor | 把代理模型当终验 |
+| L3 保真度基准 | garden-sim2real、garden-benchmark | 只报标定点的虚实差距 |
+| L4 代理与验收 | PFE 方法线、garden-gatekeeper、garden-sindy-null | 提出方给自己授证据等级 |
+| L5 垂直压力测试 | cavewire、caveofdr-sim、vehicle-universal-ir、urban-rural-cluster-sim | 跨领域同形即宣称机制统一 |
+
+## 目录
+
+```
+schemas/     experiment_contract.schema.json, result_receipt.schema.json  (Draft 2020-12, additionalProperties:false)
+toe_cx/      hashing · schema_validator · contract · model · runner · evidence · gatekeeper
+             observables · graphfamilies · causal_model      # E01 的科学层
+             adapters/  cdsi · hoptether · cavewire · garden_simulator   # 版本化外部接口
+claims/      主张登记表（引用 TOE-SYLVA/CDSI 编号，不复制理论正文）
+experiments/ E01 预注册 + 执行器
+baselines/   解析基线（图论光锥）
+null_models/ 零模型与代理模型说明
+benchmarks/  已知答案的校验夹具（环 d_s=1、环面 d_s=2 …）
+evidence/    receipts/ 回执 + ledgers/ 台账
+FALSIFIED_CLAIMS/  否证台账（append-only）
+reports/     自动汇总报告
+ci/          工作流隐患扫描与 CI 止血手册
+tests/       unittest（stdlib），含反向对照
+```
+
+## 契约的核心字段（为何不是走形式）
+
+- `identity`：`commit_sha` 必为 40/64 位十六进制，或显式 `untracked:<sha16>`——不接受"最新版本"。
+  `reviewer != executor` 由代码校验：自己给自己打分直接判无效（方案 §三）。
+- `environment`：`seeds_locked` 必须为 `true`，并记录种子清单哈希。
+- `numerics.convergence_suite` 必须为 `true`；`independent_implementation` 必须写出对照实现名。
+- `evidence_design`：基线、零模型、负对照、消融、数据拆分、`evidence_level`、`sim_only` 全必填。
+- `prediction_freeze`：预注册文件的 SHA-256 写进契约；写回执时会**重新计算磁盘上的哈希**，
+  看到结果后再改阈值 → 直接拒收回执（`EvidenceAdapter.build_receipt`）。
+
+## E01 在做什么
+
+有限有向无环图上的一组局域更新规则
+`dx_v/dt = -λx_v + w(1-x_v)Σ_{u∈Pa(v)} x_u(t-Δ)`，一条边消耗一个延迟单位。
+
+- **A 层（门槛）**：扰动支撑集必须 ⊆ 前向可达集，且到达时间不得早于 `dist-1-2Δ/m`；
+  反向对照 `inplace_broken`（父节点取当前值）**必须**触发违规，否则整套结果判 QUARANTINED。
+- **B 层**：传播速度与逐跳增益跨 5 档规模是否稳定。
+- **C 层**：无向投影上的谱维数 `d_s` 与球增长维数 `d_B` 是否给出候选的有效维数，
+  并要求与**度保持重连图**显著分离（否则结论来自度分布而非局域几何）。
+
+`d_s` 有两条独立实现：归一化拉普拉斯全谱（numpy 快路）与纯标准库的分布精确推进，
+两者在测试夹具上吻合到 `1e-15`（`benchmarks/ds_known_graphs.json`）。
+
+## 复现
+
+```bash
+python -m unittest discover -s tests -v          # 83 项，含反向对照
+python -m experiments.E01.run_e01 --mode quick   # 小矩阵，不落回执
+python -m experiments.E01.run_e01 --mode full    # 全矩阵 + 回执 + 报告
+python -m toe_cx.gatekeeper --self-test          # 检查器自检（必须能拒绝坏输入）
+python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
+```
+
+Python ≥ 3.10，核心零第三方依赖；`numpy` 仅用于 `d_s` 的谱快路（缺失时自动退回标准库路径）。
+D3 为可选域后端（scipy / mujoco），不参与核心裁决。
+
+## 已知的自我约束
+
+1. 空图、打乱链接、度保持重连是**强制对照**，缺失即不予通过。
+2. 负结果与 PASS 同等入台账；`FALSIFIED_CLAIMS/` 不允许删除历史条目，修订只能新增版本。
+3. 收敛判据用的是暂态到达时间，不是末端振幅——显式 Euler 的不动点与步长无关，
+   用振幅做收敛检验等于自证通过（预注册 rev 2 记录了这个纠正过程）。
+4. 词面相似不构成接口：`rank(B)` 不是规范代数，层级重采样不是 RG，
+   `d_s` 接近 2 不是"时空涌现"。适配器只报数量与残差，不做命名升级。
+
+## 许可
+
+MIT（见 `LICENSE`）；上游模块归属与引用边界见 `NOTICE.md`。
