@@ -23,8 +23,8 @@ from toe_cx import graphfamilies as gf                     # noqa: E402
 
 
 def fake(T=12, axis=0, rho=0.35, A_same=1.16, A_orth=1.0, sat=False, off=(0.0, 0.0),
-         conv_pass=True, replay=0.0, viol=0.0, leak=0.0, slack=0.1, sup_same=0.84,
-         sup_orth=0.84):
+         conv_pass=True, replay=0.0, viol=0.0, leak=0.0, slack=0.1,
+         sup_same=0.80, sup_orth=0.80):
     return {"T": T, "axis": axis, "rho": rho, "frac": None, "variant": "reference",
             "nodes": 100, "bars": 800, "extent": D.extent(T), "t_end": T + 2,
             "A0": A_same if axis == 0 else A_orth, "A1": A_orth if axis == 0 else A_same,
@@ -49,8 +49,7 @@ def four_cells(**kw):
                           A_orth=1.0 if calib else kw.get("A_orth", 1.0),
                           sat=kw.get("sat", False), off=kw.get("off", (0.0, 0.0)),
                           conv_pass=kw.get("conv_pass", True), replay=kw.get("replay", 0.0),
-                          viol=kw.get("viol", 0.0), leak=kw.get("leak", 0.0),
-                          sup_same=kw.get("sup_same"), sup_orth=kw.get("sup_orth"))
+                          viol=kw.get("viol", 0.0), leak=kw.get("leak", 0.0))
                 cells[(T, ax, rho, None, "reference")] = c
     return cells
 
@@ -190,6 +189,18 @@ class TestJudge(unittest.TestCase):
     def test_saturation_quarantines(self):
         j = D.judge(four_cells(sat=True), CTRL_OK)
         self.assertIn("no_saturation", D.overall(j)["reason"])
+
+    def test_missing_support_columns_is_not_graded(self):
+        """D5 needs support-front columns. Their absence must read as NOT_GRADED, not as a
+        scientific failure and not as a pass."""
+        cells = four_cells()
+        for c in cells.values():
+            c["sup_A0"] = None
+            c["sup_A1"] = None
+        j = D.judge(cells, CTRL_OK)
+        self.assertEqual(j["D"]["state"], "NOT_GRADED")
+        self.assertFalse(j["D"]["d5_measurable"])
+        self.assertIn("not measurable", D.overall(j)["reason"])
 
     def test_quiet_checker_quarantines(self):
         ctrl = json.loads(json.dumps(CTRL_OK))

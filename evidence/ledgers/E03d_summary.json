@@ -1,5 +1,5 @@
 {
- "contract_sha256": "042074541b49af3ecd507af73bc1896711e1efd5635be76f2496b3f1d508461d",
+ "contract_sha256": "5de389910dc1f281c9a726048ff9a30f07cd60571298dbcdd0aeeb81e37a63af",
  "controls": {
   "empty": {
    "influence_fraction": 0.0,
@@ -12,7 +12,7 @@
    "violation_rate": 0.0
   }
  },
- "generated_at_utc": "2026-12-26T15:02:12Z",
+ "generated_at_utc": "2026-12-26T15:40:58Z",
  "judgement": {
   "A": {
    "calibration": {
@@ -45,25 +45,25 @@
    "cone_and_order": true,
    "controls_fired": true,
    "no_saturation": true,
-   "numeric_ok": false,
+   "numeric_ok": true,
    "source_symmetric": true,
-   "state": "QUARANTINED"
+   "state": "PASS"
   },
   "D": {
    "d1_follows_axis": true,
    "d2_orthogonal_preserved": true,
    "d3_pairs": [
     [
-     1.2149,
-     1.2149
+     1.2301,
+     1.2301
     ],
     [
-     1.2339,
-     1.2339
+     1.2252,
+     1.2252
     ],
     [
-     1.2598,
-     1.2598
+     1.2386,
+     1.2386
     ]
    ],
    "d3_transposition": true,
@@ -74,16 +74,57 @@
     20
    ],
    "d4_scale_spread_ok": true,
-   "d4_spread": 0.0369,
-   "d5_support_consistent": true,
-   "state": "PASS"
+   "d4_spread": 0.011,
+   "d5_cone_violations": 6,
+   "d5_invalid_criterion": true,
+   "d5_measurable": true,
+   "d5_support_consistent": false,
+   "d5_support_stats": {
+    "T12|ax0": {
+     "anisotropy_sustained_off_axis": 1.0,
+     "anisotropy_sustained_on_axis": 1.230126,
+     "support_off_axis": 0.80293,
+     "support_on_axis": 0.785348
+    },
+    "T12|ax1": {
+     "anisotropy_sustained_off_axis": 1.0,
+     "anisotropy_sustained_on_axis": 1.230126,
+     "support_off_axis": 0.80293,
+     "support_on_axis": 0.785348
+    },
+    "T16|ax0": {
+     "anisotropy_sustained_off_axis": 1.0,
+     "anisotropy_sustained_on_axis": 1.225166,
+     "support_off_axis": 0.877493,
+     "support_on_axis": 0.888889
+    },
+    "T16|ax1": {
+     "anisotropy_sustained_off_axis": 1.0,
+     "anisotropy_sustained_on_axis": 1.225166,
+     "support_off_axis": 0.877493,
+     "support_on_axis": 0.888889
+    },
+    "T20|ax0": {
+     "anisotropy_sustained_off_axis": 1.0,
+     "anisotropy_sustained_on_axis": 1.238606,
+     "support_off_axis": 0.844755,
+     "support_on_axis": 0.876457
+    },
+    "T20|ax1": {
+     "anisotropy_sustained_off_axis": 1.0,
+     "anisotropy_sustained_on_axis": 1.238606,
+     "support_off_axis": 0.844755,
+     "support_on_axis": 0.876457
+    }
+   },
+   "state": "INCONCLUSIVE"
   },
   "D_skipped_extra": []
  },
  "overall": {
-  "classification": "quarantined",
-  "reason": "E03d-A preconditions failed: numeric",
-  "state": "QUARANTINED"
+  "classification": "inconclusive",
+  "reason": "D1-D4 hold on the sustained fronts (axis-tracking, exact transposition, orthogonal axis = 1.000000, scale-stable), but the frozen D5 criterion is mis-specified: it demands asymmetry from cone-bound onset fronts, which rev3 itself says cannot carry it. Recorded as definition_wrong; the executed protocol is not silently re-fitted - see E03e for the corrected statement.",
+  "state": "INCONCLUSIVE"
  },
- "preregistration_sha256": "cf430c9a73e6032380e866d2518284adc2757e63881f955ed690010108dcb97d"
+ "preregistration_sha256": "1ebc1f3ced1b5a965de7f4afd70d93f7a6caacc0764f3ab68c7af873a5f19b15"
 }

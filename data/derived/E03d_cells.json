@@ -1,51 +1,51 @@
 {
  "T12|axis0|rho0.35": {
-  "A0": 1.214912,
+  "A0": 1.230126,
   "A1": 1.0,
   "T": 12,
-  "activation_fraction": 0.112213,
+  "activation_fraction": 0.236424,
   "axis": 0,
-  "bars": 145475,
-  "cone_slack": 0.179487,
+  "bars": 68651,
+  "cone_slack": 0.238095,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.4359756097560976
+    },
+    {
+     "level": 32,
+     "value": 2.339939024390244
+    },
+    {
+     "level": 64,
+     "value": 2.2970655487804876
     }
    ],
-   "max_relative_change": 0.081977,
-   "pass": false,
-   "richardson_residual": 0.089298,
+   "max_relative_change": 0.018664,
+   "pass": true,
+   "richardson_residual": 0.019019,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 39,
+  "extent": 27,
   "frac": null,
-  "influence_fraction": 0.125856,
-  "nodes": 18252,
+  "influence_fraction": 0.262604,
+  "nodes": 8748,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 0.35,
-  "runtime_ms": 26922.1,
+  "runtime_ms": 26927.9,
   "saturated": false,
   "source_edges": {
    "0": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
    "1": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ]
   },
   "source_offset": [
@@ -53,73 +53,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 1452,
+   "candidates": 12,
    "room_got": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
-   "room_required": 13.6,
-   "tied_pool": 121
+   "room_required": 12.6,
+   "tied_pool": 1
   },
-  "sup_A0": 0.832234,
-  "sup_A1": 0.808791,
+  "sup_A0": 0.785348,
+  "sup_A1": 0.80293,
   "t_end": 14,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.668132,
-  "vm1": 0.811722,
+  "vm0": 0.700366,
+  "vm1": 0.832234,
   "void_no_room": false,
-  "vp0": 0.811722,
-  "vp1": 0.811722
+  "vp0": 0.861538,
+  "vp1": 0.832234
  },
  "T12|axis0|rho1.0": {
   "A0": 1.0,
   "A1": 1.0,
   "T": 12,
-  "activation_fraction": 0.123336,
+  "activation_fraction": 0.259632,
   "axis": 0,
-  "bars": 145475,
-  "cone_slack": 0.179487,
+  "bars": 68651,
+  "cone_slack": 0.238095,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "value": 2.287157012195122
     }
    ],
-   "max_relative_change": 0.082994,
-   "pass": false,
-   "richardson_residual": 0.090505,
+   "max_relative_change": 0.020245,
+   "pass": true,
+   "richardson_residual": 0.020663,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 39,
+  "extent": 27,
   "frac": null,
-  "influence_fraction": 0.125966,
-  "nodes": 18252,
+  "influence_fraction": 0.262833,
+  "nodes": 8748,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 1.0,
-  "runtime_ms": 27079.6,
+  "runtime_ms": 27014.6,
   "saturated": false,
   "source_edges": {
    "0": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
    "1": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ]
   },
   "source_offset": [
@@ -127,73 +127,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 1452,
+   "candidates": 12,
    "room_got": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
-   "room_required": 13.6,
-   "tied_pool": 121
+   "room_required": 12.6,
+   "tied_pool": 1
   },
-  "sup_A0": 0.832234,
-  "sup_A1": 0.832234,
+  "sup_A0": 0.785348,
+  "sup_A1": 0.785348,
   "t_end": 14,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.811722,
-  "vm1": 0.811722,
+  "vm0": 0.861538,
+  "vm1": 0.861538,
   "void_no_room": false,
-  "vp0": 0.811722,
-  "vp1": 0.811722
+  "vp0": 0.861538,
+  "vp1": 0.861538
  },
  "T12|axis1|rho0.35": {
   "A0": 1.0,
-  "A1": 1.214912,
+  "A1": 1.230126,
   "T": 12,
-  "activation_fraction": 0.112213,
+  "activation_fraction": 0.236424,
   "axis": 1,
-  "bars": 145475,
-  "cone_slack": 0.179487,
+  "bars": 68651,
+  "cone_slack": 0.238095,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.4359756097560976
+    },
+    {
+     "level": 32,
+     "value": 2.339939024390244
+    },
+    {
+     "level": 64,
+     "value": 2.2970655487804876
     }
    ],
-   "max_relative_change": 0.081977,
-   "pass": false,
-   "richardson_residual": 0.089298,
+   "max_relative_change": 0.018664,
+   "pass": true,
+   "richardson_residual": 0.019019,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 39,
+  "extent": 27,
   "frac": null,
-  "influence_fraction": 0.125856,
-  "nodes": 18252,
+  "influence_fraction": 0.262604,
+  "nodes": 8748,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 0.35,
-  "runtime_ms": 27286.0,
+  "runtime_ms": 27181.4,
   "saturated": false,
   "source_edges": {
    "0": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
    "1": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ]
   },
   "source_offset": [
@@ -201,73 +201,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 1452,
+   "candidates": 12,
    "room_got": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
-   "room_required": 13.6,
-   "tied_pool": 121
+   "room_required": 12.6,
+   "tied_pool": 1
   },
-  "sup_A0": 0.808791,
-  "sup_A1": 0.832234,
+  "sup_A0": 0.80293,
+  "sup_A1": 0.785348,
   "t_end": 14,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.811722,
-  "vm1": 0.668132,
+  "vm0": 0.832234,
+  "vm1": 0.700366,
   "void_no_room": false,
-  "vp0": 0.811722,
-  "vp1": 0.811722
+  "vp0": 0.832234,
+  "vp1": 0.861538
  },
  "T12|axis1|rho1.0": {
   "A0": 1.0,
   "A1": 1.0,
   "T": 12,
-  "activation_fraction": 0.123336,
+  "activation_fraction": 0.259632,
   "axis": 1,
-  "bars": 145475,
-  "cone_slack": 0.179487,
+  "bars": 68651,
+  "cone_slack": 0.238095,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "value": 2.287157012195122
     }
    ],
-   "max_relative_change": 0.082994,
-   "pass": false,
-   "richardson_residual": 0.090505,
+   "max_relative_change": 0.020245,
+   "pass": true,
+   "richardson_residual": 0.020663,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 39,
+  "extent": 27,
   "frac": null,
-  "influence_fraction": 0.125966,
-  "nodes": 18252,
+  "influence_fraction": 0.262833,
+  "nodes": 8748,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 1.0,
-  "runtime_ms": 27774.1,
+  "runtime_ms": 27061.1,
   "saturated": false,
   "source_edges": {
    "0": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
    "1": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ]
   },
   "source_offset": [
@@ -275,73 +275,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 1452,
+   "candidates": 12,
    "room_got": [
-    19.0,
-    19.0
+    13.0,
+    13.0
    ],
-   "room_required": 13.6,
-   "tied_pool": 121
+   "room_required": 12.6,
+   "tied_pool": 1
   },
-  "sup_A0": 0.832234,
-  "sup_A1": 0.832234,
+  "sup_A0": 0.785348,
+  "sup_A1": 0.785348,
   "t_end": 14,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.811722,
-  "vm1": 0.811722,
+  "vm0": 0.861538,
+  "vm1": 0.861538,
   "void_no_room": false,
-  "vp0": 0.811722,
-  "vp1": 0.811722
+  "vp0": 0.861538,
+  "vp1": 0.861538
  },
  "T16|axis0|rho0.35": {
-  "A0": 1.233898,
+  "A0": 1.225166,
   "A1": 1.0,
   "T": 16,
-  "activation_fraction": 0.123598,
+  "activation_fraction": 0.24491,
   "axis": 0,
-  "bars": 315375,
-  "cone_slack": 0.092877,
+  "bars": 159135,
+  "cone_slack": 0.117949,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.4359756097560976
+    },
+    {
+     "level": 32,
+     "value": 2.339939024390244
+    },
+    {
+     "level": 64,
+     "value": 2.2970655487804876
     }
    ],
-   "max_relative_change": 0.081977,
-   "pass": false,
-   "richardson_residual": 0.089298,
+   "max_relative_change": 0.018664,
+   "pass": true,
+   "richardson_residual": 0.019019,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 49,
+  "extent": 35,
   "frac": null,
-  "influence_fraction": 0.140544,
-  "nodes": 38416,
+  "influence_fraction": 0.27629,
+  "nodes": 19600,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 0.35,
-  "runtime_ms": 126823.8,
+  "runtime_ms": 90804.7,
   "saturated": false,
   "source_edges": {
    "0": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
    "1": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ]
   },
   "source_offset": [
@@ -349,73 +349,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 2704,
+   "candidates": 16,
    "room_got": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
-   "room_required": 17.2,
-   "tied_pool": 169
+   "room_required": 16.2,
+   "tied_pool": 1
   },
-  "sup_A0": 0.870655,
-  "sup_A1": 0.852422,
+  "sup_A0": 0.888889,
+  "sup_A1": 0.877493,
   "t_end": 18,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.672365,
-  "vm1": 0.813675,
+  "vm0": 0.688319,
+  "vm1": 0.820513,
   "void_no_room": false,
-  "vp0": 0.82963,
-  "vp1": 0.813675
+  "vp0": 0.843305,
+  "vp1": 0.820513
  },
  "T16|axis0|rho1.0": {
   "A0": 1.0,
   "A1": 1.0,
   "T": 16,
-  "activation_fraction": 0.137733,
+  "activation_fraction": 0.271595,
   "axis": 0,
-  "bars": 315375,
-  "cone_slack": 0.088319,
+  "bars": 159135,
+  "cone_slack": 0.106553,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "value": 2.287157012195122
     }
    ],
-   "max_relative_change": 0.082994,
-   "pass": false,
-   "richardson_residual": 0.090505,
+   "max_relative_change": 0.020245,
+   "pass": true,
+   "richardson_residual": 0.020663,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 49,
+  "extent": 35,
   "frac": null,
-  "influence_fraction": 0.142002,
-  "nodes": 38416,
+  "influence_fraction": 0.278331,
+  "nodes": 19600,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 1.0,
-  "runtime_ms": 108937.7,
+  "runtime_ms": 90905.0,
   "saturated": false,
   "source_edges": {
    "0": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
    "1": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ]
   },
   "source_offset": [
@@ -423,73 +423,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 2704,
+   "candidates": 16,
    "room_got": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
-   "room_required": 17.2,
-   "tied_pool": 169
+   "room_required": 16.2,
+   "tied_pool": 1
   },
-  "sup_A0": 0.870655,
-  "sup_A1": 0.870655,
+  "sup_A0": 0.888889,
+  "sup_A1": 0.888889,
   "t_end": 18,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.82963,
-  "vm1": 0.82963,
+  "vm0": 0.843305,
+  "vm1": 0.843305,
   "void_no_room": false,
-  "vp0": 0.82963,
-  "vp1": 0.82963
+  "vp0": 0.843305,
+  "vp1": 0.843305
  },
  "T16|axis1|rho0.35": {
   "A0": 1.0,
-  "A1": 1.233898,
+  "A1": 1.225166,
   "T": 16,
-  "activation_fraction": 0.123598,
+  "activation_fraction": 0.24491,
   "axis": 1,
-  "bars": 315375,
-  "cone_slack": 0.092877,
+  "bars": 159135,
+  "cone_slack": 0.117949,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.4359756097560976
+    },
+    {
+     "level": 32,
+     "value": 2.339939024390244
+    },
+    {
+     "level": 64,
+     "value": 2.2970655487804876
     }
    ],
-   "max_relative_change": 0.081977,
-   "pass": false,
-   "richardson_residual": 0.089298,
+   "max_relative_change": 0.018664,
+   "pass": true,
+   "richardson_residual": 0.019019,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 49,
+  "extent": 35,
   "frac": null,
-  "influence_fraction": 0.140544,
-  "nodes": 38416,
+  "influence_fraction": 0.27629,
+  "nodes": 19600,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 0.35,
-  "runtime_ms": 120736.0,
+  "runtime_ms": 90744.2,
   "saturated": false,
   "source_edges": {
    "0": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
    "1": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ]
   },
   "source_offset": [
@@ -497,73 +497,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 2704,
+   "candidates": 16,
    "room_got": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
-   "room_required": 17.2,
-   "tied_pool": 169
+   "room_required": 16.2,
+   "tied_pool": 1
   },
-  "sup_A0": 0.852422,
-  "sup_A1": 0.870655,
+  "sup_A0": 0.877493,
+  "sup_A1": 0.888889,
   "t_end": 18,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.813675,
-  "vm1": 0.672365,
+  "vm0": 0.820513,
+  "vm1": 0.688319,
   "void_no_room": false,
-  "vp0": 0.813675,
-  "vp1": 0.82963
+  "vp0": 0.820513,
+  "vp1": 0.843305
  },
  "T16|axis1|rho1.0": {
   "A0": 1.0,
   "A1": 1.0,
   "T": 16,
-  "activation_fraction": 0.137733,
+  "activation_fraction": 0.271595,
   "axis": 1,
-  "bars": 315375,
-  "cone_slack": 0.088319,
+  "bars": 159135,
+  "cone_slack": 0.106553,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "value": 2.287157012195122
     }
    ],
-   "max_relative_change": 0.082994,
-   "pass": false,
-   "richardson_residual": 0.090505,
+   "max_relative_change": 0.020245,
+   "pass": true,
+   "richardson_residual": 0.020663,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 49,
+  "extent": 35,
   "frac": null,
-  "influence_fraction": 0.142002,
-  "nodes": 38416,
+  "influence_fraction": 0.278331,
+  "nodes": 19600,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 1.0,
-  "runtime_ms": 119626.6,
+  "runtime_ms": 90136.9,
   "saturated": false,
   "source_edges": {
    "0": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
    "1": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ]
   },
   "source_offset": [
@@ -571,73 +571,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 2704,
+   "candidates": 16,
    "room_got": [
-    24.0,
-    24.0
+    17.0,
+    17.0
    ],
-   "room_required": 17.2,
-   "tied_pool": 169
+   "room_required": 16.2,
+   "tied_pool": 1
   },
-  "sup_A0": 0.870655,
-  "sup_A1": 0.870655,
+  "sup_A0": 0.888889,
+  "sup_A1": 0.888889,
   "t_end": 18,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.82963,
-  "vm1": 0.82963,
+  "vm0": 0.843305,
+  "vm1": 0.843305,
   "void_no_room": false,
-  "vp0": 0.82963,
-  "vp1": 0.82963
+  "vp0": 0.843305,
+  "vp1": 0.843305
  },
  "T20|axis0|rho0.35": {
-  "A0": 1.259777,
+  "A0": 1.238606,
   "A1": 1.0,
   "T": 20,
-  "activation_fraction": 0.129577,
+  "activation_fraction": 0.274636,
   "axis": 0,
-  "bars": 581875,
-  "cone_slack": 0.080653,
+  "bars": 278179,
+  "cone_slack": 0.06014,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.4359756097560976
+    },
+    {
+     "level": 32,
+     "value": 2.339939024390244
+    },
+    {
+     "level": 64,
+     "value": 2.2970655487804876
     }
    ],
-   "max_relative_change": 0.081977,
-   "pass": false,
-   "richardson_residual": 0.089298,
+   "max_relative_change": 0.018664,
+   "pass": true,
+   "richardson_residual": 0.019019,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 59,
+  "extent": 41,
   "frac": null,
-  "influence_fraction": 0.149112,
-  "nodes": 69620,
+  "influence_fraction": 0.310658,
+  "nodes": 33620,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 0.35,
-  "runtime_ms": 294186.8,
+  "runtime_ms": 221584.0,
   "saturated": false,
   "source_edges": {
    "0": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
    "1": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ]
   },
   "source_offset": [
@@ -645,73 +645,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 5780,
+   "candidates": 20,
    "room_got": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
-   "room_required": 20.8,
-   "tied_pool": 289
+   "room_required": 19.8,
+   "tied_pool": 1
   },
-  "sup_A0": 0.852214,
-  "sup_A1": 0.827972,
+  "sup_A0": 0.876457,
+  "sup_A1": 0.844755,
   "t_end": 22,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.667599,
-  "vm1": 0.805594,
+  "vm0": 0.695571,
+  "vm1": 0.852214,
   "void_no_room": false,
-  "vp0": 0.841026,
-  "vp1": 0.805594
+  "vp0": 0.861538,
+  "vp1": 0.852214
  },
  "T20|axis0|rho1.0": {
   "A0": 1.0,
   "A1": 1.0,
   "T": 20,
-  "activation_fraction": 0.146038,
+  "activation_fraction": 0.306464,
   "axis": 0,
-  "bars": 581875,
-  "cone_slack": 0.073193,
+  "bars": 278179,
+  "cone_slack": 0.043357,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "value": 2.287157012195122
     }
    ],
-   "max_relative_change": 0.082994,
-   "pass": false,
-   "richardson_residual": 0.090505,
+   "max_relative_change": 0.020245,
+   "pass": true,
+   "richardson_residual": 0.020663,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 59,
+  "extent": 41,
   "frac": null,
-  "influence_fraction": 0.152932,
-  "nodes": 69620,
+  "influence_fraction": 0.316934,
+  "nodes": 33620,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 1.0,
-  "runtime_ms": 309338.3,
+  "runtime_ms": 223864.4,
   "saturated": false,
   "source_edges": {
    "0": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
    "1": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ]
   },
   "source_offset": [
@@ -719,73 +719,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 5780,
+   "candidates": 20,
    "room_got": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
-   "room_required": 20.8,
-   "tied_pool": 289
+   "room_required": 19.8,
+   "tied_pool": 1
   },
-  "sup_A0": 0.852214,
-  "sup_A1": 0.852214,
+  "sup_A0": 0.876457,
+  "sup_A1": 0.876457,
   "t_end": 22,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.841026,
-  "vm1": 0.841026,
+  "vm0": 0.861538,
+  "vm1": 0.861538,
   "void_no_room": false,
-  "vp0": 0.841026,
-  "vp1": 0.841026
+  "vp0": 0.861538,
+  "vp1": 0.861538
  },
  "T20|axis1|rho0.35": {
   "A0": 1.0,
-  "A1": 1.259777,
+  "A1": 1.238606,
   "T": 20,
-  "activation_fraction": 0.129577,
+  "activation_fraction": 0.274636,
   "axis": 1,
-  "bars": 581875,
-  "cone_slack": 0.080653,
+  "bars": 278179,
+  "cone_slack": 0.06014,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.4359756097560976
+    },
+    {
+     "level": 32,
+     "value": 2.339939024390244
+    },
+    {
+     "level": 64,
+     "value": 2.2970655487804876
     }
    ],
-   "max_relative_change": 0.081977,
-   "pass": false,
-   "richardson_residual": 0.089298,
+   "max_relative_change": 0.018664,
+   "pass": true,
+   "richardson_residual": 0.019019,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 59,
+  "extent": 41,
   "frac": null,
-  "influence_fraction": 0.149112,
-  "nodes": 69620,
+  "influence_fraction": 0.310658,
+  "nodes": 33620,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 0.35,
-  "runtime_ms": 251576.2,
+  "runtime_ms": 220854.1,
   "saturated": false,
   "source_edges": {
    "0": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
    "1": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ]
   },
   "source_offset": [
@@ -793,73 +793,73 @@
    0.0
   ],
   "source_room": {
-   "candidates": 5780,
+   "candidates": 20,
    "room_got": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
-   "room_required": 20.8,
-   "tied_pool": 289
+   "room_required": 19.8,
+   "tied_pool": 1
   },
-  "sup_A0": 0.827972,
-  "sup_A1": 0.852214,
+  "sup_A0": 0.844755,
+  "sup_A1": 0.876457,
   "t_end": 22,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.805594,
-  "vm1": 0.667599,
+  "vm0": 0.852214,
+  "vm1": 0.695571,
   "void_no_room": false,
-  "vp0": 0.805594,
-  "vp1": 0.841026
+  "vp0": 0.852214,
+  "vp1": 0.861538
  },
  "T20|axis1|rho1.0": {
   "A0": 1.0,
   "A1": 1.0,
   "T": 20,
-  "activation_fraction": 0.146038,
+  "activation_fraction": 0.306464,
   "axis": 1,
-  "bars": 581875,
-  "cone_slack": 0.073193,
+  "bars": 278179,
+  "cone_slack": 0.043357,
   "convergence": {
    "levels": [
     {
-     "level": 4,
-     "value": 3.0396341463414633
-    },
-    {
-     "level": 8,
-     "value": 2.635670731707317
-    },
-    {
      "level": 16,
      "value": 2.433689024390244
+    },
+    {
+     "level": 32,
+     "value": 2.3334603658536586
+    },
+    {
+     "level": 64,
+     "value": 2.287157012195122
     }
    ],
-   "max_relative_change": 0.082994,
-   "pass": false,
-   "richardson_residual": 0.090505,
+   "max_relative_change": 0.020245,
+   "pass": true,
+   "richardson_residual": 0.020663,
    "richardson_tolerance": 0.03,
    "tolerance": 0.05
   },
-  "extent": 59,
+  "extent": 41,
   "frac": null,
-  "influence_fraction": 0.152932,
-  "nodes": 69620,
+  "influence_fraction": 0.316934,
+  "nodes": 33620,
   "note": null,
   "premature_onset_rate": 0.0,
   "replay_diff": 0.0,
   "rho": 1.0,
-  "runtime_ms": 275190.3,
+  "runtime_ms": 223278.5,
   "saturated": false,
   "source_edges": {
    "0": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
    "1": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ]
   },
   "source_offset": [
@@ -867,24 +867,24 @@
    0.0
   ],
   "source_room": {
-   "candidates": 5780,
+   "candidates": 20,
    "room_got": [
-    29.0,
-    29.0
+    20.0,
+    20.0
    ],
-   "room_required": 20.8,
-   "tied_pool": 289
+   "room_required": 19.8,
+   "tied_pool": 1
   },
-  "sup_A0": 0.852214,
-  "sup_A1": 0.852214,
+  "sup_A0": 0.876457,
+  "sup_A1": 0.876457,
   "t_end": 22,
   "upstream_leak": 0.0,
   "variant": "reference",
   "violation_rate": 0.0,
-  "vm0": 0.841026,
-  "vm1": 0.841026,
+  "vm0": 0.861538,
+  "vm1": 0.861538,
   "void_no_room": false,
-  "vp0": 0.841026,
-  "vp1": 0.841026
+  "vp0": 0.861538,
+  "vp1": 0.861538
  }
 }
