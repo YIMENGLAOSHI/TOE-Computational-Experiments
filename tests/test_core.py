@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from toe_cx import gatekeeper, schema_validator as sv          # noqa: E402
-from ci.scan_workflows import check as sv_check  # noqa: E402                          # noqa: E402
+from ci.scan_workflows import check as sv_check  # noqa: E402  (ci is a package)                          # noqa: E402
 from toe_cx.contract import Contract, CONTRACT_SCHEMA, build_contract, environment  # noqa: E402
 from toe_cx.evidence import Classification, EvidenceAdapter, State                # noqa: E402
 sys.path.insert(0, str(ROOT / "experiments" / "E01"))

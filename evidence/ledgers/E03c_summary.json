@@ -1,5 +1,5 @@
 {
- "contract_sha256": "e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c",
+ "contract_sha256": "b30898c830b77b4bb6e1f563b1587dccd3725a892f64d70d875811894e7e229b",
  "extras": {
   "controls": {
    "empty": {
@@ -42,7 +42,7 @@
   },
   "replay_diff": 0.0
  },
- "generated_at_utc": "2026-12-26T11:39:20Z",
+ "generated_at_utc": "2026-12-26T12:11:22Z",
  "judgement": {
   "A": {
    "calibration": {
@@ -214,5 +214,5 @@
   "reason": "R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding",
   "state": "INCONCLUSIVE"
  },
- "preregistration_sha256": "19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e"
+ "preregistration_sha256": "c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0"
 }

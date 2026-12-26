@@ -7,7 +7,7 @@
   {
    "cell_id": "E03c-T24-fr0.2_r1",
    "classification": "inconclusive",
-   "contract_sha256": "e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c",
+   "contract_sha256": "b30898c830b77b4bb6e1f563b1587dccd3725a892f64d70d875811894e7e229b",
    "experiment_id": "E03C-DID-ATTRIBUTION",
    "family": "local_sign_preserving:0.2@r1",
    "grade_allowed": "E4_local_numeric",
@@ -46,14 +46,14 @@
     "swap_fraction": "0.2@r1",
     "theta": 0.5
    },
-   "prereg_sha256": "19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e",
+   "prereg_sha256": "c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0",
    "reasons": [
     "R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding",
     "R=1.0449 call=arrangement-independent",
     "A=PASS B=PASS C=INCONCLUSIVE"
    ],
-   "receipt": "e9cfc42d_E03c-T24-fr0.2_r1.json",
-   "receipt_sha256": "f01e550f869f71614b128a4937a0a996ff2ca4c99b8abad1cdf97ac43c556719",
+   "receipt": "b30898c8_E03c-T24-fr0.2_r1.json",
+   "receipt_sha256": "59741dd5a3c7d8e543e2927ab930522c9ad9669d5336ca2d4ebb6df6cd8297a6",
    "runtime_ms": 91845.2,
    "seeds": 12,
    "verdict": "INCONCLUSIVE"
@@ -61,7 +61,7 @@
   {
    "cell_id": "E03c-T24-fr0.2_r3",
    "classification": "inconclusive",
-   "contract_sha256": "e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c",
+   "contract_sha256": "b30898c830b77b4bb6e1f563b1587dccd3725a892f64d70d875811894e7e229b",
    "experiment_id": "E03C-DID-ATTRIBUTION",
    "family": "local_sign_preserving:0.2@r3",
    "grade_allowed": "E4_local_numeric",
@@ -100,14 +100,14 @@
     "swap_fraction": "0.2@r3",
     "theta": 0.5
    },
-   "prereg_sha256": "19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e",
+   "prereg_sha256": "c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0",
    "reasons": [
     "R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding",
     "R=None call=None",
     "A=PASS B=PASS C=INCONCLUSIVE"
    ],
-   "receipt": "e9cfc42d_E03c-T24-fr0.2_r3.json",
-   "receipt_sha256": "5ed624d7ad7ec01cb0dc400dc9840686758e1c03a7364da6aac971d2c0ff692a",
+   "receipt": "b30898c8_E03c-T24-fr0.2_r3.json",
+   "receipt_sha256": "773fa083857303e702d8cf36c14854a149fc64542b9b105a7bed9ff1f7832495",
    "runtime_ms": 91845.2,
    "seeds": 12,
    "verdict": "INCONCLUSIVE"
@@ -115,7 +115,7 @@
   {
    "cell_id": "E03c-T32-fr0.2_r1",
    "classification": "inconclusive",
-   "contract_sha256": "e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c",
+   "contract_sha256": "b30898c830b77b4bb6e1f563b1587dccd3725a892f64d70d875811894e7e229b",
    "experiment_id": "E03C-DID-ATTRIBUTION",
    "family": "local_sign_preserving:0.2@r1",
    "grade_allowed": "E4_local_numeric",
@@ -154,14 +154,14 @@
     "swap_fraction": "0.2@r1",
     "theta": 0.5
    },
-   "prereg_sha256": "19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e",
+   "prereg_sha256": "c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0",
    "reasons": [
     "R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding",
     "R=0.868 call=band",
     "A=PASS B=PASS C=INCONCLUSIVE"
    ],
-   "receipt": "e9cfc42d_E03c-T32-fr0.2_r1.json",
-   "receipt_sha256": "421eb79c62815e717cc3c70247a1041e9bd7459ec6bcca341e3a4e8fd0c6c56c",
+   "receipt": "b30898c8_E03c-T32-fr0.2_r1.json",
+   "receipt_sha256": "dd5a49eee11e85fbaf4173b49181b1dc20c5fb2d34a1728cdae057bccd689945",
    "runtime_ms": 218802.9,
    "seeds": 12,
    "verdict": "INCONCLUSIVE"
@@ -169,7 +169,7 @@
   {
    "cell_id": "E03c-T32-fr0.2_r3",
    "classification": "inconclusive",
-   "contract_sha256": "e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c",
+   "contract_sha256": "b30898c830b77b4bb6e1f563b1587dccd3725a892f64d70d875811894e7e229b",
    "experiment_id": "E03C-DID-ATTRIBUTION",
    "family": "local_sign_preserving:0.2@r3",
    "grade_allowed": "E4_local_numeric",
@@ -208,14 +208,14 @@
     "swap_fraction": "0.2@r3",
     "theta": 0.5
    },
-   "prereg_sha256": "19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e",
+   "prereg_sha256": "c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0",
    "reasons": [
     "R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding",
     "R=None call=None",
     "A=PASS B=PASS C=INCONCLUSIVE"
    ],
-   "receipt": "e9cfc42d_E03c-T32-fr0.2_r3.json",
-   "receipt_sha256": "8b744dc1020108450f33000624d86defdf721ebda3e758a6fae5201eefa60cf2",
+   "receipt": "b30898c8_E03c-T32-fr0.2_r3.json",
+   "receipt_sha256": "d2f246df8ec5f91909fa1d29b26b81d0b5cbb0af17eedbdc566fbc442c967d2f",
    "runtime_ms": 218802.9,
    "seeds": 12,
    "verdict": "INCONCLUSIVE"

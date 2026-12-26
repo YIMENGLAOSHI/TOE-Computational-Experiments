@@ -1,7 +1,7 @@
 # E03c 执行报告 · 双重差分归因：方向性是否来自长程排列
 
-- 契约 SHA-256：`e9cfc42dfaa2e38be22e99096e9220ab97d86d2a9fc0124da7f1b6dd1fe4267c`
-- 预注册 SHA-256：`19d64ecac9f9cdb4a73e466c88295fe13f0f71ba324c577bb48378d864978e8e`（磁盘一致：True）
+- 契约 SHA-256：`b30898c830b77b4bb6e1f563b1587dccd3725a892f64d70d875811894e7e229b`
+- 预注册 SHA-256：`c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0`（磁盘一致：True）
 - **总裁决：INCONCLUSIVE / inconclusive**
 - 理由：R=0.9565 sits in the band (0.5, 1.0) or rungs disagree - no side is chosen by rounding
 - 等级上限 E4_local_numeric；本代只回答一个归因问题，不涉及任何 TOE 断言。

@@ -1,0 +1,367 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "inplace_broken (parents read at t, not t-DELTA) must break the cone",
+   "empty graph must give zero influence and no speed",
+   "calibration cell must give A=1 within 0.05",
+   "null must be non-isomorphic while keeping degrees, bar count and sign census (A11)",
+   "model calibration cell must give A=1 (A3)"
+  ],
+  "null_models": [
+   "local_sign_preserving(0.05) - viability + neutrality",
+   "local_sign_preserving(0.20)",
+   "sign_preserving (E03b global: neutral but non-percolating)",
+   "degree_preserving (old biased anchor)",
+   "empty"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "6a225ddef85b56721bd1deccdd5c7b4430740e51",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E03C-DID-ATTRIBUTION",
+  "git_tag": null,
+  "model_id": "e03c.directed_delay_cascade_did",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-26T12:11:22Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E03c-arrangement-attribution"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "difference-in-differences removes the null's own estimator bias; it does not remove bias that interacts multiplicatively with rho",
+   "the null holds degree sequence, bar count and the {dx<0,dx=0,dx>0} census, and displaces bars only within max(h, span/buckets)",
+   "a rung whose null sustains no front is dropped from BOTH sides of the ratio (paired exclusion)"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_did",
+    "text": "dA = A(rho_treat) - A(rho_ref); R = |dA_null| / |dA_model|"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "rho_values",
+    "provenance": "analytic",
+    "source": "frozen triple, rev5",
+    "unit": "-",
+    "value": [
+     1.0,
+     0.7,
+     0.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_levels",
+    "provenance": "analytic",
+    "unit": "DELTA",
+    "value": [
+     24,
+     32
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "swap_fractions",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": [
+     0.2
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "null_seeds",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 12
+   },
+   {
+    "kind": "defined",
+    "name": "R_bands",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "null_bias_max",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.2
+   },
+   {
+    "kind": "defined",
+    "name": "viable_fraction_min",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.8
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E03c: difference-in-differences attribution of the planted directional anisotropy against a null that is simultaneously neutral AND percolating.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "deterministic replay of the onset field with fresh graph/model objects (max |diff| must be 0)",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "deterministic cells have no seed variance: C2's CI clause is waived per rev5 and B-spread carries the non-noise argument",
+   "cells where v_minus is None (no sustained left front) are reported INCONCLUSIVE for that metric, never as A=infinity"
+  ],
+  "frozen_at_utc": "2026-12-26T12:11:22Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E03c-A1",
+    "kill_threshold": 1e-09,
+    "operator": "==",
+    "quantity": "violation_rate",
+    "threshold": 0.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03c-A3",
+    "operator": "<=",
+    "quantity": "abs_model_anisotropy_minus_one",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03c-A9",
+    "operator": ">=",
+    "quantity": "null_viable_fraction",
+    "threshold": 0.8,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03c-A10",
+    "operator": "<=",
+    "quantity": "abs_null_anisotropy_minus_one_at_ref",
+    "threshold": 0.2,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03c-C2",
+    "operator": "in_range",
+    "quantity": "R",
+    "threshold": [
+     0.0,
+     0.5
+    ],
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "c6e465845cfadd1afecc7295a51b2e7f4bba50ec62ae367a0daa05b0502933c0",
+  "stop_conditions": [
+   "no viable+unbiased rung -> INCONCLUSIVE with the reason recorded; do not fall back to the pre-E03c single-point comparison",
+   "R inside the band -> INCONCLUSIVE; adding fractions to push R out of the band is forbidden"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

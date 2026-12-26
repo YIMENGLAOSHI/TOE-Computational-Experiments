@@ -533,13 +533,35 @@ def _lookup(blocks: dict, key: str) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="run_e03c")
-    ap.add_argument("--mode", choices=["quick", "full"], default="quick")
+    ap.add_argument("--mode", choices=["quick", "full", "rewrite"], default="quick",
+                     help="rewrite re-emits receipts from the cached matrix (no recompute)")
     ap.add_argument("--root", default=str(ROOT))
     a = ap.parse_args(argv)
     global SEEDS_NULL, T_LEVELS
     if a.mode == "quick":
         SEEDS_NULL, T_LEVELS = 4, [24]
     t0 = time.perf_counter()
+    if a.mode == "rewrite":
+        cache = Path(a.root) / "data" / "derived" / "E03c_cells.json"
+        if not cache.exists():
+            print("no cached matrix - run --mode full first", file=sys.stderr)
+            return 2
+        raw = json.loads(cache.read_text("utf-8"))
+        blocks = {int(k[1:]): v for k, v in raw.items()}
+        for blk in blocks.values():                     # cached rows were trimmed
+            blk.setdefault("runtime_ms", 0.0)
+        extras = compute_extras(blocks)
+        judg = judge(blocks, extras)
+        o = overall(judg)
+        print(f"A={judg['A']['state']} B={judg['B']['state']} C={judg['C']['state']} "
+              f"R={judg['C'].get('R_median')}")
+        print(f"verdict: {o['state']} / {o['classification']} - {o['reason']}")
+        contract = make_contract(blocks, judg, extras)
+        root = Path(a.root)
+        paths = write_receipts(contract, blocks, judg, extras, root)
+        rp = write_report(contract, blocks, judg, extras, root)
+        print(f"rewrote {len(paths)} receipts; report={rp.relative_to(root)}")
+        return 0
     blocks = {T: evaluate(T) for T in T_LEVELS}
     for T, blk in blocks.items():
         for frac, nd in blk["nulls"].items():
