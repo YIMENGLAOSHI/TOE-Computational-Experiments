@@ -1,5 +1,5 @@
 {
- "contract_sha256": "d8d0573a0b85e5ec0aa8f3418e348212932a1ff79cc2a71248a449d5f8e796fc",
+ "contract_sha256": "159001993a9d1e4eb368aeb8fbdb2548b99fc526f4d651d3fa4f1b16166209d2",
  "controls": {
   "empty_graph": {
    "expect": "influence_fraction <= 0.02",
@@ -14,7 +14,7 @@
    "violation_rate": 0.0
   }
  },
- "generated_at_utc": "2026-12-25T15:56:29Z",
+ "generated_at_utc": "2026-12-26T03:46:21Z",
  "judgement": {
   "A": {
    "cells": [
@@ -434,5 +434,5 @@
   "reason": "at least one family failed the frozen scale-stability criteria (see 4b: one FAIL component is a criterion-definition defect)",
   "state": "FAIL"
  },
- "preregistration_sha256": "1f621240f3abf82046c6fb40f3fa57f45d5c131d3cf22ce60e348bd584a3d044"
+ "preregistration_sha256": "561f449f1d077c4e19a21f0ca8953dd37e58a459136e3437c3ec735a1726cdc3"
 }
