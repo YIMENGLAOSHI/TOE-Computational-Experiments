@@ -1,0 +1,155 @@
+{
+ "contract_sha256": "70f81d05e513bd37602d372478f58d3dc886546e8a2dc3f62fa0cc1332719c29",
+ "controls": {
+  "empty": {
+   "all_zero": true,
+   "spectrum_max": 0.0
+  },
+  "replay_diff": 0.0,
+  "residual_probe": 8.309258005470608e-15
+ },
+ "generated_at_utc": "2026-12-26T14:47:49Z",
+ "judgement": {
+  "A": {
+   "dual_ok": true,
+   "dual_relative_gap": 1.44109428676961e-13,
+   "eigenpair_ok": true,
+   "matrix_ok": true,
+   "matrix_path_deviation": 9.680282965389245e-12,
+   "mode_residual_max": 1.081975164008215e-13,
+   "positive_spectrum": true,
+   "replay_ok": true,
+   "state": "PASS",
+   "zero_control_ok": true
+  },
+  "B": {
+   "b1_sign_below_continuum": true,
+   "b2": true,
+   "b2_modes_in_band": [
+    "11",
+    "12",
+    "13",
+    "21",
+    "22",
+    "31"
+   ],
+   "b2_orders_per_mode": {
+    "11": [
+     2.0011,
+     2.0003
+    ],
+    "12": [
+     2.0032,
+     2.0008
+    ],
+    "13": [
+     2.0082,
+     2.0021
+    ],
+    "21": [
+     2.0032,
+     2.0008
+    ],
+    "22": [
+     2.0044,
+     2.0012
+    ],
+    "31": [
+     2.0082,
+     2.0021
+    ]
+   },
+   "b3": true,
+   "b3_max_degeneracy_error": 0.0,
+   "b4_energy_checks_failed": [],
+   "b4_energy_orders": {
+    "11": 1.941,
+    "12": 1.9562,
+    "13": 1.8904,
+    "21": 1.9562,
+    "22": 4.0223,
+    "31": 1.8904
+   },
+   "b4_energy_within_factor": true,
+   "b4_fine_pair": [
+    32,
+    64
+   ],
+   "b4_modes_in_band": [
+    "11",
+    "12",
+    "13",
+    "21",
+    "31"
+   ],
+   "b4_modes_out_of_band": [
+    "22"
+   ],
+   "b4_modes_ungradeable": [],
+   "b4_note": "out-of-band modes are listed, never dropped from the count",
+   "b4_orders": {
+    "11": 1.941,
+    "12": 1.9562,
+    "13": 1.8904,
+    "21": 1.9562,
+    "22": 4.0223,
+    "31": 1.8904
+   },
+   "b4_partition_ok": true,
+   "min_margin": 9.733e-05,
+   "state": "PASS"
+  },
+  "C": {
+   "broken_fraction_drop": 0.9667,
+   "c1_degeneracy_liftable": true,
+   "c2_softening_sign": true,
+   "drop": {
+    "E": 32,
+    "fundamental_n": 30,
+    "fundamental_negative": 30,
+    "fundamental_shift_median": -0.103657,
+    "gap_median": 0.014755175030192993,
+    "gap_min": 0.0023180310369335603,
+    "grid_n_peak": 2,
+    "grid_pair_gap": 1.5637247071294433e-13,
+    "measured": 30,
+    "mode": "drop",
+    "n_peak_median": 1.0,
+    "seeds": 30,
+    "seeds_degeneracy_broken": 29,
+    "seeds_with_pair": 1,
+    "shift_median": -0.09176822806902774,
+    "shift_negative": 1,
+    "zero_modes_max": 1
+   },
+   "grid_reference_ok": true,
+   "note_rewire": "the rewire net has no eigenvalue left within the band: the (m,n)/(n,m) modal identity is destroyed, not merely split - reported instead of being read as a split",
+   "rewire": {
+    "E": 32,
+    "fundamental_n": 30,
+    "fundamental_negative": 30,
+    "fundamental_shift_median": -0.999999,
+    "gap_median": 1.9999996132009445,
+    "gap_min": 1.9999991351738668,
+    "grid_n_peak": 2,
+    "grid_pair_gap": 1.5637247071294433e-13,
+    "measured": 30,
+    "mode": "rewire",
+    "n_peak_median": 0.0,
+    "seeds": 30,
+    "seeds_degeneracy_broken": 30,
+    "seeds_with_pair": 0,
+    "shift_median": null,
+    "shift_negative": 0,
+    "zero_modes_max": 1
+   },
+   "state": "PASS"
+  }
+ },
+ "overall": {
+  "classification": "supported",
+  "reason": "the net converges to the continuum membrane spectrum from below (sin x < x, every mode, every rung) at the measured second order, keeps the square (m,n)/(n,m) degeneracy to machine precision, and cutting 10% of the bars lifts that degeneracy in 97% of seeds while softening the fundamental - so the detector responds to isotropy breaking itself",
+  "state": "PASS"
+ },
+ "preregistration_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06"
+}

@@ -68,6 +68,7 @@ tests/       unittest（stdlib），含反向对照
 | E01 | 有限局域因果网络的传播锥、尺度稳定性、有效维数 | **rejected**（冻结判据下尺度稳定性不成立，已入否证台账） |
 | E02 | 离散索网是否按 O(h²) 收敛到膜方程连续极限 | **supported**（实测阶 2.01；零模型分离 330×/1250×） |
 | E03b | E03 两个残差的处置：渐近复验 + 符号计数保持零模型 | **inconclusive**（B 层全过：slope 0.0045/0.0、标定精确；但中性零模型不维持前沿 ⇒ C3/C4 无定义，拒绝把无定义折算成结论） |
+| E04 | 离散索网动力学 vs **解析**连续谱（方膜本征频率、能量、简并） | **supported**（$\omega_h<\omega_c$ 于全部模态与档位；最细两档收敛阶 [2.0011, 2.0003]/[2.0082, 2.0021]；(m,n)/(n,m) 简并误差 0.0e+00；去杆 10% 使带内峰数 2→1（覆盖 97% 种子），基频下移 -0.104）|
 | E03 | 植入方向性(ρ)的因果传播：有效速度、各向异性、锥界、上游泄漏 | **rejected**（A 层 7/7 全过、标定控制精确给 A=1.0000；但持续前沿幅值随尺度漂移，B 层未过；C3 未与度分布解耦） |
 
 三条实验的预注册都记录了自己的修订：E01 把收敛主指标从"末端振幅"改成"暂态到达时间"
@@ -84,13 +85,15 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 138 项，含反向对照
+python -m unittest discover -s tests -v               # 181 项，含反向对照
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
 python -m experiments.E03.run_e03 --mode full         # E03：方向性因果传播
 python -m experiments.E03b.run_e03b --mode full        # E03b：渐近复验 + 中性零模型
 python -m experiments.E03c.run_e03c --mode full        # E03c：双重差分归因（局部/中程零模型）
+python -m experiments.E03d.run_e03d --mode full        # E03d：旋转正对照 + x↔y 对合
+python -m experiments.E04.run_e04 --mode full          # E04：索网动力学 vs 解析连续谱
 python -m toe_cx.gatekeeper --self-test               # 检查器自检（必须能拒绝坏输入）
 python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
 ```

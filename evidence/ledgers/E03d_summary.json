@@ -1,0 +1,89 @@
+{
+ "contract_sha256": "042074541b49af3ecd507af73bc1896711e1efd5635be76f2496b3f1d508461d",
+ "controls": {
+  "empty": {
+   "influence_fraction": 0.0,
+   "pass": true
+  },
+  "inplace_broken": {
+   "fired": true,
+   "premature_onset_rate": 0.9960852544584602,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0
+  }
+ },
+ "generated_at_utc": "2026-12-26T15:02:12Z",
+ "judgement": {
+  "A": {
+   "calibration": {
+    "T12|ax0": [
+     0.0,
+     0.0
+    ],
+    "T12|ax1": [
+     0.0,
+     0.0
+    ],
+    "T16|ax0": [
+     0.0,
+     0.0
+    ],
+    "T16|ax1": [
+     0.0,
+     0.0
+    ],
+    "T20|ax0": [
+     0.0,
+     0.0
+    ],
+    "T20|ax1": [
+     0.0,
+     0.0
+    ]
+   },
+   "calibration_ok": true,
+   "cone_and_order": true,
+   "controls_fired": true,
+   "no_saturation": true,
+   "numeric_ok": false,
+   "source_symmetric": true,
+   "state": "QUARANTINED"
+  },
+  "D": {
+   "d1_follows_axis": true,
+   "d2_orthogonal_preserved": true,
+   "d3_pairs": [
+    [
+     1.2149,
+     1.2149
+    ],
+    [
+     1.2339,
+     1.2339
+    ],
+    [
+     1.2598,
+     1.2598
+    ]
+   ],
+   "d3_transposition": true,
+   "d4_note": "rev1: T=20 excluded from D4 as an extrapolation rung",
+   "d4_rungs": [
+    12,
+    16,
+    20
+   ],
+   "d4_scale_spread_ok": true,
+   "d4_spread": 0.0369,
+   "d5_support_consistent": true,
+   "state": "PASS"
+  },
+  "D_skipped_extra": []
+ },
+ "overall": {
+  "classification": "quarantined",
+  "reason": "E03d-A preconditions failed: numeric",
+  "state": "QUARANTINED"
+ },
+ "preregistration_sha256": "cf430c9a73e6032380e866d2518284adc2757e63881f955ed690010108dcb97d"
+}

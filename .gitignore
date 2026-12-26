@@ -17,6 +17,6 @@ data/derived/*
 !data/derived/E03_cells.json
 !data/derived/E03b_cells.json
 !data/derived/E03c_cells.json
+!data/derived/E03d_cells.json
 !data/derived/E03b_ablations.json
-!data/derived/E02_summary_note.md
 reports/gate.json

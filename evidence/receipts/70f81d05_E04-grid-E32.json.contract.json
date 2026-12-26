@@ -1,0 +1,364 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "a695585e0bc715f09267a827624278a0afa96027b033032d310e41bb99a4a5ef",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "drop fraction",
+   "degeneracy pair choice"
+  ],
+  "baselines": [
+   "analytic square-membrane spectrum omega_c(m,n)",
+   "analytic continuum strain energy of the sampled mode"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "removing all bars must give an identically zero spectrum",
+   "closed form vs matrix path must agree to 1e-9",
+   "deterministic replay must be bit-identical"
+  ],
+  "null_models": [
+   "bar-less net (zero spectrum)",
+   "random 10% bar drop",
+   "degree-preserving rewire"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "criteria applied after all runs completed",
+   "calibration": "none - all inputs defined analytically",
+   "grouping_key": "E level x mode, perturbation mode x seed",
+   "validation": "median across the frozen perturbation seeds"
+  }
+ },
+ "identity": {
+  "commit_sha": "4e54d5d0cf1c54d8e5703878cc85a1215dcd9f2a",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E04-CONTINUUM-SPECTRUM",
+  "git_tag": null,
+  "model_id": "e04.tensioned_net_spectrum",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-26T14:47:49Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CDSI-E04-discrete-dynamics-vs-continuum"
+ },
+ "math_definition": {
+  "assumptions": [
+   "small deflections, linearised geometric stiffness only (no slack-bar activation, no in-plane stretching)",
+   "point-mass lumping rho*h^2 per interior node; consistent mass would shift the spectrum by a higher order term",
+   "the continuum target is the ideal square membrane, not a measured structure - no experimental claim is made",
+   "perturbed nets are used only for the isotropy-breaking detector; no convergence order is defined there"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "clamped rectangular boundary via ghost nodes (w=0)"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci",
+    "text": "drop_fraction (bar removal) / degree-preserving rewire"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "text": "rho h^2 w_ij'' = tau * (sum over 4 neighbours of (w_nb - w_ij)), clamped ghost ring"
+   },
+   {
+    "id": "eq2",
+    "text": "omega_h(m,n) = sqrt(tau (lam_m + lam_n) / (rho h^2)), lam_k = 4 sin^2(k pi / (2(E+1)))"
+   },
+   {
+    "id": "eq3",
+    "text": "omega_c(m,n) = (pi/L) sqrt(tau/rho) sqrt(m^2+n^2)  (analytic square membrane)"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "modal analysis: eigenproblem, no time integration"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "tau",
+    "provenance": "analytic",
+    "source": "k*eps with k=1e4, eps=0.01 (as E02)",
+    "unit": "N/m",
+    "value": 100.0
+   },
+   {
+    "kind": "defined",
+    "name": "rho_area",
+    "provenance": "analytic",
+    "unit": "kg/m^2",
+    "value": 1.0
+   },
+   {
+    "kind": "defined",
+    "name": "L",
+    "provenance": "analytic",
+    "unit": "m",
+    "value": 1.0
+   },
+   {
+    "kind": "defined",
+    "name": "E_levels",
+    "provenance": "analytic",
+    "unit": "nodes/side",
+    "value": [
+     16,
+     32,
+     64
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "modes",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "drop_fraction",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.1
+   },
+   {
+    "kind": "defined",
+    "name": "perturb_seeds",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 30
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "w",
+    "symbols": "w_ij(t)",
+    "text": "transverse displacement per interior node"
+   }
+  ]
+ },
+ "notes": "E04: discrete net dynamics against analytic continuum anchors (frequency sign, second-order convergence, exact square degeneracy, energy consistency).",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "variable": "nodes per side E"
+  },
+  "independent_implementation": "closed-form sin^2 spectrum vs Kronecker sum of a numerically diagonalised 1D block vs bar-by-bar dense matrix",
+  "parallel": "none",
+  "runtime_budget_s": 1500.0,
+  "solver": "dense symmetric eigensolver (numpy.linalg.eigvalsh) on the bar-assembled matrix; closed form as the independent path",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 1e-09
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "truncation error O(h^2), measured as order_log2",
+   "eigensolver round-off, bounded by the dual-path agreement 1e-9",
+   "mode-identification ambiguity under perturbation (near-value pairing)"
+  ],
+  "measurement_model": "direct eigenproblem of the assembled operator; no measurement noise",
+  "observables": [
+   {
+    "definition": "omega_h/omega_c, expected < 1 by sin x < x",
+    "estimator": "closed form vs continuum sqrt(m2+n2)",
+    "fit_window": null,
+    "name": "omega_ratio_11",
+    "unit": "-"
+   },
+   {
+    "definition": "omega_h/omega_c, expected < 1 by sin x < x",
+    "estimator": "closed form vs continuum sqrt(m2+n2)",
+    "fit_window": null,
+    "name": "omega_ratio_21",
+    "unit": "-"
+   },
+   {
+    "definition": "omega_h/omega_c, expected < 1 by sin x < x",
+    "estimator": "closed form vs continuum sqrt(m2+n2)",
+    "fit_window": null,
+    "name": "omega_ratio_12",
+    "unit": "-"
+   },
+   {
+    "definition": "omega_h/omega_c, expected < 1 by sin x < x",
+    "estimator": "closed form vs continuum sqrt(m2+n2)",
+    "fit_window": null,
+    "name": "omega_ratio_22",
+    "unit": "-"
+   },
+   {
+    "definition": "omega_h/omega_c, expected < 1 by sin x < x",
+    "estimator": "closed form vs continuum sqrt(m2+n2)",
+    "fit_window": null,
+    "name": "omega_ratio_31",
+    "unit": "-"
+   },
+   {
+    "definition": "omega_h/omega_c, expected < 1 by sin x < x",
+    "estimator": "closed form vs continuum sqrt(m2+n2)",
+    "fit_window": null,
+    "name": "omega_ratio_13",
+    "unit": "-"
+   },
+   {
+    "definition": "observed convergence order of the relative frequency error",
+    "estimator": "log2(eps(h)/eps(h/2)) per mode",
+    "fit_window": [
+     1.7,
+     2.3
+    ],
+    "name": "order_log2",
+    "unit": "-"
+   },
+   {
+    "definition": "square-net x<->y symmetry, expected exact",
+    "estimator": "|w(2,1)-w(1,2)|/w",
+    "fit_window": [
+     0.0,
+     1e-09
+    ],
+    "name": "degeneracy_error",
+    "unit": "-"
+   },
+   {
+    "definition": "isotropy-breaking detector",
+    "estimator": "relative gap of the two eigenvalues nearest the analytic degenerate value",
+    "fit_window": null,
+    "name": "degeneracy_split",
+    "unit": "-"
+   },
+   {
+    "definition": "must be |.| <= 3.0 x eps_11 and converge at h^2",
+    "estimator": "U_h/U_c - 1",
+    "fit_window": null,
+    "name": "energy_rel_error",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across the frozen seeds; per-mode order statistics reported"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "isolated nodes created by the bar drop produce zero modes; those are counted and excluded from the pairing window, never discarded silently",
+   "no convergence order is graded for perturbed nets"
+  ],
+  "frozen_at_utc": "2026-12-26T14:47:49Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E04-A1",
+    "operator": "<=",
+    "quantity": "dual_relative_gap",
+    "threshold": 1e-09,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E04-B1",
+    "operator": "<",
+    "quantity": "max_omega_ratio",
+    "threshold": 1.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E04-B2",
+    "operator": ">=",
+    "quantity": "order_log2_min_modes_in_band",
+    "threshold": 5,
+    "unit": "count"
+   },
+   {
+    "claim_id": "E04-B3",
+    "operator": "<=",
+    "quantity": "degeneracy_error_max",
+    "threshold": 1e-09,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E04-B4",
+    "operator": "<=",
+    "quantity": "abs_energy_rel_error",
+    "threshold": 3.0,
+    "unit": "x eps11"
+   },
+   {
+    "claim_id": "E04-C1",
+    "operator": ">=",
+    "quantity": "split_gain_vs_grid",
+    "threshold": 20.0,
+    "unit": "x"
+   },
+   {
+    "claim_id": "E04-C2",
+    "operator": "<",
+    "quantity": "median_freq_shift_drop",
+    "threshold": 0.0,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06",
+  "stop_conditions": [
+   "A1 (dual path) fails -> quarantine, fix the assembly",
+   "order outside [1.7,2.3] -> report FAIL, do not add E levels post hoc",
+   "split gain below 20x -> report INCONCLUSIVE, do not raise the drop fraction"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

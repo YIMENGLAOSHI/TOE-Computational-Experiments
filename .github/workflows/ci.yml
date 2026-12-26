@@ -55,6 +55,10 @@ jobs:
         run: python -u -m experiments.E03b.run_e03b --mode quick
       - name: E03c reduced matrix (DiD null - neutral AND percolating)
         run: python -u -m experiments.E03c.run_e03c --mode quick
+      - name: E03d reduced matrix (rotation control and transposition symmetry)
+        run: python -u -m experiments.E03d.run_e03d --mode quick
+      - name: E04 reduced matrix (analytic continuum spectrum anchors)
+        run: python -u -m experiments.E04.run_e04 --mode quick
       - name: Verify the committed receipts still validate against their contracts
         run: python ci/verify_receipts.py --dir evidence/receipts
       - name: Backward-compatibility probe (model edits must not move E01 numbers)
@@ -68,6 +72,8 @@ jobs:
           python ci/make_receipt_index.py --experiment E03 --out-json /tmp/E03-index.json --out-md /tmp/E03-index.md
           python ci/make_receipt_index.py --experiment E03b --out-json /tmp/E03b-index.json --out-md /tmp/E03b-index.md
           python ci/make_receipt_index.py --experiment E03c --out-json /tmp/E03c-index.json --out-md /tmp/E03c-index.md
+          python ci/make_receipt_index.py --experiment E03d --out-json /tmp/E03d-index.json --out-md /tmp/E03d-index.md
+          python ci/make_receipt_index.py --experiment E04 --out-json /tmp/E04-index.json --out-md /tmp/E04-index.md
 
   gate:
     needs: [sanity, e01-smoke]

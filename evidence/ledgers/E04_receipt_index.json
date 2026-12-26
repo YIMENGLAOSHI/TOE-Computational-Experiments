@@ -1,0 +1,251 @@
+{
+ "experiment": "E04",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 5,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E04-drop-E32",
+   "classification": "supported",
+   "contract_sha256": "70f81d05e513bd37602d372478f58d3dc886546e8a2dc3f62fa0cc1332719c29",
+   "experiment_id": "E04-CONTINUUM-SPECTRUM",
+   "family": "drop_bars",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "degseq_equal": null,
+    "fundamental_shift_median": -0.103657,
+    "n_peak_median": 1.0,
+    "pair_gap_median": 0.01475518,
+    "zero_modes_max": 1.0
+   },
+   "metrics": {
+    "degseq_equal": "INCONCLUSIVE",
+    "fundamental_shift_median": "PASS",
+    "n_peak_median": "PASS",
+    "pair_gap_median": "INCONCLUSIVE",
+    "zero_modes_max": "INCONCLUSIVE"
+   },
+   "params": {
+    "E": 32,
+    "drop_fraction": 0.1,
+    "h": 0.030303030303030304,
+    "rho_area": 1.0,
+    "tau": 100.0
+   },
+   "prereg_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06",
+   "reasons": [
+    "drop: n_peak 2 -> 1.0; fundamental shift -0.103657",
+    "the net converges to the continuum membrane spectrum from below (sin x < x, every mode, every rung) at the measured second order, keeps the square (m,n)/(n,m) degeneracy to machine precision, and cutting 10% of the bars lifts that degeneracy in 97% of seeds while softening the fundamental - so the detector responds to isotropy breaking itself"
+   ],
+   "receipt": "70f81d05_E04-drop-E32.json",
+   "receipt_sha256": "02debf7e6e246b7b55208c08d8d136e9e2f1859cfdc75f80e9993a103619a020",
+   "runtime_ms": 0.0,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E04-grid-E16",
+   "classification": "supported",
+   "contract_sha256": "70f81d05e513bd37602d372478f58d3dc886546e8a2dc3f62fa0cc1332719c29",
+   "experiment_id": "E04-CONTINUUM-SPECTRUM",
+   "family": "clamped_grid",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "abs_energy_rel_error_max": 0.09804669,
+    "degeneracy_error_max": 0.0,
+    "dual_relative_gap": 0.0,
+    "eps_11": 0.001424372,
+    "matrix_path_deviation": 0.0,
+    "max_omega_ratio": 0.998577654,
+    "mode_residual_max": 0.0,
+    "omega_ratio_11": 0.998577654,
+    "omega_ratio_12": 0.9951713077,
+    "omega_ratio_13": 0.9883818945,
+    "omega_ratio_21": 0.9951713077,
+    "omega_ratio_22": 0.9943178977,
+    "omega_ratio_31": 0.9883818945
+   },
+   "metrics": {
+    "abs_energy_rel_error_max": "PASS",
+    "degeneracy_error_max": "PASS",
+    "dual_relative_gap": "PASS",
+    "eps_11": "PASS",
+    "matrix_path_deviation": "PASS",
+    "max_omega_ratio": "PASS",
+    "mode_residual_max": "PASS",
+    "omega_ratio_11": "PASS",
+    "omega_ratio_12": "PASS",
+    "omega_ratio_13": "PASS",
+    "omega_ratio_21": "PASS",
+    "omega_ratio_22": "PASS",
+    "omega_ratio_31": "PASS"
+   },
+   "params": {
+    "E": 16,
+    "bars": 544,
+    "h": 0.058823529411764705,
+    "rho_area": 1.0,
+    "tau": 100.0
+   },
+   "prereg_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06",
+   "reasons": [
+    "the net converges to the continuum membrane spectrum from below (sin x < x, every mode, every rung) at the measured second order, keeps the square (m,n)/(n,m) degeneracy to machine precision, and cutting 10% of the bars lifts that degeneracy in 97% of seeds while softening the fundamental - so the detector responds to isotropy breaking itself"
+   ],
+   "receipt": "70f81d05_E04-grid-E16.json",
+   "receipt_sha256": "d9f18b26bf38303f3b4dd72418b2f7599ac2606d0bc57cbd7a64413566f37996",
+   "runtime_ms": 139.1,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E04-grid-E32",
+   "classification": "supported",
+   "contract_sha256": "70f81d05e513bd37602d372478f58d3dc886546e8a2dc3f62fa0cc1332719c29",
+   "experiment_id": "E04-CONTINUUM-SPECTRUM",
+   "family": "clamped_grid",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "abs_energy_rel_error_max": 0.0310029131,
+    "degeneracy_error_max": 0.0,
+    "dual_relative_gap": 0.0,
+    "eps_11": 0.0003777247,
+    "matrix_path_deviation": 0.0,
+    "max_omega_ratio": 0.9996224179,
+    "mode_residual_max": 0.0,
+    "omega_ratio_11": 0.9996224179,
+    "omega_ratio_12": 0.998716734,
+    "omega_ratio_13": 0.9969070083,
+    "omega_ratio_21": 0.998716734,
+    "omega_ratio_22": 0.9984901847,
+    "omega_ratio_31": 0.9969070083
+   },
+   "metrics": {
+    "abs_energy_rel_error_max": "PASS",
+    "degeneracy_error_max": "PASS",
+    "dual_relative_gap": "PASS",
+    "eps_11": "PASS",
+    "matrix_path_deviation": "PASS",
+    "max_omega_ratio": "PASS",
+    "mode_residual_max": "PASS",
+    "omega_ratio_11": "PASS",
+    "omega_ratio_12": "PASS",
+    "omega_ratio_13": "PASS",
+    "omega_ratio_21": "PASS",
+    "omega_ratio_22": "PASS",
+    "omega_ratio_31": "PASS"
+   },
+   "params": {
+    "E": 32,
+    "bars": 2112,
+    "h": 0.030303030303030304,
+    "rho_area": 1.0,
+    "tau": 100.0
+   },
+   "prereg_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06",
+   "reasons": [
+    "the net converges to the continuum membrane spectrum from below (sin x < x, every mode, every rung) at the measured second order, keeps the square (m,n)/(n,m) degeneracy to machine precision, and cutting 10% of the bars lifts that degeneracy in 97% of seeds while softening the fundamental - so the detector responds to isotropy breaking itself"
+   ],
+   "receipt": "70f81d05_E04-grid-E32.json",
+   "receipt_sha256": "fa36d541c500ff769bf0c060fb45f97b87c4c4577725af3f5933ee0aa2472853",
+   "runtime_ms": 1425.1,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E04-grid-E64",
+   "classification": "supported",
+   "contract_sha256": "70f81d05e513bd37602d372478f58d3dc886546e8a2dc3f62fa0cc1332719c29",
+   "experiment_id": "E04-CONTINUUM-SPECTRUM",
+   "family": "clamped_grid",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "abs_energy_rel_error_max": 0.0086073788,
+    "degeneracy_error_max": 0.0,
+    "dual_relative_gap": 0.0,
+    "eps_11": 9.734e-05,
+    "matrix_path_deviation": 0.0,
+    "max_omega_ratio": 0.9999026695,
+    "mode_residual_max": 0.0,
+    "omega_ratio_11": 0.9999026695,
+    "omega_ratio_12": 0.9996691103,
+    "omega_ratio_13": 0.9992021011,
+    "omega_ratio_21": 0.9996691103,
+    "omega_ratio_22": 0.999610712,
+    "omega_ratio_31": 0.9992021011
+   },
+   "metrics": {
+    "abs_energy_rel_error_max": "PASS",
+    "degeneracy_error_max": "PASS",
+    "dual_relative_gap": "PASS",
+    "eps_11": "PASS",
+    "matrix_path_deviation": "PASS",
+    "max_omega_ratio": "PASS",
+    "mode_residual_max": "PASS",
+    "omega_ratio_11": "PASS",
+    "omega_ratio_12": "PASS",
+    "omega_ratio_13": "PASS",
+    "omega_ratio_21": "PASS",
+    "omega_ratio_22": "PASS",
+    "omega_ratio_31": "PASS"
+   },
+   "params": {
+    "E": 64,
+    "bars": 8320,
+    "h": 0.015384615384615385,
+    "rho_area": 1.0,
+    "tau": 100.0
+   },
+   "prereg_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06",
+   "reasons": [
+    "the net converges to the continuum membrane spectrum from below (sin x < x, every mode, every rung) at the measured second order, keeps the square (m,n)/(n,m) degeneracy to machine precision, and cutting 10% of the bars lifts that degeneracy in 97% of seeds while softening the fundamental - so the detector responds to isotropy breaking itself"
+   ],
+   "receipt": "70f81d05_E04-grid-E64.json",
+   "receipt_sha256": "8846e22d8edc86b5ad4377f683a57cba38d4c56e470183bb8fa7ac390e8396fd",
+   "runtime_ms": 123206.6,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E04-rewire-E32",
+   "classification": "supported",
+   "contract_sha256": "70f81d05e513bd37602d372478f58d3dc886546e8a2dc3f62fa0cc1332719c29",
+   "experiment_id": "E04-CONTINUUM-SPECTRUM",
+   "family": "rewire_bars",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "degseq_equal": null,
+    "fundamental_shift_median": -0.999999,
+    "n_peak_median": 0.0,
+    "pair_gap_median": 1.99999961,
+    "zero_modes_max": 1.0
+   },
+   "metrics": {
+    "degseq_equal": "INCONCLUSIVE",
+    "fundamental_shift_median": "INCONCLUSIVE",
+    "n_peak_median": "INCONCLUSIVE",
+    "pair_gap_median": "INCONCLUSIVE",
+    "zero_modes_max": "INCONCLUSIVE"
+   },
+   "params": {
+    "E": 32,
+    "drop_fraction": 0.1,
+    "h": 0.030303030303030304,
+    "rho_area": 1.0,
+    "tau": 100.0
+   },
+   "prereg_sha256": "02b593a1645274182a4b6433d4d0f4ce1d1a92e3375a2de7896f9597b11b8e06",
+   "reasons": [
+    "rewire: n_peak 2 -> 0.0; fundamental shift -0.999999",
+    "the net converges to the continuum membrane spectrum from below (sin x < x, every mode, every rung) at the measured second order, keeps the square (m,n)/(n,m) degeneracy to machine precision, and cutting 10% of the bars lifts that degeneracy in 97% of seeds while softening the fundamental - so the detector responds to isotropy breaking itself"
+   ],
+   "receipt": "70f81d05_E04-rewire-E32.json",
+   "receipt_sha256": "becce3a71e73377ce65541a6b85400eb46295eacfc4bd5b25ba123978bdd2b0c",
+   "runtime_ms": 0.0,
+   "seeds": 30,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 5
+ }
+}

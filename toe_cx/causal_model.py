@@ -27,6 +27,11 @@ from . import graphfamilies as gf
 from .model import PhysicsModel
 
 
+#: the delay needs exactly m+1 past snapshots; keeping the whole trajectory made an
+#: 70k-node cell cost ~200 MB and the E03d T=20 rung was killed by the OOM killer.
+HIST_WINDOW_MARGIN = 2
+
+
 @dataclass
 class CascadeState:
     x: dict[int, float] = field(default_factory=dict)
@@ -65,12 +70,13 @@ class LocalCausalDAG(PhysicsModel):
         self._hops = g.hops_from(self._src)
         self._order = sorted(range(g.n), key=lambda i: (g.rank[i], i))
         rho = float(p.get("rho", 1.0))
-        # w_uv = rho for left-moving edges, 1 otherwise. rho defaults to 1.0, in which case the
-        # factors are exactly 1.0 and E01's arithmetic is bit-for-bit unchanged.
-        if rho == 1.0 or g.pos is None or g.dim == 0:
+        axis = int(p.get("rho_axis", 0))     # E03d: which spatial axis carries the suppression
+        # rho defaults to 1.0 -> every factor is exactly 1.0 and E01's arithmetic stays
+        # bit-for-bit identical (asserted by ci/check_no_drift.py).
+        if rho == 1.0 or g.pos is None or g.dim == 0 or axis >= g.dim:
             self._innw = [[(u, 1.0) for u in g.inn[v]] for v in range(g.n)]
         else:
-            self._innw = [[(u, rho if (g.pos[v][0] - g.pos[u][0]) < -1e-12 else 1.0)
+            self._innw = [[(u, rho if (g.pos[v][axis] - g.pos[u][axis]) < -1e-12 else 1.0)
                           for u in g.inn[v]] for v in range(g.n)]
         self._m = 1
         x0 = [0.0] * g.n
@@ -97,51 +103,77 @@ class LocalCausalDAG(PhysicsModel):
     # ------------------------------------------------------------------- dynamics
     def step(self, state: CascadeState, dt: float = 1.0,
              controls: Mapping[str, Any] | None = None) -> CascadeState:
+        """Advance one DELTA. dt is the delay unit; m splits it into sub-steps.
+
+        integrator="euler" (default) reproduces every issued receipt bit-for-bit.
+        integrator="heun" adds a corrector so the arrival-time statistic becomes second order
+        in ds for ~2x the arithmetic - E03d needed that because a first-order scheme needs
+        m>=64 to satisfy the same numeric precondition, which is ~1 h per cell at T=20.
+        """
         g, p = self.graph, self.p
         lam, w = float(p["lambda_leak"]), float(p["coupling_w"])
         theta, eps_on = float(p["theta"]), float(p.get("epsilon_onset", 1e-6))
         noise = float(p.get("noise_xi", 0.0))
         m = max(1, int(p.get("m_substeps", 1)))
         self._m = m
-        ds = dt / m                       # one call spans exactly one DELTA = dt
+        ds = dt / m
         self._slack = 2.0 * ds            # sub-grid slack admitted by the cone criterion
+        keep = m + 1 + HIST_WINDOW_MARGIN
         broken = p.get("variant") == "inplace_broken"
         pin = p.get("drive", "persistent") == "persistent"
+        heun = (not broken) and str(p.get("integrator", "euler")).lower() == "heun"
         rng = Random(int(p.get("seed", 0)) * 1000003 + int(state.t * m))
-        inn, src = g.inn, self._src
-        for _ in range(m):
-            # hist[k] is the value at sub-step k; delay DELTA = m sub-steps, so the
-            # retarded snapshot is index len-1-m. (len-m would be a delay of DELTA-ds,
-            # which for m=1 degenerates to instantaneous coupling.)
-            lag = state.hist[max(0, len(state.hist) - 1 - m)]
-            cur = dict(state.x)
+        src, inn = self._src, g.inn
+        inj = min(1.0, float(p.get("perturbation", 1.0))) if pin else None
+
+        def rate(vals, lagged):
+            out = {}
             for v in self._order:
                 if v == src:
-                    if pin:
-                        cur[v] = min(1.0, float(p.get("perturbation", 1.0)))
                     continue
-                xv = state.x[v]
-                if broken:   # NEGATIVE CONTROL: unweighted, instantaneous parents
-                    drive = w * sum(state.x[u] for u in inn[v]) * (1.0 - xv)
-                else:
-                    drive = w * sum(f * lag[u] for u, f in self._innw[v]) * (1.0 - xv)
-                nv = xv + ds * (drive - lam * xv)
+                xv = vals[v]
+                s = 0.0
+                for u, f in self._innw[v]:
+                    s += f * (vals[u] if broken else lagged[u])
+                out[v] = w * s * (1.0 - xv) - lam * xv
+            return out
+
+        def clamp(x):
+            return 0.0 if x < 0.0 else (1.0 if x > 1.0 else x)
+
+        for _ in range(m):
+            # the retarded snapshot sits at index len-1-m; (len-m) would be a delay of
+            # DELTA-ds, which for m=1 degenerates to instantaneous coupling
+            lag = state.hist[max(0, len(state.hist) - 1 - m)]
+            d1 = rate(state.x, lag)
+            cur = dict(state.x)
+            for v, dv in d1.items():
+                nv = state.x[v] + ds * dv
                 if noise:
                     nv += ds * noise * (rng.random() - 0.5)
-                cur[v] = 0.0 if nv < 0 else (1.0 if nv > 1 else nv)
+                cur[v] = clamp(nv)
+            if heun:
+                d2 = rate(cur, lag)
+                for v, dv in d2.items():
+                    cur[v] = clamp(0.5 * (state.x[v] + cur[v] + ds * dv))
+            if inj is not None:
+                cur[src] = inj
             state.x = cur
-            state.t += ds
-            state.hist.append(list(cur[i] for i in range(g.n)))
-            for v in self._order:
+            state.t = round(state.t + ds, 12)
+            state.hist.append([cur[i] for i in range(g.n)])
+            if len(state.hist) > keep:
+                del state.hist[:len(state.hist) - keep]
+            # onset/act are recorded after the whole sub-step so the light-cone bookkeeping
+            # matches the frozen convention (one edge per DELTA, measured on snapshots)
+            for v, xv in cur.items():
                 if v == src:
                     continue
-                if state.onset[v] is None and cur[v] > eps_on:
+                if state.onset.get(v) is None and xv > eps_on:
                     state.onset[v] = state.t
                     if math.isfinite(self._ddist[v]):
-                        # how far *outside* the light cone the response appeared (0 = respected)
                         state.max_hop_jump = max(state.max_hop_jump,
                                                  (self._ddist[v] - 1.0) - state.t)
-                if state.act[v] is None and cur[v] >= theta:
+                if state.act.get(v) is None and xv >= theta:
                     state.act[v] = state.t
         return state
 
@@ -214,57 +246,83 @@ class LocalCausalDAG(PhysicsModel):
         t_end = float(p.get("t_end", 8))
         lo, hi = p.get("front_window") or (0.25 * t_end, 0.9 * t_end)
         k = int(p.get("front_steps", 24))
-        if g.pos is None:
-            proj = [float(g.layers[v] - g.layers[self._src]) for v in range(g.n)]
-        else:
-            per = (g.period[0] if g.period else None)
-            proj = []
-            for v in range(g.n):
-                d = g.pos[v][0] - g.pos[self._src][0]
-                if per:                            # shortest signed displacement on a ring
-                    d = (d + per / 2.0) % per - per / 2.0
-                proj.append(d)
+        # E03d: fronts are measured per spatial axis so a rotation of the suppressed axis can be
+        # detected. Axis 0 keeps the legacy key names so E03/E03b/E03c numbers stay comparable.
+        axes = list(p.get("measure_axes") or range(1 if g.dim == 0 else min(g.dim, 2)) or [0])
+        proj: dict[int, list[float]] = {}
+        for ax in axes:
+            if g.pos is None or ax >= g.dim:
+                proj[ax] = [float(g.layers[v] - g.layers[self._src]) for v in range(g.n)]
+            else:
+                per = (g.period[ax] if (g.period and ax < len(g.period)) else None)
+                col = []
+                for v in range(g.n):
+                    d = g.pos[v][ax] - g.pos[self._src][ax]
+                    if per:                    # shortest signed displacement on a ring
+                        d = (d + per / 2.0) % per - per / 2.0
+                    col.append(d)
+                proj[ax] = col
 
         field = state.act if p.get("front_key", "act") == "act" else state.onset
 
-        def extremal(t, sign, src_field=None):
+        def extremal(t, sign, src_field=None, ax=None):
             fld = src_field if src_field is not None else field
+            pv_axis = proj[ax if ax is not None else axes[0]]
             best = None
             for v, a in fld.items():
                 if a is None or v == self._src:
                     continue
-                pv = sign * proj[v]
+                pv = sign * pv_axis[v]
                 if pv <= 1e-12:
                     continue
                 if a <= t + 1e-12:
                     best = pv if best is None else max(best, pv)
             return best
 
-        def slope(sign, fld=None):
+        def slope(sign, fld=None, ax=None):
             pts = []
             for i in range(k + 1):
                 t = lo + (hi - lo) * i / k
-                r = extremal(t, sign, fld)
+                r = extremal(t, sign, fld, ax)
                 if r:
                     pts.append((t, r))
             return _ols(pts)
 
-        vp, vm = slope(1.0), slope(-1.0)
-        # support (epsilon-onset) fronts: these ride the graph light cone by construction and
-        # are reported as the CONE measurement, not as the anisotropy measurement.
-        sp = slope(1.0, state.onset)
-        sm = slope(-1.0, state.onset)
+        def ratio(ax):
+            a_p, a_m = slope(1.0, None, ax), slope(-1.0, None, ax)
+            return None if (a_p is None or not a_m) else a_p / a_m
+
+        primary = axes[0]
+        vp, vm = slope(1.0, None, primary), slope(-1.0, None, primary)
+        sp = slope(1.0, state.onset, primary)          # support front: rides the light cone,
+        sm = slope(-1.0, state.onset, primary)          # cone evidence, not anisotropy evidence
+        per_axis: dict[str, float | None] = {}
+        for ax in axes:
+            per_axis[f"v_plus_axis{ax}"] = slope(1.0, None, ax)
+            per_axis[f"v_minus_axis{ax}"] = slope(-1.0, None, ax)
+            per_axis[f"anisotropy_axis{ax}"] = ratio(ax)
+            per_axis[f"v_plus_support_axis{ax}"] = slope(1.0, state.onset, ax)
+            per_axis[f"v_minus_support_axis{ax}"] = slope(-1.0, state.onset, ax)
+
         ancestors = {u for u in range(g.n) if self._ddist[u] == math.inf}
         leak = sum(1 for v, a in state.onset.items()
                     if a is not None and v in ancestors and v != self._src)
         hop_v = self._observables_core(state).get("v_eff")
-        return {"v_plus": vp, "v_minus": vm,
-            "v_plus_support": sp, "v_minus_support": sm,
-            "support_cone_speed": max([x for x in (sp, sm) if x is not None], default=None),
+        return {"rho_axis": float(p.get("rho_axis", 0)),
+                "measured_axes": float(len(axes)),
+                **per_axis,
+                "v_plus": vp, "v_minus": vm,
                 "anisotropy": None if (vm in (None, 0) or vp is None) else vp / vm,
+                "v_plus_support": sp, "v_minus_support": sm,
+                "support_cone_speed": max([x for x in (sp, sm) if x is not None], default=None),
                 "upstream_leak": float(leak),
                 "cone_slack": None if hop_v is None else 1.0 - hop_v,
-                "hop_front_speed": hop_v}
+                "hop_front_speed": hop_v,
+                # legacy aliases kept for one generations' continuity, not for new claims
+                **({} if len(axes) < 2 else {
+                    "cross_axis_leak": None if (per_axis.get("anisotropy_axis1") is None
+                                                 or per_axis.get("anisotropy_axis0") is None)
+                    else abs(per_axis["anisotropy_axis1"] - 1.0)})}
 
     def constraints(self, state: CascadeState) -> dict[str, float | None]:
         o = self.observables(state)
