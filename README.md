@@ -78,7 +78,8 @@ python -m toe_cx.gatekeeper --self-test               # 检查器自检（必须
 python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
 ```
 
-Python ≥ 3.10，核心零第三方依赖；`numpy` 仅用于 `d_s` 的谱快路（缺失时自动退回标准库路径）。
+Python ≥ 3.10，核心零第三方依赖；`numpy` 用于谱/稠密求解（缺失时退回标准库路径），
+`scipy` 仅用于 E02 的 2D 参考解（缺失时该通道 INCONCLUSIVE，不静默通过）。
 D3 为可选域后端（scipy / mujoco），不参与核心裁决。
 
 ## 已知的自我约束

@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ".[fast]" || pip install .
+      - run: pip install ".[fast,ref]" || pip install .
       - name: Tests + reverse controls
         run: python -m unittest discover -s tests -v
       - name: Workflow hazard scan

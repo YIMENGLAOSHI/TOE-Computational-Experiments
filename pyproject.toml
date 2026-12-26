@@ -16,6 +16,8 @@ dependencies = []
 # observable fast path; a pure-stdlib second implementation always runs alongside
 # it so results can be cross-checked without numpy.
 fast = ["numpy>=1.24,<3"]
+# scipy: only the E02 2D reference solve; without it the channel is INCONCLUSIVE
+ref = ["scipy>=1.10,<2"]
 domain = ["scipy>=1.10", "mujoco>=3.0"]
 
 [project.scripts]
