@@ -1,5 +1,5 @@
 {
- "contract_sha256": "5d7b602447f31bcb9e87e8eee189f6460a75592ae762770d338ea2342d776b2b",
+ "contract_sha256": "7f9fba2c6b9d801264cfa9a52f2eeeb1a8476f71f1d35c5c0e2ff45aeff8d0b8",
  "controls": {
   "empty": {
    "influence_fraction": 0.0,
@@ -14,7 +14,7 @@
    "violation_rate": 0.0
   }
  },
- "generated_at_utc": "2026-12-26T06:47:37Z",
+ "generated_at_utc": "2026-12-26T07:07:34Z",
  "judgement": {
   "A": {
    "calibration": {
@@ -71,49 +71,67 @@
     "state": "FAIL"
    },
    "lat_open_d1|degree_preserving@rho0.35": {
+    "spread_anisotropy": null,
+    "spread_v_minus": null,
     "spread_v_plus": null,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "lat_open_d1|shuffled_links@rho0.35": {
+    "spread_anisotropy": 0.4952,
+    "spread_v_minus": 1.3713,
     "spread_v_plus": 2.5455,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "lat_open_d2@rho0.35": {
+    "spread_anisotropy": 1.1098,
+    "spread_v_minus": 2.6534,
     "spread_v_plus": 6.7081,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "lat_open_d2@rho1.0": {
+    "spread_anisotropy": 0.0,
+    "spread_v_minus": 6.7081,
     "spread_v_plus": 6.7081,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "random_layered@rho1.0": {
+    "spread_anisotropy": null,
+    "spread_v_minus": null,
     "spread_v_plus": 1.3078,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "sprinkling_d1@rho1.0": {
+    "spread_anisotropy": 0.7341,
+    "spread_v_minus": 6.6813,
     "spread_v_plus": 6.1107,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "sprinkling_d1|degree_preserving@rho0.35": {
+    "spread_anisotropy": 0.1932,
+    "spread_v_minus": 4.8593,
     "spread_v_plus": 7.957,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "sprinkling_d1|shuffled_links@rho0.35": {
+    "spread_anisotropy": 0.3251,
+    "spread_v_minus": 7.7878,
     "spread_v_plus": 11.1584,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    },
    "sprinkling_d2@rho1.0": {
+    "spread_anisotropy": 0.5772,
+    "spread_v_minus": null,
     "spread_v_plus": 45.0846,
     "state": "REPORTED",
-    "why": "rev8: outside the estimator's validity domain"
+    "why": "rev8: not an adjudicated family - the 2D/stochastic geometry mixes multi-path detours and boundary effects into the signed-projection front, so v_+/- is not a clean directional measurement there"
    }
   },
   "C": {

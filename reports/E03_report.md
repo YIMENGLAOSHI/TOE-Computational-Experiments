@@ -1,8 +1,8 @@
 # E03 执行报告 · 因果传播的各向异性与有效速度
 
-- 契约 SHA-256：`5d7b602447f31bcb9e87e8eee189f6460a75592ae762770d338ea2342d776b2b`
+- 契约 SHA-256：`7f9fba2c6b9d801264cfa9a52f2eeeb1a8476f71f1d35c5c0e2ff45aeff8d0b8`
 - 预注册 SHA-256：`4b0bba7d82b254e0a973f92f1c29f0441a7799986d151baec0624f437bccfa48`（磁盘一致：True）
-- 生成时间：2026-12-26T06:47:37Z
+- 生成时间：2026-12-26T07:07:34Z
 - **总裁决：FAIL / claim=rejected**
 - 理由：scale-stability failed for: lat_open_d1@rho=0.35, lat_open_d1@rho=0.7, lat_open_d1@rho=1.0
 - 证据上限：E4_local_numeric（合成图 + sim_only）；'有效速度'是规则+图的性质，不是物理速度。
@@ -26,14 +26,14 @@
 | lat_open_d1 | 0.7 | FAIL | 0.1563 | 0.1165 | 0.0851 | False/True/True/True |
 | lat_open_d1 | 1.0 | FAIL | 0.1563 | 0.1563 | 0.0 | False/False/True/True |
 | lat_open_d1|degree_preserving | 0.35 | REPORTED | None | None | None | None/None/None/None |
-| lat_open_d1|shuffled_links | 0.35 | REPORTED | 2.5455 | None | None | None/None/None/None |
-| lat_open_d2 | 0.35 | REPORTED | 6.7081 | None | None | None/None/None/None |
-| lat_open_d2 | 1.0 | REPORTED | 6.7081 | None | None | None/None/None/None |
+| lat_open_d1|shuffled_links | 0.35 | REPORTED | 2.5455 | 1.3713 | 0.4952 | None/None/None/None |
+| lat_open_d2 | 0.35 | REPORTED | 6.7081 | 2.6534 | 1.1098 | None/None/None/None |
+| lat_open_d2 | 1.0 | REPORTED | 6.7081 | 6.7081 | 0.0 | None/None/None/None |
 | random_layered | 1.0 | REPORTED | 1.3078 | None | None | None/None/None/None |
-| sprinkling_d1 | 1.0 | REPORTED | 6.1107 | None | None | None/None/None/None |
-| sprinkling_d1|degree_preserving | 0.35 | REPORTED | 7.957 | None | None | None/None/None/None |
-| sprinkling_d1|shuffled_links | 0.35 | REPORTED | 11.1584 | None | None | None/None/None/None |
-| sprinkling_d2 | 1.0 | REPORTED | 45.0846 | None | None | None/None/None/None |
+| sprinkling_d1 | 1.0 | REPORTED | 6.1107 | 6.6813 | 0.7341 | None/None/None/None |
+| sprinkling_d1|degree_preserving | 0.35 | REPORTED | 7.957 | 4.8593 | 0.1932 | None/None/None/None |
+| sprinkling_d1|shuffled_links | 0.35 | REPORTED | 11.1584 | 7.7878 | 0.3251 | None/None/None/None |
+| sprinkling_d2 | 1.0 | REPORTED | 45.0846 | None | 0.5772 | None/None/None/None |
 
 ## 3. C 层：可检测性与解耦
 

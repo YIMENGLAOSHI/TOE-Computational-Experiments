@@ -1,0 +1,827 @@
+{
+ "experiment": "E02",
+ "generated_from": "/workspace/31bebaac-182b-406e-b3ae-1b3a09da444d/work/output/TOE-Computational-Experiments/evidence/receipts",
+ "n_receipts": 20,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E02-chain_1d-N16",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 6.14e-06,
+    "e_energy": 0.0004959,
+    "e_freq": 0.00160561,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "PASS",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d-N16.json",
+   "receipt_sha256": "6684e2f72bf22ce50392524ac355aaa3efb24c951a4f4e23ea9bfcdec0ddba2d",
+   "runtime_ms": 0.2,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-chain_1d-N32",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 1.51e-06,
+    "e_energy": 0.00012395,
+    "e_freq": 0.00040155,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "PASS",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d-N32.json",
+   "receipt_sha256": "09eda2cfcdbec79fe694080f60e21b7e90a68e295e8379fa5d3fd9fe7c20e373",
+   "runtime_ms": 0.4,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-chain_1d-N64",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 3.7e-07,
+    "e_energy": 3.099e-05,
+    "e_freq": 0.0001004,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "PASS",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d-N64.json",
+   "receipt_sha256": "9b6fd256536dbaf6c46573a6468ca8d7ef16d4e805bd15aea0245e42af0fa089",
+   "runtime_ms": 0.8,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-chain_1d-N8",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 2.541e-05,
+    "e_energy": 0.00198515,
+    "e_freq": 0.00641315,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "PASS",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d-N8.json",
+   "receipt_sha256": "7a0160256c65f63f1ab40eab1031a9f3f406ee3f76a8659df8dc1933ae0321bf",
+   "runtime_ms": 0.5,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-chain_1d_swapped-N16",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d|swapped",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.18362991,
+    "e_energy": 14.99206558,
+    "e_freq": 0.00160561,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "swapped",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d|swapped]=None"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d_swapped-N16.json",
+   "receipt_sha256": "38a5563f4a75e3f486b9ca616c04b19fe8eea332e008d45d20c6d91a1661da49",
+   "runtime_ms": 0.2,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-chain_1d_swapped-N32",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d|swapped",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.37348511,
+    "e_energy": 30.99603356,
+    "e_freq": 0.00040155,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "swapped",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d|swapped]=None"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d_swapped-N32.json",
+   "receipt_sha256": "41309d339e4d2fb9451c126cbf848d42c210b7d9bbc99b9d36fb6812e1b3b2b1",
+   "runtime_ms": 0.4,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-chain_1d_swapped-N8",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "chain_1d|swapped",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.08853351,
+    "e_energy": 6.98411879,
+    "e_freq": 0.00641315,
+    "nr_vs_linear": null,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 100.0
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "swapped",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[chain_1d|swapped]=None"
+   ],
+   "receipt": "2bb508ba_E02-chain_1d_swapped-N8.json",
+   "receipt_sha256": "951bdd1a5ca1510517ac47d855c1a1ddb119481e25f4317c4d508cc22d0b9f35",
+   "runtime_ms": 0.3,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d-N17",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 1.429e-05,
+    "e_energy": 0.00336891,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 6.25
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "INCONCLUSIVE",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-net_2d-N17.json",
+   "receipt_sha256": "5563b07f81dd37363154dcc5677c467bc3bb33d4bf629b46fe3e3da67bafbd2f",
+   "runtime_ms": 8.7,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d-N33",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 3.44e-06,
+    "e_energy": 0.00084171,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 3.125
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "INCONCLUSIVE",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-net_2d-N33.json",
+   "receipt_sha256": "289b6920766e8fe5901a25c363681a8ae227370577824f648647f6998460ff8d",
+   "runtime_ms": 75.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d-N9",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 6.015e-05,
+    "e_energy": 0.01308454,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 12.5
+   },
+   "metrics": {
+    "e_L2": "PASS",
+    "e_energy": "PASS",
+    "e_freq": "INCONCLUSIVE",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "INCONCLUSIVE",
+    "p_L2_min": "INCONCLUSIVE",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d]=PASS"
+   ],
+   "receipt": "2bb508ba_E02-net_2d-N9.json",
+   "receipt_sha256": "9ed1c6f71b06448c7f7eb72ba28723a7e3406204ed3a42b7aa2e8cc005685e6b",
+   "runtime_ms": 1.3,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_diag_only-N17",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|diag_only",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.00431331,
+    "e_energy": 0.97535022,
+    "e_freq": null,
+    "nr_vs_linear": 0.00724692,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 6.25
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "diag_only",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|diag_only]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_diag_only-N17.json",
+   "receipt_sha256": "df2acc38529f0f801e304dc06d3adc65edb433ede4f46e25131026ba94e15fe7",
+   "runtime_ms": 5.6,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_diag_only-N9",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|diag_only",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.00434828,
+    "e_energy": 0.91168992,
+    "e_freq": null,
+    "nr_vs_linear": 0.00688764,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 12.5
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "diag_only",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|diag_only]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_diag_only-N9.json",
+   "receipt_sha256": "93812df3c62cf519fd89cbfda020e3f780f9c87f0941dbba766fb428a9660ef9",
+   "runtime_ms": 1.2,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_drop20-N17",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|drop20",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "unsolvable_rate": 0.2333
+   },
+   "metrics": {
+    "unsolvable_rate": "INCONCLUSIVE"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|drop20]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_drop20-N17.json",
+   "receipt_sha256": "acc838bb5a884e753ff8865fa26bb9679c0493e971833d074b5272965af38030",
+   "runtime_ms": 144.3,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_drop20-N33",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|drop20",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "unsolvable_rate": 0.6667
+   },
+   "metrics": {
+    "unsolvable_rate": "INCONCLUSIVE"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|drop20]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_drop20-N33.json",
+   "receipt_sha256": "9791d5fd1e02c9eb7f5f2d08097518e81077dd870cea80d5bfdaa58d68912f5e",
+   "runtime_ms": 1189.4,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_drop20-N9",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|drop20",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.00113515,
+    "e_energy": 0.14070711,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 12.5
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|drop20]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_drop20-N9.json",
+   "receipt_sha256": "7c6f3efe71da2192fd6e347d9f791fdabb2ac1d1098a4b29656a6729676c9624",
+   "runtime_ms": 37.5,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_rewire-N17",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|rewire",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.00439296,
+    "e_energy": 0.99771666,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 6.25
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|rewire]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_rewire-N17.json",
+   "receipt_sha256": "e6819a2e8a9c4d908c606e4d317d1c6aba69eb3ee9f8efe3422578c6df7e4c9e",
+   "runtime_ms": 1696.3,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_rewire-N33",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|rewire",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.00425551,
+    "e_energy": 0.99887796,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 3.125
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|rewire]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_rewire-N33.json",
+   "receipt_sha256": "89d4b1ec3c850e920148f1b4e3093e6be32f8a7477fd15a9f277967ddbb496e2",
+   "runtime_ms": 8325.9,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_rewire-N9",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|rewire",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.00469304,
+    "e_energy": 0.99517322,
+    "e_freq": null,
+    "nr_vs_linear": 0.0,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 12.5
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "PASS",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "reference",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|rewire]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_rewire-N9.json",
+   "receipt_sha256": "af336ce05001ef98eda3463b510e7616d3f5fd05e7605aa6de2ddb11467b3fe8",
+   "runtime_ms": 392.4,
+   "seeds": 30,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_swapped-N17",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|swapped",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.0657889,
+    "e_energy": 14.94609745,
+    "e_freq": null,
+    "nr_vs_linear": 0.11016865,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 6.25
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "swapped",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|swapped]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_swapped-N17.json",
+   "receipt_sha256": "445d20ad2795f78ddb7fab13c4edddc6d40c74c52e3ec40d19c4854fe4fdf6bb",
+   "runtime_ms": 12.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E02-net_2d_swapped-N9",
+   "classification": "supported",
+   "contract_sha256": "2bb508bacfc6faecaa8bdd58bc57d21ae9323100d6fb23be9bd5e157bb9074f7",
+   "experiment_id": "E02-CONTINUUM-LIMIT",
+   "family": "net_2d|swapped",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "e_L2": 0.03251186,
+    "e_energy": 6.89532368,
+    "e_freq": null,
+    "nr_vs_linear": 0.05094784,
+    "p_L2_max": null,
+    "p_L2_min": null,
+    "tension_min": 12.5
+   },
+   "metrics": {
+    "e_L2": "INCONCLUSIVE",
+    "e_energy": "FAIL",
+    "e_freq": "FAIL",
+    "nr_vs_linear": "INCONCLUSIVE",
+    "p_L2_max": "FAIL",
+    "p_L2_min": "FAIL",
+    "tension_min": "PASS"
+   },
+   "params": {
+    "load": 10.0,
+    "mode": "swapped",
+    "t0_1d": 100.0,
+    "tau_2d": 100.0
+   },
+   "prereg_sha256": "aa7470fcd6f75628a37a66d77fb3b67d6f1631ba3d58ecccadb03ad437da4f16",
+   "reasons": [
+    "discrete net converges to its membrane limit at the frozen order with null separation; ceiling stays E4_local_numeric",
+    "B[net_2d|swapped]=None"
+   ],
+   "receipt": "2bb508ba_E02-net_2d_swapped-N9.json",
+   "receipt_sha256": "bd24c77361727f1eecc51f3eea0cd2da358a6ab7bcfb78a2bdd2ad0ac58884ef",
+   "runtime_ms": 1.7,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 20
+ }
+}

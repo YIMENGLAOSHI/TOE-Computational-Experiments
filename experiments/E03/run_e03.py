@@ -271,25 +271,23 @@ def judge(cells: dict, controls: dict) -> dict:
     for (fam, rho), cs in sorted(groups.items()):
         if fam.endswith("|empty"):
             continue                                   # zero control: adjudicated by A4
-        if fam not in ADJUDICATED:
-            cs_v = [c.get("v_plus") for c in cs]
-            res["B"][(fam, rho)] = {"state": "REPORTED", "why": "rev8: outside the estimator's validity domain",
-                                     "spread_v_plus": (None if spread(cs_v) is None else round(spread(cs_v), 4))}
-            continue
         sp_v = spread([c.get("v_plus") for c in cs])
         sp_m = spread([c.get("v_minus") for c in cs])
         sp_a = spread([c.get("anisotropy") for c in cs])
         rec = {"spread_v_plus": None if sp_v is None else round(sp_v, 4),
                "spread_v_minus": None if sp_m is None else round(sp_m, 4),
                "spread_anisotropy": None if sp_a is None else round(sp_a, 4)}
-        if fam not in LATTICE_BASES:
-            # rev8: the signed-projection front estimator is only adjudicated on the 1D open
-            # lattice. Everything else is side evidence - reported, never pass/fail.
+        if fam not in ADJUDICATED:
+            # rev8, single branch: outside the estimator's validity domain the rungs are
+            # reported with their spreads but never graded pass/fail. Keeping a second,
+            # unreachable graders' branch would be an audit trap.
             rec["state"] = "REPORTED"
-            rec["why"] = ("rev8: not an adjudicated family; the 2D/stochastic geometry mixes "
-                          "multi-path detours into the signed projection front")
+            rec["why"] = ("rev8: not an adjudicated family - the 2D/stochastic geometry mixes "
+                          "multi-path detours and boundary effects into the signed-projection "
+                          "front, so v_+/- is not a clean directional measurement there")
             res["B"][(fam, rho)] = rec
             continue
+
         ci_rel, under = {}, []
         for c in cs:
             ci, med = c.get("anisotropy_ci95"), c.get("anisotropy")

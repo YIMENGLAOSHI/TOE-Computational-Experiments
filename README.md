@@ -75,6 +75,11 @@ tests/       unittest（stdlib），含反向对照
 （各向同性必须给 A=1）先否掉了节点数反推 extent 与 MIC 环面两种设计，才把范围收窄到
 `lat_open_d1`——**这些都是在跑正式矩阵之前发生的，且逐条写进了预注册**。
 
+## 正式回执索引
+
+每条回执对应一格：契约哈希、文件 SHA-256、裁决、逐度量判定与冻结阈值锚点，
+全部由磁盘上的回执推导（`evidence/ledgers/E0*_receipt_index.json`），并已复核 schema 与契约哈希。
+
 ## 复现
 
 ```bash
