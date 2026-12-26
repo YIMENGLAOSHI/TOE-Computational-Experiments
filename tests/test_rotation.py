@@ -24,13 +24,23 @@ from toe_cx import graphfamilies as gf                     # noqa: E402
 
 def fake(T=12, axis=0, rho=0.35, A_same=1.16, A_orth=1.0, sat=False, off=(0.0, 0.0),
          conv_pass=True, replay=0.0, viol=0.0, leak=0.0, slack=0.1,
-         sup_same=0.80, sup_orth=0.80):
+         sup_same=0.80, sup_orth=0.80, supR_same=1.20, supR_orth=1.00):
+    """One graded cell, as evaluate() would return it. 'same' = along the suppressed axis."""
     return {"T": T, "axis": axis, "rho": rho, "frac": None, "variant": "reference",
             "nodes": 100, "bars": 800, "extent": D.extent(T), "t_end": T + 2,
             "A0": A_same if axis == 0 else A_orth, "A1": A_orth if axis == 0 else A_same,
             "vp0": 0.7, "vm0": 0.6, "vp1": 0.7, "vm1": 0.6,
+            # sup_A* is the (superseded, speed-based) reading; sup_R* is the +/- ratio that the
+            # frozen D5 text asks for. Speeds stay mutually consistent (plus = 0.80, minus =
+            # plus / ratio) so the sustained<=support check behaves as it does on real data.
             "sup_A0": sup_same if axis == 0 else sup_orth,
             "sup_A1": sup_orth if axis == 0 else sup_same,
+            "sup_vp0": 0.90,                   # >= sustained vp0 = 0.7, per the A7 theorem
+            "sup_vm0": round(0.90 / (supR_same if axis == 0 else supR_orth), 6),
+            "sup_vp1": 0.90,
+            "sup_vm1": round(0.90 / (supR_orth if axis == 0 else supR_same), 6),
+            "sup_R0": supR_same if axis == 0 else supR_orth,
+            "sup_R1": supR_orth if axis == 0 else supR_same,
             "violation_rate": viol, "premature_onset_rate": viol, "upstream_leak": leak,
             "cone_slack": slack, "activation_fraction": 0.3, "influence_fraction": 0.4,
             "source_offset": list(off), "saturated": sat, "replay_diff": replay,
@@ -39,17 +49,21 @@ def fake(T=12, axis=0, rho=0.35, A_same=1.16, A_orth=1.0, sat=False, off=(0.0, 0
 
 
 def four_cells(**kw):
+    """All graded cells. Defaults describe a world where the frozen D5 HOLDS (support +/- ratio
+    follows the axis and mirrors); override supR_* to probe D5 in isolation."""
     cells = {}
     for T in D.T_LEVELS:
         for ax in D.AXES:
             for rho in (D.RHO_CAL, D.RHO_TREAT):
                 calib = rho == D.RHO_CAL
                 c = fake(T=T, axis=ax, rho=rho,
-                          A_same=1.0 if calib else kw.get("A_treat", 1.16),
-                          A_orth=1.0 if calib else kw.get("A_orth", 1.0),
-                          sat=kw.get("sat", False), off=kw.get("off", (0.0, 0.0)),
-                          conv_pass=kw.get("conv_pass", True), replay=kw.get("replay", 0.0),
-                          viol=kw.get("viol", 0.0), leak=kw.get("leak", 0.0))
+                         A_same=1.0 if calib else kw.get("A_treat", 1.16),
+                         A_orth=1.0 if calib else kw.get("A_orth", 1.0),
+                         sat=kw.get("sat", False), off=kw.get("off", (0.0, 0.0)),
+                         conv_pass=kw.get("conv_pass", True), replay=kw.get("replay", 0.0),
+                         viol=kw.get("viol", 0.0), leak=kw.get("leak", 0.0),
+                         sup_same=kw.get("sup_same", 0.80), sup_orth=kw.get("sup_orth", 0.80),
+                         supR_same=kw.get("supR_same", 1.20), supR_orth=kw.get("supR_orth", 1.00))
                 cells[(T, ax, rho, None, "reference")] = c
     return cells
 
@@ -184,23 +198,80 @@ class TestJudge(unittest.TestCase):
         cells = four_cells(off=(3.0, 3.0))
         j = D.judge(cells, CTRL_OK)
         self.assertEqual(j["A"]["state"], "QUARANTINED")
-        self.assertIn("source_symmetry", D.overall(j)["reason"])
+        self.assertIn("source-symmetry", D.overall(j)["reason"])
 
     def test_saturation_quarantines(self):
         j = D.judge(four_cells(sat=True), CTRL_OK)
-        self.assertIn("no_saturation", D.overall(j)["reason"])
+        self.assertIn("no-saturation", D.overall(j)["reason"])
 
     def test_missing_support_columns_is_not_graded(self):
         """D5 needs support-front columns. Their absence must read as NOT_GRADED, not as a
         scientific failure and not as a pass."""
         cells = four_cells()
         for c in cells.values():
-            c["sup_A0"] = None
-            c["sup_A1"] = None
+            c["sup_R0"] = None
+            c["sup_R1"] = None
         j = D.judge(cells, CTRL_OK)
         self.assertEqual(j["D"]["state"], "NOT_GRADED")
         self.assertFalse(j["D"]["d5_measurable"])
         self.assertIn("not measurable", D.overall(j)["reason"])
+
+    def test_isotropic_support_fronts_are_rejected_on_the_frozen_rule(self):
+        """Frozen truth table: D5 x => rejected (wrong operationalisation), NOT inconclusive.
+        Softening it because the failure is explained by rev3 would be exactly the motivated
+        move the pre-registration exists to prevent - so D5 failing stays 'rejected' and only
+        carries a failure_type tag."""
+        cells = four_cells(supR_same=1.0, supR_orth=1.0)   # onset ratio pinned at 1: cone-bound
+        j = D.judge(cells, CTRL_OK)
+        self.assertTrue(j["D"]["d1_follows_axis"])
+        self.assertFalse(j["D"]["d5_support_consistent"])
+        self.assertTrue(j["D"]["d5_invalid_criterion"])
+        o = D.overall(j)
+        self.assertEqual(o["state"], "FAIL")
+        self.assertEqual(o["classification"], "rejected")
+        self.assertEqual(o["failure_type"], "definition_wrong")
+        self.assertIn("frozen D5 not met", o["reason"])
+
+    def test_support_ratio_below_floor_is_rejected_without_the_definition_tag(self):
+        """Zone lock. D5 has three outcomes, and the middle one must NOT borrow the
+        mis-specification tag: ratio >= 1.10 passes; 1.05 < ratio < 1.10 is simply too weak to
+        count (rejected, no tag); ratio within 0.05 of 1 is "pinned to the cone", which is the
+        only shape where rev3 contradicts D5 and definition_wrong is the honest label."""
+        mid = D.judge(four_cells(supR_same=1.08, supR_orth=1.00), CTRL_OK)
+        self.assertFalse(mid["D"]["d5_support_consistent"])
+        self.assertFalse(mid["D"]["d5_invalid_criterion"])
+        self.assertEqual(D.overall(mid)["classification"], "rejected")
+        # 口径错 is the frozen label for ANY D5 failure; internal contradiction is the separate
+        # boolean, which must NOT fire here (the ratio is off-by-a-bit, not pinned to the cone)
+        self.assertEqual(D.overall(mid)["failure_type"], "definition_wrong")
+        pinned = D.judge(four_cells(supR_same=1.02, supR_orth=1.00), CTRL_OK)
+        self.assertTrue(pinned["D"]["d5_invalid_criterion"])
+        self.assertEqual(D.overall(pinned)["failure_type"], "definition_wrong")
+        strong = D.judge(four_cells(supR_same=1.10, supR_orth=1.00), CTRL_OK)
+        self.assertTrue(strong["D"]["d5_support_consistent"])
+
+    def test_cone_ordering_violation_quarantines_the_run(self):
+        """A7 (rev9): t_onset <= t_act pointwise, so the activation slope can never exceed the
+        onset slope. A cell that reports otherwise is a broken estimator or a too-small domain,
+        and must quarantine the whole run instead of feeding a D verdict."""
+        cells = four_cells()
+        c = cells[(12, 0, D.RHO_TREAT, None, "reference")]
+        c["sup_vp0"] = 0.05                     # onset slower than activation by >> 1/window
+        c["sup_R0"] = 1.2
+        j = D.judge(cells, CTRL_OK)
+        self.assertFalse(j["D"]["a7_cone_ordering_ok"])
+        self.assertGreaterEqual(j["D"]["d5_cone_violations"], 1)
+        o = D.overall(j)
+        self.assertEqual(o["state"], "QUARANTINED")
+        self.assertIn("A7 cone-ordering", o["reason"])
+
+    def test_extent_leaves_at_least_one_bucket_of_slack(self):
+        """rev9 killed the 0.9 factor: the onset front rides the cone and needs real margin, or it
+        flattens against the wall and the fitted slopes invert (the T=12 defect of rev8)."""
+        for T in D.T_LEVELS:
+            t_end = T + 2
+            self.assertGreaterEqual(D.extent(T) // 2, t_end, f"T={T} half-extent below t_end")
+            self.assertGreaterEqual(D.extent(T) % 2, 1)
 
     def test_quiet_checker_quarantines(self):
         ctrl = json.loads(json.dumps(CTRL_OK))

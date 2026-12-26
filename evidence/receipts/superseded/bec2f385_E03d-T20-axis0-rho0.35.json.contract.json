@@ -1,0 +1,382 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "inplace_broken must break the cone (A4)",
+   "bar-less lattice must give no response (A4)",
+   "rho=1.0 must give A=1 on BOTH axes (A2 calibration)",
+   "off-centre or saturated geometry must be caught by A3/A6 before any D verdict"
+  ],
+  "null_models": [
+   "orthogonal-axis reading (internal null: same system, un-suppressed axis)",
+   "inplace_broken",
+   "empty (bar-less)",
+   "local_sign_preserving (E03c, informational)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "ecee728294f99dac59fd04ed1cafe4f4c9b672b7",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E03D-ROTATION-CONTROL",
+  "git_tag": null,
+  "model_id": "e03d.directed_delay_cascade_2d",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-26T16:58:04Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E03d-axis-coupling"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the 2D open lattice is exactly symmetric under x<->y, so A_0(axis=0) must equal A_1(axis=1) and the orthogonal axis must give A=1 (algebraic, not empirical)",
+   "a violation of that symmetry is an estimator or implementation defect on an exactly symmetric input - no null model is involved, so E03b's A9/E03c's A10 failure modes cannot occur",
+   "extent rule keeps the fit window off the boundary; saturation is tested per cell and voids the cell instead of being argued away",
+   "m ladder (4,8,16) is the numeric refinement; T=20 is extrapolation-only per rev1 (compute cap declared before execution)"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_axis",
+    "text": "w_uv = rho if (pos[v][a] - pos[u][a]) < 0 else 1 for the chosen axis a; A_k = v(+k)/v(-k)"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "rho_values",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION 2",
+    "unit": "-",
+    "value": [
+     1.0,
+     0.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rho_axis",
+    "provenance": "analytic",
+    "source": "the rotated suppression axis - the experiment itself",
+    "unit": "-",
+    "value": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_levels_adjudicated",
+    "provenance": "analytic",
+    "source": "rev1 compute cap",
+    "unit": "DELTA",
+    "value": [
+     12,
+     16,
+     20
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_extrapolation",
+    "provenance": "analytic",
+    "source": "reported only; excluded from D4 per rev1",
+    "unit": "DELTA",
+    "value": []
+   },
+   {
+    "kind": "defined",
+    "name": "extent_rule",
+    "provenance": "analytic",
+    "source": "keeps the in-window front off the boundary (E03 rev5 rule, 2D form)",
+    "unit": "sites",
+    "value": "E = 2*ceil(1.3*(T+2))+1"
+   },
+   {
+    "kind": "defined",
+    "name": "m_primary",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 64.0
+   },
+   {
+    "kind": "defined",
+    "name": "m_ladder",
+    "provenance": "analytic",
+    "source": "numeric convergence in m, not in T",
+    "unit": "-",
+    "value": [
+     16,
+     32,
+     64
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": {
+     "calibration": 0.05,
+     "follow_min": 1.1,
+     "orthogonal": 0.05,
+     "spread": 0.2,
+     "transposition": 0.05
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E03d: rotation positive control + x<->y transposition symmetry - decidability from an internal symmetry instead of an external null.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "deterministic replay of the onset field; plus the x<->y transposition of the whole configuration",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "deterministic cells have no seed variance: C2's CI clause is waived per rev5 and B-spread carries the non-noise argument",
+   "cells where v_minus is None (no sustained left front) are reported INCONCLUSIVE for that metric, never as A=infinity"
+  ],
+  "frozen_at_utc": "2026-12-26T16:58:04Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E03d-A2",
+    "operator": "<=",
+    "quantity": "abs_anisotropy_minus_one_at_rho1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03d-D1",
+    "operator": ">=",
+    "quantity": "anisotropy_on_suppressed_axis",
+    "threshold": 1.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03d-D2",
+    "operator": "<=",
+    "quantity": "abs_anisotropy_minus_one_on_orthogonal_axis",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03d-D3",
+    "operator": "<=",
+    "quantity": "abs_transposition_difference",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03d-D4",
+    "operator": "<=",
+    "quantity": "spread_follow_axis",
+    "threshold": 0.2,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "621cf5d9794b2dbf9ec34ba8c3bcb3d8a785616798c6d2eed8639743d589d61f",
+  "stop_conditions": [
+   "A5 m-ladder fails -> quarantine; no 'it looks smooth enough'",
+   "any cell saturated -> that cell is void, extend E and re-run, do not reinterpret",
+   "D4 uses only the adjudicated rungs; the extrapolation cell can never rescue or worsen it"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

@@ -1,3 +1,6 @@
 {"at":"2026-12-26T06:46:43Z","cell_id":"E01-lattice_dag_d1-N64","falsified_id":"FC-4587f302e3","state":"FAIL"}
 {"at":"2026-12-26T06:46:47Z","cell_id":"E03-lat_open_d1@T8@rho0.35","falsified_id":"FC-5d7b602447","state":"FAIL"}
 {"at":"2026-12-26T07:07:34Z","cell_id":"E03-lat_open_d1@T8@rho0.35","falsified_id":"FC-7f9fba2c6b","state":"FAIL"}
+{"at":"2026-12-26T16:55:52Z","cell_id":"E03d-T12-axis0-rho0.35","falsified_id":"FC-bec2f385c7","state":"FAIL"}
+{"at":"2026-12-26T16:58:35Z","cell_id":"E03d-T12-axis0-rho0.35","falsified_id":"FC-fe66c93a79","state":"FAIL"}
+{"at":"2026-12-26T17:34:27Z","cell_id":"E03d-T12-axis0-rho0.35","falsified_id":"FC-e59b98e59f","state":"FAIL"}

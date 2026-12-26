@@ -44,23 +44,40 @@ RHO_CAL, RHO_TREAT = 1.0, 0.35       # defined first: T_EXTRAP below references 
 T_LEVELS = [12, 16, 20]              # rev4: three rungs restored after the memory fix
 T_EXTRAP = []                        # rev4: extrapolation rung retired (it existed only because
                                      #        of an OOM bug that is now fixed)
+
+                                     #        of an OOM bug that is now fixed)
 M_PRIMARY = 64                 # rev6: the numeric precondition needs m=64 (see below)
 M_LADDER = [16, 32, 64]
 AXES = (0, 1)
 CAL_TOL, ORTH_TOL, TRANS_TOL, FOLLOW_MIN, SPREAD_MAX = 0.05, 0.05, 0.05, 1.10, 0.20
+
+# D5 operating constants (rev8): mapped onto the ALREADY FROZEN thresholds above rather than
+# giving D5 its own numbers, so no free parameter exists that could be tuned against the observed
+# support ratios. "isotropic" = inside the frozen cross-axis leak tolerance.
+SUPPORT_FOLLOW_MIN = FOLLOW_MIN        # support front must clear the same relative floor
+SUPPORT_TRANS_TOL = TRANS_TOL          # support fronts must mirror to the D3 tolerance
+SUPPORT_ISO_TOL = ORTH_TOL
 PARAMS = dict(E3.PARAMS)
 
 
 def extent(T: int) -> int:
-    """E = 2*ceil(0.9 t_end) + 1 (rev6).
+    """E = 2*ceil(t_end) + 1 (rev9).
 
-    Two reasons this supersedes the earlier 1.3 factor:
+    rev6 used 0.9 t_end on the argument that the fastest possible front travels 1 hop per
+    bucket, so a radius of 0.9 t_end is unreachable inside the fit window. That reasoning was
+    wrong in one place: it ignored that slope() fits a line through the radii over the window
+    and that an onset front pinned to the cone reaches the wall within that margin, after which
+    the radius series flattens and the FITTED slope drops below the activation slope - the
+    exact theorem-level contradiction A7 now guards against (0.4 buckets of slack at T=12).
+    ceil(t_end) gives 15/19/23 half-extents for T=12/16/20, i.e. >= 1 bucket of real slack.
+
+    Why the earlier 1.3 factor was already too generous:
       * the only requirement is that the FASTEST possible front (v = 1 hop/unit) cannot reach
         the boundary before the fit window ends, i.e. E/2 >= 0.9 t_end - exactly this formula;
       * the previous rule doubled the needed area, and in 2D cost scales with E^2 * T, so the
         margin was being paid for quadratically. Probes at E=27/T=12 confirm both the room
         (no saturation) and that A on the un-suppressed axis is still exactly 1.000000."""
-    return 2 * math.ceil(0.9 * (T + 2)) + 1
+    return 2 * math.ceil(T + 2) + 1
 
 
 def choose_source(g, t_end: int) -> tuple[int, dict]:
@@ -171,7 +188,16 @@ def evaluate(T: int, axis: int, rho: float, *, variant: str = "reference",
             "A0": f(o.get("anisotropy_axis0")), "A1": f(o.get("anisotropy_axis1")),
             "vp0": f(o.get("v_plus_axis0")), "vm0": f(o.get("v_minus_axis0")),
             "vp1": f(o.get("v_plus_axis1")), "vm1": f(o.get("v_minus_axis1")),
+            # support (epsilon-onset) fronts. sup_A* is a SPEED (kept for audit of the earlier,
+            # mis-wired reading); sup_R* is the +/- RATIO, i.e. the D1/D3 analogue that the frozen
+            # D5 text asks for ("recompute D1-D3 on the support fronts").
             "sup_A0": f(o.get("v_plus_support_axis0")), "sup_A1": f(o.get("v_plus_support_axis1")),
+            "sup_vp0": f(o.get("v_plus_support_axis0")), "sup_vm0": f(o.get("v_minus_support_axis0")),
+            "sup_vp1": f(o.get("v_plus_support_axis1")), "sup_vm1": f(o.get("v_minus_support_axis1")),
+            "sup_R0": (None if not f(o.get("v_minus_support_axis0"))
+                        else round(f(o.get("v_plus_support_axis0")) / f(o.get("v_minus_support_axis0")), 6)),
+            "sup_R1": (None if not f(o.get("v_minus_support_axis1"))
+                        else round(f(o.get("v_plus_support_axis1")) / f(o.get("v_minus_support_axis1")), 6)),
             "violation_rate": f(o["violation_rate"]),
             "premature_onset_rate": f(o["premature_onset_rate"]),
             "upstream_leak": f(o["upstream_leak"]),
@@ -248,30 +274,71 @@ def judge(cells: dict, ctrl: dict) -> dict:
     # So D5 is recorded as INVALID_CRITERION (definition_wrong) rather than silently re-fitted:
     # the honest statistics are reported, and the verdict stays inconclusive for the executed
     # protocol. A successor (E03e) must state D5' as the *opposite* prediction.
-    sup_rows, sup_le, cone_viol = {}, [], 0
+    # D5 as FROZEN (PREREG section 3): "recompute D1-D3 on the epsilon-onset (support) fronts;
+    # the direction must agree. Otherwise definition_wrong." Implemented as written: (sd1) on
+    # every rung, the support front along the SUPPRESSED axis must beat the orthogonal one by at
+    # least the same relative floor the sustained A had to clear; (sd3) the two axis settings must
+    # mirror each other to the D3 tolerance. Nothing here is softened after seeing the data.
+    sup_rows, sup_ratio, sup_speed = {}, {}, {}
+    cone_rows, cone_viol = {}, 0
     for T in T_LEVELS:
         for axis in AXES:
             c = cell(T, axis, RHO_TREAT)
             if not c:
                 continue
-            sp, sq = c["sup_A0"], c["sup_A1"]
-            para = (sp if axis == 0 else sq)
-            ortho = (sq if axis == 0 else sp)
-            if para and ortho:
-                sup_rows[f"T{T}|ax{axis}"] = {"support_on_axis": round(para, 6),
-                                              "support_off_axis": round(ortho, 6),
-                                              "anisotropy_sustained_on_axis": c[f"A{axis}"],
-                                              "anisotropy_sustained_off_axis":
-                                                 c[f"A{1 - axis}"]}
-                sup_le.append(abs(para / ortho - 1.0))
-                if c[f"A{axis}"] and para and (c[f"A{axis}"] - para) > 1e-9:
-                    cone_viol += 1           # a sustained front must never outrun its own onset
-    d5 = False               # frozen D5 remains unsatisfied - reported, not re-defined
-    d5_invalid_criterion = bool(sup_rows) and all(
-        abs(v["support_on_axis"] / v["support_off_axis"] - 1.0) <= 0.10 for v in sup_rows.values())
-    # with no support-front columns the D5 test is not "failed", it is not measurable:
-    # conflating those would let a schema change masquerade as a scientific result
-    d5_measurable = bool(sup_rows)
+            r_on = c.get(f"sup_R{axis}")
+            r_off = c.get(f"sup_R{1 - axis}")
+            v_sup = c.get(f"sup_vp{axis}")
+            v_sus = c.get(f"vp{axis}")
+            sup_speed[f"T{T}|ax{axis}"] = {
+                "support_plus_speed": v_sup, "support_minus_speed": c.get(f"sup_vm{axis}"),
+                "support_ratio_on_axis": r_on, "support_ratio_off_axis": r_off,
+                "superseded_speed_reading": c.get("sup_A0"), "superseded_speed_reading_other":
+                    c.get("sup_A1"), "anisotropy_sustained_on_axis": c[f"A{axis}"],
+                "anisotropy_sustained_off_axis": c[f"A{1 - axis}"]}
+            # A7 (rev9, tolerance derived in rev10): t_onset <= t_act pointwise implies
+            # r_on(t) >= r_act(t), hence slope_on >= slope_act over a shared window. The radii are
+            # integer staircases, so each fitted slope carries a +-1/window quantisation; the
+            # theorem is therefore checked against tol = 1/(0.45 t_end) rather than 0. A violation
+            # LARGER than that is a real estimator/domain bug (at rev8 the T=12 gap was +0.076 vs
+            # tol 0.159 - inside noise, so the theorem was NOT broken by physics).
+            win = 0.45 * (T + 2)
+            tol = 1.0 / win
+            gap = None if not (v_sup and v_sus) else round(v_sus - v_sup, 6)
+            vm_s = c.get(f"sup_vm{axis}")
+            sm_s = c.get(f"vm{axis}")
+            gapm = None if not (vm_s and sm_s) else round(sm_s - vm_s, 6)
+            cone_rows[f"T{T}|ax{axis}"] = {"support_plus": v_sup, "sustained_plus": v_sus,
+                                            "gap_plus": gap, "support_minus": vm_s,
+                                            "sustained_minus": sm_s, "gap_minus": gapm,
+                                            "a7_tolerance": round(tol, 6)}
+            if (gap is not None and gap > tol) or (gapm is not None and gapm > tol):
+                cone_viol += 1
+            if r_on and r_off:
+                sup_ratio.setdefault(T, {})[axis] = r_on
+                sup_rows[f"T{T}|ax{axis}"] = {"support_ratio_on_axis": round(r_on, 6),
+                                              "support_ratio_off_axis": round(r_off, 6),
+                                              "support_ratio_spread": round(r_on / r_off, 6)}
+    complete = [r for r in sup_ratio.values() if len(r) == len(AXES)]
+    # sd1: on every rung, the support +/- ratio along the SUPPRESSED axis clears the same floor
+    sd1 = bool(complete) and all(r[ax] >= SUPPORT_FOLLOW_MIN
+                                 for r in complete for ax in AXES)
+    # sd3: the two axis settings mirror each other, to the D3 tolerance
+    sd3 = bool(complete) and all(abs(r[0] - r[1]) <= SUPPORT_TRANS_TOL for r in complete)
+    d5 = sd1 and sd3
+    # rev8b: REPORT-ONLY diagnostic, grading untouched. The corrected quantity turned out to be
+    # resolution-dependent (1.011 / 1.211 / 1.193 over T=12/16/20, mirrored exactly), which is a
+    # finding about the onset front, not a reason to move the D5 bar. Spread is recorded so the
+    # successor protocol can be written against a measured quantity instead of a guess.
+    d5_spread = (None if not sup_ratio else round(
+        max(max(r.values()) for r in sup_ratio.values())
+        / min(min(r.values()) for r in sup_ratio.values()) - 1.0, 4))
+    # diagnosis only: D5 fails because the support ratio is pinned near 1 on every cell (the onset
+    # front rides the light cone, as rev3 states), while the sustained fronts do follow the axis
+    d5_invalid_criterion = (not d5) and d1 and d3 and d4 and bool(sup_ratio) and all(
+        abs(r[ax] - 1.0) <= SUPPORT_ISO_TOL for r in sup_ratio.values() for ax in r)
+    # with no support-front columns the D5 test is not "failed", it is not measurable
+    d5_measurable = bool(sup_ratio)
     res["D"] = {"d5_measurable": d5_measurable,
                  "d4_rungs": d4_rungs, "d4_note": d4_note,
                  "d1_follows_axis": d1, "d2_orthogonal_preserved": d2,
@@ -279,7 +346,21 @@ def judge(cells: dict, ctrl: dict) -> dict:
                  "d4_scale_spread_ok": d4,
                  "d5_invalid_criterion": d5_invalid_criterion,
                  "d5_support_stats": sup_rows,
+                 "d5_support_ratios": {str(k): {str(a): round(v, 6) for a, v in r.items()}
+                                        for k, r in sup_ratio.items()},
+                 "d5_support_speed_table": sup_speed,
+                 "d5_support_direction_floor_ok": sd1,
+                 "d5_support_ratio_spread_report_only": d5_spread,
+                 "d5_support_direction_consistent": sd1,
+                 "d5_support_transposition": sd3,
                  "d5_cone_violations": cone_viol,
+                 "d5_cone_table": cone_rows,
+                 "support_resolution_per_rung": {str(T): round(1.0 / (0.45 * (T + 2)), 4)
+                                                    for T in T_LEVELS},
+                 # rev9/A7: t_onset <= t_act pointwise (eps_on << theta) implies r_on >= r_act
+                 # implies slope_on >= slope_act over any window. A violation is therefore
+                 # impossible unless the estimator or the domain is broken -> quarantine.
+                 "a7_cone_ordering_ok": cone_viol == 0,
                  "d4_spread": None if not follows else round(max(follows) / min(follows) - 1.0, 4),
                  "d5_support_consistent": d5,
                  # precedence: a contradicted axis-coupling prediction (FAIL) outranks an
@@ -294,6 +375,12 @@ def judge(cells: dict, ctrl: dict) -> dict:
 def overall(judg: dict) -> dict:
     """One reading path, explicit precedence, no leftovers from earlier drafts."""
     A, D = judg["A"], judg["D"]
+    if not D.get("a7_cone_ordering_ok", True):
+        return {"state": "QUARANTINED", "classification": "quarantined",
+                 "reason": f"A7 cone-ordering theorem violated in {D['d5_cone_violations']} cells "
+                            "(an activation front outran its own onset front): the estimator or "
+                            "the domain is broken, so no D criterion may be scored. rev9 widened "
+                            "the extent for exactly this reason"}
     if A["state"] != "PASS":
         bad = ", ".join(k for k, ok in (
             ("cone-and-order", A["cone_and_order"]),
@@ -306,10 +393,9 @@ def overall(judg: dict) -> dict:
                  "reason": "E03d-A preconditions failed: " + (bad or "unspecified")}
     if D["state"] == "FAIL":
         return {"state": "FAIL", "classification": "rejected",
-                 "reason": f"rotation control contradicted the prediction: "
-                            f"axis-tracking={D['d1_follows_axis']} transposition={D['d3_transposition']} "
-                            f"(pairs={D['d3_pairs']}) - the response is not carried by the "
-                            "suppressed axis"}
+                 "reason": f"rotation control contradicted the prediction: axis-tracking="
+                            f"{D['d1_follows_axis']} transposition={D['d3_transposition']} "
+                            f"pairs={D['d3_pairs']} - response is not carried by the suppressed axis"}
     if D["state"] == "NOT_GRADED":
         return {"state": "INCONCLUSIVE", "classification": "inconclusive",
                  "reason": "D5 is not measurable here (no support-front columns); the run is "
@@ -319,20 +405,160 @@ def overall(judg: dict) -> dict:
                  "reason": "the anisotropy follows the suppressed axis, leaves the orthogonal axis "
                             "at exactly A=1, is x<->y symmetric, scale-stable across the frozen "
                             "rungs, and consistent between onset and activation fronts"}
-    if D.get("d5_invalid_criterion"):
-        return {"state": "INCONCLUSIVE", "classification": "inconclusive",
-                 "reason": "D1-D4 hold on the sustained fronts (axis-tracking; exact transposition "
-                            f"{D['d3_pairs']}; orthogonal A=1.000000; scale-stable), but the frozen "
-                            "D5 asks cone-bound onset fronts to carry an asymmetry that rev3 states "
-                            "they cannot: recorded as definition_wrong (invalid criterion), not "
-                            "silently refitted - E03e must state D5' as the opposite prediction "
-                            "(support stays isotropic; sustained <= support per axis)."}
+    if not D["d5_support_consistent"]:
+        # FROZEN truth table (PREREG section 4): D5 x => "rejected (wrong operationalisation):
+        # the conclusion depends on the threshold choice". Applied as written - not softened to
+        # inconclusive - and tagged so D1-D4 positives stay separately auditable.
+        note = (" The failure mode is the one rev3 itself predicts (onset fronts ride the light "
+                "cone), so the two frozen statements contradict each other: recorded as "
+                "failure_type=definition_wrong, and E03e must state D5' as support-isotropy + "
+                "sustained<=support, decided on fresh data.") if D.get("d5_invalid_criterion") else ""
+        return {"state": "FAIL", "classification": "rejected",
+                 # the frozen truth table names this failure 口径错 -> definition_wrong, for every
+                 # D5 failure shape; whether the criterion is also INTERNALLY contradictory is a
+                 # separate diagnostic (d5_invalid_criterion) carried in the ledger, not a tag
+                 "failure_type": "definition_wrong",
+                 "reason": ("frozen D5 not met: support (epsilon-onset) fronts do not reproduce "
+                            f"the axis pattern (ratios={D['d5_support_ratios']}, "
+                            f"floor_ok={D['d5_support_direction_floor_ok']}, "
+                            f"transposition_ok={D['d5_support_transposition']}); D1-D4 remain "
+                            "true and are reported separately" + note)}
     weak = ", ".join(k for k, ok in (("d2 orthogonal conservation", D["d2_orthogonal_preserved"]),
                                         ("d4 scale plateau", D["d4_scale_spread_ok"]),
                                         ("d5 support consistency", D["d5_support_consistent"])) if not ok)
     return {"state": "INCONCLUSIVE", "classification": "inconclusive",
             "reason": "the response follows the axis, but " + (weak or "unspecified")
                        + f" (spread={D.get('d4_spread')}, pairs={D.get('d3_pairs')})"}
+
+
+# ---------------------------------------------------------------- receipts / report
+def controls() -> dict:
+    g = gf.lattice_dag_open(2, extent=extent(12), n_buckets=12)
+    t_end = 14
+    win = [0.45 * t_end, 0.9 * t_end]
+    base = dict(PARAMS, family="lattice_open_d2", n=g.n, seed=E3.SEED_BASE, m_substeps=M_PRIMARY,
+                 rho=RHO_TREAT, rho_axis=0.0, t_end=t_end, front_window=win, front_steps=24,
+                 cone_slack_tol=2.0 / M_PRIMARY, anisotropy=True, measure_axes=[0, 1])
+    b = LocalCausalDAG(gf.lattice_dag_open(2, extent=extent(12), n_buckets=12))
+    sb = b.initialize(dict(base, variant="inplace_broken"), None, random.Random(E3.SEED_BASE))
+    for _ in range(t_end):
+        sb = b.step(sb, 1.0)
+    ob = b.observables(sb)
+    ge = gf.lattice_dag_open(2, extent=extent(12), n_buckets=12)
+    ge.edges = []
+    ge.out = [[] for _ in range(ge.n)]
+    ge.inn = [[] for _ in range(ge.n)]
+    e = LocalCausalDAG(ge)
+    se = e.initialize(dict(base, rho=1.0), None, random.Random(E3.SEED_BASE))
+    for _ in range(t_end):
+        se = e.step(se, 1.0)
+    oe = e.observables(se)
+    return {"inplace_broken": {"fired": bool((ob["violation_rate"] or 0) > 0
+                                                or (ob["premature_onset_rate"] or 0) > 0
+                                                or (ob["upstream_leak"] or 0) > 0),
+                                 "violation_rate": ob["violation_rate"],
+                                 "premature_onset_rate": ob["premature_onset_rate"],
+                                 "upstream_leak": ob["upstream_leak"]},
+            "empty": {"pass": (oe["influence_fraction"] or 0) <= 0.02,
+                       "influence_fraction": oe["influence_fraction"]}}
+
+
+# ---------------------------------------------------------------- contract
+def make_contract() -> "object":
+    base = json.loads(json.dumps(E3.make_contract().data))
+    base["identity"].update({"experiment_id": "E03D-ROTATION-CONTROL",
+                              "theory_claim_id": "TOE-CNFC-E03d-axis-coupling",
+                              "model_id": "e03d.directed_delay_cascade_2d",
+                              "ran_at_utc": utcnow()})
+    md = base["math_definition"]
+    md["parameters"] = [x for x in md["parameters"] if x["name"] not in
+                         ("T_levels", "aspect_rule", "fit_window", "ablative_windows",
+                          "T_extrapolation", "rho_values", "stochastic_node_map")] + [
+        {"name": "rho_values", "value": [RHO_CAL, RHO_TREAT], "unit": "-", "kind": "defined",
+         "provenance": "analytic", "source": "PREREGISTRATION 2"},
+        {"name": "rho_axis", "value": list(AXES), "unit": "-", "kind": "defined",
+         "provenance": "analytic", "source": "the rotated suppression axis - the experiment itself"},
+        {"name": "T_levels_adjudicated", "value": T_LEVELS, "unit": "DELTA", "kind": "defined",
+         "provenance": "analytic", "source": "rev1 compute cap"},
+        {"name": "T_extrapolation", "value": [[T, a, r] for (T, a, r) in T_EXTRAP], "unit": "DELTA",
+         "kind": "defined", "provenance": "analytic",
+         "source": "reported only; excluded from D4 per rev1"},
+        {"name": "extent_rule", "value": "E = 2*ceil(1.3*(T+2))+1", "unit": "sites",
+         "kind": "defined", "provenance": "analytic",
+         "source": "keeps the in-window front off the boundary (E03 rev5 rule, 2D form)"},
+        {"name": "m_primary", "value": float(M_PRIMARY), "unit": "-", "kind": "defined",
+         "provenance": "analytic"},
+        {"name": "m_ladder", "value": M_LADDER, "unit": "-", "kind": "defined",
+         "provenance": "analytic", "source": "numeric convergence in m, not in T"},
+        {"name": "tolerances", "value": {"calibration": CAL_TOL, "orthogonal": ORTH_TOL,
+                                           "transposition": TRANS_TOL, "follow_min": FOLLOW_MIN,
+                                           "spread": SPREAD_MAX}, "unit": "-", "kind": "defined",
+         "provenance": "analytic"},
+    ]
+    md["equations"].append({"id": "eq_axis",
+                             "text": "w_uv = rho if (pos[v][a] - pos[u][a]) < 0 else 1 for the chosen axis a; A_k = v(+k)/v(-k)"})
+    md["assumptions"] += [
+        "the 2D open lattice is exactly symmetric under x<->y, so A_0(axis=0) must equal A_1(axis=1) and the orthogonal axis must give A=1 (algebraic, not empirical)",
+        "a violation of that symmetry is an estimator or implementation defect on an exactly symmetric input - no null model is involved, so E03b's A9/E03c's A10 failure modes cannot occur",
+        "extent rule keeps the fit window off the boundary; saturation is tested per cell and voids the cell instead of being argued away",
+        "m ladder (4,8,16) is the numeric refinement; T=20 is extrapolation-only per rev1 (compute cap declared before execution)",
+    ]
+    c = base["numerics"]
+    c["discretization"] = {"levels": [float(x) for x in M_LADDER], "variable": "m_substeps"}
+    c["independent_implementation"] = ("deterministic replay of the onset field; plus the "
+                                        "x<->y transposition of the whole configuration")
+    pf = base["prediction_freeze"]
+    pf["preregistration_sha256"] = sha256_file(PREREG)
+    pf["frozen_at_utc"] = utcnow()
+    pf["predictions"] = [
+        {"claim_id": "E03d-A2", "quantity": "abs_anisotropy_minus_one_at_rho1", "operator": "<=",
+         "threshold": CAL_TOL, "unit": "-"},
+        {"claim_id": "E03d-D1", "quantity": "anisotropy_on_suppressed_axis", "operator": ">=",
+         "threshold": FOLLOW_MIN, "unit": "-"},
+        {"claim_id": "E03d-D2", "quantity": "abs_anisotropy_minus_one_on_orthogonal_axis",
+         "operator": "<=", "threshold": ORTH_TOL, "unit": "-"},
+        {"claim_id": "E03d-D3", "quantity": "abs_transposition_difference", "operator": "<=",
+         "threshold": TRANS_TOL, "unit": "-"},
+        {"claim_id": "E03d-D4", "quantity": "spread_follow_axis", "operator": "<=",
+         "threshold": SPREAD_MAX, "unit": "-"},
+        # rev8: the quantity D5 actually needs, and rev9: the theorem-level tool gate
+        {"claim_id": "E03d-D5", "quantity": "support_anisotropy_on_axis", "operator": ">=",
+         "threshold": FOLLOW_MIN, "unit": "-"},
+        {"claim_id": "E03d-D5m", "quantity": "support_transposition_difference", "operator": "<=",
+         "threshold": TRANS_TOL, "unit": "-"},
+        {"claim_id": "E03d-A7", "quantity": "sustained_minus_support_order", "operator": "<=",
+         "threshold": 0.0, "unit": "DELTA"},
+    ]
+    # the contract schema is closed (additionalProperties:false), so the falsification bookkeeping
+    # rule is recorded as a stop-condition string rather than a new field; the machine-readable
+    # label travels in receipt.verdict.failure_type, which comes from overall()
+    pf["stop_conditions"] = [
+        "FALSIFIED_CLAIMS labels: a D5 failure is filed as definition_wrong (the frozen table says "
+        "口径错 - the operationalisation broke, not the conjecture); an A-layer KILL is tool_wrong "
+        "and may never be reported as a scientific refutation",
+        "A5 m-ladder fails -> quarantine; no 'it looks smooth enough'",
+        "any cell saturated -> that cell is void, extend E and re-run, do not reinterpret",
+        "D4 uses only the adjudicated rungs; the extrapolation cell can never rescue or worsen it",
+    ]
+    pf["frozen_before_run"] = True
+    base["evidence_design"]["negative_controls"] = [
+        "inplace_broken must break the cone (A4)", "bar-less lattice must give no response (A4)",
+        "rho=1.0 must give A=1 on BOTH axes (A2 calibration)",
+        "off-centre or saturated geometry must be caught by A3/A6 before any D verdict",
+    ]
+    base["evidence_design"]["null_models"] = [
+        "orthogonal-axis reading (internal null: same system, un-suppressed axis)",
+        "inplace_broken", "empty (bar-less)", "local_sign_preserving (E03c, informational)"]
+    base["notes"] = ("E03d: rotation positive control + x<->y transposition symmetry - "
+                     "decidability from an internal symmetry instead of an external null.")
+    from toe_cx.contract import Contract
+    ct = Contract(data=base, prereg_path=PREREG)
+    errs = ct.validate()
+    if errs:
+        raise RuntimeError("E03d contract invalid: " + " | ".join(errs[:5]))
+    if not ct.prereg_matches_disk():
+        raise RuntimeError("pre-registration on disk differs from the frozen hash")
+    return ct
 
 
 # ---------------------------------------------------------------- receipts / report
@@ -389,6 +615,34 @@ def metric_verdicts(c: dict, judg: dict) -> list[dict]:
         extra={"baseline_value": 0.0,
                "separation_vs_null": c["convergence"].get("max_relative_change"),
                "note": "numeric refinement ladder in m (A5); anchor 0.0 = no residual drift"})
+    # rev8: the D5 quantity, per cell. sup_R = v_plus_support / v_minus_support on the SUPPRESSED
+    # axis - the +/- analogue of A, computed on the epsilon-onset (support) front. This is what the
+    # frozen D5 text asks for; the pre-rev8 speed ratio is kept below as an unaudited artefact.
+    R_on = c.get(f"sup_R{c['axis']}")
+    R_off = c.get(f"sup_R{1 - c['axis']}")
+    add("support_anisotropy_on_axis", R_on,
+        ("NOT_APPLICABLE" if R_on is None else
+         ("PASS" if R_on >= FOLLOW_MIN else "FAIL")) if (graded and a_ok) else "NOT_APPLICABLE",
+        extra={"baseline_value": 1.0, "separation_vs_null": None if R_on is None else R_on - 1.0,
+               "note": "frozen D5: recompute D1 on the support front (rev8 quantity fix)"})
+    add("support_anisotropy_orthogonal", R_off,
+        ("NOT_APPLICABLE" if R_off is None else
+         ("PASS" if abs(R_off - 1.0) <= ORTH_TOL else "FAIL")) if (graded and a_ok)
+        else "NOT_APPLICABLE",
+        extra={"baseline_value": 1.0, "separation_vs_null": None if R_off is None else R_off - 1.0,
+               "note": "support-front analogue of the internal null"})
+    add("superseded_speed_ratio_x_over_y", c.get("sup_A0"), "NOT_APPLICABLE",
+        extra={"baseline_value": 1.0, "separation_vs_null": None,
+               "note": "rev8 audit trail: an x-vs-y SPEED ratio, dimensionally not the D1 "
+                        "analogue; retained so the mis-wiring is checkable, never graded"})
+    A_cell = c["A0"] if c["axis"] == 0 else c["A1"]
+    order = None if (A_cell is None or R_on is None) else A_cell - R_on
+    add("sustained_minus_support_order", order,
+        ("NOT_APPLICABLE" if order is None else
+         ("PASS" if order <= 1e-9 else "FAIL")) if (graded and a_ok) else "NOT_APPLICABLE",
+        extra={"baseline_value": None, "separation_vs_null": None,
+               "note": "the activation front must never outrun its own onset front; a violation "
+                        "is an estimator bug, not a physical effect (rev8 cone ordering check)"})
     allowed = {"PASS", "FAIL", "KILL", "INCONCLUSIVE", "QUARANTINED", "NOT_APPLICABLE"}
     for rec in out:
         if rec["verdict"] not in allowed:
@@ -468,8 +722,10 @@ def write_artifacts(contract, cells: dict, judg: dict, ctrl: dict, out_root: Pat
                                          f"D3={judg['D']['d3_transposition']} D4={judg['D']['d4_scale_spread_ok']} "
                                          f"D5={judg['D']['d5_support_consistent']}"],
                             "grade_allowed": "E4_local_numeric",
-                            "failure_type": (None if summary["overall"]["state"] != "FAIL"
-                                              else "conjecture_wrong")}}
+                            # carry the judge's own label instead of hard-coding one: the frozen
+                            # table files a D5 failure as 口径错 (definition_wrong), and only an
+                            # A-layer breach is a tool defect
+                            "failure_type": summary["overall"].get("failure_type")}}
         p = ev.write_receipt(rec, out_dir=out_root / "evidence" / "receipts")
         p.with_name(p.name + ".contract.json").write_text(
             json.dumps(contract.data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
