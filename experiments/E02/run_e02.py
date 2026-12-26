@@ -654,7 +654,11 @@ def main(argv=None) -> int:
     print(f"contract sha={contract.sha256()[:16]} prereg={contract.data['prediction_freeze']['preregistration_sha256'][:16]} "
           f"valid={not contract.validate()}")
     if a.mode == "rewrite":
-        cells_raw = json.loads((root / "data" / "derived" / "E02_cells.json").read_text("utf-8"))
+        cache = root / "data" / "derived" / "E02_cells.json"
+        if not cache.exists():
+            print("no cell cache to rewrite from - run --mode full first", file=sys.stderr)
+            return 2
+        cells_raw = json.loads(cache.read_text("utf-8"))
         cells = {}
         for key, val in cells_raw.items():
             fam, _, lv = key.partition("@")

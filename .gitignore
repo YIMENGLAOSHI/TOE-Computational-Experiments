@@ -13,4 +13,7 @@ data/derived/*
 !data/derived/README.md
 !data/derived/E01_cells.json
 !data/derived/E01_rows.json
+!data/derived/E02_cells.json
+!data/derived/E03_cells.json
+!data/derived/E02_summary_note.md
 reports/gate.json

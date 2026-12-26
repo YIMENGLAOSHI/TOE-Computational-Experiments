@@ -98,7 +98,11 @@ class TestScopeEnforcement(unittest.TestCase):
     """rev6/rev8 must live in the grader, not only in the prose."""
 
     def _cells(self):
-        d = json.loads((ROOT / "data" / "derived" / "E03_cells.json").read_text("utf-8"))
+        f = ROOT / "data" / "derived" / "E03_cells.json"
+        if not f.exists():            # cached aggregates are committed; a partial checkout
+            self.skipTest("E03 cell cache absent - scope checks need the matrix output")  # must
+            return None               # not turn into a false grading result
+        d = json.loads(f.read_text("utf-8"))
         cells = {}
         for k, v in d.items():
             fam, _, rest = k.partition("@T")
@@ -108,6 +112,8 @@ class TestScopeEnforcement(unittest.TestCase):
 
     def test_reported_families_never_drive_the_verdict(self):
         cells = self._cells()
+        if cells is None:
+            return
         ctl = R.run_controls()
         j = R.judge(cells, ctl)
         for (fam, rho), b in j["B"].items():
@@ -119,7 +125,10 @@ class TestScopeEnforcement(unittest.TestCase):
                              f"rev8: {ghost} is side evidence and must not enter the verdict")
 
     def test_b4_waiver_is_recorded_not_silent(self):
-        j = R.judge(self._cells(), R.run_controls())
+        cells = self._cells()
+        if cells is None:
+            return
+        j = R.judge(cells, R.run_controls())
         for (fam, rho), b in j["B"].items():
             if fam in R.ADJUDICATED:
                 self.assertIn("b4", b)
@@ -134,6 +143,10 @@ class TestScopeEnforcement(unittest.TestCase):
         self.assertNotIn(("sprinkling_d1", 32, 1.0), plan)
 
     def test_receipt_index_matches_the_ledger_generation(self):
+        for n in ("E03_receipt_index.json", "E03_summary.json"):
+            if not (ROOT / "evidence" / "ledgers" / n).exists():
+                self.skipTest(f"{n} not present in this checkout")
+                return
         idx = json.loads((ROOT / "evidence" / "ledgers" / "E03_receipt_index.json").read_text("utf-8"))
         summary = json.loads((ROOT / "evidence" / "ledgers" / "E03_summary.json").read_text("utf-8"))
         self.assertEqual(idx["receipts"][0]["contract_sha256"], summary["contract_sha256"])
