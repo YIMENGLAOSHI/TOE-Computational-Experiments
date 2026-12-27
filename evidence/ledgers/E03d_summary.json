@@ -1,5 +1,5 @@
 {
- "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+ "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
  "controls": {
   "empty": {
    "influence_fraction": 0.0,
@@ -12,7 +12,7 @@
    "violation_rate": 0.0
   }
  },
- "generated_at_utc": "2026-12-26T17:34:27Z",
+ "generated_at_utc": "2026-12-27T10:06:30Z",
  "judgement": {
   "A": {
    "calibration": {
@@ -263,5 +263,5 @@
   "reason": "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
   "state": "FAIL"
  },
- "preregistration_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255"
+ "preregistration_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b"
 }

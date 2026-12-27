@@ -25,3 +25,4 @@ reports/gate.json
 !data/derived/E03e_jitter.json
 !data/derived/E05_linear.json
 !data/derived/E06_surrogate.json
+!data/derived/E03f_cells.json

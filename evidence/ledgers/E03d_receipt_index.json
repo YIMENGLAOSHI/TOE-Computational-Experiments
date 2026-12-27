@@ -7,7 +7,7 @@
   {
    "cell_id": "E03d-T12-axis0-rho0.35",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -56,13 +56,13 @@
     "rho_axis": 0,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T12-axis0-rho0.35.json",
-   "receipt_sha256": "23d78172215c2778acb3d612237ea6d3640d3d1482d438f758e346269066e634",
+   "receipt": "81956558_E03d-T12-axis0-rho0.35.json",
+   "receipt_sha256": "3e0f7a531a71d10b651349e74f5b42d29a6b421b3324deeb335db5edf8a52faf",
    "runtime_ms": 31585.2,
    "seeds": 1,
    "verdict": "FAIL"
@@ -70,7 +70,7 @@
   {
    "cell_id": "E03d-T12-axis0-rho1.0",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -119,13 +119,13 @@
     "rho_axis": 0,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T12-axis0-rho1.0.json",
-   "receipt_sha256": "52f76c5280c8b69ba11fd1c448a71caefdf90da1929a8247f218353d96572271",
+   "receipt": "81956558_E03d-T12-axis0-rho1.0.json",
+   "receipt_sha256": "fe29ad32d9d36b20ec8f461007ff7ba9934637357c46926a78bf274fb01a6e4c",
    "runtime_ms": 32798.3,
    "seeds": 1,
    "verdict": "FAIL"
@@ -133,7 +133,7 @@
   {
    "cell_id": "E03d-T12-axis1-rho0.35",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -182,13 +182,13 @@
     "rho_axis": 1,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T12-axis1-rho0.35.json",
-   "receipt_sha256": "cdc7a4798eca7df7fa5d80ca59a392f48564507d99ba7dedd7c607fcd81ef0bd",
+   "receipt": "81956558_E03d-T12-axis1-rho0.35.json",
+   "receipt_sha256": "dae368aea439c9219dd463dad5c30b11d90fb1608812d0cbd6309e26f0b46328",
    "runtime_ms": 31816.7,
    "seeds": 1,
    "verdict": "FAIL"
@@ -196,7 +196,7 @@
   {
    "cell_id": "E03d-T12-axis1-rho1.0",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -245,13 +245,13 @@
     "rho_axis": 1,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T12-axis1-rho1.0.json",
-   "receipt_sha256": "2998d1269f7e9676bec40964e196aeb825e33fdc4eba743006a2bca27bf2bb4a",
+   "receipt": "81956558_E03d-T12-axis1-rho1.0.json",
+   "receipt_sha256": "828922b7f360c983b822d75593e7292c9a0b6d32508f2e80741420feb0cae22a",
    "runtime_ms": 31622.4,
    "seeds": 1,
    "verdict": "FAIL"
@@ -259,7 +259,7 @@
   {
    "cell_id": "E03d-T16-axis0-rho0.35",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -308,13 +308,13 @@
     "rho_axis": 0,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T16-axis0-rho0.35.json",
-   "receipt_sha256": "4a3c47a06b1e04bac6dd002ef7627c1280ac34d2dc551e8934e78784560064cd",
+   "receipt": "81956558_E03d-T16-axis0-rho0.35.json",
+   "receipt_sha256": "ec727b87f4b99222bdec60b743e8577782a4ce5afb88ec9aed5a9e90840a2dc6",
    "runtime_ms": 117636.7,
    "seeds": 1,
    "verdict": "FAIL"
@@ -322,7 +322,7 @@
   {
    "cell_id": "E03d-T16-axis0-rho1.0",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -371,13 +371,13 @@
     "rho_axis": 0,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T16-axis0-rho1.0.json",
-   "receipt_sha256": "a541a90938f157c947622a2057de7d8e5920216bbddcc5f3893791f05604664d",
+   "receipt": "81956558_E03d-T16-axis0-rho1.0.json",
+   "receipt_sha256": "50a5eb5bde12fc7b8fbc58a62f12273801f678ced7fb3081b6abbd94d7b6dbb6",
    "runtime_ms": 105436.7,
    "seeds": 1,
    "verdict": "FAIL"
@@ -385,7 +385,7 @@
   {
    "cell_id": "E03d-T16-axis1-rho0.35",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -434,13 +434,13 @@
     "rho_axis": 1,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T16-axis1-rho0.35.json",
-   "receipt_sha256": "2d3477454a165b41f72356963aeb2902090f651c90e7e506a1c3a940cf4dccec",
+   "receipt": "81956558_E03d-T16-axis1-rho0.35.json",
+   "receipt_sha256": "9079ac80daf8a13bc83c0526ac91392f2ea10faa528c8bd4348e3fbdecfd79ae",
    "runtime_ms": 105248.4,
    "seeds": 1,
    "verdict": "FAIL"
@@ -448,7 +448,7 @@
   {
    "cell_id": "E03d-T16-axis1-rho1.0",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -497,13 +497,13 @@
     "rho_axis": 1,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T16-axis1-rho1.0.json",
-   "receipt_sha256": "c3d555db6e6402b84653c92725d0a2e7edafc5b67195bfb0f30dd859b9520244",
+   "receipt": "81956558_E03d-T16-axis1-rho1.0.json",
+   "receipt_sha256": "b00b5f5f5e8144c5857f70d8662eda7a981a49e9c366a92df6200abd69e280bf",
    "runtime_ms": 114402.3,
    "seeds": 1,
    "verdict": "FAIL"
@@ -511,7 +511,7 @@
   {
    "cell_id": "E03d-T20-axis0-rho0.35",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -560,13 +560,13 @@
     "rho_axis": 0,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T20-axis0-rho0.35.json",
-   "receipt_sha256": "cfbbd18dfc9ea8d4b438760c63b8f9463c19af89a0eb7ab63d99df23908af058",
+   "receipt": "81956558_E03d-T20-axis0-rho0.35.json",
+   "receipt_sha256": "c3a30d8d996eba6ae38aa5dd4c99ef100670a0593660fa6a654d1a7e620d7264",
    "runtime_ms": 303960.3,
    "seeds": 1,
    "verdict": "FAIL"
@@ -574,7 +574,7 @@
   {
    "cell_id": "E03d-T20-axis0-rho1.0",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -623,13 +623,13 @@
     "rho_axis": 0,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T20-axis0-rho1.0.json",
-   "receipt_sha256": "c845c988318065a7741d31bd5dacdd66e7d0f32cb6a0be89c67fd62dbb303c3a",
+   "receipt": "81956558_E03d-T20-axis0-rho1.0.json",
+   "receipt_sha256": "9a91a4a5655d4182d0d5dd5bad4fe6c7aaee07dbcc8dc1d0b742043e0a33358a",
    "runtime_ms": 303159.4,
    "seeds": 1,
    "verdict": "FAIL"
@@ -637,7 +637,7 @@
   {
    "cell_id": "E03d-T20-axis1-rho0.35",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -686,13 +686,13 @@
     "rho_axis": 1,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T20-axis1-rho0.35.json",
-   "receipt_sha256": "79b75fd836ebdc61666e139168edc514002b11c4d3c491e37e2594e35e4db790",
+   "receipt": "81956558_E03d-T20-axis1-rho0.35.json",
+   "receipt_sha256": "a7fc198abb5325137bbd48792f2b81da9f71415bc8ef4609a7cef73cf640a54a",
    "runtime_ms": 263330.8,
    "seeds": 1,
    "verdict": "FAIL"
@@ -700,7 +700,7 @@
   {
    "cell_id": "E03d-T20-axis1-rho1.0",
    "classification": "rejected",
-   "contract_sha256": "e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be",
+   "contract_sha256": "81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21",
    "experiment_id": "E03D-ROTATION-CONTROL",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -749,13 +749,13 @@
     "rho_axis": 1,
     "theta": 0.5
    },
-   "prereg_sha256": "6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255",
+   "prereg_sha256": "530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b",
    "reasons": [
     "frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately",
     "D1=True D2=True D3=True D4=True D5=False"
    ],
-   "receipt": "e59b98e5_E03d-T20-axis1-rho1.0.json",
-   "receipt_sha256": "052ac531650649ca808bf4d49cc27411454602bd7f03a79b78a000d990cf9dfc",
+   "receipt": "81956558_E03d-T20-axis1-rho1.0.json",
+   "receipt_sha256": "9bbf81ac627629e002294288360a8013cb6c693afd46ed149bfd6d9377da95c9",
    "runtime_ms": 263591.7,
    "seeds": 1,
    "verdict": "FAIL"

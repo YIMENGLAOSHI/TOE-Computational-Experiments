@@ -1,7 +1,7 @@
 # E03d 执行报告 · 旋转正对照与 x↔y 对合对称
 
-- 契约 SHA-256：`e59b98e59fa982173da80de563cf8e80a45e5ab6ace6bd40d9e64a7d32d330be`
-- 预注册 SHA-256：`6b03876e722d1d19884455826281c723a953bf6b9d7fd78dcfc430791508b255`（磁盘一致：True）
+- 契约 SHA-256：`81956558413fc284c0dc93f1ba08b3ca66d7f30a26cb98c1f3ca77baa4a62f21`
+- 预注册 SHA-256：`530484e09ca2ba2693e64db106d4723bf54ea4733c438c67e14fa83dd07e149b`（磁盘一致：True）
 - **总裁决：FAIL / rejected**
 - 理由：frozen D5 not met: support (epsilon-onset) fronts do not reproduce the axis pattern (ratios={'12': {'0': 1.01132, '1': 1.01132}, '16': {'0': 1.21118, '1': 1.21118}, '20': {'0': 1.192893, '1': 1.192893}}, floor_ok=False, transposition_ok=True); D1-D4 remain true and are reported separately
 - 本代换了范式：不再找外部零点，而是旋转被抑制的轴，检验响应是否跟着转（可判性来自代数对称性）。

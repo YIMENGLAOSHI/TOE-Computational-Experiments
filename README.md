@@ -69,6 +69,9 @@ tests/       unittest（stdlib），含反向对照
 | E02 | 离散索网是否按 O(h²) 收敛到膜方程连续极限 | **supported**（实测阶 2.01；零模型分离 330×/1250×） |
 | E03b | E03 两个残差的处置：渐近复验 + 符号计数保持零模型 | **inconclusive**（B 层全过：slope 0.0045/0.0、标定精确；但中性零模型不维持前沿 ⇒ C3/C4 无定义，拒绝把无定义折算成结论） |
 | E04 | 离散索网动力学 vs **解析**连续谱（方膜本征频率、能量、简并） | **supported**（$\omega_h<\omega_c$ 于全部模态与档位；最细两档收敛阶 [2.0011, 2.0003]/[2.0082, 2.0021]；(m,n)/(n,m) 简并误差 0.0e+00；去杆 10% 使带内峰数 2→1（覆盖 97% 种子），基频下移 -0.104）|
+| E07 | （探针，非协议）实测提交规则的首达律 | $t(d)=(d-1)+1/m$，$m=16/32/64/128$ 全部成立（$T=20$，线性模式）⇒ 每桶 1 hop + 亚桶偏移。它同时**否证了我对 E06 失败原因的解释**，并独立复现了 $sup\_R\approx1.22$（$v_+/v_-$ = 1.2193/1.2252/1.2225/1.2297），与 E03e 的 1.220126 同一量级 |
+| E06 | 位移空间（无限格）代理能否等价于有限格动力学 | **已注册、刻意不执行**：12 个变体的代理全部给出 $v_+=v_-$（比值恰为 1.0），钳位与延迟两种解释**都被 spike 否证**（加不加 $[0,1]$ 逐行相同；换驱动只把 $0.5$ 换成 $1.0$，对称性不动）。根因是状态空间选错——模型在 (层, 位置) 上演化，位移代理强行加了真实系统没有的锥。因此**不产出回执**（明知会隔离的仪器落进台账只会伪装成"执行过"），缺陷以 `expectedFailure` 留在测试里，并由 `ci/check_e06_status.py` 双向锁住 |
+| E03f | 把阶梯推到 $m=512$：E03e 的 $sup\_R$ 平台是渐近事实还是细化伪影 | **执行中**（两格 $m=512$ 在跑，每格先重算 E03e 的 $m=256$ 档作为 **F0 位不变式闸门**：对不上就说明两个协议量的不是同一个系统，比较无意义）。判据唯一新增对象是相邻对 $(256,512)$；阈值全部继承 E03e/E03d（`RESID_TOL / FOLLOW_MIN / TRANS_TOL / CAL_TOL`），无新自由度。裁决落盘后本行才写结论 |
 | E03d | 旋转正对照 + x↔y 对合对称（换轴代替换零点） | **rejected（口径错 `definition_wrong`）**：D1–D4 全过——同轴 $A$=1.2301/1.2252/1.2386、正交轴 $A$=**1.000000**、对合逐档镜像到小数第 6 位、跨尺度散布 0.011；但把 D1–D3 换到 $\varepsilon$-onset 支撑前沿重算，$sup\_R$=1.011/1.211/1.193（最粗档不过 1.10 阈）⇒ 结论依赖阈值族。rev8 修了我的量纲错误（速度 vs 比值），rev9 的撞墙假设**被 rev10 的重跑证伪**（$E$ 27→29 一位小数未变），真相是短窗楼梯量化：$sup\_R$ 分辨率 0.159/0.124/0.101 ⇒ 粗档无功率，但按冻结合取仍记否证，**不豁免**；功率要求写进 E03e（窗 $\ge12$ bucket）。**该否证只关于 E03d 自己的档位集合**：继任检验 E03e 在有功率的档位上判 $H_{same}$（见下一行），E03d 的裁决按冻结规则保持 rejected，不因继任改写|
 | E03e | 支撑前沿各向异性 $sup\_R$ 随**数值细化**的收敛：$H_{same}$（可达性自带方向） vs $H_{\theta}$（方向只在阈值规则里） | **supported（$H_{same}$）**：$sup\_R$ 平台 = **1.220126**，两轴逐位相同（对合差 0.0），同档激活前沿 $A$=1.224138 ⇒ 相差仅 **0.33%**，故方向性不是 $\theta$ 制造的；E1 残差 2.52%、E2 残差 0.0、E5 精确（$\rho$=1 时 $A$ 与 $sup\_R$ 均 =1.000000）、E6 锥序违反 0；噪声底板实测 $J_A=J_{sup\_R}=0.0$（4 个独立实现全同）⇒ 阶梯摆动是**确定性的 $m$ 依赖**而非抽样噪声，所以「平台」只意味着「在冻结残差对 128→256 下一致」，**不**等于已到达渐近值。第一次执行（对 64→128）判 **QUARANTINED**（$A$ 动了 2.71% > 2% 阈），rev2 加长阶梯至 256 后重判；被取代的 12 张回执连同 MANIFEST 归档在 `evidence/receipts/superseded/b76e7b22/` |
 | E05 | 摘掉自饱和 $(1-x_v)$ 后的**线性极限**能否复现实测 onset 前沿（$sup\_R$ 是可导出量还是裸测量） | **supported**：在已归档档 $m=256$ 上**逐位复现**（$v_+$ 0.88433 / $v_-$ 0.724786 / $sup\_R$ 1.220126，$\Delta=0.0$，容差 $2\delta_v=0.1646$）；同一规则下**激活**前沿却不复现（$A^{lin}=1.206383$ vs 实测 1.224138，差 1.4%）⇒ 饱和只作用于 $\theta$ 家族，onset 家族纯粹是线性加权可达性；T1 证书为 Kronecker 恒等（残差 **0.0**）+ 迹矩 $\mathrm{tr}(P^k)$（相对差 $3.3\times10^{-16}$）——**不是**本征值比较：$\kappa(V)\approx2.5\times10^6\sim1.7\times10^8$，原本的 $10^{-9}$ 绝对预算比稠密特征值能达到的精度紧三个数量级，rev2 换了仪器而主张一字未改。回执 5 张（契约 `8558bb1c`；上一版 `8177add5` 已连同 MANIFEST 归档，判定相同）|
@@ -93,7 +96,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 233 项，含反向对照
+python -m unittest discover -s tests -v               # 260 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -102,6 +105,11 @@ python -m experiments.E03b.run_e03b --mode full        # E03b：渐近复验 + �
 python -m experiments.E03c.run_e03c --mode full        # E03c：双重差分归因（局部/中程零模型）
 python -m experiments.E03d.run_e03d --mode full        # E03d：旋转正对照 + x↔y 对合（rev11；D5 见 §rev10 的量化分析）
 python -m experiments.E04.run_e04 --mode full          # E04：索网动力学 vs 解析连续谱三面夹
+python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（Kronecker + 迹矩）
+python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
+python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
+python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
+python3 ci/check_cross_protocol.py                      # 113 项跨工件一致性
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
 python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执
 python -m experiments.E05.run_e05 --mode quick          # 只跑 T1 证书（CI 用，破坏即非零退出）
