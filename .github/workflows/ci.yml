@@ -57,6 +57,11 @@ jobs:
         run: python -u -m experiments.E03c.run_e03c --mode quick
       - name: E03d reduced matrix (rotation control and transposition symmetry)
         run: python -u -m experiments.E03d.run_e03d --mode quick
+      - name: E03e machinery smoke (power-gated; writes no receipts)
+        # E03e's matrix costs ~45 min of CPU per treated cell, so CI only proves the design
+        # invariants still hold: the power gate refuses under-powered rungs and a cheap rung
+        # (T=12, rho=1.0, m=16) computes. Nothing here may write the official ledger.
+        run: python -u -m experiments.E03e.run_e03e --mode quick
       - name: E04 reduced matrix (analytic continuum spectrum anchors)
         run: python -u -m experiments.E04.run_e04 --mode quick
       - name: Verify the committed receipts still validate against their contracts
@@ -73,6 +78,7 @@ jobs:
           python ci/make_receipt_index.py --experiment E03b --out-json /tmp/E03b-index.json --out-md /tmp/E03b-index.md
           python ci/make_receipt_index.py --experiment E03c --out-json /tmp/E03c-index.json --out-md /tmp/E03c-index.md
           python ci/make_receipt_index.py --experiment E03d --out-json /tmp/E03d-index.json --out-md /tmp/E03d-index.md
+          python ci/make_receipt_index.py --experiment E03e --allow-empty --out-json /tmp/E03e-index.json --out-md /tmp/E03e-index.md
           python ci/make_receipt_index.py --experiment E04 --out-json /tmp/E04-index.json --out-md /tmp/E04-index.md
 
   gate:

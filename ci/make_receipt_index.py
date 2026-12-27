@@ -145,6 +145,10 @@ def main(argv=None) -> int:
     ap.add_argument("--dir", default="evidence/receipts")
     ap.add_argument("--out-md", default=None)
     ap.add_argument("--out-json", default=None)
+    ap.add_argument("--allow-empty", action="store_true",
+                     help="a registered protocol whose matrix has not been executed yet has zero "
+                          "receipts; that is a legitimate state and must be distinguishable from a "
+                          "broken scan")
     ap.add_argument("--keep-prefix", default=None,
                      help="move receipts of other contract generations to superseded/")
     a = ap.parse_args(argv)
@@ -162,7 +166,7 @@ def main(argv=None) -> int:
         Path(a.out_md).write_text(to_md(idx), "utf-8")
     print(f"{a.experiment}: {idx['n_receipts']} receipts, tally={idx['verdict_tally']}, "
           f"problems={len(idx['problems'])}")
-    return 0 if idx["n_receipts"] and not idx["problems"] else 1
+    return 0 if (idx["n_receipts"] or a.allow_empty) and not idx["problems"] else 1
 
 
 if __name__ == "__main__":

@@ -1,5 +1,8 @@
 # TOE-Computational-Experiments
 
+**SIMULATION_ONLY** — 本仓所有数值结论均为合成图 / 本地数值实验（证据等级上限 `E4_local_numeric`）。
+本仓不声称验证了万物理论（TOE），不为任何物理主张提供外部经验证据，也不得接入实体控制回路。
+
 计算实验的**编排与证据总入口**：统一实验契约、runner、五维验收闸、否证台账，以及首项实验 E01。
 它不复制领域真源——索网归 CDSI、系留绳归 hoptether / cavewire、治理图归 garden-simulator。
 
@@ -83,16 +86,20 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 186 项，含反向对照
+python -m unittest discover -s tests -v               # 207 项，含反向对照
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
 python -m experiments.E03.run_e03 --mode full         # E03：方向性因果传播
 python -m experiments.E03b.run_e03b --mode full        # E03b：渐近复验 + 中性零模型
 python -m experiments.E03c.run_e03c --mode full        # E03c：双重差分归因（局部/中程零模型）
-python -m experiments.E04.run_e04 --mode full          # E04：解析连续谱三面夹
 python -m experiments.E03d.run_e03d --mode full        # E03d：旋转正对照 + x↔y 对合（rev11；D5 见 §rev10 的量化分析）
-python -m experiments.E04.run_e04 --mode full          # E04：索网动力学 vs 解析连续谱
+python -m experiments.E04.run_e04 --mode full          # E04：索网动力学 vs 解析连续谱三面夹
+# E03e 的矩阵每格 ~45 min CPU，因此 runner 允许逐格落盘、最后汇总（2 核机上可两格并行）：
+python -m experiments.E03e.run_e03e --mode cell --cell 25,0,0.35   # 处理格（轴 0）
+python -m experiments.E03e.run_e03e --mode cell --cell 25,1,0.35   # 处理格（轴 1，与上一格互为对合）
+python -m experiments.E03e.run_e03e --mode cell --cell 12,0,1.0    # ρ=1 精确性行
+python -m experiments.E03e.run_e03e --mode assemble                # 判定 + 回执 + 报告
 python -m toe_cx.gatekeeper --self-test               # 检查器自检（必须能拒绝坏输入）
 python -m toe_cx.gatekeeper --dir evidence/receipts   # 五维验收闸，RED 即拦截
 ```
@@ -113,13 +120,3 @@ D3 为可选域后端（scipy / mujoco），不参与核心裁决。
 ## 许可
 
 MIT（见 `LICENSE`）；上游模块归属与引用边界见 `NOTICE.md`。
-
----
-
-## 交付状态与边界（如实说明）
-
-- **SIMULATION_ONLY** —— 本仓所有数值结论均为合成图 / 本地数值实验，证据等级上限
-  `E4_local_numeric`（见契约里的证据分级）。
-- 本仓不声称验证了万物理论（TOE），不为任何物理主张提供外部经验证据。
-- 本仓不得接入实体控制回路：它是计算实验的编排与验收层，不是控制器。
-- 上述口径以本节为准，不再在首页标语中重复。
