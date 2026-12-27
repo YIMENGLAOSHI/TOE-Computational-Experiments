@@ -120,6 +120,24 @@ class TestTruthTable(unittest.TestCase):
     def test_non_monotone_arrivals_quarantine(self):
         self.assertEqual(F.overall(self._j(mono=False))["state"], "QUARANTINED")
 
+    def test_g3_empty_comparison_set_is_not_a_pass(self):
+        """The vacuum case is the trap: all() over an empty iterable is True. Asked to verify
+        symmetry on d in [12,24] with a lattice that only reached d=8, G3 would "pass" having
+        compared nothing - the same failure mode found in E03f's F0 gate."""
+        arr = {256: {"T": F.T_MAIN, "axis": 0, "rho": F.RHO, "m": 256, "v_plus": 0.88,
+                      "v_minus": 0.72, "sup_R_time": 1.22,
+                      "fit_plus": {"r2": 0.999, "monotone": True, "v": 0.88},
+                      "fit_minus": {"r2": 0.999, "monotone": True, "v": 0.72}}}
+        arr[512] = dict(arr[256], m=512)
+        cal_only_near = {"T": F.T_MAIN, "axis": 0, "rho": 1.0, "m": 256,
+                          "arrivals": {str(d): 1.0 + abs(d) for d in range(-8, 9) if d}}
+        ref = {"sup_R_slope": 1.220126, "v_plus_slope": 0.88433,
+                "v_minus_slope": 0.724786, "e03e_contract": "f" * 64}
+        j = F.judge(arr, cal_only_near, ref, d_lo=12, d_hi=24)
+        self.assertFalse(j["G"]["G3"]["pass"], "G3 passed on an empty comparison set")
+        self.assertEqual(j["G"]["G3"]["detail"], {})
+        self.assertEqual(F.overall(j)["state"], "QUARANTINED")
+
     def test_broken_rho1_symmetry_quarantines(self):
         o = F.overall(self._j(sym=False))
         self.assertEqual(o["state"], "QUARANTINED")

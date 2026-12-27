@@ -50,7 +50,8 @@ DERIVED = ROOT / "data" / "derived"
 
 T_MAIN, AXIS_MAIN = 25, 0
 CAL_T, CAL_AX = 12, 0
-D_LO, D_HI = 2, 8              # PREREG section 2 - fixed before computing, never retuned
+D_LO, D_HI = 2, 8              # PREREG section 2 - the ORIGINAL frozen (now void) window
+ALIGNED_LO, ALIGNED_HI = 12, 24  # PREREG rev2: the radii the extremal instrument integrates over
 PAIR = (256, 512)              # the identical pair E03f froze; that is the thing under test
 G1_TOL = 0.10                  # PREREG 1: half of the propagated full quantisation budget
 G1_FULL_BUDGET = 0.25          # reported, never used to decide
@@ -250,6 +251,14 @@ def make_contract() -> "object":
     return ct
 
 
+def load_aligned(path: Path, m: int) -> dict:
+    """Read an E08' raw-arrival file and refit it over the rev2 aligned band."""
+    raw = json.loads(path.read_text("utf-8"))
+    if raw.get("m") != m or raw.get("T") != T_MAIN:
+        raise RuntimeError(f"{path.name} is not the T={T_MAIN} m={m} rung E08 expects")
+    return refit(raw, ALIGNED_LO, ALIGNED_HI)
+
+
 def load_reference() -> dict:
     for name in ("E03f_cells.json", "E03e_cells.json"):
         q = DERIVED / name
@@ -268,17 +277,25 @@ def load_reference() -> dict:
              "v_minus_slope": rung["sup_vm0"], "e03e_contract": summ["contract_sha256"]}
 
 
-def judge(arr: dict, cal: dict, ref: dict) -> dict:
+def judge(arr: dict, cal: dict, ref: dict, d_lo: int = D_LO, d_hi: int = D_HI) -> dict:
+    """d_lo/d_hi default to the ORIGINAL frozen window (2, 8). PREREG rev2 runs the graded verdict on
+    the aligned band (12, 24); passing it explicitly keeps both judgements reproducible from the same
+    raw arrivals instead of overwriting the record that produced the void."""
     a256, a512 = arr.get(PAIR[0], {}), arr.get(PAIR[1], {})
     R256, R512 = a256.get("sup_R_time"), a512.get("sup_R_time")
     g1 = None if not (R512 and ref["sup_R_slope"]) else round(abs(R512 - ref["sup_R_slope"]), 6)
+    _ = (d_lo, d_hi)
     g2 = None if not (R256 and R512) else round(abs(R512 / R256 - 1.0), 6)
     fits = [x for x in (a256.get("fit_plus"), a256.get("fit_minus"),
                          a512.get("fit_plus"), a512.get("fit_minus")) if x]
     g4 = bool(fits) and all(f.get("monotone") and (f.get("r2") or 0) >= G4_R2 for f in fits)
-    same = bool(cal) and cal.get("arrivals") == {k: v for k, v in cal.get("arrivals", {}).items()} \
-        and all(abs(cal["arrivals"].get(str(d), 1e30) - cal["arrivals"].get(str(-d), -1)) <= G3_EXACT
-                 for d in range(D_LO, D_HI + 1))
+    _pairs = [d for d in range(d_lo, d_hi + 1)
+               if cal and cal.get("arrivals", {}).get(str(d)) is not None
+               and cal["arrivals"].get(str(-d)) is not None]
+    # An empty comparison set is NOT a pass - that is exactly how E03f's F0 was found vacuous, and
+    # G3 with an unreachable band (e.g. a 29-site lattice asked for d up to 24) would satisfy it.
+    same = bool(_pairs) and all(abs(cal["arrivals"][str(d)] - cal["arrivals"][str(-d)])
+                                 <= G3_EXACT for d in _pairs)
     res = {"A": {"reference_loaded": True, "fits_admissible": g4,
                   "calibration_exact": same, "both_rungs_present": bool(R256 and R512)},
            "G": {"G1": {"sup_R_time_512": R512, "sup_R_slope_E03e": ref["sup_R_slope"],
@@ -287,9 +304,11 @@ def judge(arr: dict, cal: dict, ref: dict) -> dict:
                          "pass": g1 is not None and g1 <= G1_TOL},
                  "G2": {"sup_R_time_256": R256, "sup_R_time_512": R512, "residual": g2,
                          "tolerance": G2_TOL, "pass": g2 is not None and g2 <= G2_TOL},
-                 "G3": {"pass": same, "detail": {str(d): [cal["arrivals"].get(str(d)),
-                                                            cal["arrivals"].get(str(-d))]
-                                                   for d in range(D_LO, D_HI + 1)}},
+                 "G3": {"pass": same, "window": [d_lo, d_hi],
+                         "detail": {str(d): [cal["arrivals"].get(str(d)),
+                                              cal["arrivals"].get(str(-d))]
+                                     for d in range(d_lo, d_hi + 1)
+                                     if cal["arrivals"].get(str(d)) is not None}},
                  "G4": {"pass": g4, "r2": [f.get("r2") for f in fits],
                          "monotone": [f.get("monotone") for f in fits]}},
            "v": {"at_256": (a256.get("v_plus"), a256.get("v_minus")),
@@ -402,6 +421,7 @@ def write_artifacts(contract, arr, cal, judg, ref, out_root: Path) -> dict:
                    contract.data["prediction_freeze"]["preregistration_sha256"],
                 "arrivals": {str(k): v for k, v in arr.items()}, "calibration": cal,
                 "reference": ref, "judgement": judg, "overall": o,
+                "graded_window": [ALIGNED_LO, ALIGNED_HI],
                 "superseded_executions": E3E.discover_superseded(out_root)}
     for sub in ("data/derived", "evidence/receipts", "evidence/ledgers", "reports"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
@@ -457,9 +477,49 @@ def write_artifacts(contract, arr, cal, judg, ref, out_root: Path) -> dict:
     return {"summary": summary, "receipts": paths}
 
 
+def run_aligned(out_root: Path) -> int:
+    """PREREG rev2: grade on the aligned band, from raw arrivals already measured.
+
+    The near-field fit that voided the original design is still recomputed and shipped in the ledger
+    (`superseded_windows`), because the reason this protocol cannot say "rejected" lives in that
+    number and must stay readable.
+    """
+    paths = {m: DERIVED / f"E08p_arrivals_m{m}_ax0.json" for m in PAIR}
+    missing = [str(p.relative_to(ROOT)) for p in paths.values() if not p.exists()]
+    if missing:
+        print(f"aligned mode needs: {missing}", file=sys.stderr)
+        return 2
+    ref = load_reference()
+    arr = {m: load_aligned(paths[m], m) for m in PAIR}
+    cal_raw = DERIVED / "E08p_arrivals_cal.json"
+    if not cal_raw.exists():
+        raise RuntimeError("aligned mode needs the rho=1 symmetry row "
+                           "(data/derived/E08p_arrivals_cal.json)")
+    cal = json.loads(cal_raw.read_text("utf-8"))
+    judg = judge(arr, cal, ref, d_lo=ALIGNED_LO, d_hi=ALIGNED_HI)
+    judg["superseded_windows"] = {
+        str(m): {"near_2_8": refit(json.loads(paths[m].read_text("utf-8")), D_LO, D_HI)["sup_R_time"],
+                  "full_2_24": refit(json.loads(paths[m].read_text("utf-8")), D_LO,
+                                      ALIGNED_HI)["sup_R_time"]}
+        for m in PAIR}
+    o = overall(judg)
+    print(f"G1={judg['G']['G1']['pass']} G2={judg['G']['G2']['pass']} "
+           f"G3={judg['G']['G3']['pass']} G4={judg['G']['G4']['pass']}")
+    print(f"verdict: {o['state']} / {o['classification']} - {o['reason']}")
+    contract = make_contract()
+    res = write_artifacts(contract, arr, cal, judg, ref, out_root)
+    (DERIVED / "E08_aligned_note.json").write_text(
+        json.dumps({"aligned_window": [ALIGNED_LO, ALIGNED_HI],
+                     "superseded_windows": judg["superseded_windows"],
+                     "verdict_state": o["state"]}, ensure_ascii=False, indent=1,
+                    sort_keys=True) + "\n", "utf-8")
+    print(f"receipts={len(res['receipts'])}")
+    return 0 if o["state"] in ("PASS", "FAIL", "INCONCLUSIVE") else 2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="run_e08")
-    ap.add_argument("--mode", choices=["quick", "full"], default="quick")
+    ap.add_argument("--mode", choices=["quick", "full", "aligned"], default="quick")
     ap.add_argument("--root", default=str(ROOT))
     a = ap.parse_args(argv)
     if a.mode == "quick":
@@ -469,6 +529,8 @@ def main(argv=None) -> int:
         print(f"quick: T={CAL_T} rho=1 m=64 symmetric_arrivals={same} "
                f"sup_R_time={r['sup_R_time']}")
         return 0 if same else 2
+    if a.mode == "aligned":
+        return run_aligned(Path(a.root))
     ref = load_reference()
     arr, cal = {}, None
     cache = DERIVED / "E08_arrivals.json"

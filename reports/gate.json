@@ -1,0 +1,698 @@
+{
+ "dimensions": [
+  {
+   "detail": [
+    {
+     "cell": "E02-chain_1d-N16",
+     "missing": []
+    },
+    {
+     "cell": "E02-chain_1d-N32",
+     "missing": []
+    },
+    {
+     "cell": "E02-chain_1d-N64",
+     "missing": []
+    },
+    {
+     "cell": "E02-chain_1d-N8",
+     "missing": []
+    },
+    {
+     "cell": "E02-chain_1d|swapped-N16",
+     "missing": []
+    },
+    {
+     "cell": "E02-chain_1d|swapped-N32",
+     "missing": []
+    },
+    {
+     "cell": "E02-chain_1d|swapped-N8",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d-N17",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d-N33",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d-N9",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|diag_only-N17",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|diag_only-N9",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|drop20-N17",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|drop20-N33",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|drop20-N9",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|rewire-N17",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|rewire-N33",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|rewire-N9",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|swapped-N17",
+     "missing": []
+    },
+    {
+     "cell": "E02-net_2d|swapped-N9",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d1-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d1-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d1-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d1-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d1-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d2-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d2-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d2-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d2-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-lattice_dag_d2-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-random_layered-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-random_layered-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-random_layered-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-random_layered-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-random_layered-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|degree_preserving-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|degree_preserving-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|degree_preserving-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|degree_preserving-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|degree_preserving-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|shuffled_links-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|shuffled_links-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|shuffled_links-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|shuffled_links-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d1|shuffled_links-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2-N64",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2|degree_preserving-N1024",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2|degree_preserving-N128",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2|degree_preserving-N256",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2|degree_preserving-N512",
+     "missing": []
+    },
+    {
+     "cell": "E01-sprinkling_d2|degree_preserving-N64",
+     "missing": []
+    },
+    {
+     "cell": "E03f-T12-ax0-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03f-T25-ax0-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03f-T25-ax1-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E04-drop-E32",
+     "missing": []
+    },
+    {
+     "cell": "E04-grid-E16",
+     "missing": []
+    },
+    {
+     "cell": "E04-grid-E32",
+     "missing": []
+    },
+    {
+     "cell": "E04-grid-E64",
+     "missing": []
+    },
+    {
+     "cell": "E04-rewire-E32",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T12@rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T12@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T16@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T16@rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T16@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T24@rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T24@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T32@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T32@rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T32@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T8@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T8@rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1@T8@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|degree_preserving@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|degree_preserving@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|empty@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|empty@T16@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|empty@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|empty@T32@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|empty@T8@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|shuffled_links@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d1|shuffled_links@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T12@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T16@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T16@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T24@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T32@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T32@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T8@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-lat_open_d2@T8@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-random_layered@T12@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-random_layered@T24@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d1@T12@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d1@T24@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d1|degree_preserving@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d1|degree_preserving@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d1|shuffled_links@T12@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d1|shuffled_links@T24@rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d2@T12@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03-sprinkling_d2@T24@rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T12-axis0-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T12-axis0-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T12-axis1-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T12-axis1-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T16-axis0-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T16-axis0-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T16-axis1-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T16-axis1-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T20-axis0-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T20-axis0-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T20-axis1-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03d-T20-axis1-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E05-linear-m128",
+     "missing": []
+    },
+    {
+     "cell": "E05-linear-m16",
+     "missing": []
+    },
+    {
+     "cell": "E05-linear-m256",
+     "missing": []
+    },
+    {
+     "cell": "E05-linear-m32",
+     "missing": []
+    },
+    {
+     "cell": "E05-linear-m64",
+     "missing": []
+    },
+    {
+     "cell": "E03c-T24-fr0.2@r1",
+     "missing": []
+    },
+    {
+     "cell": "E03c-T24-fr0.2@r3",
+     "missing": []
+    },
+    {
+     "cell": "E03c-T32-fr0.2@r1",
+     "missing": []
+    },
+    {
+     "cell": "E03c-T32-fr0.2@r3",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T24-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T24-rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T24-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T32-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T32-rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T32-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T48-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T48-rho0.7",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T48-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T64-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1-T64-rho1.0",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1|degree_preserving-T48-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1|empty-T48-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1|shuffled_links-T48-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03b-lat_open_d1|sign_preserving-T48-rho0.35",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T12-ax0-rho1.0-m128",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T12-ax0-rho1.0-m16",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T12-ax0-rho1.0-m32",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T12-ax0-rho1.0-m64",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax0-rho0.35-m128",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax0-rho0.35-m16",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax0-rho0.35-m256",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax0-rho0.35-m32",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax0-rho0.35-m64",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax1-rho0.35-m128",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax1-rho0.35-m16",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax1-rho0.35-m256",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax1-rho0.35-m32",
+     "missing": []
+    },
+    {
+     "cell": "E03e-T25-ax1-rho0.35-m64",
+     "missing": []
+    }
+   ],
+   "dimension": "completeness",
+   "n_fail": 0,
+   "pass": true
+  },
+  {
+   "dimension": "consistency_zero_dep",
+   "files_checked": [
+    "toe_cx/__init__.py",
+    "toe_cx/causal_model.py",
+    "toe_cx/contract.py",
+    "toe_cx/evidence.py",
+    "toe_cx/gatekeeper.py",
+    "toe_cx/graphfamilies.py",
+    "toe_cx/hashing.py",
+    "toe_cx/membrane.py",
+    "toe_cx/model.py",
+    "toe_cx/observables.py",
+    "toe_cx/runner.py",
+    "toe_cx/schema_validator.py"
+   ],
+   "pass": true,
+   "violations": []
+  },
+  {
+   "dimension": "baseline_and_null",
+   "pass": true,
+   "violations": []
+  },
+  {
+   "dimension": "fidelity_regression",
+   "pass": true,
+   "violations": []
+  },
+  {
+   "dimension": "honest_boundary",
+   "pass": true,
+   "violations": []
+  }
+ ],
+ "exit_code": 0,
+ "gate": "H10 five-dimension admission gate",
+ "gate_sha256": "df3d09f625cfbe7791947018f7b34a4fa534bb4c2b650c1460404a49f494b4b8",
+ "note": "no composite score: any hard failure blocks the merge",
+ "verdict": "GREEN"
+}
