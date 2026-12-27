@@ -1,6 +1,6 @@
 {
- "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
- "generated_at_utc": "2026-12-27T06:59:45Z",
+ "contract_sha256": "8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3",
+ "generated_at_utc": "2026-12-27T07:24:15Z",
  "judgement": {
   "A": {
    "cone_integrity_ok": true,
@@ -56,10 +56,35 @@
     }
    },
    "activation_control_report_only": {
-    "A_linear": 1.206383,
-    "note": "graded nowhere; E03e measured A(m=256) = 1.224138 on the saturated model",
-    "v_minus_act_linear": null,
-    "v_plus_act_linear": null
+    "A_linear_by_m": {
+     "128": 1.244541,
+     "16": 1.238411,
+     "256": 1.206383,
+     "32": 1.262693,
+     "64": 1.273523
+    },
+    "A_measured_by_m": {
+     "128": 1.224138,
+     "16": 1.213508,
+     "256": 1.224138,
+     "32": 1.227273,
+     "64": 1.258278
+    },
+    "abs_diff_by_m": {
+     "128": 0.020403,
+     "16": 0.024903,
+     "256": 0.017755,
+     "32": 0.03542,
+     "64": 0.015245
+    },
+    "note": "graded nowhere (it was added after the frozen criteria list, see PREREG section 5); its only job is to show the onset agreement is not mirrored on the theta family",
+    "onset_agreement_by_m": {
+     "128": 0.029943,
+     "16": 0.0,
+     "256": 0.0,
+     "32": 0.030576,
+     "64": 0.0
+    }
    }
   },
   "T": {
@@ -318,26 +343,31 @@
   "rho": 0.35,
   "series": {
    "128": {
+    "A": 1.224138,
     "sup_R": 1.190183,
     "v_minus": 0.74302,
     "v_plus": 0.88433
    },
    "16": {
+    "A": 1.213508,
     "sup_R": 1.220556,
     "v_minus": 0.709592,
     "v_plus": 0.866097
    },
    "256": {
+    "A": 1.224138,
     "sup_R": 1.220126,
     "v_minus": 0.724786,
     "v_plus": 0.88433
    },
    "32": {
+    "A": 1.227273,
     "sup_R": 1.220556,
     "v_minus": 0.709592,
     "v_plus": 0.866097
    },
    "64": {
+    "A": 1.258278,
     "sup_R": 1.171779,
     "v_minus": 0.74302,
     "v_plus": 0.870655
@@ -504,6 +534,24 @@
     9.026593640802818e-11,
     9.639649864416612e-11
    ]
+  }
+ ],
+ "superseded_executions": [
+  {
+   "contract_prefix": "8177add5",
+   "receipt_count": 5,
+   "status": "superseded by contract 8558bb1c (E05, report-layer enrichment only)",
+   "verdict_tally": {
+    "PASS": 5
+   }
+  },
+  {
+   "contract_prefix": "b76e7b22",
+   "receipt_count": 12,
+   "status": "superseded by contract fdb80e53 (E03e rev2)",
+   "verdict_tally": {
+    "QUARANTINED": 12
+   }
   }
  ]
 }

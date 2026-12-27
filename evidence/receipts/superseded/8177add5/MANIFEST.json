@@ -1,0 +1,30 @@
+{
+ "archived_at_utc": "2026-12-27T07:24:14+00:00",
+ "contract_prefix": "8177add5",
+ "identical_granted_fields": {
+  "L1": "0.0 <= 0.164609",
+  "L2": "0.0 <= 0.179143",
+  "L3": "monotone",
+  "T1": "kron 0.0 / moments 3.3e-16"
+ },
+ "protocol_id": "E05-PULLED-FRONT-LIMIT",
+ "receipt_count": 5,
+ "receipts": [
+  "8177add5_E05-linear-m128.json",
+  "8177add5_E05-linear-m128.json.contract.json",
+  "8177add5_E05-linear-m16.json",
+  "8177add5_E05-linear-m16.json.contract.json",
+  "8177add5_E05-linear-m256.json",
+  "8177add5_E05-linear-m256.json.contract.json",
+  "8177add5_E05-linear-m32.json",
+  "8177add5_E05-linear-m32.json.contract.json",
+  "8177add5_E05-linear-m64.json",
+  "8177add5_E05-linear-m64.json.contract.json"
+ ],
+ "status": "superseded by contract 8558bb1c (E05, report-layer enrichment only)",
+ "verdict_of_superseded_run": "PASS / supported",
+ "verdict_tally": {
+  "PASS": 5
+ },
+ "what_changed": "the ledger gained the measured activation series A(m) so the specificity control could be rendered as a table instead of single values; the new field changes no criterion, no tolerance and no threshold, and the graded numbers are identical in both executions"
+}

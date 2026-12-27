@@ -91,7 +91,8 @@ def load_measured() -> dict:
         raise RuntimeError("E03e ledger is internally inconsistent (sup_R != v+/v-)")
     series = {str(m): {"v_plus": cells[key]["per_m"][str(m)]["sup_vp0"],
                         "v_minus": cells[key]["per_m"][str(m)]["sup_vm0"],
-                        "sup_R": cells[key]["per_m"][str(m)]["sup_R0"]} for m in M_SERIES}
+                        "sup_R": cells[key]["per_m"][str(m)]["sup_R0"],
+                        "A": cells[key]["per_m"][str(m)]["A0"]} for m in M_SERIES}
     return {"v_plus": v_plus, "v_minus": v_minus, "sup_R": sup_r, "series": series,
             "e03e_contract": s["contract_sha256"], "e03e_prereg": s["preregistration_sha256"],
             "T": T_REF, "axis": AXIS_REF, "rho": RHO}
@@ -231,6 +232,11 @@ def _factor(ext: int, rho: float):
 
 # ---------------------------------------------------------------- judgement
 
+def judg_onset_diff(lin: dict, meas: dict, m: int):
+    a, b = lin.get(m, {}).get("sup_R"), (meas["series"].get(str(m), {}) or {}).get("sup_R")
+    return None if not (a and b) else round(abs(a - b), 6)
+
+
 def judge(meas: dict, lin: dict, spec: list[dict]) -> dict:
     res: dict = {"A": {}, "L": {}, "T": {}}
     ref = lin.get(M_REF, {})
@@ -273,10 +279,16 @@ def judge(meas: dict, lin: dict, spec: list[dict]) -> dict:
     # at the eps_on crossing x ~ 1e-6, so (1 - x) = 1 - 1e-6. The informative half is that the
     # SAME de-saturated rule must NOT reproduce the activation front, which crosses theta = 0.5
     # where the saturation factor is 0.5. If it did, "pulled front" would be carrying no content.
+    A_meas_by_m = {str(m): (meas["series"].get(str(m), {}) or {}).get("A") for m in M_SERIES}
     res["L"]["activation_control_report_only"] = {
-        "A_linear": ref.get("A0"), "v_plus_act_linear": ref.get("v_plus_act"),
-        "v_minus_act_linear": ref.get("v_minus_act"),
-        "note": "graded nowhere; E03e measured A(m=256) = 1.224138 on the saturated model"}
+        "A_linear_by_m": {str(m): lin.get(m, {}).get("A0") for m in M_SERIES},
+        "A_measured_by_m": A_meas_by_m,
+        "abs_diff_by_m": {str(m): (None if not (lin.get(m, {}).get("A0") and A_meas_by_m[str(m)])
+                                    else round(abs(lin[m]["A0"] - A_meas_by_m[str(m)]), 6))
+                           for m in M_SERIES},
+        "onset_agreement_by_m": {str(m): judg_onset_diff(lin, meas, m) for m in M_SERIES},
+        "note": "graded nowhere (it was added after the frozen criteria list, see PREREG section 5);"
+                 " its only job is to show the onset agreement is not mirrored on the theta family"}
     res["L"]["L3"] = {"v_plus_linear_by_m": {str(m): v for m, v, _ in series},
                        "consecutive_differences": [round(x, 6) for x in diffs],
                        "beta_by_m": {str(m): round(E3E.PARAMS["coupling_w"] * (1.0 - (1.0 - E3E.PARAMS["lambda_leak"] / m) ** m), 6)
@@ -449,7 +461,10 @@ def write_artifacts(contract, meas: dict, lin: dict, judg: dict, spec: list, out
                 "preregistration_sha256":
                    contract.data["prediction_freeze"]["preregistration_sha256"],
                 "measured_target": meas, "linear_rungs": lin, "spectral": spec,
-                "judgement": judg, "overall": o}
+                "judgement": judg, "overall": o,
+                # same convention as E03e: an executed protocol must disclose that an earlier
+                # revision of itself exists and what it concluded
+                "superseded_executions": E3E.discover_superseded(out_root)}
     for sub in ("data/derived", "evidence/receipts", "evidence/ledgers", "reports"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
     (out_root / "data" / "derived" / "E05_linear.json").write_text(
@@ -595,6 +610,25 @@ def write_report(summary: dict, judg: dict, contract, out_root: Path) -> Path:
     L, T, A = judg["L"], judg["T"], judg["A"]
     meas, lin = summary["measured_target"], summary["linear_rungs"]
     o = summary["overall"]
+    _ac = judg["L"]["activation_control_report_only"]
+    _rows = ["", "**特异性对照（只报告，不参与判据）**", "",
+             "| m | A(linear) | A(E03e 实测) | 差 | sup_R(linear) | sup_R(实测) | 差 |",
+             "|---|---|---|---|---|---|---|"]
+    for _m in M_SERIES:
+        _al = _ac["A_linear_by_m"].get(str(_m))
+        _am = _ac["A_measured_by_m"].get(str(_m))
+        _rl = lin.get(_m, {}).get("sup_R")
+        _rm = meas["series"].get(str(_m), {}).get("sup_R")
+        _rows.append(f"| {_m} | {_al} | {_am} | {_ac['abs_diff_by_m'].get(str(_m))} | "
+                      f"{_rl} | {_rm} | {_ac['onset_agreement_by_m'].get(str(_m))} |")
+    _rows += ["",
+              "读这张表要看的是**两列差值的不对称**：sup_R 一列在 m=256 上是 0.0，这近乎恒真"
+              "（$\\varepsilon=10^{-6}$ 处 $1-x\\approx1$）；而 A 一列从来不是 0（1.4% 量级）。"
+              "饱和项只进入 $\\theta$ 家族，onset 家族是纯线性可达性。把两列并排放，是为了让"
+              "『必然的一致』和『有内容的一致』不被混为一谈。",
+              "",
+              "（激活前沿的分档速度 $v_\\pm^{act}$ 未被执行时的进程记录，只留下比值 A；"
+              "本报告不假装拥有没有的数值。）"]
     Ls = [
         "# E05 — 线性化（无饱和）极限对 onset 前沿的预测力（报告）", "",
         f"- 契约 SHA-256：`{summary['contract_sha256']}`",
@@ -620,12 +654,6 @@ def write_report(summary: dict, judg: dict, contract, out_root: Path) -> Path:
           f"$|\\Delta sup\\_R|={L['L2']['abs_diff']}$ → **{'过' if L['L2']['pass'] else '不过'}**",
           f"- **L3**（解析自检）：$\\beta_m$ 递增，$v_+^{lin}$ 差分 "
           f"`{L['L3']['consecutive_differences']}` → **{'过' if L['L3']['pass'] else '不过'}**",
-          f"- **特异性对照（只报告）**：同一去饱和规则下激活前沿 $A^{{lin}}="
-          f"{L['activation_control_report_only'].get('A_linear')}$（E03e 实测 1.224138），"
-          f"$v_+^{{act,lin}}={L['activation_control_report_only'].get('v_plus_act')}$、"
-          f"$v_-^{{act,lin}}={L['activation_control_report_only'].get('v_minus_act')}$ —— "
-          "onset 与线性极限逐位相同接近恒真（$x\\sim10^{-6}$ 处 $(1-x)\\approx1$），"
-          "有内容的是 $\\theta=0.5$ 上的偏差方向", "",
           f"- **T1**（rev2 证书：Kronecker 恒等 + $\\mathrm{{tr}}(P^k)$）："
           f"`{[{'kron': r['kron_max_abs_diff'], 'mom': max(x['rel_diff'] for x in r['moments']), 'kappaV': r['kappa_V']} for r in T['T1']['rows']]}` "
           f"→ **{'过' if T['T1']['pass'] else '不过'}**",
@@ -634,6 +662,10 @@ def write_report(summary: dict, judg: dict, contract, out_root: Path) -> Path:
         Ls.append(f"- $T={r['T']}$：$\\max|\\Delta\\lambda|={r['multiset_max_abs_diff']:.3e}$"
                   f"（相对 $={r['multiset_max_rel_diff']:.3e}$），$\\kappa(V)={r['kappa_V']:.3e}$ —— "
                   f"原先 $10^{{-9}}$ 绝对阈不可达，这是仪器问题而非命题问题（见 PREREG rev2）")
+    Ls += _rows
+    for x in summary.get("superseded_executions") or []:
+        Ls.append(f"\n被取代的执行：契约 `{x['contract_prefix']}`，{x['receipt_count']} 张回执，"
+                  f"判定 `{x['verdict_tally']}`（归档于 evidence/receipts/superseded/，含 MANIFEST）")
     q = out_root / "reports" / "E05_report.md"
     q.parent.mkdir(parents=True, exist_ok=True)
     q.write_text("\n".join(Ls) + "\n", "utf-8")

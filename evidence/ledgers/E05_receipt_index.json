@@ -7,7 +7,7 @@
   {
    "cell_id": "E05-linear-m128",
    "classification": "supported",
-   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "contract_sha256": "8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3",
    "experiment_id": "E05-PULLED-FRONT-LIMIT",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -45,8 +45,8 @@
     "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
     "L1=True L2=True L3=True T1=True m=128"
    ],
-   "receipt": "8177add5_E05-linear-m128.json",
-   "receipt_sha256": "69e1b6fcd940d708223247929de3cf21ab5fbcdcffedf769bb2f4b6ab20fc373",
+   "receipt": "8558bb1c_E05-linear-m128.json",
+   "receipt_sha256": "de3502e3a8e65aa0bbc0191499fd54399c919e96585552ac5ba885f61ef94e1a",
    "runtime_ms": 367800.0,
    "seeds": 1,
    "verdict": "PASS"
@@ -54,7 +54,7 @@
   {
    "cell_id": "E05-linear-m16",
    "classification": "supported",
-   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "contract_sha256": "8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3",
    "experiment_id": "E05-PULLED-FRONT-LIMIT",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -92,8 +92,8 @@
     "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
     "L1=True L2=True L3=True T1=True m=16"
    ],
-   "receipt": "8177add5_E05-linear-m16.json",
-   "receipt_sha256": "f1f0b6553840d5ad4b4a7fd3131f8d105dfff02a3bebf4608f851d651747301b",
+   "receipt": "8558bb1c_E05-linear-m16.json",
+   "receipt_sha256": "3e500536edfbff1d55c76d966fe57fe71a802859aea441e774d0c4d89dd10c8e",
    "runtime_ms": 148000.0,
    "seeds": 1,
    "verdict": "PASS"
@@ -101,7 +101,7 @@
   {
    "cell_id": "E05-linear-m256",
    "classification": "supported",
-   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "contract_sha256": "8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3",
    "experiment_id": "E05-PULLED-FRONT-LIMIT",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -139,8 +139,8 @@
     "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
     "L1=True L2=True L3=True T1=True m=256"
    ],
-   "receipt": "8177add5_E05-linear-m256.json",
-   "receipt_sha256": "2464dd9326ec0fd7b0e2a9db51d22b447cfc8cab3519496b4027c5fbfed100b8",
+   "receipt": "8558bb1c_E05-linear-m256.json",
+   "receipt_sha256": "1baa74db2b516c069f6b698338e7e8c15f97327af89f4942424507594f4bde7b",
    "runtime_ms": 555100.0,
    "seeds": 1,
    "verdict": "PASS"
@@ -148,7 +148,7 @@
   {
    "cell_id": "E05-linear-m32",
    "classification": "supported",
-   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "contract_sha256": "8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3",
    "experiment_id": "E05-PULLED-FRONT-LIMIT",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -186,8 +186,8 @@
     "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
     "L1=True L2=True L3=True T1=True m=32"
    ],
-   "receipt": "8177add5_E05-linear-m32.json",
-   "receipt_sha256": "f0b5efa1a5975a6f98d02f7560052fcba8a71ef4f2e229a438314d0aefea94d6",
+   "receipt": "8558bb1c_E05-linear-m32.json",
+   "receipt_sha256": "52a4f1e457ce072cef626590c35d6837fd9d83de215699215f2da158457ebc86",
    "runtime_ms": 189700.0,
    "seeds": 1,
    "verdict": "PASS"
@@ -195,7 +195,7 @@
   {
    "cell_id": "E05-linear-m64",
    "classification": "supported",
-   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "contract_sha256": "8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3",
    "experiment_id": "E05-PULLED-FRONT-LIMIT",
    "family": "lattice_open_d2",
    "grade_allowed": "E4_local_numeric",
@@ -233,8 +233,8 @@
     "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
     "L1=True L2=True L3=True T1=True m=64"
    ],
-   "receipt": "8177add5_E05-linear-m64.json",
-   "receipt_sha256": "bb46a6779c5044a2eca126f05c5625e2f8fe7dc3a3f5124531a9181a5f9c26f0",
+   "receipt": "8558bb1c_E05-linear-m64.json",
+   "receipt_sha256": "0da498ca330fce87eaee87a6682e5c07420d181075ca7b93d7f485b4247b2f23",
    "runtime_ms": 224300.0,
    "seeds": 1,
    "verdict": "PASS"

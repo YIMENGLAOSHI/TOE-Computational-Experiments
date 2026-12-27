@@ -2,7 +2,7 @@
 
 - 来源目录：`evidence/receipts`（索引只由磁盘上的回执推导，不重跑实验）
 - 回执数：**5** · 裁决分布：`{'PASS': 5}`
-- 契约 SHA-256（同批）：`8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929`
+- 契约 SHA-256（同批）：`8558bb1c4a8dd63cdd821f16535bd03547c5b5f5c8d541c36d42c5bc4f8a3ca3`
 - 预注册 SHA-256（同批）：`d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f`
 - 逐条 schema + 契约哈希已在此过程中复核；任何不合格项都会列入 problems 而不是被略过。
 
@@ -10,11 +10,11 @@
 
 | cell | family | 参数 | seeds | verdict | 关键度量（判定=值） | 回执 sha256(12) |
 |---|---|---|---|---|---|---|
-| `E05-linear-m128` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `69e1b6fcd940` |
-| `E05-linear-m16` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `f1f0b6553840` |
-| `E05-linear-m256` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `2464dd9326ec` |
-| `E05-linear-m32` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `f0b5efa1a597` |
-| `E05-linear-m64` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `bb46a6779c50` |
+| `E05-linear-m128` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `de3502e3a8e6` |
+| `E05-linear-m16` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `3e500536edfb` |
+| `E05-linear-m256` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `1baa74db2b51` |
+| `E05-linear-m32` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `52a4f1e457ce` |
+| `E05-linear-m64` | lattice_open_d2 | T=25, rho=0.35 | 1 | **PASS** | - | `0da498ca330f` |
 
 ## 裁决理由（逐格）
 

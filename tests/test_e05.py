@@ -25,8 +25,8 @@ _spec.loader.exec_module(E)
 
 OK_SHA = "fdb80e53" + "f" * 56          # must start with the pre-registered E03e prefix
 MEAS = {"v_plus": 0.88433, "v_minus": 0.724786, "sup_R": 1.220126,
-        "series": {str(m): {"v_plus": 0.88433, "v_minus": 0.724786, "sup_R": 1.220126}
-                    for m in E.M_SERIES},
+        "series": {str(m): {"v_plus": 0.88433, "v_minus": 0.724786, "sup_R": 1.220126,
+                              "A": 1.224138} for m in E.M_SERIES},
         "e03e_contract": OK_SHA, "e03e_prereg": "a" * 64,
         "T": E.T_REF, "axis": 0, "rho": E.RHO}
 
@@ -73,8 +73,8 @@ class TestIntegrity(unittest.TestCase):
         cells = d / "E03e_cells.json"
         summ = d / "E03e_summary.json"
         key = f"T{E.T_REF}|ax0|rho{E.RHO}"
-        per = {str(m): {"sup_vp0": 0.88433, "sup_vm0": 0.724786, "sup_R0": 1.220126}
-                for m in E.M_SERIES}
+        per = {str(m): {"sup_vp0": 0.88433, "sup_vm0": 0.724786, "sup_R0": 1.220126,
+                          "A0": 1.224138} for m in E.M_SERIES}
         if ratios:
             per["256"] = ratios
         cells.write_text(json.dumps({key: {"per_m": per}}), "utf-8")
@@ -240,7 +240,10 @@ class TestReceiptShape(unittest.TestCase):
         judg = E.judge(MEAS, ladder(), SPEC)
         ctrl = judg["L"]["activation_control_report_only"]
         self.assertIn("graded nowhere", ctrl["note"])
-        self.assertEqual(ctrl["v_plus_act_linear"], 0.95)
+        self.assertEqual(ctrl["A_linear_by_m"]["256"], 1.22)      # from the fabricated ladder
+        self.assertEqual(ctrl["A_measured_by_m"]["256"], MEAS["series"]["256"]["A"])
+        self.assertLess(ctrl["onset_agreement_by_m"]["256"], 0.01)  # fabricated ladder ~ matches
+        self.assertGreater(ctrl["abs_diff_by_m"]["256"], 0.0)       # theta family does NOT match
         src = inspect.getsource(E.overall)
         self.assertNotIn("activation_control", src)
 

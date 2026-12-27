@@ -1,0 +1,351 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "an intentionally broken saturation must not reproduce the measured front",
+   "the Kronecker residual is a control on my own analytic reduction, not on the world"
+  ],
+  "null_models": [
+   "the fully saturated (committed) model, which is the measured side itself",
+   "the m -> infinity limit of beta_m, i.e. w(1-e^-lambda)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "325de402a974f09c1bdf0bd540ffc29f88b15a51",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E05-PULLED-FRONT-LIMIT",
+  "git_tag": null,
+  "model_id": "e05.desaturated_transfer_2d",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-27T07:24:15Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E05-linear-limit-onset-front"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the epsilon-onset crossing happens at x ~ 1e-6, where the logistic factor is 1 + O(1e-6), so the de-saturated recursion is the exact linearisation of the committed rule - not a model",
+   "T1 is certified by well-conditioned quantities (Kronecker residual, tr(P^k)); individual eigenvalues of this non-normal operator (kappa(V) ~ 1e8) are reported but not graded - PREREG rev2 records that my original absolute eigenvalue budget was unusable",
+   "the measured side is read from E03e's ledger, never re-run, so the two numbers differ only by saturation and not by sampling noise (E03e measured J=0.0)"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_pulled_front",
+    "text": "y_n = alpha_m y_{n-1} + beta_m P y_{n-2}, alpha_m=(1-lambda/m)^m, beta_m=w(1-alpha_m), P = B_x(rho) (+) B_y(1) (verified from the edge list), onset where x crosses eps_on"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "source_ledger",
+    "provenance": "calibrated",
+    "source": "E03e contract fdb80e53 (read, never recomputed)",
+    "unit": "-",
+    "value": "fdb80e53"
+   },
+   {
+    "kind": "defined",
+    "name": "reference_cell",
+    "provenance": "calibrated",
+    "source": "the committed E03e measurement this protocol is graded against",
+    "unit": "-",
+    "value": "T25,axis0,rho0.35,m256"
+   },
+   {
+    "kind": "defined",
+    "name": "m_series",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": [
+     16,
+     32,
+     64,
+     128,
+     256
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "linear_limit",
+    "provenance": "analytic",
+    "source": "toe_cx/causal_model.py step(); param linear=True",
+    "unit": "-",
+    "value": "rate w*s - lam*x, i.e. the (1-x_v) factor removed"
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "PREREG section 3 plus rev2 instrument change",
+    "unit": "-",
+    "value": {
+     "L1": 0.164609,
+     "T1_eigenvalue_absolute_budget": 1e-09,
+     "T1_moment_orders": 8,
+     "T1_moments": 1e-09,
+     "delta_v": 0.082305
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E05: is the measured onset front reproducible by the exact linearisation of the committed rule (saturation removed), and is the transposition symmetry an operator identity?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "the de-saturated recursion on the same graph + the edge-list Kronecker identity tr(P^k) certificate",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "the measured target is read from E03e's ledger; re-running the saturated model inside E05 would compare two samples of the same estimator and prove nothing",
+   "lambda, w, rho, eps_on and the m ladder may not be retuned to improve agreement",
+   "the tolerance tau_R may use only linear-side values"
+  ],
+  "frozen_at_utc": "2026-12-27T07:24:15Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E05-L1",
+    "operator": "<=",
+    "quantity": "abs_v_plus_linear_minus_measured",
+    "threshold": 0.164609,
+    "unit": "DELTA"
+   },
+   {
+    "claim_id": "E05-L1m",
+    "operator": "<=",
+    "quantity": "abs_v_minus_linear_minus_measured",
+    "threshold": 0.164609,
+    "unit": "DELTA"
+   },
+   {
+    "claim_id": "E05-L2",
+    "operator": "<=",
+    "quantity": "abs_sup_R_linear_minus_measured",
+    "threshold": "derived",
+    "unit": "-"
+   },
+   {
+    "claim_id": "E05-L3",
+    "operator": ">=",
+    "quantity": "min_consecutive_difference_v_plus_linear",
+    "threshold": 0.0,
+    "unit": "DELTA"
+   },
+   {
+    "claim_id": "E05-T1",
+    "operator": "<=",
+    "quantity": "max_tracial_moment_relative_difference",
+    "threshold": 1e-09,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+  "stop_conditions": [
+   "T1 fails -> QUARANTINED: the lattice is not x<->y symmetric and E03d/E03e lose their basis",
+   "L3 fails -> QUARANTINED: the reduction/integrator is wrong",
+   "L1 and L2 both hold -> supported (sup_R derivable)",
+   "L1 fails but L2 holds -> INCONCLUSIVE (a common per-bucket attenuation is unmodelled)",
+   "L2 fails -> rejected/conjecture_wrong (saturation reaches the far field: the pulled-front reading of E03e is wrong even though its numbers stand)"
+  ]
+ },
+ "schema_version": "0.1.0"
+}
