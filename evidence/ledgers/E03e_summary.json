@@ -1,0 +1,295 @@
+{
+ "contract_sha256": "fdb80e5379efbaf82ee74a3f75ab2203c9efbc89593ac37cd917c4a0b74807e4",
+ "controls": {
+  "empty": {
+   "influence_fraction": 0.0,
+   "pass": true
+  },
+  "inplace_broken": {
+   "fired": true,
+   "premature_onset_rate": 0.9960852544584602,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0
+  }
+ },
+ "generated_at_utc": "2026-12-27T05:43:18Z",
+ "judgement": {
+  "A": {
+   "calibration_breaches": [],
+   "calibration_exact": true,
+   "cone_integrity_breaches": [],
+   "cone_integrity_ok": true,
+   "cone_ordering_ok": true,
+   "cone_ordering_table": {
+    "T12|ax0|m128": 0,
+    "T12|ax0|m16": 0,
+    "T12|ax0|m32": 0,
+    "T12|ax0|m64": 0,
+    "T25|ax0|m128": 0,
+    "T25|ax0|m16": 0,
+    "T25|ax0|m256": 0,
+    "T25|ax0|m32": 0,
+    "T25|ax0|m64": 0,
+    "T25|ax1|m128": 0,
+    "T25|ax1|m16": 0,
+    "T25|ax1|m256": 0,
+    "T25|ax1|m32": 0,
+    "T25|ax1|m64": 0
+   },
+   "controls_fired": true,
+   "deterministic_replay": true,
+   "ladder_complete": true,
+   "no_saturation": true,
+   "no_void_cells": true,
+   "power_gate": true,
+   "power_gate_detail": {
+    "T_CALIB": {
+     "T": 12,
+     "ok": true,
+     "slope_resolution": 0.1587,
+     "why_exempt": "rho=1.0 is an exactness row: the lattice is symmetric by construction, so A-1 and sup_R-1 are 0 up to float noise and need no statistical power",
+     "window_buckets": 6.3
+    },
+    "T_TREAT": {
+     "T": 25,
+     "ok": true,
+     "slope_resolution": 0.0823,
+     "window_buckets": 12.15
+    }
+   },
+   "replay_detail": {
+    "diffs": {
+     "A0": 0.0,
+     "A1": 0.0,
+     "sup_R0": 0.0,
+     "sup_R1": 0.0,
+     "sup_vm0": 0.0,
+     "sup_vp0": 0.0,
+     "vm0": 0.0,
+     "vp0": 0.0
+    },
+    "identical": true,
+    "kind": "same-process double run",
+    "params": {
+     "T": 12,
+     "m": 32,
+     "rho": 1.0
+    }
+   },
+   "state": "PASS"
+  },
+  "E": {
+   "E1E2_superseded_pair_report": [
+    {
+     "axis": 0,
+     "note": "first E03e execution graded this pair and produced E2=0.0271; kept so the rev2 decision is auditable",
+     "pair": "64->128",
+     "sup_R_high": 1.190183,
+     "sup_R_low": 1.171779
+    },
+    {
+     "axis": 1,
+     "note": "first E03e execution graded this pair and produced E2=0.0271; kept so the rev2 decision is auditable",
+     "pair": "64->128",
+     "sup_R_high": 1.190183,
+     "sup_R_low": 1.171779
+    }
+   ],
+   "E1_ok": true,
+   "E1_refinement_residual_support": [
+    {
+     "axis": 0,
+     "graded_pair": "128->256",
+     "pass": true,
+     "residual": 0.025158,
+     "sup_R_hi": 1.220126,
+     "sup_R_lo": 1.190183
+    },
+    {
+     "axis": 1,
+     "graded_pair": "128->256",
+     "pass": true,
+     "residual": 0.025158,
+     "sup_R_hi": 1.220126,
+     "sup_R_lo": 1.190183
+    }
+   ],
+   "E2_ok": true,
+   "E2_refinement_residual_activation": [
+    {
+     "A_hi": 1.224138,
+     "A_lo": 1.224138,
+     "axis": 0,
+     "pass": true,
+     "residual": 0.0,
+     "sup_R_hi": 1.220126,
+     "sup_R_lo": 1.190183
+    },
+    {
+     "A_hi": 1.224138,
+     "A_lo": 1.224138,
+     "axis": 1,
+     "pass": true,
+     "residual": 0.0,
+     "sup_R_hi": 1.220126,
+     "sup_R_lo": 1.190183
+    }
+   ],
+   "E3_plateau": [
+    {
+     "axis": 0,
+     "graded_pair": "128->256",
+     "reading": "H_same",
+     "sup_R_hi": 1.220126
+    },
+    {
+     "axis": 1,
+     "graded_pair": "128->256",
+     "reading": "H_same",
+     "sup_R_hi": 1.220126
+    }
+   ],
+   "E4_ok": true,
+   "E4_transposition": [
+    {
+     "difference": 0.0,
+     "pass": true
+    }
+   ],
+   "E7_series_report_only": {
+    "axis0": {
+     "A": {
+      "128": 1.224138,
+      "16": 1.213508,
+      "256": 1.224138,
+      "32": 1.227273,
+      "64": 1.258278
+     },
+     "sup_R": {
+      "128": 1.190183,
+      "16": 1.220556,
+      "256": 1.220126,
+      "32": 1.220556,
+      "64": 1.171779
+     },
+     "sup_v_minus": {
+      "128": 0.74302,
+      "16": 0.709592,
+      "256": 0.724786,
+      "32": 0.709592,
+      "64": 0.74302
+     },
+     "sup_v_plus": {
+      "128": 0.88433,
+      "16": 0.866097,
+      "256": 0.88433,
+      "32": 0.866097,
+      "64": 0.870655
+     },
+     "v_plus": {
+      "128": 0.863058,
+      "16": 0.846344,
+      "256": 0.863058,
+      "32": 0.861538,
+      "64": 0.866097
+     }
+    },
+    "axis1": {
+     "A": {
+      "128": 1.224138,
+      "16": 1.213508,
+      "256": 1.224138,
+      "32": 1.227273,
+      "64": 1.258278
+     },
+     "sup_R": {
+      "128": 1.190183,
+      "16": 1.220556,
+      "256": 1.220126,
+      "32": 1.220556,
+      "64": 1.171779
+     },
+     "sup_v_minus": {
+      "128": 0.74302,
+      "16": 0.709592,
+      "256": 0.724786,
+      "32": 0.709592,
+      "64": 0.74302
+     },
+     "sup_v_plus": {
+      "128": 0.88433,
+      "16": 0.866097,
+      "256": 0.88433,
+      "32": 0.866097,
+      "64": 0.870655
+     },
+     "v_plus": {
+      "128": 0.863058,
+      "16": 0.846344,
+      "256": 0.863058,
+      "32": 0.861538,
+      "64": 0.866097
+     }
+    }
+   },
+   "state": "READY"
+  }
+ },
+ "noise_floor_report": {
+  "J_A": 0.0,
+  "J_sup_R": 0.0,
+  "generated_at_utc": "2026-12-27T05:35:26Z",
+  "m": 64,
+  "note": "report-only; thresholds unchanged (rev2 item 2)",
+  "rows": [
+   {
+    "A0": 1.258278,
+    "A1": 1.0,
+    "seconds": 215.8,
+    "seed_offset": 0,
+    "sup_R0": 1.171779,
+    "sup_R1": 1.0
+   },
+   {
+    "A0": 1.258278,
+    "A1": 1.0,
+    "seconds": 218.4,
+    "seed_offset": 200,
+    "sup_R0": 1.171779,
+    "sup_R1": 1.0
+   },
+   {
+    "A0": 1.258278,
+    "A1": 1.0,
+    "seconds": 219.0,
+    "seed_offset": 400,
+    "sup_R0": 1.171779,
+    "sup_R1": 1.0
+   },
+   {
+    "A0": 1.258278,
+    "A1": 1.0,
+    "seconds": 218.3,
+    "seed_offset": 600,
+    "sup_R0": 1.171779,
+    "sup_R1": 1.0
+   }
+  ]
+ },
+ "overall": {
+  "classification": "supported",
+  "reason": "sup_R converges to a plateau at or above 1.10 on both axis settings ([{'axis': 0, 'graded_pair': '128->256', 'sup_R_hi': 1.220126, 'reading': 'H_same'}, {'axis': 1, 'graded_pair': '128->256', 'sup_R_hi': 1.220126, 'reading': 'H_same'}]) and the fronts mirror within 0.05: reachability itself carries direction (H_same); theta is not the source of the anisotropy",
+  "state": "PASS"
+ },
+ "preregistration_sha256": "fb2e38e946289136f966a3f1ee11f0e54231867cf61c32d23281b5645d752a03",
+ "superseded_executions": [
+  {
+   "contract_prefix": "b76e7b22",
+   "receipt_count": 12,
+   "status": "superseded by contract fdb80e53 (E03e rev2)",
+   "verdict_tally": {
+    "QUARANTINED": 12
+   }
+  }
+ ]
+}

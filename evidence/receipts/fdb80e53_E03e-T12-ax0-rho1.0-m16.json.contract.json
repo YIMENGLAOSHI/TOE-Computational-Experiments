@@ -1,0 +1,421 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "inplace_broken must break the cone (reused E03d instrument)",
+   "bar-less lattice must give no response (reused E03d instrument)",
+   "rho=1.0 must give A=1 AND sup_R=1 exactly, on the same estimator (E5)",
+   "cone-ordering gaps must stay within 1/window on every rung (E6)"
+  ],
+  "null_models": [
+   "rho=1.0 exactness row (isotropic by construction)",
+   "axis-transposed partner cell (internal null for the support front)",
+   "inplace_broken",
+   "empty (bar-less)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "fa0379e53fb9c2cd3d1bcf2b428ec943b879574b",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E03E-SUPPORT-CONVERGENCE",
+  "git_tag": null,
+  "model_id": "e03e.support_front_convergence_2d",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-27T05:43:18Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E03e-support-front-convergence"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the 2D open lattice is exactly x<->y symmetric, so the two treated cells are mirrors: any asymmetry is a defect of the construction, not an effect (E03d premise, reused)",
+   "slope estimates on an integer staircase front carry a resolution of 1/window_buckets; E03e only grades rungs whose resolution is fine enough for the 1.10 bar (rev1 power gate)",
+   "t_onset <= t_act pointwise (epsilon_onset << theta) implies the support front slope is never below the activation slope beyond that resolution; a larger gap voids the run",
+   "refinement in m is the convergence axis; T is held fixed so no scale extrapolation is smuggled into the plateau claim"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_support_plateau",
+    "text": "sup_R(a) = v_plus_onset(a)/v_minus_onset(a); E1 = |sup_R(128)/sup_R(64) - 1| <= 0.05; H_same iff sup_R(128) >= 1.10 on both axes; H_theta iff |sup_R(128) - 1| <= 0.05 on both axes"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "rho_values",
+    "provenance": "analytic",
+    "source": "PREREG section 2 / section 2b rev1",
+    "unit": "-",
+    "value": [
+     1.0,
+     0.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rho_axis",
+    "provenance": "analytic",
+    "source": "the rotated suppression axis (E03d paradigm)",
+    "unit": "-",
+    "value": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_treated",
+    "provenance": "analytic",
+    "source": "rev1 power gate: window 0.45*(T+2) must span >= 12 buckets",
+    "unit": "DELTA",
+    "value": [
+     25
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "T_calib",
+    "provenance": "analytic",
+    "source": "rho=1.0 exactness row only; not evidence about a plateau",
+    "unit": "DELTA",
+    "value": [
+     12
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "m_ladder",
+    "provenance": "analytic",
+    "source": "numeric refinement; m=128 is the new end",
+    "unit": "-",
+    "value": [
+     16,
+     32,
+     64,
+     128,
+     256
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "m_graded_pair",
+    "provenance": "analytic",
+    "source": "E1/E2 are graded on this pair only (rev2; 64->128 was the first execution's pair and survives in the ledger as E1E2_superseded_pair_report)",
+    "unit": "-",
+    "value": [
+     128,
+     256
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "borrowed from E03d's frozen FOLLOW_MIN/TRANS_TOL/ORTH_TOL/CAL_TOL and the A5 residual bars; no new free parameter",
+    "unit": "-",
+    "value": {
+     "activation_residual": 0.02,
+     "calibration": 0.05,
+     "plateau_high": 1.1,
+     "plateau_low_band": 0.050000000000000044,
+     "support_residual": 0.05,
+     "transposition": 0.05
+    }
+   },
+   {
+    "kind": "defined",
+    "name": "extent_rule",
+    "provenance": "analytic",
+    "source": "E03d rev9/rev11 geometry (retained although its original motive was refuted)",
+    "unit": "sites",
+    "value": "E = 2*ceil(t_end)+1, t_end = T+2"
+   },
+   {
+    "kind": "defined",
+    "name": "front_window",
+    "provenance": "analytic",
+    "source": "E03d estimator settings",
+    "unit": "t_end",
+    "value": [
+     0.45,
+     0.9
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E03e: support-front anisotropy as a function of numerical refinement - H_same (reachability carries direction) vs H_theta (only the threshold rule does), decided on a rung with the power to tell them apart.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "same-process double run of the calibration cell (bitwise) + the axis-transposed partner cell for every treated rung",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no cell may be dropped for its sup_R value; void/saturated geometry voids a cell and quarantines the run rather than trimming the pair",
+   "the graded residual pair is (64,128); picking another adjacent pair after seeing ladder output is a protocol breach",
+   "E03d's T=12 rung may not be recycled as an E03e treated cell (rev1 power gate)",
+   "the middle band (1.05,1.10) is reported as unresolved; the band edges may not be moved"
+  ],
+  "frozen_at_utc": "2026-12-27T05:43:18Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E03e-E1",
+    "operator": "<=",
+    "quantity": "abs_sup_R_ratio_128_over_64_minus_1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03e-E2",
+    "operator": "<=",
+    "quantity": "abs_A_ratio_128_over_64_minus_1",
+    "threshold": 0.02,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03e-E3a",
+    "operator": ">=",
+    "quantity": "sup_R_plateau_H_same",
+    "threshold": 1.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03e-E3b",
+    "operator": "<=",
+    "quantity": "abs_sup_R_plateau_minus_1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03e-E4",
+    "operator": "<=",
+    "quantity": "abs_sup_R_transposition_difference",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03e-E5",
+    "operator": "<=",
+    "quantity": "abs_rho1_anisotropy_minus_1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03e-E6",
+    "operator": "<=",
+    "quantity": "a7_cone_ordering_violations",
+    "threshold": 0,
+    "unit": "COUNT"
+   }
+  ],
+  "preregistration_sha256": "fb2e38e946289136f966a3f1ee11f0e54231867cf61c32d23281b5645d752a03",
+  "stop_conditions": [
+   "power gate fails -> refuse to compute; MIN_WINDOW_BUCKETS is not a tuning knob",
+   "E1 or E2 fails -> QUARANTINED; neither mechanism may be asserted",
+   "E6 breach -> QUARANTINED with tool_wrong; the tolerance is the derived 1/window, not 0 (E03d rev10 measured a 0.076 gap against a 0.159 resolution and was NOT a theorem breach)",
+   "E4 breach -> conjecture_wrong: the lattice keeps a privileged direction",
+   "FALSIFIED_CLAIMS labels follow the judge, never a hard-coded default"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

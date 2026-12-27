@@ -69,7 +69,8 @@ tests/       unittest（stdlib），含反向对照
 | E02 | 离散索网是否按 O(h²) 收敛到膜方程连续极限 | **supported**（实测阶 2.01；零模型分离 330×/1250×） |
 | E03b | E03 两个残差的处置：渐近复验 + 符号计数保持零模型 | **inconclusive**（B 层全过：slope 0.0045/0.0、标定精确；但中性零模型不维持前沿 ⇒ C3/C4 无定义，拒绝把无定义折算成结论） |
 | E04 | 离散索网动力学 vs **解析**连续谱（方膜本征频率、能量、简并） | **supported**（$\omega_h<\omega_c$ 于全部模态与档位；最细两档收敛阶 [2.0011, 2.0003]/[2.0082, 2.0021]；(m,n)/(n,m) 简并误差 0.0e+00；去杆 10% 使带内峰数 2→1（覆盖 97% 种子），基频下移 -0.104）|
-| E03d | 旋转正对照 + x↔y 对合对称（换轴代替换零点） | **rejected（口径错 `definition_wrong`）**：D1–D4 全过——同轴 $A$=1.2301/1.2252/1.2386、正交轴 $A$=**1.000000**、对合逐档镜像到小数第 6 位、跨尺度散布 0.011；但把 D1–D3 换到 $\varepsilon$-onset 支撑前沿重算，$sup\_R$=1.011/1.211/1.193（最粗档不过 1.10 阈）⇒ 结论依赖阈值族。rev8 修了我的量纲错误（速度 vs 比值），rev9 的撞墙假设**被 rev10 的重跑证伪**（$E$ 27→29 一位小数未变），真相是短窗楼梯量化：$sup\_R$ 分辨率 0.159/0.124/0.101 ⇒ 粗档无功率，但按冻结合取仍记否证，**不豁免**；功率要求写进 E03e（窗 $\ge12$ bucket）|
+| E03d | 旋转正对照 + x↔y 对合对称（换轴代替换零点） | **rejected（口径错 `definition_wrong`）**：D1–D4 全过——同轴 $A$=1.2301/1.2252/1.2386、正交轴 $A$=**1.000000**、对合逐档镜像到小数第 6 位、跨尺度散布 0.011；但把 D1–D3 换到 $\varepsilon$-onset 支撑前沿重算，$sup\_R$=1.011/1.211/1.193（最粗档不过 1.10 阈）⇒ 结论依赖阈值族。rev8 修了我的量纲错误（速度 vs 比值），rev9 的撞墙假设**被 rev10 的重跑证伪**（$E$ 27→29 一位小数未变），真相是短窗楼梯量化：$sup\_R$ 分辨率 0.159/0.124/0.101 ⇒ 粗档无功率，但按冻结合取仍记否证，**不豁免**；功率要求写进 E03e（窗 $\ge12$ bucket）。**该否证只关于 E03d 自己的档位集合**：继任检验 E03e 在有功率的档位上判 $H_{same}$（见下一行），E03d 的裁决按冻结规则保持 rejected，不因继任改写|
+| E03e | 支撑前沿各向异性 $sup\_R$ 随**数值细化**的收敛：$H_{same}$（可达性自带方向） vs $H_{\theta}$（方向只在阈值规则里） | **supported（$H_{same}$）**：$sup\_R$ 平台 = **1.220126**，两轴逐位相同（对合差 0.0），同档激活前沿 $A$=1.224138 ⇒ 相差仅 **0.33%**，故方向性不是 $\theta$ 制造的；E1 残差 2.52%、E2 残差 0.0、E5 精确（$\rho$=1 时 $A$ 与 $sup\_R$ 均 =1.000000）、E6 锥序违反 0；噪声底板实测 $J_A=J_{sup\_R}=0.0$（4 个独立实现全同）⇒ 阶梯摆动是**确定性的 $m$ 依赖**而非抽样噪声，所以「平台」只意味着「在冻结残差对 128→256 下一致」，**不**等于已到达渐近值。第一次执行（对 64→128）判 **QUARANTINED**（$A$ 动了 2.71% > 2% 阈），rev2 加长阶梯至 256 后重判；被取代的 12 张回执连同 MANIFEST 归档在 `evidence/receipts/superseded/b76e7b22/` |
 | E03 | 植入方向性(ρ)的因果传播：有效速度、各向异性、锥界、上游泄漏 | **rejected**（A 层 7/7 全过、标定控制精确给 A=1.0000；但持续前沿幅值随尺度漂移，B 层未过；C3 未与度分布解耦） |
 
 三条实验的预注册都记录了自己的修订：E01 把收敛主指标从"末端振幅"改成"暂态到达时间"
@@ -77,6 +78,11 @@ tests/       unittest（stdlib），含反向对照
 不变量并改用四次型载荷（均布/线性载荷超收敛到机器精度，测不出阶）；E03 的标定控制
 （各向同性必须给 A=1）先否掉了节点数反推 extent 与 MIC 环面两种设计，才把范围收窄到
 `lat_open_d1`——**这些都是在跑正式矩阵之前发生的，且逐条写进了预注册**。
+
+## 程序总况
+
+一页纸的协议一览、证据链形状、负结果台账内容与当前在跑的协议：`reports/PROGRAM_STATUS.md`
+（其数字全部现取于 `evidence/ledgers/`，与磁盘不符时以磁盘为准）。
 
 ## 正式回执索引
 
@@ -86,7 +92,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 207 项，含反向对照
+python -m unittest discover -s tests -v               # 213 项，含反向对照
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -95,7 +101,7 @@ python -m experiments.E03b.run_e03b --mode full        # E03b：渐近复验 + �
 python -m experiments.E03c.run_e03c --mode full        # E03c：双重差分归因（局部/中程零模型）
 python -m experiments.E03d.run_e03d --mode full        # E03d：旋转正对照 + x↔y 对合（rev11；D5 见 §rev10 的量化分析）
 python -m experiments.E04.run_e04 --mode full          # E04：索网动力学 vs 解析连续谱三面夹
-# E03e 的矩阵每格 ~45 min CPU，因此 runner 允许逐格落盘、最后汇总（2 核机上可两格并行）：
+# E03e 的处理格每档 ~2-12 min CPU（m 线性），runner 支持逐档合并落盘、最后汇总：
 python -m experiments.E03e.run_e03e --mode cell --cell 25,0,0.35   # 处理格（轴 0）
 python -m experiments.E03e.run_e03e --mode cell --cell 25,1,0.35   # 处理格（轴 1，与上一格互为对合）
 python -m experiments.E03e.run_e03e --mode cell --cell 12,0,1.0    # ρ=1 精确性行

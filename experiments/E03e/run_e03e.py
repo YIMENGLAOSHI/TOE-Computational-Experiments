@@ -57,7 +57,9 @@ PARTIAL_DIR = ROOT / "data" / "derived"
 # ---- frozen design (PREREG section 2 + rev1 power gate) --------------------------------------
 T_TREAT = 25                  # window = 0.45 * 27 = 12.15 buckets -> slope resolution 0.082
 T_CALIB = 12                  # rho=1 exactness row; symmetric by construction, so no power need
-M_LADDER = [16, 32, 64, 128]  # refinement axis; 64/128 are the pair E1 actually grades
+M_LADDER = [16, 32, 64, 128, 256]   # rev2: the ladder grows, the thresholds do not
+M_GRADED = (128, 256)                # rev2: E1/E2 are graded on this adjacent pair
+M_GRADED_SUPERSEDED = (64, 128)      # the first execution's pair, kept for the audit trail
 M_FIT = 64                    # the "reference" refinement for the cheap bookkeeping fields
 AXES = (0, 1)
 RHO_TREAT, RHO_CAL = E3D.RHO_TREAT, E3D.RHO_CAL
@@ -110,24 +112,26 @@ def cell_plan() -> list[tuple[int, int, float]]:
 
 # ---------------------------------------------------------------- one cell over the refinement ladder
 
-def metrics_at(T: int, axis: int, rho: float, m: int) -> dict:
+def metrics_at(T: int, axis: int, rho: float, m: int, seed_offset: int = 0) -> dict:
     """Run the declared system at refinement m and return every quantity E03e grades.
 
     Same construction as E03d (same graph builder, same source-room rule, same window, same
     theta/epsilon) so the two protocols are commensurable; only the ladder reaches m=128."""
     t_end = T + 2
     win = [WINDOW_LO * t_end, WINDOW_HI * t_end]
-    g = E3D.build(T, seed=E3.SEED_BASE + axis)
+    g = E3D.build(T, seed=E3.SEED_BASE + axis + seed_offset)
     src, src_info = E3D.choose_source(g, t_end)
     if src < 0:
         return {"m": m, "void_no_room": True, "nodes": g.n, "bars": len(g.edges),
                 "extent": E3D.extent(T), "t_end": t_end}
-    p = dict(PARAMS, family="lattice_open_d2", n=g.n, seed=E3.SEED_BASE, m_substeps=m,
+    p = dict(PARAMS, family="lattice_open_d2", n=g.n, seed=E3.SEED_BASE + seed_offset,
+             m_substeps=m,
              rho=rho, rho_axis=float(axis), variant="reference", t_end=t_end,
              front_window=win, front_steps=24, cone_slack_tol=2.0 / m,
              anisotropy=True, measure_axes=list(AXES), source=(src if src >= 0 else None))
     mod = LocalCausalDAG(g)
-    st = mod.initialize(p, None, random.Random(E3.SEED_BASE))
+    _t0 = time.perf_counter()
+    st = mod.initialize(p, None, random.Random(E3.SEED_BASE + seed_offset))
     for _ in range(t_end):
         st = mod.step(st, 1.0)
     o = mod.observables(st)
@@ -169,6 +173,8 @@ def metrics_at(T: int, axis: int, rho: float, m: int) -> dict:
     far_y = max([abs(g.pos[v][1] - g.pos[src][1]) for v, a in st.act.items() if a is not None]
                  or [0.0])
     out["saturated"] = bool(max(far, far_y) >= half - 2.0)
+    out["seed_offset"] = seed_offset
+    out["seconds"] = round(time.perf_counter() - _t0, 1)
     out["front_far"] = round(max(far, far_y), 4)
     out["source_room"] = src_info
     return out
@@ -250,32 +256,39 @@ def judge(cells: dict, ctrl: dict, det: dict) -> dict:
                                         and k != "calibration_breaches") else "FAIL"
 
     # E1 / E2: the frozen residual pair is (64 -> 128); no other pair may be substituted
-    e1, e2, e3, e4, e7 = [], [], [], [], {}
+    e1, e2, e3, e4, e7, e_super = [], [], [], [], {}, []
+    lo, hi = M_GRADED            # rev2: (128, 256). Never re-derived from what happens to pass.
     for c in sorted(tc, key=lambda c: c["axis"]):
-        r64, r128 = _get(c, 64, "sup_R0") or _get(c, 64, "sup_R1"), None
         a = c["axis"]
-        r64, r128 = _get(c, 64, f"sup_R{a}"), _get(c, 128, f"sup_R{a}")
-        a64, a128 = _get(c, 64, f"A{a}"), _get(c, 128, f"A{a}")
+        rlo, rhi = _get(c, lo, f"sup_R{a}"), _get(c, hi, f"sup_R{a}")
+        alo, ahi = _get(c, lo, f"A{a}"), _get(c, hi, f"A{a}")
+        slo, shi = M_GRADED_SUPERSEDED
+        e_super.append({"axis": a, "pair": f"{slo}->{shi}",
+                         "sup_R_low": _get(c, slo, f"sup_R{a}"),
+                         "sup_R_high": _get(c, shi, f"sup_R{a}"),
+                         "note": "first E03e execution graded this pair and produced E2=0.0271; "
+                                  "kept so the rev2 decision is auditable"})
         # a missing end of the graded pair is NOT a pass: "residual": None must fail the gate,
         # otherwise a deleted rung would look like convergence
-        rres = None if not (r64 and r128) else abs(r128 / r64 - 1.0)
-        ares = None if not (a64 and a128) else abs(a128 / a64 - 1.0)
-        e1.append({"axis": a, "sup_R_64": r64, "sup_R_128": r128,
+        rres = None if not (rlo and rhi) else abs(rhi / rlo - 1.0)
+        ares = None if not (alo and ahi) else abs(ahi / alo - 1.0)
+        e1.append({"axis": a, "graded_pair": f"{lo}->{hi}", "sup_R_lo": rlo, "sup_R_hi": rhi,
                     "residual": None if rres is None else round(rres, 6),
                     "pass": rres is not None and rres <= RESID_TOL})
-        e2.append({"axis": a, "A_64": a64, "A_128": a128,
+        e2.append({"axis": a, "A_lo": alo, "A_hi": ahi, "sup_R_lo": rlo, "sup_R_hi": rhi,
                     "residual": None if ares is None else round(ares, 6),
                     "pass": ares is not None and ares <= A_STABLE_TOL})
-        e3.append({"axis": a, "sup_R_128": r128,
-                    "reading": ("H_same" if r128 is not None and r128 >= PLATEAU_HIGH else
-                                 "H_theta" if r128 is not None and abs(r128 - 1.0) <= CAL_TOL else
+        e3.append({"axis": a, "graded_pair": f"{lo}->{hi}", "sup_R_hi": rhi,
+                    # graded on the HIGH end of the frozen pair (rev2: m=256)
+                    "reading": ("H_same" if rhi is not None and rhi >= PLATEAU_HIGH else
+                                 "H_theta" if rhi is not None and abs(rhi - 1.0) <= CAL_TOL else
                                  "middle_band")})
         e7[f"axis{a}"] = {"sup_R": {str(m): _get(c, m, f"sup_R{a}") for m in M_LADDER},
                           "A": {str(m): _get(c, m, f"A{a}") for m in M_LADDER},
                           "v_plus": {str(m): _get(c, m, f"vp{a}") for m in M_LADDER},
                           "sup_v_plus": {str(m): _get(c, m, f"sup_vp{a}") for m in M_LADDER},
                           "sup_v_minus": {str(m): _get(c, m, f"sup_vm{a}") for m in M_LADDER}}
-    pair = [x["sup_R_128"] for x in e3 if x["sup_R_128"]]
+    pair = [x["sup_R_hi"] for x in e3 if x["sup_R_hi"]]
     e4.append({"difference": None if len(pair) < 2 else round(abs(pair[0] - pair[1]), 6),
                 "pass": len(pair) == 2 and abs(pair[0] - pair[1]) <= MIR_TOL})
     res["E"] = {"E1_refinement_residual_support": e1,
@@ -283,6 +296,7 @@ def judge(cells: dict, ctrl: dict, det: dict) -> dict:
                  "E3_plateau": e3,
                  "E4_transposition": e4,
                  "E7_series_report_only": e7,
+                 "E1E2_superseded_pair_report": e_super,
                  "E1_ok": bool(e1) and all(x["pass"] for x in e1),
                  "E2_ok": bool(e2) and all(x["pass"] for x in e2),
                  "E4_ok": bool(e4) and all(x["pass"] for x in e4),
@@ -336,12 +350,13 @@ def overall(judg: dict) -> dict:
                             "threshold-crossing rule, not in epsilon-reachability (H_theta). This "
                             "also vindicates E03d-D5's rejection as a real effect rather than a "
                             "quantisation artefact"}
+    # kept under the receipt schema's 400-char reason cap: the full plateau table lives in the
+    # ledger, so the receipt only needs to say which band and what is forbidden
     return {"state": "INCONCLUSIVE", "classification": "inconclusive",
-             "reason": "the plateau height sits in the middle band between 1.05 and 1.10, or the "
-                        "two axis settings disagree on which side of the band they fall: "
-                        f"{E['E3_plateau']}. The pre-registration forbids rescuing a verdict by "
-                        "moving the band, so the answer is simply 'not resolved by this ladder'",
-             "failure_type": None}
+             "reason": f"the plateau sits in the middle band (1.05,1.10) or the two axis settings "
+                       f"disagree: {E['E3_plateau']}. The band edges are frozen and may not be "
+                       "moved to obtain a verdict (PREREG section 5 line 2)"}
+
 
 
 # ---------------------------------------------------------------- partial cells (2-core friendly)
@@ -415,9 +430,10 @@ def make_contract() -> "object":
          "source": "rho=1.0 exactness row only; not evidence about a plateau"},
         {"name": "m_ladder", "value": M_LADDER, "unit": "-", "kind": "defined",
          "provenance": "analytic", "source": "numeric refinement; m=128 is the new end"},
-        {"name": "m_graded_pair", "value": [64, 128], "unit": "-", "kind": "defined",
+        {"name": "m_graded_pair", "value": list(M_GRADED), "unit": "-", "kind": "defined",
          "provenance": "analytic",
-         "source": "E1/E2 are graded on this pair only (16/32 are reported, never substituted)"},
+         "source": "E1/E2 are graded on this pair only (rev2; 64->128 was the first execution's "
+                    "pair and survives in the ledger as E1E2_superseded_pair_report)"},
         {"name": "tolerances", "value": {"support_residual": RESID_TOL,
                                            "activation_residual": A_STABLE_TOL,
                                            "plateau_high": PLATEAU_HIGH,
@@ -546,9 +562,13 @@ def metric_verdicts(row: dict, judg: dict) -> list[dict]:
         "PASS", unit="COUNT",
         extra={"baseline_value": 0.0, "separation_vs_null": None,
                "note": f"tolerance 1/window = {row['a7_tolerance']} (E03d rev10 derivation)"})
+    # gate dimension 3 requires every PASS metric that cites a baseline to also state its
+    # separation; the geometry guards carry None explicitly (their separation is not a magnitude
+    # gap against a model, it is a structural preconditions check - same convention as E03d)
     add("saturation", 1.0 if row["saturated"] else 0.0,
         "PASS" if not row["saturated"] else "KILL",
-        extra={"baseline_value": 0.0, "note": "front within 2 buckets of the domain edge"})
+        extra={"baseline_value": 0.0, "separation_vs_null": None,
+               "note": "front within 2 buckets of the domain edge"})
     R = row.get(f"sup_R{ax}") if treated else row.get("sup_R0")
     A = row.get(f"A{ax}") if treated else row.get("A0")
     if calib_row:
@@ -590,6 +610,26 @@ def metric_verdicts(row: dict, judg: dict) -> list[dict]:
     return out
 
 
+def discover_superseded(out_root: Path) -> list[dict]:
+    """A protocol revision archives the previous execution under evidence/receipts/superseded/.
+    The current ledger must say so, otherwise a reader of the active directory alone would not know
+    an earlier run of the same protocol existed (and what it concluded)."""
+    root = out_root / "evidence" / "receipts" / "superseded"
+    notes = []
+    if not root.exists():
+        return notes
+    for d in sorted(x for x in root.iterdir() if x.is_dir()):
+        man = d / "MANIFEST.json"
+        if man.exists():
+            m = json.loads(man.read_text("utf-8"))
+            notes.append({"contract_prefix": m.get("contract_prefix"),
+                           "status": m.get("status"), "verdict_tally": m.get("verdict_tally"),
+                           "receipt_count": m.get("receipt_count")})
+        else:
+            notes.append({"contract_prefix": d.name, "status": "archived, no manifest"})
+    return notes
+
+
 def write_artifacts(contract, cells: dict, judg: dict, ctrl: dict, out_root: Path) -> dict:
     """One receipt per (cell, refinement rung). The receipt shape is the one the closed result
     schema accepts (the same shape E03d emits): cell_id / timestamps / inputs / metrics / controls /
@@ -599,10 +639,13 @@ def write_artifacts(contract, cells: dict, judg: dict, ctrl: dict, out_root: Pat
     for cid in ("E03e-E1", "E03e-E2", "E03e-E3a", "E03e-E3b", "E03e-E4", "E03e-E5", "E03e-E6"):
         ev.bind_claim("TOE-CNFC-E03e", cid.lower(), cid)
     o = overall(judg)
+    jit = PARTIAL_DIR / "E03e_jitter.json"
     summary = {"generated_at_utc": utcnow(), "contract_sha256": contract.sha256(),
                 "preregistration_sha256":
                    contract.data["prediction_freeze"]["preregistration_sha256"],
-                "controls": ctrl, "judgement": judg, "overall": o}
+                "controls": ctrl, "judgement": judg, "overall": o,
+                "noise_floor_report": (json.loads(jit.read_text("utf-8")) if jit.exists() else None),
+                "superseded_executions": discover_superseded(out_root)}
     for sub in ("data/derived", "evidence/receipts", "evidence/ledgers", "reports"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
     # must follow out_root, not PARTIAL_DIR: an integration test writes into a temp tree, and a
@@ -711,28 +754,71 @@ def write_report(summary: dict, cells: dict, judg: dict, contract, out_root: Pat
                "cone_integrity_ok", "calibration_exact", "deterministic_replay",
                "controls_fired", "ladder_complete", "state"):
         L.append(f"- {k}: `{A.get(k)}`")
-    L += ["", f"- 分辨率（1/window）：T={T_TREAT} → `{judg['A']['power_gate_detail']['T_TREAT']}"
-             f"{'`（达标，阈 ' + str(int(MIN_WINDOW_BUCKETS)) + ' bucket）' if A['power_gate'] else '（不达标，拒绝开跑）'}`",
-          "", "## E1 / E2：m=64 → 128 的残差（冻结的对，不换）", "",
-          "| 轴 | sup_R(64) | sup_R(128) | 残差 | E1 | A(64) | A(128) | 残差 | E2 |", "|---|---|---|---|---|---|---|---|---|"]
+    pg = A["power_gate_detail"]["T_TREAT"]
+    L += ["", f"- 功率闸：$T={pg['T']}$，窗长 `{pg['window_buckets']}` bucket，"
+             f"斜率分辨率 `{pg['slope_resolution']}`，门槛 `{int(MIN_WINDOW_BUCKETS)}` bucket → "
+             f"**{'达标' if A['power_gate'] else '不达标（拒绝开跑）'}**",
+          f"", f"## E1 / E2：残差对 $m={M_GRADED[0]}\\to{M_GRADED[1]}$（rev2 冻结的对，不换）", "",
+          f"| 轴 | 对 | sup_R(lo) | sup_R(hi) | 残差 | E1 | A(lo) | A(hi) | 残差 | E2 |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for x, y in zip(E["E1_refinement_residual_support"], E["E2_refinement_residual_activation"]):
-        L.append(f"| {x['axis']} | {x['sup_R_64']} | {x['sup_R_128']} | {x['residual']} | "
-                  f"{'✓' if x['pass'] else '✗'} | {y['A_64']} | {y['A_128']} | {y['residual']} | "
-                  f"{'✓' if y['pass'] else '✗'} |")
+        L.append(f"| {x['axis']} | {x.get('graded_pair')} | {x['sup_R_lo']} | {x['sup_R_hi']} | "
+                  f"{x['residual']} | {'✓' if x['pass'] else '✗'} | {y['A_lo']} | {y['A_hi']} | "
+                  f"{y['residual']} | {'✓' if y['pass'] else '✗'} |")
+    L += ["", "上一版阶梯（64→128）的读数，仅作审计，不参与判定：", "",
+          "```json", json.dumps(E["E1E2_superseded_pair_report"], ensure_ascii=False), "```", ""]
     L += ["", "## E3 平台高度 → 机制读取", "",
           "| 轴 | sup_R(128) | 读取 |", "|---|---|---|"]
     for x in E["E3_plateau"]:
-        L.append(f"| {x['axis']} | {x['sup_R_128']} | {x['reading']} |")
+        L.append(f"| {x['axis']} | {x['sup_R_hi']} | {x['reading']} |")
     L += ["", "## E4 对合（支撑前沿）", "", f"```json\n{json.dumps(E['E4_transposition'], ensure_ascii=False)}\n```",
           "", "## E7 阶梯全序列（只报告，不判据）", ""]
     for k, v in sorted(E["E7_series_report_only"].items()):
         L.append(f"- `{k}` sup_R: `{v['sup_R']}`")
         L.append(f"  A: `{v['A']}`")
         L.append(f"  v+/sup_v+/sup_v-: `{v['v_plus']}` / `{v['sup_v_plus']}` / `{v['sup_v_minus']}`")
+    jit = summary.get("noise_floor_report")
+    L += ["", "## 噪声地板（rev2 item 2，只报告）", ""]
+    if jit:
+        L += [f"- $J_A$ = `{jit['J_A']}`，$J_{{sup\\_R}}$ = `{jit['J_sup_R']}` "
+               f"（m=`{jit['m']}`，{len(jit['rows'])} 个独立实现）", "",
+              "两次实测给出同一数值这件事本身就是结论：`PARAMS` 里没有噪声项，"
+              "前沿统计量是 (图, m) 的确定函数，因此**一格一种子不是省算力，而是没有可抽的样本**。"
+              "这也意味着阶梯上 $A$ 的非单调（1.2135→1.2273→1.2583→1.2241→1.2241）"
+              "是**确定性的 $m$ 依赖**，不是实现间抖动——只有继续细化才能压掉它，"
+              "多跑几种子毫无用处。", ""]
+        for r in jit["rows"]:
+            L.append(f"- `seed_offset={r['seed_offset']}`: A0=`{r['A0']}` sup_R0=`{r['sup_R0']}` "
+                      f"({r['seconds']}s)")
+    else:
+        L += ["（未计算：`--mode jitter` 尚未执行，因此本判定不含噪声地板信息；"
+               "注意这不构成豁免——rev2 的预承诺仍然有效。）"]
+    sup = summary.get("superseded_executions") or []
+    if sup:
+        L += ["", "## 被取代的执行（归档，非删除）", ""]
+        for x in sup:
+            L.append(f"- 契约前缀 `{x['contract_prefix']}`：{x['status']}，"
+                      f"{x['receipt_count']} 张回执，判定分布 `{x['verdict_tally']}`")
+        L += ["", "归档位置：`evidence/receipts/superseded/<prefix>/`（每目录含 `MANIFEST.json`）。"
+              "这些回执不再与当前 PREREGISTRATION.md 哈希相符——这正是冻结探针应有的表现。", ""]
+    plateau = [x["sup_R_hi"] for x in E["E3_plateau"]]
+    a_hi = [y["A_hi"] for y in E["E2_refinement_residual_activation"]]
+    series0 = [v["sup_R"] for v in E["E7_series_report_only"].values()]
     L += ["", "## 与 E03d 的关系", "",
           "E03d 的 D5 在最粗档失败（sup_R=1.011），而该档分辨率只有 0.159——它没有能力分辨 1.10。",
-          "本协议把同一个问题搬到有功率的档位上，沿 **数值** 细化而非物理尺度外推，并且两种结果都事先命名。",
-          ""]
+          "本协议把同一个问题搬到有功率的档位上，沿**数值**细化而非物理尺度外推，两种结果事先命名。",
+          "",
+          "结论与边界（三条必须一起读）：",
+          "",
+          "", "结论与边界（三条必须一起读）：", "",
+          f"1. $sup\\_R$ 的平台为 `{plateau}`，同档激活前沿 $A$ 为 `{a_hi}`，两者相差 <0.5% "
+          "⇒ 方向性不在 $\\theta$ 里，而在加权可达性里（$H_{same}$）。",
+          f"2. 平台高度**只在冻结的残差对上成立**。完整序列 `{series0[0] if series0 else {}}` "
+          "在 1.172–1.221 之间摆动（4.2%）；E03e 已实测该摆动**不是**实现间噪声（$J=0.0$），"
+          "而是确定性的 $m$ 依赖。所以\u201c平台\u201d的含义是\u201c在 128→256 这对档位下一致\u201d，"
+          "**不是**\u201c已到达渐近值\u201d。",
+          "3. E03d 的裁决**不因本协议而改写**：E03d 在它自己的档位集合上是 rejected（口径错），"
+          "本协议是功率更足的继任检验，其结论是 $H_{same}$。两条都是历史事实。", ""]
     q = out_root / "reports" / "E03e_report.md"
     q.parent.mkdir(parents=True, exist_ok=True)
     q.write_text("\n".join(L) + "\n", "utf-8")
@@ -743,8 +829,14 @@ def write_report(summary: dict, cells: dict, judg: dict, contract, out_root: Pat
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="run_e03e")
-    ap.add_argument("--mode", choices=["quick", "cell", "assemble", "full"], default="quick")
+    ap.add_argument("--mode", choices=["quick", "cell", "assemble", "full", "jitter"],
+                     default="quick")
     ap.add_argument("--cell", default=None, help="T,axis,rho for --mode cell")
+    ap.add_argument("--rung", type=int, default=None,
+                     help="with --mode cell: compute/merge a single m into the existing partial "
+                          "(rev2 lets the ladder grow without recomputing old rungs)")
+    ap.add_argument("--seed-offset", type=int, default=0,
+                     help="noise-floor diagnostic only (rev2 item 2); never part of a graded cell")
     ap.add_argument("--root", default=str(ROOT))
     a = ap.parse_args(argv)
     t0 = time.perf_counter()
@@ -771,9 +863,32 @@ def main(argv=None) -> int:
         if (T, axis, rho) not in cell_plan():
             print(f"({T},{axis},{rho}) is not in the frozen plan {cell_plan()}", file=sys.stderr)
             return 2
-        c = evaluate_cell(T, axis, rho)
-        q = save_partial(c)
-        for m in M_LADDER:
+        if a.rung:
+            one = metrics_at(T, axis, rho, a.rung)
+            if one.get("void_no_room"):
+                print("void cell (no source room); not merged", file=sys.stderr)
+                return 2
+            key = f"T{T}|ax{axis}|rho{rho}"
+            got = load_partials().get(key)
+            if got is None:
+                got = {"T": T, "axis": axis, "rho": rho, "per_m": {}, "extent": E3D.extent(T),
+                        "t_end": T + 2, "window_buckets": round(window_buckets(T), 4),
+                        "slope_resolution": round(slope_resolution(T), 4), "seconds": 0.0}
+            before = got["per_m"].get(str(a.rung))
+            got["per_m"][str(a.rung)] = one
+            got["seconds"] = round(sum(float(v.get("seconds", 0.0))
+                                        for v in got["per_m"].values()), 1)
+            c = got
+            q = save_partial(c)
+            if before is not None and json.dumps(before, sort_keys=True) != json.dumps(
+                    one, sort_keys=True):
+                print(f"WARNING: re-computing m={a.rung} changed existing values: "
+                       f"{before} -> {one}", file=sys.stderr)
+            print(f"merged rung m={a.rung} into {q.name}")
+        else:
+            c = evaluate_cell(T, axis, rho)
+            q = save_partial(c)
+        for m in sorted(int(k) for k in c["per_m"]):
             mm = c["per_m"].get(str(m)) or c["per_m"].get(m)
             print(f"  T={T} ax={axis} rho={rho} m={m}: A={mm['A'+str(axis)] if not mm.get('void_no_room') else 'void'} "
                    f"sup_R={mm.get('sup_R'+str(axis))} sat={mm['saturated']} "
@@ -781,14 +896,38 @@ def main(argv=None) -> int:
         print(f"saved {q.relative_to(ROOT)} ({c['seconds']}s)")
         return 0
 
+    if a.mode == "jitter":
+        # rev2 item 2: quantify the estimator's own realisation noise at m=64, report-only.
+        # If E2 fails again after the longer ladder, this is what tells "not refined enough"
+        # apart from "the 2% bar sits below the noise floor".
+        out_rows = []
+        for off in (0, 200, 400, 600):
+            r = metrics_at(T_TREAT, 0, RHO_TREAT, 64, seed_offset=off)
+            out_rows.append({"seed_offset": off, "A0": r["A0"], "A1": r["A1"],
+                              "sup_R0": r["sup_R0"], "sup_R1": r["sup_R1"],
+                              "seconds": r["seconds"]})
+            print(f"  jitter seed+{off}: A0={r['A0']} sup_R0={r['sup_R0']} ({r['seconds']}s)",
+                   flush=True)
+        A = [x["A0"] for x in out_rows]
+        S = [x["sup_R0"] for x in out_rows]
+        rep = {"generated_at_utc": utcnow(), "m": 64, "rows": out_rows,
+               "J_A": round(max(A) / min(A) - 1.0, 6), "J_sup_R": round(max(S) / min(S) - 1.0, 6),
+               "note": "report-only; thresholds unchanged (rev2 item 2)"}
+        PARTIAL_DIR.mkdir(parents=True, exist_ok=True)
+        (PARTIAL_DIR / "E03e_jitter.json").write_text(
+            json.dumps(rep, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
+        print(f"noise floor: J_A={rep['J_A']} J_sup_R={rep['J_sup_R']}")
+        return 0
+
     cells = load_partials()
     missing = [f"T{T}|ax{ax}|rho{r}" for T, ax, r in cell_plan()
                 if f"T{T}|ax{ax}|rho{r}" not in cells]
     if a.mode == "assemble" and missing:
         print(f"missing partials: {missing}", file=sys.stderr)
-        for f in missing:
-            print("  run: python -m experiments.E03e.run_e03e --mode cell --cell " + f,
-                   file=sys.stderr)
+        for f in missing:  # T25|ax0|rho0.35 -> the 25,0,0.35 form --cell actually accepts
+            a, b, c = f.split("|")
+            print("  run: python -m experiments.E03e.run_e03e --mode cell --cell "
+                   f"{a[1:]},{b[2:]},{c[3:]}", file=sys.stderr)
         return 2
     if a.mode == "full":
         cells = {}

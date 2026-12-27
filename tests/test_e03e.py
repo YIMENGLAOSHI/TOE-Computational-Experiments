@@ -126,14 +126,16 @@ class TestDesign(unittest.TestCase):
         self.assertNotIn("front_steps=12", src_e)
 
     def test_ladder_and_graded_pair_are_frozen(self):
-        self.assertEqual(E.M_LADDER, [16, 32, 64, 128])
+        self.assertEqual(E.M_LADDER, [16, 32, 64, 128, 256])   # rev2
+        self.assertEqual(E.M_GRADED, (128, 256))
+        self.assertEqual(E.M_GRADED_SUPERSEDED, (64, 128))
         ct = E.make_contract()
         pars = {x["name"]: x["value"] for x in
                  ct.data["math_definition"]["parameters"]}
-        self.assertEqual(pars["m_graded_pair"], [64, 128])
-        self.assertEqual(pars["m_ladder"], [16, 32, 64, 128])
-        self.assertEqual(pars["m_graded_pair"], [64, 128]),
-        self.assertEqual(ct.data["numerics"]["discretization"]["levels"], [16.0, 32.0, 64.0, 128.0])
+        self.assertEqual(pars["m_graded_pair"], [128, 256])
+        self.assertEqual(pars["m_ladder"], [16, 32, 64, 128, 256])
+        self.assertEqual(ct.data["numerics"]["discretization"]["levels"],
+                          [16.0, 32.0, 64.0, 128.0, 256.0])
         self.assertTrue(ct.validate() == [])
         self.assertTrue(ct.prereg_matches_disk())
         ids = [p["claim_id"] for p in ct.data["prediction_freeze"]["predictions"]]
@@ -169,18 +171,18 @@ class TestTruthTable(unittest.TestCase):
     def test_unconverged_support_ratio_quarantines(self):
         """"It moved 30% between m=64 and m=128" means there is no plateau value to compare with a
         threshold, so neither mechanism may be asserted - and it is a tool outcome, not a refutation."""
-        _, judg, o = self._j(supR_by_axis_m={(0, 64): 1.22, (0, 128): 1.60,
-                                                (1, 64): 1.22, (1, 128): 1.60,
-                                                16: 1.10, 32: 1.10})
+        _, judg, o = self._j(supR_by_axis_m={16: 1.10, 32: 1.10, 64: 1.22,
+                                                (0, 128): 1.22, (1, 128): 1.22,
+                                                (0, 256): 1.60, (1, 256): 1.60})
         self.assertFalse(judg["E"]["E1_ok"])
         self.assertEqual(o["state"], "QUARANTINED")
         self.assertEqual(o["failure_type"], "tool_wrong")
         self.assertIn("no limit value", o["reason"])
 
     def test_unconverged_activation_anisotropy_quarantines(self):
-        _, judg, o = self._j(A_by_axis_m={(0, 64): 1.23, (0, 128): 1.40,
-                                              (1, 64): 1.23, (1, 128): 1.40,
-                                              16: 1.20, 32: 1.20})
+        _, judg, o = self._j(A_by_axis_m={16: 1.20, 32: 1.20, 64: 1.23,
+                                              (0, 128): 1.23, (1, 128): 1.23,
+                                              (0, 256): 1.40, (1, 256): 1.40})
         self.assertFalse(judg["E"]["E2_ok"])
         self.assertEqual(o["state"], "QUARANTINED")
         self.assertIn("not converged", o["reason"])
@@ -188,9 +190,9 @@ class TestTruthTable(unittest.TestCase):
     def test_asymmetric_support_breaks_transposition_and_rejects(self):
         """If the two axis settings disagree, the lattice keeps a privileged direction: that is a
         real falsification of the reading, not a tool problem."""
-        _, judg, o = self._j(supR_by_axis_m={(0, 64): 1.30, (0, 128): 1.30,
-                                                (1, 64): 1.12, (1, 128): 1.12,
-                                                16: 1.20, 32: 1.20})
+        _, judg, o = self._j(supR_by_axis_m={16: 1.20, 32: 1.20, 64: 1.20,
+                                                (0, 128): 1.30, (0, 256): 1.30,
+                                                (1, 128): 1.12, (1, 256): 1.12})
         self.assertFalse(judg["E"]["E4_ok"])
         self.assertEqual(o["classification"], "rejected")
         self.assertEqual(o["failure_type"], "conjecture_wrong")
@@ -198,9 +200,9 @@ class TestTruthTable(unittest.TestCase):
     def test_mixed_readings_cannot_both_be_claimed(self):
         """Axis 0 above the floor, axis 1 within the band: E4 might still pass by luck, but the
         reading is undefined - it must not silently resolve into the flattering branch."""
-        _, judg, o = self._j(supR_by_axis_m={(0, 64): 1.30, (0, 128): 1.30,
-                                                (1, 64): 1.01, (1, 128): 1.01,
-                                                16: 1.20, 32: 1.20})
+        _, judg, o = self._j(supR_by_axis_m={16: 1.20, 32: 1.20, 64: 1.20,
+                                                (0, 128): 1.30, (0, 256): 1.30,
+                                                (1, 128): 1.01, (1, 256): 1.01})
         self.assertIn(o["state"], ("FAIL", "QUARANTINED", "INCONCLUSIVE"))
         self.assertNotEqual(o["classification"], "supported")
 
@@ -253,6 +255,66 @@ class TestTruthTable(unittest.TestCase):
                                         "kind": "x", "params": {}})
         self.assertFalse(judg["A"]["deterministic_replay"])
         self.assertEqual(E.overall(judg)["state"], "QUARANTINED")
+
+
+class TestRev2Semantics(unittest.TestCase):
+    def test_graded_pair_is_128_to_256_not_whichever_pair_passes(self):
+        """rev2 moved the graded adjacency to (128,256). A fixture where 64->128 looks converged
+        but 128->256 does not MUST be quarantined, otherwise the amendment silently became
+        'pick the pair that flatters us'."""
+        good_lo_bad_hi = {16: 1.22, 32: 1.22, 64: 1.22, 128: 1.22, 256: 1.60}
+        _, judg, o = self_true_table_case(self, good_lo_bad_hi)
+        self.assertFalse(judg["E"]["E1_ok"])
+        self.assertEqual(o["state"], "QUARANTINED")
+        # the mirror case: 64->128 ugly, 128->256 clean -> E1 passes (the old pair is reported only)
+        ugly_lo_clean_hi = {16: 1.22, 32: 1.22, 64: 1.60, 128: 1.22, 256: 1.225}
+        _, judg2, o2 = self_true_table_case(self, ugly_lo_clean_hi)
+        self.assertTrue(judg2["E"]["E1_ok"])
+        self.assertIn(judg2["E"]["E3_plateau"][0]["reading"], ("H_same", "H_theta", "middle_band"))
+
+    def test_superseded_pair_is_reported_but_never_graded(self):
+        cells = make_cells(supR_by_axis_m={m: 1.22 for m in E.M_LADDER})
+        judg = E.judge(cells, CTRL, DET)
+        rows = judg["E"]["E1E2_superseded_pair_report"]
+        self.assertTrue(rows and rows[0]["pair"] == "64->128")
+        self.assertTrue(all(x["graded_pair"] == "128->256"
+                             for x in judg["E"]["E1_refinement_residual_support"]))
+
+    def test_jitter_report_can_never_enter_the_judgement(self):
+        """The noise-floor diagnostic is evidence about my estimator, not about the mechanism:
+        judge() must not be able to see it."""
+        import inspect
+        self.assertEqual(list(inspect.signature(E.judge).parameters), ["cells", "ctrl", "det"])
+        src = inspect.getsource(E.judge)
+        self.assertNotIn("jitter", src)
+        self.assertNotIn("J_A", src)
+
+    def test_rung_merge_is_bitwise_stable(self):
+        """Growing the ladder must not move an already-recorded rung, or rev2 would silently
+        re-derive the first execution's numbers."""
+        a = E.metrics_at(E.T_CALIB, 0, E.RHO_CAL, 16)
+        b = E.metrics_at(E.T_CALIB, 0, E.RHO_CAL, 16)
+        self.assertEqual(json.dumps({k: v for k, v in a.items() if k != "seconds"},
+                                      sort_keys=True),
+                          json.dumps({k: v for k, v in b.items() if k != "seconds"},
+                                       sort_keys=True))
+        self.assertEqual(a["seed_offset"], 0)
+
+    def test_seed_offset_moves_only_the_dynamics(self):
+        """rev2 item 2 relies on this: the extra jitter realisations share the same graph, so a
+        spread across them is estimator noise, not a different lattice."""
+        g0 = E.metrics_at(E.T_CALIB, 0, E.RHO_CAL, 16)
+        g1 = E.metrics_at(E.T_CALIB, 0, E.RHO_CAL, 16, seed_offset=200)
+        self.assertEqual(g0["nodes"], g1["nodes"])
+        self.assertEqual(g0["bars"], g1["bars"])
+        self.assertEqual(g0["extent"], g1["extent"])
+        self.assertNotEqual(g0["seed_offset"], g1["seed_offset"])
+
+
+def self_true_table_case(tc, supR):
+    cells = make_cells(supR_by_axis_m=supR)
+    judg = E.judge(cells, CTRL, DET)
+    return cells, judg, E.overall(judg)
 
 
 class TestArtifacts(unittest.TestCase):

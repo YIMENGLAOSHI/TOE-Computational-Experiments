@@ -1,0 +1,25 @@
+{
+ "archived_at_utc": "2026-12-27T05:38:23+00:00",
+ "contract_prefix": "b76e7b22",
+ "protocol_id": "E03E-SUPPORT-CONVERGENCE",
+ "receipt_count": 12,
+ "receipts": [
+  "b76e7b22_E03e-T12-ax0-rho1.0-m128.json",
+  "b76e7b22_E03e-T12-ax0-rho1.0-m16.json",
+  "b76e7b22_E03e-T12-ax0-rho1.0-m32.json",
+  "b76e7b22_E03e-T12-ax0-rho1.0-m64.json",
+  "b76e7b22_E03e-T25-ax0-rho0.35-m128.json",
+  "b76e7b22_E03e-T25-ax0-rho0.35-m16.json",
+  "b76e7b22_E03e-T25-ax0-rho0.35-m32.json",
+  "b76e7b22_E03e-T25-ax0-rho0.35-m64.json",
+  "b76e7b22_E03e-T25-ax1-rho0.35-m128.json",
+  "b76e7b22_E03e-T25-ax1-rho0.35-m16.json",
+  "b76e7b22_E03e-T25-ax1-rho0.35-m32.json",
+  "b76e7b22_E03e-T25-ax1-rho0.35-m64.json"
+ ],
+ "status": "superseded by contract fdb80e53 (E03e rev2)",
+ "verdict_tally": {
+  "QUARANTINED": 12
+ },
+ "why": "rev1 graded the residual pair m=64->128; A moved 2.71% > the frozen 2% bar, so the run was QUARANTINED by its own precondition. rev2 (written before any new computation) extended the ladder to m=256 and moved the graded pair to 128->256. The rev2 pre-registration section 3b quotes these 12 receipts, so they are retained here verbatim rather than deleted; they no longer verify against PREREGISTRATION.md because that file legitimately carries rev2 now, which is exactly the freeze tripwire working."
+}
