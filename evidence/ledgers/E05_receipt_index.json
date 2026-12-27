@@ -1,0 +1,246 @@
+{
+ "experiment": "E05",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 5,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E05-linear-m128",
+   "classification": "supported",
+   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "experiment_id": "E05-PULLED-FRONT-LIMIT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_violation_rate": 0.0,
+    "monotonicity_in_m": 0.0,
+    "sup_R_linear": 1.220126,
+    "tracial_moment_max_rel_diff": 0.0,
+    "v_minus_onset_linear": 0.724786,
+    "v_plus_onset_linear": 0.88433
+   },
+   "metrics": {
+    "cone_violation_rate": "PASS",
+    "monotonicity_in_m": "PASS",
+    "sup_R_linear": "INCONCLUSIVE",
+    "tracial_moment_max_rel_diff": "PASS",
+    "v_minus_onset_linear": "INCONCLUSIVE",
+    "v_plus_onset_linear": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "linear": true,
+    "m_substeps": 128,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "theta": 0.5
+   },
+   "prereg_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+   "reasons": [
+    "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
+    "L1=True L2=True L3=True T1=True m=128"
+   ],
+   "receipt": "8177add5_E05-linear-m128.json",
+   "receipt_sha256": "69e1b6fcd940d708223247929de3cf21ab5fbcdcffedf769bb2f4b6ab20fc373",
+   "runtime_ms": 367800.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E05-linear-m16",
+   "classification": "supported",
+   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "experiment_id": "E05-PULLED-FRONT-LIMIT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_violation_rate": 0.0,
+    "monotonicity_in_m": 0.0,
+    "sup_R_linear": 1.220556,
+    "tracial_moment_max_rel_diff": 0.0,
+    "v_minus_onset_linear": 0.709592,
+    "v_plus_onset_linear": 0.866097
+   },
+   "metrics": {
+    "cone_violation_rate": "PASS",
+    "monotonicity_in_m": "PASS",
+    "sup_R_linear": "INCONCLUSIVE",
+    "tracial_moment_max_rel_diff": "PASS",
+    "v_minus_onset_linear": "INCONCLUSIVE",
+    "v_plus_onset_linear": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "linear": true,
+    "m_substeps": 16,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "theta": 0.5
+   },
+   "prereg_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+   "reasons": [
+    "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
+    "L1=True L2=True L3=True T1=True m=16"
+   ],
+   "receipt": "8177add5_E05-linear-m16.json",
+   "receipt_sha256": "f1f0b6553840d5ad4b4a7fd3131f8d105dfff02a3bebf4608f851d651747301b",
+   "runtime_ms": 148000.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E05-linear-m256",
+   "classification": "supported",
+   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "experiment_id": "E05-PULLED-FRONT-LIMIT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_violation_rate": 0.0,
+    "monotonicity_in_m": 0.0,
+    "sup_R_linear": 1.220126,
+    "tracial_moment_max_rel_diff": 0.0,
+    "v_minus_onset_linear": 0.724786,
+    "v_plus_onset_linear": 0.88433
+   },
+   "metrics": {
+    "cone_violation_rate": "PASS",
+    "monotonicity_in_m": "PASS",
+    "sup_R_linear": "PASS",
+    "tracial_moment_max_rel_diff": "PASS",
+    "v_minus_onset_linear": "PASS",
+    "v_plus_onset_linear": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "linear": true,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "theta": 0.5
+   },
+   "prereg_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+   "reasons": [
+    "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
+    "L1=True L2=True L3=True T1=True m=256"
+   ],
+   "receipt": "8177add5_E05-linear-m256.json",
+   "receipt_sha256": "2464dd9326ec0fd7b0e2a9db51d22b447cfc8cab3519496b4027c5fbfed100b8",
+   "runtime_ms": 555100.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E05-linear-m32",
+   "classification": "supported",
+   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "experiment_id": "E05-PULLED-FRONT-LIMIT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_violation_rate": 0.0,
+    "monotonicity_in_m": 0.0,
+    "sup_R_linear": 1.18998,
+    "tracial_moment_max_rel_diff": 0.0,
+    "v_minus_onset_linear": 0.727825,
+    "v_plus_onset_linear": 0.866097
+   },
+   "metrics": {
+    "cone_violation_rate": "PASS",
+    "monotonicity_in_m": "PASS",
+    "sup_R_linear": "INCONCLUSIVE",
+    "tracial_moment_max_rel_diff": "PASS",
+    "v_minus_onset_linear": "INCONCLUSIVE",
+    "v_plus_onset_linear": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "linear": true,
+    "m_substeps": 32,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "theta": 0.5
+   },
+   "prereg_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+   "reasons": [
+    "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
+    "L1=True L2=True L3=True T1=True m=32"
+   ],
+   "receipt": "8177add5_E05-linear-m32.json",
+   "receipt_sha256": "f0b5efa1a5975a6f98d02f7560052fcba8a71ef4f2e229a438314d0aefea94d6",
+   "runtime_ms": 189700.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E05-linear-m64",
+   "classification": "supported",
+   "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+   "experiment_id": "E05-PULLED-FRONT-LIMIT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_violation_rate": 0.0,
+    "monotonicity_in_m": 0.0,
+    "sup_R_linear": 1.171779,
+    "tracial_moment_max_rel_diff": 0.0,
+    "v_minus_onset_linear": 0.74302,
+    "v_plus_onset_linear": 0.870655
+   },
+   "metrics": {
+    "cone_violation_rate": "PASS",
+    "monotonicity_in_m": "PASS",
+    "sup_R_linear": "INCONCLUSIVE",
+    "tracial_moment_max_rel_diff": "PASS",
+    "v_minus_onset_linear": "INCONCLUSIVE",
+    "v_plus_onset_linear": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "linear": true,
+    "m_substeps": 64,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "theta": 0.5
+   },
+   "prereg_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+   "reasons": [
+    "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
+    "L1=True L2=True L3=True T1=True m=64"
+   ],
+   "receipt": "8177add5_E05-linear-m64.json",
+   "receipt_sha256": "bb46a6779c5044a2eca126f05c5625e2f8fe7dc3a3f5124531a9181a5f9c26f0",
+   "runtime_ms": 224300.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 5
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "contract_sha256": "8177add54618012dff2a42287cfd08981f1ebb0646a591865eba9144db194929",
+ "generated_at_utc": "2026-12-27T06:59:45Z",
+ "judgement": {
+  "A": {
+   "cone_integrity_ok": true,
+   "delta_v": 0.082305,
+   "epsilon_in_linear_regime": true,
+   "l1_tol": 0.164609,
+   "measured_ledger_ok": true,
+   "no_void_cells": true,
+   "state": "PASS",
+   "t1_sizes_computed": true,
+   "window_buckets": 12.15
+  },
+  "L": {
+   "L1": {
+    "abs_diff_minus": 0.0,
+    "abs_diff_plus": 0.0,
+    "pass": true,
+    "tol": 0.164609,
+    "v_minus_linear": 0.724786,
+    "v_minus_measured": 0.724786,
+    "v_plus_linear": 0.88433,
+    "v_plus_measured": 0.88433
+   },
+   "L2": {
+    "abs_diff": 0.0,
+    "pass": true,
+    "sup_R_linear": 1.220126,
+    "sup_R_measured": 1.220126,
+    "tau_R_from_linear_side_only": 0.179143,
+    "tol": 0.179143
+   },
+   "L3": {
+    "beta_by_m": {
+     "128": 0.043902,
+     "16": 0.043961,
+     "256": 0.043898,
+     "32": 0.043927,
+     "64": 0.04391
+    },
+    "consecutive_differences": [
+     0.0,
+     0.004558,
+     0.013675,
+     0.0
+    ],
+    "pass": true,
+    "v_plus_linear_by_m": {
+     "128": 0.88433,
+     "16": 0.866097,
+     "256": 0.88433,
+     "32": 0.866097,
+     "64": 0.870655
+    }
+   },
+   "activation_control_report_only": {
+    "A_linear": 1.206383,
+    "note": "graded nowhere; E03e measured A(m=256) = 1.224138 on the saturated model",
+    "v_minus_act_linear": null,
+    "v_plus_act_linear": null
+   }
+  },
+  "T": {
+   "T1": {
+    "absolute_budget_kept_for_history": 1e-09,
+    "pass": true,
+    "relative_budget": 1e-11,
+    "rows": [
+     {
+      "T": 12,
+      "edges_in_transition": 7225,
+      "eig_baseline_note": "secondary evidence only: eigenvalues of this operator are severely ill-conditioned (kappa(V) below), so a max|dlambda| budget was mis-scaled; the graded test is the tracial moments",
+      "extent": 29,
+      "kappa_V": 2549068.1274020257,
+      "kron_matches_edges": true,
+      "kron_max_abs_diff": 0.0,
+      "moments": [
+       {
+        "k": 1,
+        "rel_diff": 0.0,
+        "tr_ax0": 841.0,
+        "tr_ax1": 841.0
+       },
+       {
+        "k": 2,
+        "rel_diff": 0.0,
+        "tr_ax0": 4131.0,
+        "tr_ax1": 4131.0
+       },
+       {
+        "k": 3,
+        "rel_diff": 0.0,
+        "tr_ax0": 17296.599999999995,
+        "tr_ax1": 17296.599999999995
+       },
+       {
+        "k": 4,
+        "rel_diff": 3.30053948856238e-16,
+        "tr_ax0": 88179.00999999998,
+        "tr_ax1": 88179.01000000001
+       },
+       {
+        "k": 5,
+        "rel_diff": 0.0,
+        "tr_ax0": 458559.0500000001,
+        "tr_ax1": 458559.0500000001
+       },
+       {
+        "k": 6,
+        "rel_diff": 0.0,
+        "tr_ax0": 2501934.315,
+        "tr_ax1": 2501934.315
+       },
+       {
+        "k": 7,
+        "rel_diff": 0.0,
+        "tr_ax0": 13955488.049000002,
+        "tr_ax1": 13955488.049000002
+       },
+       {
+        "k": 8,
+        "rel_diff": 1.8750990002677981e-16,
+        "tr_ax0": 79468663.74372499,
+        "tr_ax1": 79468663.743725
+       }
+      ],
+      "moments_pass": true,
+      "multiset_max_abs_diff": 1.2558576489570086e-10,
+      "multiset_max_rel_diff": 1.9302019117178286e-11,
+      "operator_norm_scale": 6.506353772281411,
+      "pass_multiset": false,
+      "pass_tracial": true,
+      "per": 841,
+      "radius_gap": 4.062528091708373e-12,
+      "spectral_radius": [
+       6.506353772277349,
+       6.506353772281411
+      ],
+      "sum_abs_imag": [
+       2.383207959045493e-12,
+       2.9940067163144103e-12
+      ]
+     },
+     {
+      "T": 16,
+      "edges_in_transition": 11881,
+      "eig_baseline_note": "secondary evidence only: eigenvalues of this operator are severely ill-conditioned (kappa(V) below), so a max|dlambda| budget was mis-scaled; the graded test is the tracial moments",
+      "extent": 37,
+      "kappa_V": 170179772.49649972,
+      "kron_matches_edges": true,
+      "kron_max_abs_diff": 0.0,
+      "moments": [
+       {
+        "k": 1,
+        "rel_diff": 0.0,
+        "tr_ax0": 1369.0,
+        "tr_ax1": 1369.0
+       },
+       {
+        "k": 2,
+        "rel_diff": 0.0,
+        "tr_ax0": 6779.800000000001,
+        "tr_ax1": 6779.800000000001
+       },
+       {
+        "k": 3,
+        "rel_diff": 1.2770304506110381e-16,
+        "tr_ax0": 28487.799999999992,
+        "tr_ax1": 28487.799999999996
+       },
+       {
+        "k": 4,
+        "rel_diff": 3.9909326503200793e-16,
+        "tr_ax0": 145849.76999999996,
+        "tr_ax1": 145849.77000000002
+       },
+       {
+        "k": 5,
+        "rel_diff": 0.0,
+        "tr_ax0": 761050.4500000002,
+        "tr_ax1": 761050.4500000002
+       },
+       {
+        "k": 6,
+        "rel_diff": 0.0,
+        "tr_ax0": 4166114.2629999993,
+        "tr_ax1": 4166114.2629999993
+       },
+       {
+        "k": 7,
+        "rel_diff": 3.196472844593291e-16,
+        "tr_ax0": 23308756.117,
+        "tr_ax1": 23308756.117000006
+       },
+       {
+        "k": 8,
+        "rel_diff": 0.0,
+        "tr_ax0": 133114891.524625,
+        "tr_ax1": 133114891.524625
+       }
+      ],
+      "moments_pass": true,
+      "multiset_max_abs_diff": 8.064442449227016e-09,
+      "multiset_max_rel_diff": 1.2363774269448787e-09,
+      "operator_norm_scale": 6.522638050060868,
+      "pass_multiset": false,
+      "pass_tracial": true,
+      "per": 1369,
+      "radius_gap": 1.2732837006979025e-10,
+      "spectral_radius": [
+       6.52263804993354,
+       6.522638050060868
+      ],
+      "sum_abs_imag": [
+       9.026593640802818e-11,
+       9.639649864416612e-11
+      ]
+     }
+    ]
+   },
+   "state": "PASS"
+  }
+ },
+ "linear_rungs": {
+  "16": {
+   "A0": 1.238411,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.261663,
+   "linear": true,
+   "m": 16,
+   "nodes": 75625,
+   "seconds": 148.0,
+   "sup_R": 1.220556,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.709592,
+   "v_plus": 0.866097,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "32": {
+   "A0": 1.262693,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.263911,
+   "linear": true,
+   "m": 32,
+   "nodes": 75625,
+   "seconds": 189.7,
+   "sup_R": 1.18998,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.727825,
+   "v_plus": 0.866097,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "64": {
+   "A0": 1.273523,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.264784,
+   "linear": true,
+   "m": 64,
+   "nodes": 75625,
+   "seconds": 224.3,
+   "sup_R": 1.171779,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.74302,
+   "v_plus": 0.870655,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "128": {
+   "A0": 1.244541,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.265286,
+   "linear": true,
+   "m": 128,
+   "nodes": 75625,
+   "seconds": 367.8,
+   "sup_R": 1.220126,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.724786,
+   "v_plus": 0.88433,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "256": {
+   "A0": 1.206383,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.265471,
+   "linear": true,
+   "m": 256,
+   "nodes": 75625,
+   "seconds": 555.1,
+   "sup_R": 1.220126,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.724786,
+   "v_plus": 0.88433,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  }
+ },
+ "measured_target": {
+  "T": 25,
+  "axis": 0,
+  "e03e_contract": "fdb80e5379efbaf82ee74a3f75ab2203c9efbc89593ac37cd917c4a0b74807e4",
+  "e03e_prereg": "fb2e38e946289136f966a3f1ee11f0e54231867cf61c32d23281b5645d752a03",
+  "rho": 0.35,
+  "series": {
+   "128": {
+    "sup_R": 1.190183,
+    "v_minus": 0.74302,
+    "v_plus": 0.88433
+   },
+   "16": {
+    "sup_R": 1.220556,
+    "v_minus": 0.709592,
+    "v_plus": 0.866097
+   },
+   "256": {
+    "sup_R": 1.220126,
+    "v_minus": 0.724786,
+    "v_plus": 0.88433
+   },
+   "32": {
+    "sup_R": 1.220556,
+    "v_minus": 0.709592,
+    "v_plus": 0.866097
+   },
+   "64": {
+    "sup_R": 1.171779,
+    "v_minus": 0.74302,
+    "v_plus": 0.870655
+   }
+  },
+  "sup_R": 1.220126,
+  "v_minus": 0.724786,
+  "v_plus": 0.88433
+ },
+ "overall": {
+  "classification": "supported",
+  "failure_type": null,
+  "reason": "the de-saturated limit reproduces the measured onset front (|dv+|=0.0, |dv-|=0.0 <= 0.164609; |d sup_R|=0.0 <= 0.179143): sup_R is derivable from (w, lambda, rho, m, eps_on), not merely measured - reachability carries direction (H_same) on a second, independent footing",
+  "state": "PASS"
+ },
+ "preregistration_sha256": "d8d63e4e49055870d71b91d421c90735ef5a436328f3bc33c2b04da1c232a72f",
+ "spectral": [
+  {
+   "T": 12,
+   "edges_in_transition": 7225,
+   "eig_baseline_note": "secondary evidence only: eigenvalues of this operator are severely ill-conditioned (kappa(V) below), so a max|dlambda| budget was mis-scaled; the graded test is the tracial moments",
+   "extent": 29,
+   "kappa_V": 2549068.1274020257,
+   "kron_matches_edges": true,
+   "kron_max_abs_diff": 0.0,
+   "moments": [
+    {
+     "k": 1,
+     "rel_diff": 0.0,
+     "tr_ax0": 841.0,
+     "tr_ax1": 841.0
+    },
+    {
+     "k": 2,
+     "rel_diff": 0.0,
+     "tr_ax0": 4131.0,
+     "tr_ax1": 4131.0
+    },
+    {
+     "k": 3,
+     "rel_diff": 0.0,
+     "tr_ax0": 17296.599999999995,
+     "tr_ax1": 17296.599999999995
+    },
+    {
+     "k": 4,
+     "rel_diff": 3.30053948856238e-16,
+     "tr_ax0": 88179.00999999998,
+     "tr_ax1": 88179.01000000001
+    },
+    {
+     "k": 5,
+     "rel_diff": 0.0,
+     "tr_ax0": 458559.0500000001,
+     "tr_ax1": 458559.0500000001
+    },
+    {
+     "k": 6,
+     "rel_diff": 0.0,
+     "tr_ax0": 2501934.315,
+     "tr_ax1": 2501934.315
+    },
+    {
+     "k": 7,
+     "rel_diff": 0.0,
+     "tr_ax0": 13955488.049000002,
+     "tr_ax1": 13955488.049000002
+    },
+    {
+     "k": 8,
+     "rel_diff": 1.8750990002677981e-16,
+     "tr_ax0": 79468663.74372499,
+     "tr_ax1": 79468663.743725
+    }
+   ],
+   "moments_pass": true,
+   "multiset_max_abs_diff": 1.2558576489570086e-10,
+   "multiset_max_rel_diff": 1.9302019117178286e-11,
+   "operator_norm_scale": 6.506353772281411,
+   "pass_multiset": false,
+   "pass_tracial": true,
+   "per": 841,
+   "radius_gap": 4.062528091708373e-12,
+   "spectral_radius": [
+    6.506353772277349,
+    6.506353772281411
+   ],
+   "sum_abs_imag": [
+    2.383207959045493e-12,
+    2.9940067163144103e-12
+   ]
+  },
+  {
+   "T": 16,
+   "edges_in_transition": 11881,
+   "eig_baseline_note": "secondary evidence only: eigenvalues of this operator are severely ill-conditioned (kappa(V) below), so a max|dlambda| budget was mis-scaled; the graded test is the tracial moments",
+   "extent": 37,
+   "kappa_V": 170179772.49649972,
+   "kron_matches_edges": true,
+   "kron_max_abs_diff": 0.0,
+   "moments": [
+    {
+     "k": 1,
+     "rel_diff": 0.0,
+     "tr_ax0": 1369.0,
+     "tr_ax1": 1369.0
+    },
+    {
+     "k": 2,
+     "rel_diff": 0.0,
+     "tr_ax0": 6779.800000000001,
+     "tr_ax1": 6779.800000000001
+    },
+    {
+     "k": 3,
+     "rel_diff": 1.2770304506110381e-16,
+     "tr_ax0": 28487.799999999992,
+     "tr_ax1": 28487.799999999996
+    },
+    {
+     "k": 4,
+     "rel_diff": 3.9909326503200793e-16,
+     "tr_ax0": 145849.76999999996,
+     "tr_ax1": 145849.77000000002
+    },
+    {
+     "k": 5,
+     "rel_diff": 0.0,
+     "tr_ax0": 761050.4500000002,
+     "tr_ax1": 761050.4500000002
+    },
+    {
+     "k": 6,
+     "rel_diff": 0.0,
+     "tr_ax0": 4166114.2629999993,
+     "tr_ax1": 4166114.2629999993
+    },
+    {
+     "k": 7,
+     "rel_diff": 3.196472844593291e-16,
+     "tr_ax0": 23308756.117,
+     "tr_ax1": 23308756.117000006
+    },
+    {
+     "k": 8,
+     "rel_diff": 0.0,
+     "tr_ax0": 133114891.524625,
+     "tr_ax1": 133114891.524625
+    }
+   ],
+   "moments_pass": true,
+   "multiset_max_abs_diff": 8.064442449227016e-09,
+   "multiset_max_rel_diff": 1.2363774269448787e-09,
+   "operator_norm_scale": 6.522638050060868,
+   "pass_multiset": false,
+   "pass_tracial": true,
+   "per": 1369,
+   "radius_gap": 1.2732837006979025e-10,
+   "spectral_radius": [
+    6.52263804993354,
+    6.522638050060868
+   ],
+   "sum_abs_imag": [
+    9.026593640802818e-11,
+    9.639649864416612e-11
+   ]
+  }
+ ]
+}

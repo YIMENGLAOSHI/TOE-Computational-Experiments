@@ -62,6 +62,11 @@ jobs:
         # invariants still hold: the power gate refuses under-powered rungs and a cheap rung
         # (T=12, rho=1.0, m=16) computes. Nothing here may write the official ledger.
         run: python -u -m experiments.E03e.run_e03e --mode quick
+      - name: E05 spectral certificate on the committed graph (cheap, and it gates T1)
+        # The L-side ladder costs ~25 min of CPU and is therefore not re-run here; what IS re-run
+        # is the operator certificate (Kronecker identity + tracial moments), because if the lattice
+        # ever stops being exactly x<->y symmetric, E03d/E03e/E05 all lose their basis at once.
+        run: python -u -m experiments.E05.run_e05 --mode quick
       - name: E04 reduced matrix (analytic continuum spectrum anchors)
         run: python -u -m experiments.E04.run_e04 --mode quick
       - name: Verify the committed receipts still validate against their contracts
@@ -79,6 +84,7 @@ jobs:
           python ci/make_receipt_index.py --experiment E03c --out-json /tmp/E03c-index.json --out-md /tmp/E03c-index.md
           python ci/make_receipt_index.py --experiment E03d --out-json /tmp/E03d-index.json --out-md /tmp/E03d-index.md
           python ci/make_receipt_index.py --experiment E03e --allow-empty --out-json /tmp/E03e-index.json --out-md /tmp/E03e-index.md
+          python ci/make_receipt_index.py --experiment E05 --out-json /tmp/E05-index.json --out-md /tmp/E05-index.md
           python ci/make_receipt_index.py --experiment E04 --out-json /tmp/E04-index.json --out-md /tmp/E04-index.md
 
   gate:

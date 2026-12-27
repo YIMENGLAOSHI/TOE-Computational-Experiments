@@ -71,6 +71,7 @@ tests/       unittest（stdlib），含反向对照
 | E04 | 离散索网动力学 vs **解析**连续谱（方膜本征频率、能量、简并） | **supported**（$\omega_h<\omega_c$ 于全部模态与档位；最细两档收敛阶 [2.0011, 2.0003]/[2.0082, 2.0021]；(m,n)/(n,m) 简并误差 0.0e+00；去杆 10% 使带内峰数 2→1（覆盖 97% 种子），基频下移 -0.104）|
 | E03d | 旋转正对照 + x↔y 对合对称（换轴代替换零点） | **rejected（口径错 `definition_wrong`）**：D1–D4 全过——同轴 $A$=1.2301/1.2252/1.2386、正交轴 $A$=**1.000000**、对合逐档镜像到小数第 6 位、跨尺度散布 0.011；但把 D1–D3 换到 $\varepsilon$-onset 支撑前沿重算，$sup\_R$=1.011/1.211/1.193（最粗档不过 1.10 阈）⇒ 结论依赖阈值族。rev8 修了我的量纲错误（速度 vs 比值），rev9 的撞墙假设**被 rev10 的重跑证伪**（$E$ 27→29 一位小数未变），真相是短窗楼梯量化：$sup\_R$ 分辨率 0.159/0.124/0.101 ⇒ 粗档无功率，但按冻结合取仍记否证，**不豁免**；功率要求写进 E03e（窗 $\ge12$ bucket）。**该否证只关于 E03d 自己的档位集合**：继任检验 E03e 在有功率的档位上判 $H_{same}$（见下一行），E03d 的裁决按冻结规则保持 rejected，不因继任改写|
 | E03e | 支撑前沿各向异性 $sup\_R$ 随**数值细化**的收敛：$H_{same}$（可达性自带方向） vs $H_{\theta}$（方向只在阈值规则里） | **supported（$H_{same}$）**：$sup\_R$ 平台 = **1.220126**，两轴逐位相同（对合差 0.0），同档激活前沿 $A$=1.224138 ⇒ 相差仅 **0.33%**，故方向性不是 $\theta$ 制造的；E1 残差 2.52%、E2 残差 0.0、E5 精确（$\rho$=1 时 $A$ 与 $sup\_R$ 均 =1.000000）、E6 锥序违反 0；噪声底板实测 $J_A=J_{sup\_R}=0.0$（4 个独立实现全同）⇒ 阶梯摆动是**确定性的 $m$ 依赖**而非抽样噪声，所以「平台」只意味着「在冻结残差对 128→256 下一致」，**不**等于已到达渐近值。第一次执行（对 64→128）判 **QUARANTINED**（$A$ 动了 2.71% > 2% 阈），rev2 加长阶梯至 256 后重判；被取代的 12 张回执连同 MANIFEST 归档在 `evidence/receipts/superseded/b76e7b22/` |
+| E05 | 摘掉自饱和 $(1-x_v)$ 后的**线性极限**能否复现实测 onset 前沿（$sup\_R$ 是可导出量还是裸测量） | **supported**：在已归档档 $m=256$ 上**逐位复现**（$v_+$ 0.88433 / $v_-$ 0.724786 / $sup\_R$ 1.220126，$\Delta=0.0$，容差 $2\delta_v=0.1646$）；同一规则下**激活**前沿却不复现（$A^{lin}=1.206383$ vs 实测 1.224138，差 1.4%）⇒ 饱和只作用于 $\theta$ 家族，onset 家族纯粹是线性加权可达性；T1 证书为 Kronecker 恒等（残差 **0.0**）+ 迹矩 $\mathrm{tr}(P^k)$（相对差 $3.3\times10^{-16}$）——**不是**本征值比较：$\kappa(V)\approx2.5\times10^6\sim1.7\times10^8$，原本的 $10^{-9}$ 绝对预算比稠密特征值能达到的精度紧三个数量级，rev2 换了仪器而主张一字未改 |
 | E03 | 植入方向性(ρ)的因果传播：有效速度、各向异性、锥界、上游泄漏 | **rejected**（A 层 7/7 全过、标定控制精确给 A=1.0000；但持续前沿幅值随尺度漂移，B 层未过；C3 未与度分布解耦） |
 
 三条实验的预注册都记录了自己的修订：E01 把收敛主指标从"末端振幅"改成"暂态到达时间"
@@ -92,7 +93,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 213 项，含反向对照
+python -m unittest discover -s tests -v               # 233 项，含反向对照
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -101,6 +102,9 @@ python -m experiments.E03b.run_e03b --mode full        # E03b：渐近复验 + �
 python -m experiments.E03c.run_e03c --mode full        # E03c：双重差分归因（局部/中程零模型）
 python -m experiments.E03d.run_e03d --mode full        # E03d：旋转正对照 + x↔y 对合（rev11；D5 见 §rev10 的量化分析）
 python -m experiments.E04.run_e04 --mode full          # E04：索网动力学 vs 解析连续谱三面夹
+python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
+python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执
+python -m experiments.E05.run_e05 --mode quick          # 只跑 T1 证书（CI 用，破坏即非零退出）
 # E03e 的处理格每档 ~2-12 min CPU（m 线性），runner 支持逐档合并落盘、最后汇总：
 python -m experiments.E03e.run_e03e --mode cell --cell 25,0,0.35   # 处理格（轴 0）
 python -m experiments.E03e.run_e03e --mode cell --cell 25,1,0.35   # 处理格（轴 1，与上一格互为对合）

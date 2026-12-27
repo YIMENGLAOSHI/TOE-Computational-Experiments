@@ -122,6 +122,7 @@ class LocalCausalDAG(PhysicsModel):
         broken = p.get("variant") == "inplace_broken"
         pin = p.get("drive", "persistent") == "persistent"
         heun = (not broken) and str(p.get("integrator", "euler")).lower() == "heun"
+        linear = bool(p.get("linear", False))
         rng = Random(int(p.get("seed", 0)) * 1000003 + int(state.t * m))
         src, inn = self._src, g.inn
         inj = min(1.0, float(p.get("perturbation", 1.0))) if pin else None
@@ -135,7 +136,11 @@ class LocalCausalDAG(PhysicsModel):
                 s = 0.0
                 for u, f in self._innw[v]:
                     s += f * (vals[u] if broken else lagged[u])
-                out[v] = w * s * (1.0 - xv) - lam * xv
+                # LINEAR (E05): with self-saturation removed the rule becomes exactly
+                # dx/dt = w * sum(f x_lag) - lam x, i.e. the pulled-front limit that the epsilon
+                # onset is supposed to live in. Off by default so every committed number (E01-E04,
+                # E03d/e) is bit-identical; ci/check_no_drift.py enforces that.
+                out[v] = (w * s - lam * xv) if linear else w * s * (1.0 - xv) - lam * xv
             return out
 
         def clamp(x):
