@@ -73,6 +73,10 @@ jobs:
         run: python ci/verify_receipts.py --dir evidence/receipts
       - name: Backward-compatibility probe (model edits must not move E01 numbers)
         run: python ci/check_no_drift.py
+      - name: Cross-protocol consistency probe (quotes between protocols must still agree)
+        run: python ci/check_cross_protocol.py
+      - name: E07 delay-law probe (the fact E06' surrogate must reproduce; 2 rungs)
+        run: python -u experiments/E07/probe_delay.py --quick
       # The index script exits non-zero unless every receipt re-validates and no
       # contract-hash problem is found - no inline python needed.
       - name: Receipt indexes must rebuild cleanly (E01/E02/E03)
