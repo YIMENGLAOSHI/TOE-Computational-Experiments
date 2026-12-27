@@ -678,11 +678,10 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default=str(ROOT))
     a = ap.parse_args(argv)
     t0 = time.perf_counter()
-    meas = load_measured()
     if a.mode == "quick":
-        print(f"target: v+={meas['v_plus']} v-={meas['v_minus']} sup_R={meas['sup_R']} "
-               f"from E03e {str(meas['e03e_contract'])[:8]}")
-        print(f"tolerances: delta_v={DELTA_V:.4f} L1={L1_TOL}")
+        # The certificate is the point of this step, and it depends on nothing but the committed
+        # graph builder - so a missing derived artefact can only downgrade what is *reported*,
+        # never turn CI red for a bookkeeping reason (that mis-configuration cost one red run).
         r = spectral_transposition(12)
         print(f"T1 quick: kron={r['kron_max_abs_diff']} mom_max_rel="
                f"{max(x['rel_diff'] for x in r['moments']):.2e} kappaV={r['kappa_V']:.2e}")
@@ -692,6 +691,13 @@ def main(argv=None) -> int:
         # If E05 has been executed, CI must be able to check the archived conclusion: a protocol
         # that CI never re-reads is a protocol that silently rots. Recomputing the 25-minute ladder
         # in CI is not the point; re-deriving the verdict from the cached rungs is.
+        try:
+            meas = load_measured()
+            print(f"target: v+={meas['v_plus']} v-={meas['v_minus']} sup_R={meas['sup_R']} "
+                   f"from E03e {str(meas['e03e_contract'])[:8]}")
+            print(f"tolerances: delta_v={DELTA_V:.4f} L1={L1_TOL}")
+        except RuntimeError as exc:
+            print(f"measured target unavailable ({exc}); certificate-only smoke")
         q = Path(a.root) / "evidence" / "ledgers" / "E05_summary.json"
         if q.exists():
             s = json.loads(q.read_text("utf-8"))

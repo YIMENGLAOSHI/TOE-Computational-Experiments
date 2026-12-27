@@ -1,0 +1,212 @@
+{
+ "T": 12,
+ "axis": 0,
+ "extent": 29,
+ "per_m": {
+  "16": {
+   "A0": 1.0,
+   "A1": 1.0,
+   "a7_gaps": {
+    "minus_axis0": -0.020512,
+    "minus_axis1": -0.020512,
+    "plus_axis0": -0.020512,
+    "plus_axis1": -0.020512
+   },
+   "a7_tolerance": 0.15873,
+   "a7_violations": 0,
+   "activation_fraction": 0.22307,
+   "bars": 79475,
+   "cone_slack": 0.179487,
+   "extent": 29,
+   "front_far": 11.0,
+   "influence_fraction": 0.227827,
+   "m": 16,
+   "nodes": 10092,
+   "onset_delay_mean": 2.433689,
+   "premature_onset_rate": 0.0,
+   "saturated": false,
+   "source_offset": [
+    0.0,
+    0.0
+   ],
+   "source_room": {
+    "candidates": 108,
+    "room_got": [
+     14.0,
+     14.0
+    ],
+    "room_required": 12.6,
+    "tied_pool": 9
+   },
+   "sup_R0": 1.0,
+   "sup_R1": 1.0,
+   "sup_vm0": 0.832234,
+   "sup_vm1": 0.832234,
+   "sup_vp0": 0.832234,
+   "sup_vp1": 0.832234,
+   "t_end": 14,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0,
+   "vm0": 0.811722,
+   "vm1": 0.811722,
+   "void_no_room": false,
+   "vp0": 0.811722,
+   "vp1": 0.811722
+  },
+  "32": {
+   "A0": 1.0,
+   "A1": 1.0,
+   "a7_gaps": {
+    "minus_axis0": 0.029304,
+    "minus_axis1": 0.029304,
+    "plus_axis0": 0.029304,
+    "plus_axis1": 0.029304
+   },
+   "a7_tolerance": 0.15873,
+   "a7_violations": 0,
+   "activation_fraction": 0.225052,
+   "bars": 79475,
+   "cone_slack": 0.238095,
+   "extent": 29,
+   "front_far": 11.0,
+   "influence_fraction": 0.227827,
+   "m": 32,
+   "nodes": 10092,
+   "onset_delay_mean": 2.33346,
+   "premature_onset_rate": 0.0,
+   "saturated": false,
+   "source_offset": [
+    0.0,
+    0.0
+   ],
+   "source_room": {
+    "candidates": 108,
+    "room_got": [
+     14.0,
+     14.0
+    ],
+    "room_required": 12.6,
+    "tied_pool": 9
+   },
+   "sup_R0": 1.0,
+   "sup_R1": 1.0,
+   "sup_vm0": 0.805861,
+   "sup_vm1": 0.805861,
+   "sup_vp0": 0.805861,
+   "sup_vp1": 0.805861,
+   "t_end": 14,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0,
+   "vm0": 0.835165,
+   "vm1": 0.835165,
+   "void_no_room": false,
+   "vp0": 0.835165,
+   "vp1": 0.835165
+  },
+  "64": {
+   "A0": 1.0,
+   "A1": 1.0,
+   "a7_gaps": {
+    "minus_axis0": 0.07619,
+    "minus_axis1": 0.07619,
+    "plus_axis0": 0.07619,
+    "plus_axis1": 0.07619
+   },
+   "a7_tolerance": 0.15873,
+   "a7_violations": 0,
+   "activation_fraction": 0.225052,
+   "bars": 79475,
+   "cone_slack": 0.238095,
+   "extent": 29,
+   "front_far": 11.0,
+   "influence_fraction": 0.227827,
+   "m": 64,
+   "nodes": 10092,
+   "onset_delay_mean": 2.287157,
+   "premature_onset_rate": 0.0,
+   "saturated": false,
+   "source_offset": [
+    0.0,
+    0.0
+   ],
+   "source_room": {
+    "candidates": 108,
+    "room_got": [
+     14.0,
+     14.0
+    ],
+    "room_required": 12.6,
+    "tied_pool": 9
+   },
+   "sup_R0": 1.0,
+   "sup_R1": 1.0,
+   "sup_vm0": 0.785348,
+   "sup_vm1": 0.785348,
+   "sup_vp0": 0.785348,
+   "sup_vp1": 0.785348,
+   "t_end": 14,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0,
+   "vm0": 0.861538,
+   "vm1": 0.861538,
+   "void_no_room": false,
+   "vp0": 0.861538,
+   "vp1": 0.861538
+  },
+  "128": {
+   "A0": 1.0,
+   "A1": 1.0,
+   "a7_gaps": {
+    "minus_axis0": 0.099633,
+    "minus_axis1": 0.099633,
+    "plus_axis0": 0.099633,
+    "plus_axis1": 0.099633
+   },
+   "a7_tolerance": 0.15873,
+   "a7_violations": 0,
+   "activation_fraction": 0.225052,
+   "bars": 79475,
+   "cone_slack": 0.238095,
+   "extent": 29,
+   "front_far": 11.0,
+   "influence_fraction": 0.227827,
+   "m": 128,
+   "nodes": 10092,
+   "onset_delay_mean": 2.267483,
+   "premature_onset_rate": 0.0,
+   "saturated": false,
+   "source_offset": [
+    0.0,
+    0.0
+   ],
+   "source_room": {
+    "candidates": 108,
+    "room_got": [
+     14.0,
+     14.0
+    ],
+    "room_required": 12.6,
+    "tied_pool": 9
+   },
+   "sup_R0": 1.0,
+   "sup_R1": 1.0,
+   "sup_vm0": 0.761905,
+   "sup_vm1": 0.761905,
+   "sup_vp0": 0.761905,
+   "sup_vp1": 0.761905,
+   "t_end": 14,
+   "upstream_leak": 0.0,
+   "violation_rate": 0.0,
+   "vm0": 0.861538,
+   "vm1": 0.861538,
+   "void_no_room": false,
+   "vp0": 0.861538,
+   "vp1": 0.861538
+  }
+ },
+ "rho": 1.0,
+ "seconds": 35.8,
+ "slope_resolution": 0.1587,
+ "t_end": 14,
+ "window_buckets": 6.3
+}

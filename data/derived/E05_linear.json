@@ -1,0 +1,283 @@
+{
+ "linear_rungs": {
+  "16": {
+   "A0": 1.238411,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.261663,
+   "linear": true,
+   "m": 16,
+   "nodes": 75625,
+   "seconds": 148.0,
+   "sup_R": 1.220556,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.709592,
+   "v_plus": 0.866097,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "32": {
+   "A0": 1.262693,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.263911,
+   "linear": true,
+   "m": 32,
+   "nodes": 75625,
+   "seconds": 189.7,
+   "sup_R": 1.18998,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.727825,
+   "v_plus": 0.866097,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "64": {
+   "A0": 1.273523,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.264784,
+   "linear": true,
+   "m": 64,
+   "nodes": 75625,
+   "seconds": 224.3,
+   "sup_R": 1.171779,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.74302,
+   "v_plus": 0.870655,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "128": {
+   "A0": 1.244541,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.265286,
+   "linear": true,
+   "m": 128,
+   "nodes": 75625,
+   "seconds": 367.8,
+   "sup_R": 1.220126,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.724786,
+   "v_plus": 0.88433,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  },
+  "256": {
+   "A0": 1.206383,
+   "bars": 637656,
+   "extent": 55,
+   "influence_fraction": 0.265471,
+   "linear": true,
+   "m": 256,
+   "nodes": 75625,
+   "seconds": 555.1,
+   "sup_R": 1.220126,
+   "t_end": 27,
+   "upstream_leak": 0.0,
+   "v_minus": 0.724786,
+   "v_plus": 0.88433,
+   "violation_rate": 0.0,
+   "void_no_room": false
+  }
+ },
+ "measured_target": {
+  "T": 25,
+  "axis": 0,
+  "e03e_contract": "fdb80e5379efbaf82ee74a3f75ab2203c9efbc89593ac37cd917c4a0b74807e4",
+  "e03e_prereg": "fb2e38e946289136f966a3f1ee11f0e54231867cf61c32d23281b5645d752a03",
+  "rho": 0.35,
+  "series": {
+   "128": {
+    "A": 1.224138,
+    "sup_R": 1.190183,
+    "v_minus": 0.74302,
+    "v_plus": 0.88433
+   },
+   "16": {
+    "A": 1.213508,
+    "sup_R": 1.220556,
+    "v_minus": 0.709592,
+    "v_plus": 0.866097
+   },
+   "256": {
+    "A": 1.224138,
+    "sup_R": 1.220126,
+    "v_minus": 0.724786,
+    "v_plus": 0.88433
+   },
+   "32": {
+    "A": 1.227273,
+    "sup_R": 1.220556,
+    "v_minus": 0.709592,
+    "v_plus": 0.866097
+   },
+   "64": {
+    "A": 1.258278,
+    "sup_R": 1.171779,
+    "v_minus": 0.74302,
+    "v_plus": 0.870655
+   }
+  },
+  "sup_R": 1.220126,
+  "v_minus": 0.724786,
+  "v_plus": 0.88433
+ },
+ "spectral": [
+  {
+   "T": 12,
+   "edges_in_transition": 7225,
+   "eig_baseline_note": "secondary evidence only: eigenvalues of this operator are severely ill-conditioned (kappa(V) below), so a max|dlambda| budget was mis-scaled; the graded test is the tracial moments",
+   "extent": 29,
+   "kappa_V": 2549068.1274020257,
+   "kron_matches_edges": true,
+   "kron_max_abs_diff": 0.0,
+   "moments": [
+    {
+     "k": 1,
+     "rel_diff": 0.0,
+     "tr_ax0": 841.0,
+     "tr_ax1": 841.0
+    },
+    {
+     "k": 2,
+     "rel_diff": 0.0,
+     "tr_ax0": 4131.0,
+     "tr_ax1": 4131.0
+    },
+    {
+     "k": 3,
+     "rel_diff": 0.0,
+     "tr_ax0": 17296.599999999995,
+     "tr_ax1": 17296.599999999995
+    },
+    {
+     "k": 4,
+     "rel_diff": 3.30053948856238e-16,
+     "tr_ax0": 88179.00999999998,
+     "tr_ax1": 88179.01000000001
+    },
+    {
+     "k": 5,
+     "rel_diff": 0.0,
+     "tr_ax0": 458559.0500000001,
+     "tr_ax1": 458559.0500000001
+    },
+    {
+     "k": 6,
+     "rel_diff": 0.0,
+     "tr_ax0": 2501934.315,
+     "tr_ax1": 2501934.315
+    },
+    {
+     "k": 7,
+     "rel_diff": 0.0,
+     "tr_ax0": 13955488.049000002,
+     "tr_ax1": 13955488.049000002
+    },
+    {
+     "k": 8,
+     "rel_diff": 1.8750990002677981e-16,
+     "tr_ax0": 79468663.74372499,
+     "tr_ax1": 79468663.743725
+    }
+   ],
+   "moments_pass": true,
+   "multiset_max_abs_diff": 1.2558576489570086e-10,
+   "multiset_max_rel_diff": 1.9302019117178286e-11,
+   "operator_norm_scale": 6.506353772281411,
+   "pass_multiset": false,
+   "pass_tracial": true,
+   "per": 841,
+   "radius_gap": 4.062528091708373e-12,
+   "spectral_radius": [
+    6.506353772277349,
+    6.506353772281411
+   ],
+   "sum_abs_imag": [
+    2.383207959045493e-12,
+    2.9940067163144103e-12
+   ]
+  },
+  {
+   "T": 16,
+   "edges_in_transition": 11881,
+   "eig_baseline_note": "secondary evidence only: eigenvalues of this operator are severely ill-conditioned (kappa(V) below), so a max|dlambda| budget was mis-scaled; the graded test is the tracial moments",
+   "extent": 37,
+   "kappa_V": 170179772.49649972,
+   "kron_matches_edges": true,
+   "kron_max_abs_diff": 0.0,
+   "moments": [
+    {
+     "k": 1,
+     "rel_diff": 0.0,
+     "tr_ax0": 1369.0,
+     "tr_ax1": 1369.0
+    },
+    {
+     "k": 2,
+     "rel_diff": 0.0,
+     "tr_ax0": 6779.800000000001,
+     "tr_ax1": 6779.800000000001
+    },
+    {
+     "k": 3,
+     "rel_diff": 1.2770304506110381e-16,
+     "tr_ax0": 28487.799999999992,
+     "tr_ax1": 28487.799999999996
+    },
+    {
+     "k": 4,
+     "rel_diff": 3.9909326503200793e-16,
+     "tr_ax0": 145849.76999999996,
+     "tr_ax1": 145849.77000000002
+    },
+    {
+     "k": 5,
+     "rel_diff": 0.0,
+     "tr_ax0": 761050.4500000002,
+     "tr_ax1": 761050.4500000002
+    },
+    {
+     "k": 6,
+     "rel_diff": 0.0,
+     "tr_ax0": 4166114.2629999993,
+     "tr_ax1": 4166114.2629999993
+    },
+    {
+     "k": 7,
+     "rel_diff": 3.196472844593291e-16,
+     "tr_ax0": 23308756.117,
+     "tr_ax1": 23308756.117000006
+    },
+    {
+     "k": 8,
+     "rel_diff": 0.0,
+     "tr_ax0": 133114891.524625,
+     "tr_ax1": 133114891.524625
+    }
+   ],
+   "moments_pass": true,
+   "multiset_max_abs_diff": 8.064442449227016e-09,
+   "multiset_max_rel_diff": 1.2363774269448787e-09,
+   "operator_norm_scale": 6.522638050060868,
+   "pass_multiset": false,
+   "pass_tracial": true,
+   "per": 1369,
+   "radius_gap": 1.2732837006979025e-10,
+   "spectral_radius": [
+    6.52263804993354,
+    6.522638050060868
+   ],
+   "sum_abs_imag": [
+    9.026593640802818e-11,
+    9.639649864416612e-11
+   ]
+  }
+ ]
+}
