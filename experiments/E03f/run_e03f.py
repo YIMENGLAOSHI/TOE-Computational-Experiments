@@ -2,7 +2,7 @@
 
 E06 established (by failing) that there is no cheap equivalent representation: displacement-space
 surrogates impose a cone the committed model does not have (E06 section 0e), so the only honest route
-to an asymptotic statement is to pay for one more rung: m = 512, two treated cells, roughly 25
+closely to an asymptotic claim is to pay for one more rung: m = 512, two treated cells, roughly 25
 minutes wall-clock on two cores.
 
 Everything is inherited from E03e by literal code reuse - same graph builder, same source rule, same
@@ -52,18 +52,26 @@ MIR_TOL = E3E.MIR_TOL                    # 0.05 = E03d TRANS_TOL
 CAL_TOL = E3E.CAL_TOL
 
 
+ARCHIVED = DERIVED / "E03e_cells.json"
+
+
 def _pm(cell: dict, m: int) -> dict:
     return cell["per_m"].get(str(m)) or cell["per_m"].get(m) or {}
 
 
 def load_e03e_archived() -> dict:
     """E03e's committed per-cell partials, used for the F0 invariance gate."""
+    # The merged matrix wins: partials are written as cells finish and can lag a re-emission, which
+    # is how the first F0 run vacuously "passed" a cell whose m=256 rung its partial did not have.
     out = {}
+    if ARCHIVED.exists():
+        for c in json.loads(ARCHIVED.read_text("utf-8")).values():
+            out[(c["T"], c["axis"], c["rho"])] = c
     for p in sorted(DERIVED.glob("E03e_cell_T*_ax*_rho*.json")):
         c = json.loads(p.read_text("utf-8"))
-        out[(c["T"], c["axis"], c["rho"])] = c
+        out.setdefault((c["T"], c["axis"], c["rho"]), c)
     if not out:
-        raise RuntimeError("E03f needs E03e's committed cells (data/derived/E03e_cell_*.json)")
+        raise RuntimeError("E03f needs E03e's committed cells (data/derived/E03e_cells.json)")
     return out
 
 
@@ -76,29 +84,66 @@ def _flush(cells: dict) -> None:
         json.dumps(cells, ensure_ascii=False, indent=1, sort_keys=True) + chr(10), "utf-8")
 
 
-def collect(verbose: bool = True) -> dict:
+def collect(verbose: bool = True, reuse_prior: bool = True) -> dict:
     """Re-derive E03e's graded rung (F0 gate) and add m=512 without touching archived rungs."""
     cells = {}
+    prior_cells = {}
+    cache = DERIVED / "E03f_cells.json"
+    if reuse_prior and cache.exists():
+        prior_cells = json.loads(cache.read_text("utf-8"))
     for (T, ax, rho), old in sorted(load_e03e_archived().items()):
         per = {int(k): v for k, v in old["per_m"].items()}
         fresh = E3E.metrics_at(T, ax, rho, M_OLD)
-        prev = per.get(M_OLD, {})
+        prev = per.get(M_OLD)
         keys = ("A0", "A1", "sup_R0", "sup_R1", "sup_vp0", "sup_vm0", "sup_vp1", "sup_vm1",
                  "violation_rate", "upstream_leak")
-        drift = {k: [prev.get(k), fresh.get(k)] for k in keys
-                  if prev.get(k) is not None and prev.get(k) != fresh.get(k)}
+        if not prev:
+            # F0 guards the cells that carry the cross-protocol comparison (the treated ones).
+            # Calibration rows have no archived m=256 rung at all - E03e graded them with F2 - so
+            # they are recorded as NOT APPLICABLE rather than silently passing or falsely failing.
+            drift = ({"_missing_archived_rung": [None, M_OLD]} if rho == RHO_TREAT else {})
+        elif True:
+            drift = {k: [prev.get(k), fresh.get(k)] for k in keys
+                      if prev.get(k) is not None and prev.get(k) != fresh.get(k)}
         cells[f"T{T}|ax{ax}|rho{rho}"] = {"T": T, "axis": ax, "rho": rho,
                                           "per_m": {str(k): v for k, v in per.items()},
                                           "extent": old.get("extent"),
                                           "t_end": old.get("t_end"),
-                                          "f0_drift": drift, "f0_pass": not drift}
+                                          "f0_drift": drift, "f0_pass": not drift,
+                                          "f0_applicable": rho == RHO_TREAT,
+                                          # keep the re-derivation itself: a gate whose evidence is
+                                          # only a console line is not an auditable gate
+                                          "f0_rederived_rung": {k: v for k, v in fresh.items()
+                                                                  if k != "source_room"}}
         if verbose:
-            print(f"  F0 T={T} ax={ax} rho={rho} m={M_OLD}: "
-                   + ("bitwise identical" if not drift else "DRIFT " + json.dumps(drift)),
-                   flush=True)
+            # A log line must not claim a verification that did not happen: for cells where F0 is
+            # out of scope (calibration rows, graded by F2) say exactly that.
+            if rho != RHO_TREAT:
+                state = ("NOT APPLICABLE - F0 guards treated cells only; this row is graded by F2"
+                         if not drift else "DRIFT " + json.dumps(drift))
+            elif not drift:
+                state = "bitwise identical"
+            elif "_missing_archived_rung" in drift:
+                state = "NO ARCHIVED RUNG -> unverifiable, counted as failure"
+            else:
+                state = "DRIFT " + json.dumps(drift)
+            print(f"  F0 T={T} ax={ax} rho={rho} m={M_OLD}: {state}", flush=True)
         _flush(cells)          # the F0 verdict for this cell is worth keeping even if the next
+        # Reuse an m=512 rung that this protocol already computed, rather than paying 30 minutes to
+        # rediscover the same number. Legitimate only because the re-derivation gate (F0) runs on
+        # the same code path immediately above; if F0 drifts, the whole matrix is suspect anyway.
+        prior = prior_cells.get(f"T{T}|ax{ax}|rho{rho}", {}) if prior_cells else {}
+        reuse = (prior.get("per_m", {}) or {}).get(str(M_NEW))
         need_new = (T == T_TREAT and rho == RHO_TREAT) or (T == T_CALIB and rho == RHO_CAL)
-        if need_new and per.get(M_NEW) is None:
+        if need_new and per.get(M_NEW) is None and reuse:
+            cells[f"T{T}|ax{ax}|rho{rho}"]["per_m"][str(M_NEW)] = reuse
+            cells[f"T{T}|ax{ax}|rho{rho}"]["m512_reused_from_prior_run"] = True
+            _flush(cells)
+            if verbose:
+                print(f"  m={M_NEW} T={T} ax={ax} rho={rho}: reused cached rung "
+                       f"(sup_R={reuse.get('sup_R' + str(ax))}); F0 above validates the code path",
+                      flush=True)
+        elif need_new and per.get(M_NEW) is None:
             t0 = time.perf_counter()
             got = E3E.metrics_at(T, ax, rho, M_NEW)
             cells[f"T{T}|ax{ax}|rho{rho}"]["per_m"][str(M_NEW)] = got
@@ -110,11 +155,39 @@ def collect(verbose: bool = True) -> dict:
     return cells
 
 
+def m_sensitivity(cells: dict) -> dict:
+    """Do the raw fields still move between m=256 and m=512 where the fitted slope repeats?
+
+    F1 grades a ratio of two OLS slopes over integer radii, so it can repeat bit-for-bit while the
+    underlying dynamics are still refining. Publishing that side by side stops 'converged' from
+    silently meaning 'the estimator stopped noticing'.
+    """
+    fields = ("A0", "A1", "sup_R0", "sup_R1", "sup_vp0", "sup_vm0", "vp0", "vm0",
+              "onset_delay_mean", "influence_fraction", "activation_fraction", "cone_slack")
+    rows = {}
+    for key, c in cells.items():
+        a, b = _pm(c, M_OLD), _pm(c, M_NEW)
+        if not a or not b:
+            continue
+        same, moved = [], {}
+        for f in fields:
+            x, y = a.get(f), b.get(f)
+            if x is None or y is None:
+                continue
+            if x == y:
+                same.append(f)
+            else:
+                moved[f] = [x, y, None if not x else round(abs(y - x) / abs(x), 6)]
+        rows[key] = {"n_identical": len(same), "identical_fields": same, "moved_fields": moved}
+    return rows
+
+
 def judge(cells: dict) -> dict:
     treat = {k: c for k, c in cells.items()
               if c["T"] == T_TREAT and c["rho"] == RHO_TREAT}
     cal = {k: c for k, c in cells.items() if c["rho"] == RHO_CAL}
     f0_bad = [k for k, c in cells.items() if not c["f0_pass"]]
+    f0_na = [k for k, c in cells.items() if not c.get("f0_applicable", True)]
 
     def sup_R(c, m):
         return _pm(c, m).get("sup_R" + str(c["axis"]))
@@ -146,6 +219,7 @@ def judge(cells: dict) -> dict:
     pair = [x["sup_R_512"] for x in rows if x["sup_R_512"]]
     mir = None if len(pair) < 2 else abs(pair[0] - pair[1])
     out = {"A": {"f0_bitwise_invariance": not f0_bad, "f0_failures": f0_bad,
+                  "f0_not_applicable": f0_na,
                   "ladder_complete": bool(treat) and all(_pm(c, M_NEW) for c in treat.values()),
                   "treated_cells": len(treat), "calibration_cells": len(cal),
                   "residual_pair_frozen": [M_OLD, M_NEW]},
@@ -209,7 +283,11 @@ def overall(judg: dict) -> dict:
         return {"state": "PASS", "classification": "supported", "failure_type": None,
                  "reason": f"sup_R({M_NEW}) = {vals} holds at or above {PLATEAU_HIGH} with residual "
                            f"<= {RESID_TOL} and exact mirroring: E03e's H_same survives refinement and "
-                           "may be read as an asymptotic statement, not a pair-local one"}
+                           "may be read as stable at the graded pair. "
+                           "Not stronger than that: m_sensitivity shows raw fields still refining "
+                           "between 256 and 512 while the two fitted slopes repeat, so what is "
+                           "demonstrated is estimator-stability at the pair, not a proof of a "
+                           "limit"}
     if bands == {"C_back"}:
         return {"state": "PASS", "classification": "supported", "failure_type": None,
                  "reason": f"sup_R({M_NEW}) = {vals} collapsed back to 1 +- {CAL_TOL}: the platform "
@@ -383,7 +461,7 @@ def write_artifacts(contract, cells: dict, judg: dict, out_root: Path) -> dict:
     summary = {"generated_at_utc": utcnow(), "contract_sha256": contract.sha256(),
                 "preregistration_sha256":
                    contract.data["prediction_freeze"]["preregistration_sha256"],
-                "judgement": judg, "overall": o,
+                "judgement": judg, "overall": o, "m_sensitivity": m_sensitivity(cells),
                 "superseded_executions": E3E.discover_superseded(out_root)}
     for sub in ("data/derived", "evidence/receipts", "evidence/ledgers", "reports"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
@@ -485,6 +563,18 @@ def write_report(summary: dict, cells: dict, judg: dict, contract, out_root: Pat
           "给出单一结果时**，才有资格把它改写成渐近陈述；若 F1 不过，E03e 的原话必须原样保留，"
           "不得添加\"极限/渐近\"字样。", "",
           "另外记录价格：两格 $m=512$ 的实测耗时见下表，没有便宜代理可用（E06 §0e 已否证位移代理）。", ""]
+    ms = summary.get("m_sensitivity") or {}
+    if ms:
+        L += ["", "## $m=256\\to512$：原始场还在动吗（这条决定「收敛」二字的分量）", "",
+              "| 格 | 逐位相同的字段数 | 仍在变化的字段（相对变化） |", "|---|---|---|"]
+        for k, v in sorted(ms.items()):
+            mv = ", ".join(f"{f}:{d[2]}" for f, d in sorted(v["moved_fields"].items())[:6])
+            L.append(f"| `{k}` | {v['n_identical']} | {mv or '无'} |")
+        L += ["",
+              "结论的边界就在这里：F1 比的是**两条 OLS 斜率之比**，而斜率建立在整数半径上，"
+              "所以它**可以在动力学仍在细化时逐位重复**。表里只要出现「斜率相同而 $A_0$ 与均值在变」，"
+              "说明是估计量对 $m$ 不再敏感，而非系统已收敛。因此 E03f 的 supported 只许可"
+              "「在冻结档位对上稳定」这一表述，**不许可**「已证明极限存在」。", ""]
     if summary.get("superseded_executions"):
         L += ["## 被取代的执行", "", json.dumps(summary["superseded_executions"],
                                                  ensure_ascii=False), ""]

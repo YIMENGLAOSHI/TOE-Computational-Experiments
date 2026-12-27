@@ -1,0 +1,135 @@
+{
+ "experiment": "E03f",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 3,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E03f-T12-ax0-rho1.0",
+   "classification": "supported",
+   "contract_sha256": "5fa44ecb949bd23c0752604f2a9fcc0c6c19365e84f05757290092e4260c659d",
+   "experiment_id": "E03F-LADDER-EXTENSION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "rho1_A0": 0.0,
+    "rho1_sup_R0": 0.0
+   },
+   "metrics": {
+    "rho1_A0": "PASS",
+    "rho1_sup_R0": "PASS"
+   },
+   "params": {
+    "T": 12,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "extent": 29,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m": 512,
+    "perturbation": 1.0,
+    "rho": 1.0,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "a449296767037933754e48ced238b3bbcd46b3118560e74fd590c63d32c32173",
+   "reasons": [
+    "sup_R(512) = [1.220126, 1.220126] holds at or above 1.1 with residual <= 0.05 and exact mirroring: E03e's H_same survives refinement and may be read as stable at the graded pair. Not stronger than that: m_sensitivity shows raw fields still refining between 256 and 512 while the two fitted slopes repeat, so what is demonstrated is estimator-stability at the pair, not a proof of a limit",
+    "F1=[0.0, 0.0] F4=0.0 bands=['C_same', 'C_same']"
+   ],
+   "receipt": "5fa44ecb_E03f-T12-ax0-rho1.0.json",
+   "receipt_sha256": "ecb924397eb523d987e4db191a06c6e9c61e1e1bd4c0e52005a61d5d964c79b9",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E03f-T25-ax0-rho0.35",
+   "classification": "supported",
+   "contract_sha256": "5fa44ecb949bd23c0752604f2a9fcc0c6c19365e84f05757290092e4260c659d",
+   "experiment_id": "E03F-LADDER-EXTENSION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_ordering_violations": 0.0,
+    "f0_bitwise_drift": 0.0,
+    "sup_R_m512": 1.220126
+   },
+   "metrics": {
+    "cone_ordering_violations": "PASS",
+    "f0_bitwise_drift": "PASS",
+    "sup_R_m512": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "extent": 55,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m": 512,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "a449296767037933754e48ced238b3bbcd46b3118560e74fd590c63d32c32173",
+   "reasons": [
+    "sup_R(512) = [1.220126, 1.220126] holds at or above 1.1 with residual <= 0.05 and exact mirroring: E03e's H_same survives refinement and may be read as stable at the graded pair. Not stronger than that: m_sensitivity shows raw fields still refining between 256 and 512 while the two fitted slopes repeat, so what is demonstrated is estimator-stability at the pair, not a proof of a limit",
+    "F1=[0.0, 0.0] F4=0.0 bands=['C_same', 'C_same']"
+   ],
+   "receipt": "5fa44ecb_E03f-T25-ax0-rho0.35.json",
+   "receipt_sha256": "e2e9edaf8b98d0455254c86d513049455c9c746982ca52bfd7605bb97d8f8a57",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E03f-T25-ax1-rho0.35",
+   "classification": "supported",
+   "contract_sha256": "5fa44ecb949bd23c0752604f2a9fcc0c6c19365e84f05757290092e4260c659d",
+   "experiment_id": "E03F-LADDER-EXTENSION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cone_ordering_violations": 0.0,
+    "f0_bitwise_drift": 0.0,
+    "sup_R_m512": 1.220126
+   },
+   "metrics": {
+    "cone_ordering_violations": "PASS",
+    "f0_bitwise_drift": "PASS",
+    "sup_R_m512": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "extent": 55,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m": 512,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 1.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "a449296767037933754e48ced238b3bbcd46b3118560e74fd590c63d32c32173",
+   "reasons": [
+    "sup_R(512) = [1.220126, 1.220126] holds at or above 1.1 with residual <= 0.05 and exact mirroring: E03e's H_same survives refinement and may be read as stable at the graded pair. Not stronger than that: m_sensitivity shows raw fields still refining between 256 and 512 while the two fitted slopes repeat, so what is demonstrated is estimator-stability at the pair, not a proof of a limit",
+    "F1=[0.0, 0.0] F4=0.0 bands=['C_same', 'C_same']"
+   ],
+   "receipt": "5fa44ecb_E03f-T25-ax1-rho0.35.json",
+   "receipt_sha256": "43aacf7837bbdfa767108a73f38962a6ba9e4490cda1353d390f511e32dd1dfa",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 3
+ }
+}

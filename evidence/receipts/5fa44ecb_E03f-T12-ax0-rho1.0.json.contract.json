@@ -1,0 +1,369 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "rho=1.0 exactness row at m=512 (F2): must stay 1.0 bitwise, else the estimator drifted",
+   "F0 re-derivation of the archived rung, which is a control on my own code between protocols"
+  ],
+  "null_models": [
+   "axis-transposed partner cell at m=512 (internal null)",
+   "rho=1.0 isotropic construction row"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "15c91a272741837173ab3198a11f1e1e3c2b3324",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E03F-LADDER-EXTENSION",
+  "git_tag": null,
+  "model_id": "e03f.support_front_m512",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-27T11:22:39Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E03f-sup-R-asymptotics"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "there is no cheap equivalent representation of this dynamics: E06's displacement surrogate imposes a cone the committed model does not have (E06 section 0e), so the extra rung is paid for in full lattice time-stepping - that is the price, and it is not disguised",
+   "E03e's numbers are the comparison target and are re-verified (F0) rather than trusted, because a runner change between protocols would otherwise show up as physics"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_asymptotics",
+    "text": "F1 = |sup_R(512)/sup_R(256) - 1| <= 0.05; C_same iff sup_R(512) >= 1.10; C_back iff |sup_R(512) - 1| <= 0.05; F0 requires the archived m=256 rung to reproduce bitwise under today's runner"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "inherited_from",
+    "provenance": "analytic",
+    "source": "literal code reuse; nothing re-tuned",
+    "unit": "-",
+    "value": "E03e (run_e03e.metrics_at, thresholds, geometry)"
+   },
+   {
+    "kind": "defined",
+    "name": "T_values",
+    "provenance": "analytic",
+    "source": "E03e rev1 power gate",
+    "unit": "DELTA",
+    "value": [
+     25,
+     12
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rho_values",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": [
+     1.0,
+     0.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "m_ladder",
+    "provenance": "analytic",
+    "source": "E03e's ladder plus exactly one new rung",
+    "unit": "-",
+    "value": [
+     16,
+     32,
+     64,
+     128,
+     256,
+     512
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "m_graded_pair",
+    "provenance": "analytic",
+    "source": "the only new object this protocol introduces",
+    "unit": "-",
+    "value": [
+     256,
+     512
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "all four numbers are E03e/E03d constants, none introduced here",
+    "unit": "-",
+    "value": {
+     "calibration": 0.05,
+     "f0": "bitwise",
+     "plateau_band": 1.05,
+     "plateau_high": 1.1,
+     "residual": 0.05,
+     "transposition": 0.05
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E03f: one more refinement rung (m=512) to decide whether E03e's sup_R platform survives asymptotically, collapses to 1, or fails to converge at all.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "re-derivation of E03e's m=256 rung (F0 bitwise gate) + the axis-transposed partner cell at m=512",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "m=512 may not be substituted by a non-adjacent pair such as (128,512)",
+   "no treated cell may be dropped for its sup_R value; band membership is reported, not curated",
+   "E06's displacement surrogate is excluded by name (PREREG section 0 and E06 section 0e)"
+  ],
+  "frozen_at_utc": "2026-12-27T11:22:39Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E03f-F0",
+    "operator": "<=",
+    "quantity": "f0_bitwise_drift_count",
+    "threshold": 0,
+    "unit": "COUNT"
+   },
+   {
+    "claim_id": "E03f-F1",
+    "operator": "<=",
+    "quantity": "abs_sup_R_ratio_512_over_256_minus_1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03f-F2",
+    "operator": "<=",
+    "quantity": "abs_rho1_field_minus_1",
+    "threshold": 1e-09,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E03f-F3",
+    "operator": "<=",
+    "quantity": "cone_ordering_violations",
+    "threshold": 0,
+    "unit": "COUNT"
+   },
+   {
+    "claim_id": "E03f-F4",
+    "operator": "<=",
+    "quantity": "abs_sup_R_transposition_difference",
+    "threshold": 0.05,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "a449296767037933754e48ced238b3bbcd46b3118560e74fd590c63d32c32173",
+  "stop_conditions": [
+   "F0 fails -> QUARANTINED: the runners disagree, so no cross-protocol comparison is valid",
+   "F1 fails -> inconclusive C_drift: E03e's H_same keeps its original pair-local wording",
+   "band membership split across axes -> rejected (transposition premise broken)",
+   "never move 1.05/1.10 to turn middle_band into a verdict"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

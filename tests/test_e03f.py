@@ -122,12 +122,16 @@ class TestGates(unittest.TestCase):
 
 
 class TestOutcomes(unittest.TestCase):
-    def test_platform_survives_asymptotic_wording(self):
+    def test_platform_survives_but_the_wording_is_capped(self):
         j = F.judge(cells(sup_512=1.21, sup_256=1.220126))
         self.assertTrue(j["F"]["F1_pass"])
         o = F.overall(j)
         self.assertEqual(o["classification"], "supported")
-        self.assertIn("asymptotic", o["reason"])
+        # The conclusion is capped on purpose: m=256 -> 512 moved raw fields (A0, means) while the
+        # two fitted slopes repeated bit-for-bit, so "limit exists" is not what this evidence says.
+        self.assertIn("stable at the graded pair", o["reason"])
+        self.assertNotIn("asymptotic", o["reason"])
+        self.assertIn("not a proof of a limit", o["reason"])   # the cap must be in the text
         self.assertEqual({x["band"] for x in j["F"]["plateau_reading"]}, {"C_same"})
 
     def test_collapse_to_one_is_also_a_passing_outcome(self):

@@ -1,0 +1,189 @@
+{
+ "contract_sha256": "5fa44ecb949bd23c0752604f2a9fcc0c6c19365e84f05757290092e4260c659d",
+ "generated_at_utc": "2026-12-27T11:22:39Z",
+ "judgement": {
+  "A": {
+   "calibration_cells": 1,
+   "f0_bitwise_invariance": true,
+   "f0_failures": [],
+   "f0_not_applicable": [
+    "T12|ax0|rho1.0"
+   ],
+   "ladder_complete": true,
+   "residual_pair_frozen": [
+    256,
+    512
+   ],
+   "state": "PASS",
+   "treated_cells": 2
+  },
+  "F": {
+   "F1": [
+    {
+     "axis": 0,
+     "pass": true,
+     "residual": 0.0,
+     "series": {
+      "128": 1.190183,
+      "16": 1.220556,
+      "256": 1.220126,
+      "32": 1.220556,
+      "512": 1.220126,
+      "64": 1.171779
+     },
+     "sup_R_256": 1.220126,
+     "sup_R_512": 1.220126
+    },
+    {
+     "axis": 1,
+     "pass": true,
+     "residual": 0.0,
+     "series": {
+      "128": 1.190183,
+      "16": 1.220556,
+      "256": 1.220126,
+      "32": 1.220556,
+      "512": 1.220126,
+      "64": 1.171779
+     },
+     "sup_R_256": 1.220126,
+     "sup_R_512": 1.220126
+    }
+   ],
+   "F1_pass": true,
+   "F2_breaches": [],
+   "F2_cal_exact": true,
+   "F3_breaches": [],
+   "F3_cone_ordering": true,
+   "F4_transposition": {
+    "abs_diff": 0.0,
+    "pass": true,
+    "sup_R_512": [
+     1.220126,
+     1.220126
+    ]
+   },
+   "plateau_reading": [
+    {
+     "axis": 0,
+     "band": "C_same",
+     "sup_R_512": 1.220126
+    },
+    {
+     "axis": 1,
+     "band": "C_same",
+     "sup_R_512": 1.220126
+    }
+   ]
+  }
+ },
+ "m_sensitivity": {
+  "T25|ax0|rho0.35": {
+   "identical_fields": [
+    "A1",
+    "sup_R0",
+    "sup_R1",
+    "sup_vp0",
+    "sup_vm0",
+    "vp0"
+   ],
+   "moved_fields": {
+    "A0": [
+     1.224138,
+     1.20339,
+     0.016949
+    ],
+    "activation_fraction": [
+     0.234463,
+     0.234727,
+     0.001126
+    ],
+    "cone_slack": [
+     0.065527,
+     0.067047,
+     0.023197
+    ],
+    "influence_fraction": [
+     0.265233,
+     0.265339,
+     0.0004
+    ],
+    "onset_delay_mean": [
+     2.271818,
+     2.268257,
+     0.001567
+    ],
+    "vm0": [
+     0.705033,
+     0.717189,
+     0.017242
+    ]
+   },
+   "n_identical": 6
+  },
+  "T25|ax1|rho0.35": {
+   "identical_fields": [
+    "A0",
+    "sup_R0",
+    "sup_R1",
+    "sup_vp0",
+    "sup_vm0",
+    "vp0",
+    "vm0"
+   ],
+   "moved_fields": {
+    "A1": [
+     1.224138,
+     1.20339,
+     0.016949
+    ],
+    "activation_fraction": [
+     0.234463,
+     0.234727,
+     0.001126
+    ],
+    "cone_slack": [
+     0.065527,
+     0.067047,
+     0.023197
+    ],
+    "influence_fraction": [
+     0.265233,
+     0.265339,
+     0.0004
+    ],
+    "onset_delay_mean": [
+     2.271818,
+     2.268257,
+     0.001567
+    ]
+   },
+   "n_identical": 7
+  }
+ },
+ "overall": {
+  "classification": "supported",
+  "failure_type": null,
+  "reason": "sup_R(512) = [1.220126, 1.220126] holds at or above 1.1 with residual <= 0.05 and exact mirroring: E03e's H_same survives refinement and may be read as stable at the graded pair. Not stronger than that: m_sensitivity shows raw fields still refining between 256 and 512 while the two fitted slopes repeat, so what is demonstrated is estimator-stability at the pair, not a proof of a limit",
+  "state": "PASS"
+ },
+ "preregistration_sha256": "a449296767037933754e48ced238b3bbcd46b3118560e74fd590c63d32c32173",
+ "superseded_executions": [
+  {
+   "contract_prefix": "8177add5",
+   "receipt_count": 5,
+   "status": "superseded by contract 8558bb1c (E05, report-layer enrichment only)",
+   "verdict_tally": {
+    "PASS": 5
+   }
+  },
+  {
+   "contract_prefix": "b76e7b22",
+   "receipt_count": 12,
+   "status": "superseded by contract fdb80e53 (E03e rev2)",
+   "verdict_tally": {
+    "QUARANTINED": 12
+   }
+  }
+ ]
+}
