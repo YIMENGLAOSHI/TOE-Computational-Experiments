@@ -62,6 +62,11 @@ jobs:
         # invariants still hold: the power gate refuses under-powered rungs and a cheap rung
         # (T=12, rho=1.0, m=16) computes. Nothing here may write the official ledger.
         run: python -u -m experiments.E03e.run_e03e --mode quick
+      - name: E08 fitter admissibility probe (the R^2 arithmetic that bit me once)
+        # Pure arithmetic on synthetic arrivals, microseconds. It exists because an earlier revision
+        # used slope/n inside the residual sum: R^2 collapsed toward 0 and the protocol would have
+        # been quarantined for a typo rather than for anything about the lattice.
+        run: python -u -m experiments.E08.run_e08 --mode quick
       - name: E03f estimator-exactness gate (cheap; catches runner drift between protocols)
         # The m=512 ladder costs about an hour and is executed locally, not in CI. What CI does
         # check is the precondition that makes that hour meaningful: rho=1 must still give
