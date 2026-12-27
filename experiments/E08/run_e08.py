@@ -68,8 +68,9 @@ def fit_line(pts: list[tuple[float, float]]) -> dict | None:
     increment and used slope/n in the residual sum instead of slope, which drags every R^2 toward
     zero and would quarantine this protocol for an arithmetic slip rather than a physical reason.
     """
-    n = len(pts)
-    if n < 4:
+    pts = sorted(pts, key=lambda xy: xy[0])   # the monotonicity flag below assumes ascending x;
+    n = len(pts)                               # the minus side is built with |d| descending, which
+    if n < 4:                                  # made perfectly monotone data read as non-monotone
         return None
     sx = sum(x for x, _ in pts)
     sy = sum(y for _, y in pts)
@@ -94,7 +95,10 @@ def refit(raw: dict, d_lo: int = D_LO, d_hi: int = D_HI) -> dict:
     up = {int(k): v for k, v in raw.get("arrivals", {}).items()}
 
     def fit(sign: int):
-        pts = [(float(d), up[d]) for d in sorted(up)
+        # x must be the DISTANCE |d|: with signed d the minus side has t decreasing in x, the
+        # fitted slope is negative and v_-=1/slope silently disappears (returned as None), which
+        # would have quarantined this protocol for a coding slip.
+        pts = [(float(abs(d)), up[d]) for d in sorted(up)
                if d * sign > 0 and d_lo <= abs(d) <= d_hi]
         return fit_line(pts)
 
@@ -137,7 +141,8 @@ def arrival_run(T: int, axis: int, m: int, rho: float = RHO, linear: bool = Fals
         if d not in up or a < up[d]:
             up[d] = float(a)
     def fit(sign: int):
-        pts = [(float(d), up[d]) for d in sorted(up)
+        # |d| as the abscissa, see refit(): signed d makes the minus-side slope negative
+        pts = [(float(abs(d)), up[d]) for d in sorted(up)
                if d * sign > 0 and D_LO <= abs(d) <= D_HI]
         return fit_line(pts)
     fp, fm = fit(+1), fit(-1)

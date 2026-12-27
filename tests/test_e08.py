@@ -60,7 +60,9 @@ class TestFitter(unittest.TestCase):
 class TestRefit(unittest.TestCase):
     def test_refit_rebuilds_from_raw_arrivals(self):
         raw = {"T": F.T_MAIN, "axis": 0, "rho": F.RHO, "m": 512, "seconds": 1.0,
-               "arrivals": {str(d): 1.0 + d / 0.87 for d in range(-8, 9) if d}}
+        # abs(d): arrival time must grow with DISTANCE. The earlier signed-d version made minus-side
+        # times decrease with distance - unphysical, and it hid the signed-abscissa bug in fit().
+               "arrivals": {str(d): 1.0 + abs(d) / 0.87 for d in range(-8, 9) if d}}
         got = F.refit(raw)
         self.assertTrue(got["refit_from_raw"])
         self.assertAlmostEqual(got["v_plus"], 0.87, places=5)
