@@ -162,7 +162,7 @@ def arrival_run(T: int, axis: int, m: int, rho: float = RHO, linear: bool = Fals
 def make_contract() -> "object":
     """Derived from E03's contract skeleton (the shape the closed schema accepts)."""
     base = json.loads(json.dumps(E3.make_contract().data))
-    base["identity"].update({"experiment_id": "E08-ARRIVAL-TIME-RESTatement",
+    base["identity"].update({"experiment_id": "E08-ARRIVAL-TIME-RESTATEMENT",
                               "theory_claim_id": "TOE-CNFC-E08-arrival-time-anisotropy",
                               "model_id": "e08.first_arrival_fit_2d",
                               "ran_at_utc": utcnow()})
@@ -185,7 +185,7 @@ def make_contract() -> "object":
                     "inherited constants, nothing new was tuned here"},
         {"name": "reference", "value": {"target_contract_prefix": TARGET_REF,
                                           "instrument": "committed extremal slope"},
-         "unit": "-", "kind": "calibrated", "provenance": "calibrated",
+         "unit": "-", "kind": "measured_input", "provenance": "calibrated",
          "source": "E03e matrix read-only, re-verified at load (hash prefix + sup_R == v+/v-)"},
     ]
     md["equations"].append({
@@ -394,9 +394,12 @@ def metrics_rows(m, cell: dict, judg: dict, ref: dict) -> list[dict]:
             note="minus side; the pair (v+, v-) is what the slope estimator quantises")
         _r2s = [x["r2"] for x in (cell.get("fit_plus"), cell.get("fit_minus"))
                  if x and x.get("r2") is not None]
-        add("first_arrival_fit_r2", min(_r2s) if _r2s else None,
-            "PASS" if G["G4"]["pass"] else "KILL", base=G4_R2, sep=None,
-            note=f"G4 admissibility; window d in [{D_LO},{D_HI}]")
+        _r2min = min(_r2s) if _r2s else None
+        add("first_arrival_fit_r2", _r2min,
+            "PASS" if G["G4"]["pass"] else "KILL", base=G4_R2,
+            sep=None if _r2min is None else round(_r2min - G4_R2, 9),
+            note=f"G4 admissibility: margin above the {G4_R2} bar; graded window "
+                 f"d in [{ALIGNED_LO},{ALIGNED_HI}]")
     allowed = {"PASS", "FAIL", "KILL", "INCONCLUSIVE", "QUARANTINED", "NOT_APPLICABLE"}
     for rec in out:
         if rec["verdict"] not in allowed:
@@ -432,6 +435,15 @@ def write_artifacts(contract, arr, cal, judg, ref, out_root: Path) -> dict:
     (out_root / "evidence" / "ledgers" / "E08_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
     paths = []
+    # Node count comes from the actual graph the rung ran on (cheap to rebuild, no assumptions):
+    # n_nodes must be >= 1 for the receipt schema, and a hard-coded number would be a claim.
+    lattice = E3D.build(T_MAIN)
+    cal_lattice = E3D.build(CAL_T)
+    n_treat, n_cal = lattice.n, cal_lattice.n
+    ladder_levels = [{"level": float(m), "value": arr[m].get("sup_R_time")}
+                      for m in sorted(arr) if arr[m].get("sup_R_time") is not None]
+    if len(ladder_levels) < 2:
+        raise RuntimeError("need both rungs before emitting receipts (convergence needs >=2 levels)")
     rows = [(m, c) for m, c in sorted(arr.items())] + [("cal", cal)]
     for m, cell in rows:
         rec = {"cell_id": (f"E08-T{cell['T']}-ax{cell['axis']}-m{cell['m']}"
@@ -442,7 +454,8 @@ def write_artifacts(contract, arr, cal, judg, ref, out_root: Path) -> dict:
                               {"T": cell["T"], "m": cell["m"], "axis": cell["axis"],
                                "rho": cell["rho"], "d_window": [D_LO, D_HI],
                                "reference": ref["e03e_contract"]})],
-                           "graph_family": "lattice_open_d2", "n_nodes": 0,
+                           "graph_family": "lattice_open_d2",
+                           "n_nodes": int(n_treat if m != "cal" else n_cal),
                            "seeds": [E3.SEED_BASE], "n_seeds_requested": 1, "n_seeds_actual": 1,
                            "params": {**E3E.PARAMS, "T": cell["T"], "m_substeps": cell["m"],
                                        "rho": cell["rho"], "rho_axis": float(cell["axis"])}},
@@ -457,7 +470,8 @@ def write_artifacts(contract, arr, cal, judg, ref, out_root: Path) -> dict:
                     "ok": bool(judg["G"]["G4"]["pass"])}],
                    "null_model_names": ["rho1_symmetric_row", "committed_extremal_slope"],
                    "leakage_control": "window, pair and tolerances frozen in PREREG before compute"},
-               "convergence": {"levels": [], "pass": True, "max_relative_change": None,
+               "convergence": {"levels": ladder_levels, "pass": bool(judg["G"]["G2"]["pass"]),
+                                "max_relative_change": judg["G"]["G2"]["residual"],
                                 "tolerance": G2_TOL, "independent_implementation": {
                                     "impl": "arrival-time fit vs committed slope estimator",
                                     "max_abs_diff": float(judg["G"]["G1"]["abs_diff"] or 0.0),

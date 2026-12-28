@@ -1,0 +1,336 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "rho=1.0 must give t_+(d) = t_-(d) bitwise (G3): a symmetry the construction guarantees, so failure means my export is wrong",
+   "including d=1 must change the fitted v - reported in the ledger as a documented exclusion rather than being tuned away silently"
+  ],
+  "null_models": [
+   "rho=1.0 symmetric row",
+   "the committed extremal-slope measurement itself (comparison target)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "5c1438a536a4aeca8b4ddbdabc088aa50b73f193",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E08-ARRIVAL-TIME-RESTATEMENT",
+  "git_tag": null,
+  "model_id": "e08.first_arrival_fit_2d",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-28T00:19:41Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E08-arrival-time-anisotropy"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "onset times are recorded per substep, so a first-arrival fit is not quantised in radius - it is numerically independent of the extremal-radius estimator whose stability E03f reported",
+   "d=1 is excluded as source-pinned (E07: t(1)=1/m exactly), and the window stops at 8 hops so the domain boundary stays >= 19 hops away, matching E03d rev11's margin reasoning",
+   "G1's tolerance is derived from the OLD instrument's quantisation error propagated into a ratio, then halved; the full budget is reported alongside so the choice is auditable"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_first_arrival",
+    "text": "t_pm(d) = first substep time at which displacement d on side pm has onset; fit t_pm(d) = c_pm + d / v_pm over d in [D_LO, D_HI]; sup_R_time = v_+ / v_-"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "displacement_window",
+    "provenance": "analytic",
+    "source": "PREREG section 2; d=1 excluded because E07 measured it as source pinning (t(1) = 1/m), not propagation",
+    "unit": "hops",
+    "value": [
+     2,
+     8
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "m_pair",
+    "provenance": "calibrated",
+    "source": "deliberately the same pair E03f froze, so lock-in is what gets tested",
+    "unit": "-",
+    "value": [
+     256,
+     512
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "G1 is half of the propagated radius-quantisation budget (PREREG 1); G2/G3 are inherited constants, nothing new was tuned here",
+    "unit": "-",
+    "value": {
+     "G1": 0.1,
+     "G1_full_budget_reported": 0.25,
+     "G2": 0.05,
+     "G3": 1e-09,
+     "G4_r2": 0.98
+    }
+   },
+   {
+    "kind": "measured_input",
+    "name": "reference",
+    "provenance": "calibrated",
+    "source": "E03e matrix read-only, re-verified at load (hash prefix + sup_R == v+/v-)",
+    "unit": "-",
+    "value": {
+     "instrument": "committed extremal slope",
+     "target_contract_prefix": "fdb80e53"
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E08: restate the onset anisotropy with a sub-bucket instrument to decide whether E03f's bit-identical sup_R was convergence or quantisation lock-in.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "sub-bucket first-arrival regression, cross-checked against the committed integer-radius extremal slopes",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "the displacement window 2<=d<=8 is frozen; widening it to make G1 pass is a breach",
+   "m=64/128 may not substitute for the (256,512) pair under test",
+   "d=1 must stay excluded (source pinning)"
+  ],
+  "frozen_at_utc": "2026-12-28T00:19:41Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E08-G1",
+    "operator": "<=",
+    "quantity": "abs_sup_R_time_minus_sup_R_slope",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E08-G2",
+    "operator": "<=",
+    "quantity": "abs_sup_R_time_ratio_512_over_256_minus_1",
+    "threshold": 0.05,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E08-G3",
+    "operator": "<=",
+    "quantity": "max_abs_rho1_arrival_symmetry_gap",
+    "threshold": 1e-09,
+    "unit": "DELTA"
+   },
+   {
+    "claim_id": "E08-G4",
+    "operator": ">=",
+    "quantity": "min_first_arrival_fit_r2",
+    "threshold": 0.98,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "f50bf57e20a046cee00611ebb3a2fba97ca880166de99074108c8f7bb6b1f24f",
+  "stop_conditions": [
+   "G4 fails -> QUARANTINED: the arrival instrument is not well posed, no scientific claim",
+   "G3 fails -> QUARANTINED: rho=1 lost its left/right symmetry, the build or export is broken",
+   "G1 fails while G4 holds -> REJECTED/conjecture_wrong: sup_R reflected the step estimator, E03e's H_same reading is withdrawn",
+   "G1 holds and G2 fails -> INCONCLUSIVE and E03f's wording is downgraded: agreement without convergence means the 0.0 residual was staircase lock-in"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

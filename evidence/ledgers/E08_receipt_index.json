@@ -1,0 +1,134 @@
+{
+ "experiment": "E08",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 3,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E08-T25-ax0-m256",
+   "classification": "supported",
+   "contract_sha256": "60121e4907dfea5e09519d996bca18dfd2df68397f68619f36da058a5c72bccf",
+   "experiment_id": "E08-ARRIVAL-TIME-RESTATEMENT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "first_arrival_fit_r2": 0.999975574,
+    "sup_R_time": 1.211348,
+    "v_minus_time": 0.73029,
+    "v_plus_time": 0.884636
+   },
+   "metrics": {
+    "first_arrival_fit_r2": "PASS",
+    "sup_R_time": "PASS",
+    "v_minus_time": "PASS",
+    "v_plus_time": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "f50bf57e20a046cee00611ebb3a2fba97ca880166de99074108c8f7bb6b1f24f",
+   "reasons": [
+    "an independent sub-bucket instrument reproduces the staircase estimate (arrival-time sup_R = 1.211544 vs 1.220126, diff 0.008582 <= 0.1) and is itself stable across (256,512) (residual 0.000162 <= 0.05), so E03f's stability is not staircase lock-in; 'sup_R reflects anisotropic reachability' is now supported by two numerically independent estimators",
+    "G2_residual=0.000162"
+   ],
+   "receipt": "60121e49_E08-T25-ax0-m256.json",
+   "receipt_sha256": "4bbf5a38f543bbff04436825c30c42381ff332de3bda7c744b20d70337668b67",
+   "runtime_ms": 1345800.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E08-T25-ax0-m512",
+   "classification": "supported",
+   "contract_sha256": "60121e4907dfea5e09519d996bca18dfd2df68397f68619f36da058a5c72bccf",
+   "experiment_id": "E08-ARRIVAL-TIME-RESTATEMENT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "first_arrival_fit_r2": 0.999976684,
+    "sup_R_time": 1.211544,
+    "v_minus_time": 0.730755,
+    "v_plus_time": 0.885342
+   },
+   "metrics": {
+    "first_arrival_fit_r2": "PASS",
+    "sup_R_time": "PASS",
+    "v_minus_time": "PASS",
+    "v_plus_time": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 512,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "f50bf57e20a046cee00611ebb3a2fba97ca880166de99074108c8f7bb6b1f24f",
+   "reasons": [
+    "an independent sub-bucket instrument reproduces the staircase estimate (arrival-time sup_R = 1.211544 vs 1.220126, diff 0.008582 <= 0.1) and is itself stable across (256,512) (residual 0.000162 <= 0.05), so E03f's stability is not staircase lock-in; 'sup_R reflects anisotropic reachability' is now supported by two numerically independent estimators",
+    "G2_residual=0.000162"
+   ],
+   "receipt": "60121e49_E08-T25-ax0-m512.json",
+   "receipt_sha256": "dca1a917aaa3fb76c5865e448f5f680ff35ab1d41b780203b9590c30d8469915",
+   "runtime_ms": 1726200.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E08-cal-T25-rho1",
+   "classification": "supported",
+   "contract_sha256": "60121e4907dfea5e09519d996bca18dfd2df68397f68619f36da058a5c72bccf",
+   "experiment_id": "E08-ARRIVAL-TIME-RESTATEMENT",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "rho1_arrival_symmetry_gap": 0.0
+   },
+   "metrics": {
+    "rho1_arrival_symmetry_gap": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 1.0,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "f50bf57e20a046cee00611ebb3a2fba97ca880166de99074108c8f7bb6b1f24f",
+   "reasons": [
+    "an independent sub-bucket instrument reproduces the staircase estimate (arrival-time sup_R = 1.211544 vs 1.220126, diff 0.008582 <= 0.1) and is itself stable across (256,512) (residual 0.000162 <= 0.05), so E03f's stability is not staircase lock-in; 'sup_R reflects anisotropic reachability' is now supported by two numerically independent estimators",
+    "G2_residual=0.000162"
+   ],
+   "receipt": "60121e49_E08-cal-T25-rho1.json",
+   "receipt_sha256": "0aa8b82b41b725f3eb4b7ba3b4b7af436492bcaace8432f5f378e436ad589c5f",
+   "runtime_ms": 1214100.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 3
+ }
+}

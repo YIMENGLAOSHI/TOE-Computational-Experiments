@@ -1,0 +1,17 @@
+{
+ "aligned_window": [
+  12,
+  24
+ ],
+ "superseded_windows": {
+  "256": {
+   "full_2_24": 1.176457,
+   "near_2_8": 1.092762
+  },
+  "512": {
+   "full_2_24": 1.17661,
+   "near_2_8": 1.092775
+  }
+ },
+ "verdict_state": "PASS"
+}

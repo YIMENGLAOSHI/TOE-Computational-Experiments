@@ -127,6 +127,36 @@ def main() -> int:
         want(f"{e}:index_count_matches_disk", index.get("n_receipts") == n,
              f"index {index.get('n_receipts')} vs disk {n}")
 
+    # --- 6. documents must quote numbers that exist in the artefacts. This rule exists because a
+    # documentation patch once shipped two invented velocities (0.884726 / 0.730175) after the script
+    # meant to correct them aborted on an assertion - the prose was written from memory, not data.
+    # --- 6. documents must quote numbers that exist in the artefacts. Rule born from an incident:
+    # a doc patch shipped invented velocities (0.884726 / 0.730175) after the script meant to
+    # correct them aborted on an assertion. Numbers now have to be traceable to a ledger.
+    e08p = ROOT / "evidence" / "ledgers" / "E08_summary.json"
+    if e08p.exists():
+        d = json.loads(e08p.read_text("utf-8"))
+        docs_all = "".join((ROOT / x).read_text("utf-8")
+                            for x in ("README.md", "reports/PROGRAM_STATUS.md"))
+        # Data claims live in table rows; prose is allowed to *name* a retracted number (the erratum
+        # entries do exactly that), so the ghost check is scoped to lines that present a value.
+        docs = "\n".join(l for l in docs_all.splitlines() if l.startswith("|"))
+        all_text = docs_all
+        for m in ("256", "512"):
+            row = d.get("arrivals", {}).get(m) or {}
+            for field in ("v_plus", "v_minus", "sup_R_time"):
+                v = row.get(field)
+                if v is None:
+                    continue
+                # ledger keeps 0.73029 while prose may write 0.730290; accept both renderings
+                present = (str(v) in all_text) or (f"{float(v):.6f}" in docs)
+                want(f"E08.{field}@m{m}.quoted_in_docs", present, f"{v} absent from docs")
+        # regression lock: the two fabricated values must never appear as data again (they may only
+        # be named inside erratum prose, hence the table-row scope above)
+        for ghost in ("0.884726", "0.730175"):
+            want(f"E08.fabricated.{ghost}.absent_from_tables", ghost not in docs,
+                  f"{ghost} is being quoted as data")
+
     print(f"cross-protocol consistency: {len(ok)} checks passed, {len(bad)} failed")
     for b in bad:
         print("  FAIL", b)
