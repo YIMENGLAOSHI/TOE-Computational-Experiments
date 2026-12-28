@@ -36,6 +36,8 @@ HIST_WINDOW_MARGIN = 2
 class CascadeState:
     x: dict[int, float] = field(default_factory=dict)
     onset: dict[int, float | None] = field(default_factory=dict)
+    # E09 only: w*sum(f*x_lag) minima per tracked node, empty unless `track_inputs` is passed
+    tracked_inputs: dict[int, float] = field(default_factory=dict)
     act: dict[int, float | None] = field(default_factory=dict)
     t: float = 0.0
     hist: list[list[float]] = field(default_factory=list)
@@ -146,10 +148,29 @@ class LocalCausalDAG(PhysicsModel):
         def clamp(x):
             return 0.0 if x < 0.0 else (1.0 if x > 1.0 else x)
 
+        # E09 probe: per-node weighted incoming sum w*sum(f*x_lag) for a *named* subset of nodes.
+        # Empty by default, so nothing changes for E01-E08; ci/check_no_drift.py and
+        # test_track_inputs_is_default_off prove the default-off claim.
+        track_nodes = set(int(v) for v in p.get("track_inputs") or ())
+        # Accumulate on the state, not in a local: step() is called once per bucket and a local dict
+        # would reset every call, leaving only the final bucket's samples (16 instead of 224) - the
+        # first version of this probe did exactly that and the series-length test caught it.
+        if track_nodes:
+            for v in sorted(track_nodes):
+                state.tracked_inputs.setdefault(v, [])
+
+        t_prev = state.t                       # clock before this substep; t_act is recorded at
+                                               # t_prev + ds, so the probe must compare against that
         for _ in range(m):
             # the retarded snapshot sits at index len-1-m; (len-m) would be a delay of
             # DELTA-ds, which for m=1 degenerates to instantaneous coupling
             lag = state.hist[max(0, len(state.hist) - 1 - m)]
+            if track_nodes:
+                for v in track_nodes:
+                    a_v = 0.0
+                    for u, fu in self._innw[v]:
+                        a_v += fu * lag[u]
+                    state.tracked_inputs[v].append(w * a_v)
             d1 = rate(state.x, lag)
             cur = dict(state.x)
             for v, dv in d1.items():
@@ -164,6 +185,7 @@ class LocalCausalDAG(PhysicsModel):
             if inj is not None:
                 cur[src] = inj
             state.x = cur
+            t_prev = state.t
             state.t = round(state.t + ds, 12)
             state.hist.append([cur[i] for i in range(g.n)])
             if len(state.hist) > keep:
@@ -180,6 +202,9 @@ class LocalCausalDAG(PhysicsModel):
                                                  (self._ddist[v] - 1.0) - state.t)
                 if state.act.get(v) is None and xv >= theta:
                     state.act[v] = state.t
+        if track_nodes:
+            state.tracked_inputs = {v: [round(x, 12) for x in seq]
+                                     for v, seq in state.tracked_inputs.items()}
         return state
 
     # ---------------------------------------------------------------- observables
