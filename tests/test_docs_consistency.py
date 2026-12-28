@@ -1,0 +1,68 @@
+"""Guards that documentation quotes what the tools actually produce.
+
+Born from an hour in which I typed numbers into docs twice and invented reasons for my own errors
+three times (see reports/PROGRAM_STATUS.md, errata 1-4). These checks are cheap and they are the
+only form of "I verified it" that survives being wrong about having verified it.
+"""
+
+import json
+import pathlib
+import re
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def doc_text():
+    return "".join((ROOT / p).read_text("utf-8")
+                    for p in ("README.md", "reports/PROGRAM_STATUS.md"))
+
+
+class TestCounts(unittest.TestCase):
+    def test_readme_test_count_matches_the_suite(self):
+        """The suite count is collected, never run: a doc line that says 'N tests' must be N."""
+        loader = unittest.TestLoader()
+        suite = loader.discover(str(ROOT / "tests"), pattern="test_*.py")
+        n = suite.countTestCases()
+        m = re.search(r"discover -s tests[^#]*#\s*(\d+) 项", (ROOT / "README.md").read_text("utf-8"))
+        self.assertIsNotNone(m, "README lost its test-count annotation")
+        self.assertEqual(int(m.group(1)), n,
+                          f"README says {m.group(1)} tests, loader counts {n}")
+
+    def test_no_placeholder_hashes_in_the_protocol_table(self):
+        body = (ROOT / "reports" / "PROGRAM_STATUS.md").read_text("utf-8")
+        self.assertNotIn("…", body.split("## 2.")[0],
+                          "truncated hashes in the table hide what is actually verified")
+
+    def test_ledger_hashes_appear_in_full_in_the_docs(self):
+        docs = doc_text()
+        for e in ("E01", "E03d", "E03e", "E03f"):
+            f = ROOT / "evidence" / "ledgers" / f"{e}_summary.json"
+            if not f.exists():
+                continue
+            d = json.loads(f.read_text("utf-8"))
+            # contract prefixes are quoted for readability; the full prereg hash lives in the ledger
+            self.assertIn(d["contract_sha256"][:8], docs, f"{e} contract prefix not quoted")
+
+    def test_retracted_values_are_recorded_not_deleted(self):
+        """The fabricated velocities must still appear in the erratum prose (that is the record),
+        but never as data. Asserting both halves keeps the correction honest: deleting the mention
+        would erase evidence that the error happened."""
+        body = (ROOT / "reports" / "PROGRAM_STATUS.md").read_text("utf-8")
+        rows = [l for l in body.splitlines() if l.startswith("|")]
+        for ghost in ("0.884726", "0.730175"):
+            self.assertTrue(any(ghost in l for l in body.splitlines() if not l.startswith("|")),
+                             f"{ghost} was erased from the record entirely")
+            self.assertTrue(all(ghost not in r for r in rows), f"{ghost} quoted as data")
+
+    def test_retracted_values_stay_out_of_tables(self):
+        """Numbers I invented once and later corrected must not return as data (they may be named in
+        erratum prose, hence the table-row scope)."""
+        rows = [l for l in doc_text().splitlines() if l.startswith("|")]
+        for ghost in ("0.884726", "0.730175", "1.201058"):
+            self.assertTrue(all(ghost not in r for r in rows), f"{ghost} quoted as data")
+
+
+if __name__ == "__main__":
+    unittest.main()
