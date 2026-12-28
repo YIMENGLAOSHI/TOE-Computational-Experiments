@@ -109,7 +109,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 306 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 308 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -122,7 +122,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 121 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 129 项跨工件一致性
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
 python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执
 python -m experiments.E05.run_e05 --mode quick          # 只跑 T1 证书（CI 用，破坏即非零退出）

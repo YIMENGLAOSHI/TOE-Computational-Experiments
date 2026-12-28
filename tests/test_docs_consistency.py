@@ -42,6 +42,37 @@ class TestProbeCoverage(unittest.TestCase):
         self.assertNotIn('"E01", "E02", "E03", "E03b"', src)
 
 
+class TestProbeCountIsNotStale(unittest.TestCase):
+    """Docs must quote the probe's real count.
+
+    Born from an updater that replaced a literal string once and then silently no-op'd, leaving
+    README claiming 121 checks while the probe reported 129. A one-shot sync script is not a guard;
+    running the probe here is.
+    """
+
+    def test_documented_probe_count_matches_the_probe(self):
+        import re as _re
+        import subprocess
+        import sys
+        out = subprocess.run([sys.executable, "ci/check_cross_protocol.py"],
+                              capture_output=True, text=True, timeout=900).stdout
+        m = _re.search(r"(\d+) checks passed", out)
+        self.assertIsNotNone(m, f"unexpected probe output: {out[-160:]}")
+        n = int(m.group(1))
+        for doc in ("README.md", "reports/PROGRAM_STATUS.md"):
+            body = (ROOT / doc).read_text("utf-8")
+            quoted = [int(x) for x in _re.findall(r"(\d+) 项跨工件一致性", body)]
+            self.assertTrue(quoted, f"{doc} no longer quotes the probe count at all")
+            self.assertEqual(quoted, [n] * len(quoted),
+                              f"{doc} quotes {quoted}, probe reports {n}")
+
+    def test_ledgers_are_discovered_not_listed(self):
+        src = (ROOT / "ci" / "check_cross_protocol.py").read_text("utf-8")
+        self.assertIn('glob("*_summary.json")', src)
+        self.assertNotIn('"E03e", "E04", "E05", "E06"', src,
+                          "the protocol list was hardcoded again")
+
+
 class TestCounts(unittest.TestCase):
     def test_readme_test_count_matches_the_suite(self):
         """The suite count is collected, never run: a doc line that says 'N tests' must be N."""
