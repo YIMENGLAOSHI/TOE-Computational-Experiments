@@ -75,6 +75,7 @@ tests/       unittest（stdlib），含反向对照
 | E08 | 用**亚桶首达时间**独立复测各向异性：E03f 那个 0.0 残差是收敛还是台阶量化锁死 | **supported（经 rev2 域对齐后；措辞按 §4h 新规修正）**：远场 $d\in[12,24]$ 上首达仪器给 $sup\_R(256)=1.211348$、$sup\_R(512)=1.211544$，对提交台阶值 $1.220126$ **差 0.008582**（阈 0.1；该检验只能排除 $>8.2\%$ 量级的分歧，故此处成立的是「两仪器**不矛盾**」，而非「吻合到 0.9\%」这种能力声明），自身残差 **0.000162**（阈 0.05）；$\rho=1$ 行 13 对位移**逐位相同**。⇒ **E03f 的"逐位不变"不是量化锁死**：不受半径整数化影响的独立仪器给出同一比值。"原 E08 冻结的近场窗 $d\in[2,8]$ 给 $1.092762$，与提交值差 0.127——按原规则会判 **rejected**，而那是一个由我的窗口造出的假否证（§7 已记录，数据照登不删）。**新增物理**：$sup\_R$ 随半径带变化（近场 1.09 / 全区间 1.18 / 远场 1.21），负侧每-hop 延迟随半径下降（截距 $-3.33$ vs 正侧 $-1.82$）⇒ 前沿**不是自相似的**，本仓库所有 $sup\_R$ 现一律标注为**远场**值。回执 3 张 （`evidence/ledgers/E08_summary.json`）|
 | E09 | 每个前缘节点自己的 logistic（用去饱和run 实测的 $a(t)$ 驱动）能否解释 E05 留下的 1.4% | **rejected / conjecture_wrong**：16 个节点全部可用（skip 0），预测**onset** 时刻近乎完美（中位 0.0、最大 0.0078 bucket），但预测**activation** 一律偏早——正侧 0.164–0.309、抑制侧 0.520–0.941 bucket，最差 0.941406 对阈 0.164609，且 100% 的节点偏差方向相同 ⇒ **每节点独立饱和不成立，偏差来自上游削顶的网络反馈**。守卫全部实际生效：S2-d 采样漂移 0.019531 < 阈 0.082305（不是积分器分辨率造出来的），S1 闭式解对 RK4+二分达 1.3e-10。附带量到：onset→θ 延迟随距离的增速在抑制侧是自由侧的 **2.9×**（0.288 vs 0.099 bucket/hop）。回执 16 项指标 / 8 张（契约 `b00bdf00`；收敛字段语义修正前的 8 张已归档）|
 | E09b | 在**远场带** $d\in[12,24]$ 上，每节点 logistic 能否解释**比值** $A$ 的饱和位移 | **inconclusive（自判效力不足）**：$B_2$ 观测 $|\Delta A|=0.011588$ 对阈 $0.04$ 通过，但**待解释效应只有 0.017755** ⇒ 阈宽于效应，该检验无法区分 $L$ 与「完全忽略饱和」的模型；无阈值的点估计给出 $f=-0.0064$，即 $L$ 对这道位移的解释量**约为零**（其预测比值距去饱和实测仅 7.4e-05：$A^{pred}=1.243232$ vs $A^{lin}_{line}=1.243306$，而饱和实测 $A=1.25482$）。$B_1$ 单线 onset 比值与全场台账 $sup\_R$ 差 0.008778（采样可迁移 ✓）；首次发射的 $B_3$ 因**跨模型锚点**与 $B_4$ 因**时间/比值单位混用**而误判 QUARANTINED，rev1 已改为同模型双对照 $B_3a/B_3b$ 与比值空间守卫——两处缺陷与原始数字全部保留在台账。回执 2 张（契约 `f5174b24`，prereg `4958b7a1`）|
+| E09c | 区间传播：这套仪器**有没有能力**判定 $L$（不新增任何测量） | **inconclusive（判定为『仪器不可判定』）**：间隙 $g=0.011514\pm0.112461$ 其误差棒是效应本身的 **9.8\times** ⇒ $g$ 未被分辨，$f$ **不存在**（按 PREREG 规定不得从分不清的分母造数）；要使判定成为可能需 $\delta t\le0.00103447$ 即窗长 $\ge967$ bucket（对应 $T\approx2148$ 层），**本仓库现有规模不可达**。缓存与台账一致性 $\le1.7\times10^-7$ ✓；回执记录 `code_fingerprint`，因为 `Contract.sha256(stable=True)` **故意**丢弃时间戳——修完 bug 重跑不会换新前缀 |
             "$sup\_R(512)=1.220126$（两轴逐位相同，对合差 **0.0**），与 $m=256$ 相比残差 **0.0** "
             "$\le0.05$；F0 用今天的代码重算归档档位，两个处理格**逐位复现** E03e；"
             "$\rho=1$ 行在 $m=512$ 仍是精确 $A=sup\_R=1.0$；锥序 0 违反。"
@@ -109,7 +110,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 308 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 320 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -122,7 +123,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 129 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 131 项跨工件一致性
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
 python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执
 python -m experiments.E05.run_e05 --mode quick          # 只跑 T1 证书（CI 用，破坏即非零退出）

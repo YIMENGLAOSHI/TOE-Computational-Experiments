@@ -1,0 +1,145 @@
+{
+ "contract_sha256": "a11da83e298ac52ee9828f5525edbe6f923e0060f7e25e47f51b5a4b7afa1240",
+ "generated_at_utc": "2026-12-28T13:56:59Z",
+ "overall": {
+  "classification": "inconclusive",
+  "failure_type": null,
+  "reason": "undecidable with this instrument: the gap g = 0.011514 +- 0.112461 is not resolved (half-width 9.8x its own size), so no fraction f exists - the test neither supports nor refutes L. To decide it at all needs delta_t <= 0.001034, i.e. a fit window >= 967 buckets (T ~ 2148 layers)",
+  "state": "INCONCLUSIVE"
+ },
+ "power": {
+  "D": {
+   "center": 0.011588,
+   "half": 0.112456
+  },
+  "DT_RES": 0.082305,
+  "cache_consistency": {
+   "A_lin_line_act": 1.4644e-08,
+   "A_meas_act": 1.66307e-07,
+   "A_pred_act": 5.8518e-08
+  },
+  "classify_about": "instrument",
+  "classify_state": "INCONCLUSIVE",
+  "decide_bar": 0.25,
+  "decision_point": 0.5,
+  "delta_f": null,
+  "delta_t_needed": 0.00103447,
+  "f_hi": null,
+  "f_lo": null,
+  "fits": {
+   "desat_act": {
+    "+": {
+     "delta_s": 0.02072002,
+     "dspan": [
+      12.0,
+      23.0
+     ],
+     "n": 12,
+     "s": 1.14800044,
+     "s_hi": 1.16872046,
+     "s_lo": 1.12728042,
+     "sum_abs": 36.0,
+     "sum_sq": 143.0,
+     "v": 0.87107981,
+     "v_hi": 0.88709072,
+     "v_lo": 0.8556366
+    },
+    "-": {
+     "delta_s": 0.03527337,
+     "dspan": [
+      12.0,
+      18.0
+     ],
+     "n": 7,
+     "s": 1.42731585,
+     "s_hi": 1.46258922,
+     "s_lo": 1.39204248,
+     "sum_abs": 12.0,
+     "sum_sq": 28.0,
+     "v": 0.70061578,
+     "v_hi": 0.71836888,
+     "v_lo": 0.68371897
+    }
+   },
+   "meas_act": {
+    "+": {
+     "delta_s": 0.02072002,
+     "dspan": [
+      12.0,
+      23.0
+     ],
+     "n": 12,
+     "s": 1.15305398,
+     "s_hi": 1.173774,
+     "s_lo": 1.13233396,
+     "sum_abs": 36.0,
+     "sum_sq": 143.0,
+     "v": 0.86726209,
+     "v_hi": 0.88313169,
+     "v_lo": 0.85195276
+    },
+    "-": {
+     "delta_s": 0.04232804,
+     "dspan": [
+      12.0,
+      17.0
+     ],
+     "n": 6,
+     "s": 1.446875,
+     "s_hi": 1.48920304,
+     "s_lo": 1.40454696,
+     "sum_abs": 9.0,
+     "sum_sq": 17.5,
+     "v": 0.69114471,
+     "v_hi": 0.71197335,
+     "v_lo": 0.67150011
+    }
+   },
+   "pred_act": {
+    "+": {
+     "delta_s": 0.02072002,
+     "dspan": [
+      12.0,
+      23.0
+     ],
+     "n": 12,
+     "s": 1.14806873,
+     "s_hi": 1.16878875,
+     "s_lo": 1.12734871,
+     "sum_abs": 36.0,
+     "sum_sq": 143.0,
+     "v": 0.87102799,
+     "v_hi": 0.88703699,
+     "v_lo": 0.85558661
+    },
+    "-": {
+     "delta_s": 0.03527337,
+     "dspan": [
+      12.0,
+      18.0
+     ],
+     "n": 7,
+     "s": 1.42731585,
+     "s_hi": 1.46258922,
+     "s_lo": 1.39204248,
+     "sum_abs": 12.0,
+     "sum_sq": 28.0,
+     "v": 0.70061578,
+     "v_hi": 0.71836888,
+     "v_lo": 0.68371897
+    }
+   }
+  },
+  "g": {
+   "center": 0.011514,
+   "half": 0.112461
+  },
+  "needed_window_buckets": 966.68,
+  "resolvable": false,
+  "solve": {
+   "delta_f_at_scale": 0.25,
+   "scale": 0.01256881
+  }
+ },
+ "preregistration_sha256": "0f579fd93a1cdf659fcfed35e658eeb6e4e6128ff558ab0e413c956b4a629f03"
+}

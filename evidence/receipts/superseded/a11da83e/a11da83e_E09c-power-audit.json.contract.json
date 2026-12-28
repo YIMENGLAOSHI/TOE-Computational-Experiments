@@ -1,0 +1,303 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "reading a different cache than the ledger's must trip the 1e-6 consistency gate"
+  ],
+  "null_models": [
+   "the E09b point estimates (no intervals)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "a729efe33c12324d34b3fd9615fa9aa2f678e4c8",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E09C-RESOLUTION-POWER",
+  "git_tag": null,
+  "model_id": "e09c.interval_propagation_of_resolution_bound",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-28T13:54:05Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E09c-decidability-L"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "no probability is used: three independent realisations gave bitwise identical results (E03e noise floor J=0.0), so error bars would be fictional; bounds are worst-case",
+   "if the gap g is not itself resolved (g_c <= g_half) no fraction is reported at all, rather than one computed off an unresolved denominator"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_interval_bounds",
+    "text": "Delta s <= delta_t*sum|d-dbar|/sum(d-dbar)^2 ; v=1/s ; A=v+/v- by interval arithmetic; f = 1 - |A_pred-A_meas|/g with f_lo,f_hi from interval endpoints"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "resolution_bound",
+    "provenance": "analytic",
+    "source": "delta_t = 1/W, W = 0.45*(T+2) (E03d rev10)",
+    "unit": "DELTA",
+    "value": 0.0823045267489712
+   },
+   {
+    "kind": "defined",
+    "name": "decision_rule",
+    "provenance": "analytic",
+    "source": "PREREG 2; 0.25 is half of the 0.5 decision point, no observation involved",
+    "unit": "-",
+    "value": {
+     "decide_bar": 0.25,
+     "half": 0.5
+    }
+   },
+   {
+    "kind": "measured_input",
+    "name": "inputs",
+    "provenance": "calibrated",
+    "source": "E09b_raw/nodes + ledger",
+    "unit": "-",
+    "value": "read-only caches from E09b"
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E09c: does the E09b instrument have the resolution to decide L at all? Interval propagation of the published bound, no new lattice runs.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "interval propagation vs the point estimates recorded in the E09b ledger (must agree to 1e-6 before anything is claimed)",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "delta_t may not be redefined to make the test decidable (PREREG 5.1)",
+   "widening the d span to gain power requires registering E09d first (PREREG 5.2)"
+  ],
+  "frozen_at_utc": "2026-12-28T13:54:05Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E09C-cache",
+    "operator": "<=",
+    "quantity": "max_abs_cache_mismatch",
+    "threshold": 1e-06,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09C-power",
+    "operator": "<=",
+    "quantity": "delta_f",
+    "threshold": 0.25,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09C-f",
+    "operator": ">=",
+    "quantity": "f_lo",
+    "threshold": 0.5,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "0f579fd93a1cdf659fcfed35e658eeb6e4e6128ff558ab0e413c956b4a629f03",
+  "stop_conditions": [
+   "delta_f > 0.25 -> INCONCLUSIVE about the INSTRUMENT; no claim about L either way",
+   "cache mismatch > 1e-6 -> QUARANTINED"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

@@ -1,0 +1,53 @@
+{
+ "experiment": "E09c",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09c-power-audit",
+   "classification": "inconclusive",
+   "contract_sha256": "a11da83e298ac52ee9828f5525edbe6f923e0060f7e25e47f51b5a4b7afa1240",
+   "experiment_id": "E09C-RESOLUTION-POWER",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "delta_f": null,
+    "f_lo": null,
+    "g_gap_center": 0.011514,
+    "max_abs_cache_mismatch": 1.66307e-07
+   },
+   "metrics": {
+    "delta_f": "KILL",
+    "f_lo": "KILL",
+    "g_gap_center": "INCONCLUSIVE",
+    "max_abs_cache_mismatch": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "analysis_only": true,
+    "coupling_w": 0.9,
+    "delta_t": 0.0823045267489712,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "perturbation": 1.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "0f579fd93a1cdf659fcfed35e658eeb6e4e6128ff558ab0e413c956b4a629f03",
+   "reasons": [
+    "undecidable with this instrument: the gap g = 0.011514 +- 0.112461 is not resolved (half-width 9.8x its own size), so no fraction f exists - the test neither supports nor refutes L. To decide it at all needs delta_t <= 0.001034, i.e. a fit window >= 967 buckets (T ~ 2148 layers)",
+    "f=[None,None]"
+   ],
+   "receipt": "a11da83e_E09c-power-audit.json",
+   "receipt_sha256": "c0e29473c411bd54d448b19efc85477c784ab2c435ec0745640368a082b8d3bc",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "INCONCLUSIVE"
+  }
+ ],
+ "verdict_tally": {
+  "INCONCLUSIVE": 1
+ }
+}

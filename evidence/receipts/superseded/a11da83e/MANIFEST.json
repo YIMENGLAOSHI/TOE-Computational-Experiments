@@ -1,0 +1,12 @@
+{
+ "archived_at_utc": "2026-12-28T13:54:45+00:00",
+ "contract_prefix": "a11da83e",
+ "identical_contract_hash": true,
+ "protocol_id": "E09C-RESOLUTION-POWER",
+ "receipt_count": 1,
+ "status": "superseded by a re-emission with an identical contract hash (analysis code changed)",
+ "verdict_tally": {
+  "INCONCLUSIVE": 1
+ },
+ "why": "the first emission's 'required resolution' field was a degenerate placeholder: when delta_f was infinite the solve was skipped, so it printed 0.082305 - the unchanged bound - in a slot that reads like a conclusion. Replaced by bisection over the real pipeline. Note for future readers: Contract.sha256(stable=True) drops wall-clock stamps by design, so re-emitting after a code fix keeps the SAME prefix; supersession is therefore recorded by this directory, not by a changed hash."
+}
