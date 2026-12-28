@@ -44,7 +44,11 @@ def main() -> int:
         (ok if cond else bad).append(f"{label}{(' :: ' + detail) if detail and not cond else ''}")
 
     L = {}
-    for e in ("E01", "E02", "E03", "E03b", "E03c", "E03d", "E03e", "E04", "E05", "E06"):
+    # Discovered from disk rather than listed by hand: the previous hard-coded tuple silently skipped
+    # E03f/E08/E09/E09b - i.e. every protocol newer than the line that defined the list, which is the
+    # same class of bug as a gate that cannot fail.
+    for e in sorted(p.stem.replace("_summary", "") for p in
+                     (ROOT / "evidence" / "ledgers").glob("*_summary.json")):
         p = ROOT / "evidence" / "ledgers" / f"{e}_summary.json"
         if p.exists():
             L[e] = rd(p)

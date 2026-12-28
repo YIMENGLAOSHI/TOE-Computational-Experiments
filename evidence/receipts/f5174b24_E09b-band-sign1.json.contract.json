@@ -1,0 +1,327 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "power guard: a model that merely reproduces the de-saturated front must not be scored as explaining the saturation shift",
+   "anchor matching: same-model comparisons only (PREREG 7 fixed a cross-model B3)"
+  ],
+  "null_models": [
+   "de-saturated front on the same node line",
+   "scalar logistic under measured a(t)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "2c482bd2f7c4a9d20de8298b549e77fa480dd7be",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E09B-RATIO-SPACE-L",
+  "git_tag": null,
+  "model_id": "e09b.node_logistic_far_band",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-28T08:17:13Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E09b-activation-ratio-delay"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the registered bar cannot resolve the published effect, so E09b is reported as under-powered by design; f is a threshold-free point estimate and may not flip the verdict",
+   "single-line band sampling sits ~+0.03 above the whole-field estimator in BOTH models, so any absolute A is sample-geometry bound (PREREG 7b)"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_ratio_explained",
+    "text": "A = slope(+)/slope(-) over |d| in the band; gap g = A(saturated) - A(de-saturated) on the same line; explained fraction f = 1 - |A_pred - A_meas|/|g|"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "band",
+    "provenance": "analytic",
+    "source": "PREREG 1: from 0.45/0.9*(T+2) and the layer>=hop geometry; no measurement",
+    "unit": "hops",
+    "value": [
+     12,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "1b derived; section 8 records bar >= effect makes the test uninformative",
+    "unit": "-",
+    "value": {
+     "bar_B": 0.04,
+     "effect_size_published": 0.017755,
+     "guard": 0.02
+    }
+   },
+   {
+    "kind": "measured_input",
+    "name": "anchors",
+    "provenance": "literature",
+    "source": "E03e/E03f/E05 ledgers, read-only comparison targets",
+    "unit": "-",
+    "value": {
+     "a_desaturated": 1.206383,
+     "a_saturated": 1.224138,
+     "field_superseded": 1.220126
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E09b: does the per-node logistic explain the activation ratio gap on the far band? The registered bar turned out wider than the effect -> under-powered.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "scalar per-node integration of the measured drive vs the de-saturated lattice run on the same node line",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no threshold may be retuned after seeing f; the power guard can only reduce claim strength",
+   "B2 passing while bar >= effect is recorded as inconclusive, never as supported"
+  ],
+  "frozen_at_utc": "2026-12-28T08:17:13Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E09b-B1",
+    "operator": "<=",
+    "quantity": "abs_line_onset_ratio_minus_field_superseded",
+    "threshold": 0.04,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09b-B2",
+    "operator": "<=",
+    "quantity": "abs_pred_minus_meas_activation_ratio",
+    "threshold": 0.04,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09b-B3a",
+    "operator": "<=",
+    "quantity": "abs_line_saturated_ratio_minus_published",
+    "threshold": 0.04,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09b-B3b",
+    "operator": "<=",
+    "quantity": "abs_line_desaturated_ratio_minus_published",
+    "threshold": 0.04,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09b-B4",
+    "operator": "<=",
+    "quantity": "abs_ratio_drift_m128_vs_m256",
+    "threshold": 0.02,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "4958b7a1a32bf6290bfe71093a8fb13244bcc9247d745b07201fa95cabd7b6b2",
+  "stop_conditions": [
+   "B1 or B3a/B3b fails -> QUARANTINED: the single-line sample is not commensurable",
+   "bar >= effect -> INCONCLUSIVE regardless of B2 (PREREG 8)"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

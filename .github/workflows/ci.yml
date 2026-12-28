@@ -62,6 +62,11 @@ jobs:
         # invariants still hold: the power gate refuses under-powered rungs and a cheap rung
         # (T=12, rho=1.0, m=16) computes. Nothing here may write the official ledger.
         run: python -u -m experiments.E03e.run_e03e --mode quick
+      - name: E09b tolerance + power audit (bar must at least cover its own derivation; effect recorded)
+        # Cheap, pure-arithmetic step. It re-derives 2*(2/W)/Delta_d from T and the band and asserts
+        # the registered bar is not *narrower* than that bound, and it prints the bar-vs-effect
+        # comparison that turned a would-be 'supported' into 'inconclusive' (E09b PREREG 8).
+        run: python -u -m experiments.E09b.run_e09b --mode quick
       - name: E08 fitter admissibility probe (the R^2 arithmetic that bit me once)
         # Pure arithmetic on synthetic arrivals, microseconds. It exists because an earlier revision
         # used slope/n inside the residual sum: R^2 collapsed toward 0 and the protocol would have

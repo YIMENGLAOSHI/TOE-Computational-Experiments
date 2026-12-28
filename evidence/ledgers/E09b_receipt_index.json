@@ -1,0 +1,93 @@
+{
+ "experiment": "E09b",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 2,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09b-band-sign-1",
+   "classification": "inconclusive",
+   "contract_sha256": "f5174b246ec46e2ecd265bc774c1f4e6d1c8db93435c352284390c2427891a1d",
+   "experiment_id": "E09B-RATIO-SPACE-L",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_ratio": 1.25482,
+    "explained_fraction_of_gap": -0.0064,
+    "sampling_transferability_B1": 0.008778
+   },
+   "metrics": {
+    "activation_ratio": "PASS",
+    "explained_fraction_of_gap": "INCONCLUSIVE",
+    "sampling_transferability_B1": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "4958b7a1a32bf6290bfe71093a8fb13244bcc9247d745b07201fa95cabd7b6b2",
+   "reasons": [
+    "B2 passed only because the bar (0.04) is wider than the effect being explained (0.017755): the test cannot separate L from a null that reproduces the de-saturated front, and L tracks it to 7.4e-05 - so the whole saturation shift is unaccounted for. Under-powered as posed (PREREG 8), not evidence either way",
+    "B1=True B2=True B3a=True B3b=True B4=True f=-0.0064"
+   ],
+   "receipt": "f5174b24_E09b-band-sign-1.json",
+   "receipt_sha256": "3d9eb0d76a362c611b3ff5879b967cbded0953f26fcf6091cca251f75ea85afa",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "cell_id": "E09b-band-sign1",
+   "classification": "inconclusive",
+   "contract_sha256": "f5174b246ec46e2ecd265bc774c1f4e6d1c8db93435c352284390c2427891a1d",
+   "experiment_id": "E09B-RATIO-SPACE-L",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_ratio": 1.243232,
+    "explained_fraction_of_gap": -0.0064,
+    "sampling_transferability_B1": 0.008778
+   },
+   "metrics": {
+    "activation_ratio": "PASS",
+    "explained_fraction_of_gap": "INCONCLUSIVE",
+    "sampling_transferability_B1": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "4958b7a1a32bf6290bfe71093a8fb13244bcc9247d745b07201fa95cabd7b6b2",
+   "reasons": [
+    "B2 passed only because the bar (0.04) is wider than the effect being explained (0.017755): the test cannot separate L from a null that reproduces the de-saturated front, and L tracks it to 7.4e-05 - so the whole saturation shift is unaccounted for. Under-powered as posed (PREREG 8), not evidence either way",
+    "B1=True B2=True B3a=True B3b=True B4=True f=-0.0064"
+   ],
+   "receipt": "f5174b24_E09b-band-sign1.json",
+   "receipt_sha256": "3c808a60a44ba13409905924284fb916ce49e25b4c3387ea2a3b2434e6a630d1",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "INCONCLUSIVE"
+  }
+ ],
+ "verdict_tally": {
+  "INCONCLUSIVE": 2
+ }
+}

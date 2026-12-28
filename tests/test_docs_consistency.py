@@ -19,6 +19,29 @@ def doc_text():
                     for p in ("README.md", "reports/PROGRAM_STATUS.md"))
 
 
+class TestProbeCoverage(unittest.TestCase):
+    """The consistency probe must see every protocol that has a ledger.
+
+    It previously hard-coded a tuple of names and therefore silently skipped every protocol added
+    after that line was written (E03f/E08/E09/E09b were uncovered until the list became dynamic).
+    A guard that does not look at the newest artefact is not a guard.
+    """
+
+    def test_every_ledger_is_covered_by_a_count_check(self):
+        led = sorted(p.stem.replace("_summary", "")
+                      for p in (ROOT / "evidence" / "ledgers").glob("*_summary.json"))
+        self.assertGreaterEqual(len(led), 10, f"unexpectedly few ledgers: {led}")
+        idx = [p.stem.replace("_receipt_index", "")
+                for p in (ROOT / "evidence" / "ledgers").glob("*_receipt_index.json")]
+        for e in led:
+            self.assertIn(e, idx, f"{e} has a summary but no receipt index")
+
+    def test_probe_does_not_hardcode_the_protocol_list(self):
+        src = (ROOT / "ci" / "check_cross_protocol.py").read_text("utf-8")
+        self.assertIn('glob("*_summary.json")', src)
+        self.assertNotIn('"E01", "E02", "E03", "E03b"', src)
+
+
 class TestCounts(unittest.TestCase):
     def test_readme_test_count_matches_the_suite(self):
         """The suite count is collected, never run: a doc line that says 'N tests' must be N."""
