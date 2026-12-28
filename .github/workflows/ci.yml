@@ -77,6 +77,11 @@ jobs:
         # check is the precondition that makes that hour meaningful: rho=1 must still give
         # A = sup_R = 1 bitwise. If a shared-layer edit moved that, every E03f rung is suspect.
         run: python -u -m experiments.E03f.run_e03f --mode quick
+      - name: Receipt provenance must match git history (which code emitted each number)
+        # ci/provenance.py maps every receipt back to the commit that introduced it and fingerprints
+        # the runner + shared model files AS OF THAT COMMIT. --check fails if the committed record no
+        # longer follows from history (e.g. a receipt rewritten or moved without re-recording).
+        run: python ci/provenance.py --check
       - name: E06 status guard (registered, deliberately unexecuted - asserted, not assumed)
         run: python ci/check_e06_status.py
       - name: E05 spectral certificate on the committed graph (cheap, and it gates T1)
