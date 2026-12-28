@@ -5,3 +5,5 @@
 {"at":"2026-12-26T16:58:35Z","cell_id":"E03d-T12-axis0-rho0.35","falsified_id":"FC-fe66c93a79","state":"FAIL"}
 {"at":"2026-12-26T17:34:27Z","cell_id":"E03d-T12-axis0-rho0.35","falsified_id":"FC-e59b98e59f","state":"FAIL"}
 {"at":"2026-12-27T10:06:30Z","cell_id":"E03d-T12-axis0-rho0.35","falsified_id":"FC-8195655841","state":"FAIL"}
+{"at":"2026-12-28T06:38:33Z","cell_id":"E09-node-line-d3","falsified_id":"FC-1c7cf577a0","state":"FAIL"}
+{"at":"2026-12-28T06:50:55Z","cell_id":"E09-node-line-d3","falsified_id":"FC-b00bdf009f","state":"FAIL"}

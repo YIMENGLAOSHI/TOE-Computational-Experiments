@@ -1,0 +1,19 @@
+{
+ "archived_at_utc": "2026-12-28T06:49:27+00:00",
+ "contract_prefix": "1c7cf577",
+ "protocol_id": "E09-NODE-LOGISTIC-FEEDBACK",
+ "receipt_count": 8,
+ "status": "superseded by the re-emission with corrected convergence semantics",
+ "unchanged_fields": [
+  "criteria",
+  "thresholds",
+  "node set",
+  "T",
+  "m",
+  "measured rows"
+ ],
+ "verdict_tally": {
+  "FAIL": 8
+ },
+ "why": "the first E09 receipts set convergence.pass to the outcome of the scientific test (S2-a), which made the repo-wide gate report 'convergence suite failed' for all 8 cells. convergence describes numerical convergence (the S2-d dt-drift guard: 0.0195 vs a 0.0823 bar, i.e. numerically converged). The verdict, metrics and every measured number are unchanged: E09 remains FAIL / rejected / conjecture_wrong."
+}

@@ -1,0 +1,339 @@
+{
+ "experiment": "E09",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 8,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09-node-line-d10",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.941406,
+    "delay_asymmetry_ratio": 2.9411763393566757,
+    "onset_time_error_median": 0.007812
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d10.json",
+   "receipt_sha256": "a97ecbfab4b9c4db6ac23156fc13651d70f7dc7b5b946fcb1a1a9471efc2fb75",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d3",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.519531,
+    "delay_asymmetry_ratio": 2.9574476969975363,
+    "onset_time_error_median": 0.0
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d3.json",
+   "receipt_sha256": "5611607a817e76b22bc9f7218a8f6c11571b610a51a0812cacaaafd309a511fa",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d4",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.621094,
+    "delay_asymmetry_ratio": 2.9562496,
+    "onset_time_error_median": 0.0
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d4.json",
+   "receipt_sha256": "8902d3c1e3f96cfa7c2806a222e8dcd764eb0b0bfdb0c09dfad29b64c7c83f18",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d5",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.710938,
+    "delay_asymmetry_ratio": 2.952112143844571,
+    "onset_time_error_median": 0.003906
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d5.json",
+   "receipt_sha256": "f9080caf17737c972f62d0ff19ec27a9fe82fa140054429346e392705b1249fd",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d6",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.773438,
+    "delay_asymmetry_ratio": 2.950390817689263,
+    "onset_time_error_median": 0.003906
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d6.json",
+   "receipt_sha256": "efc6aa6ed48f5229138375b2b544c38aae5c57c5defb8f25df3f7c0fd04e9ec3",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d7",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.828125,
+    "delay_asymmetry_ratio": 2.9484024847720907,
+    "onset_time_error_median": 0.0
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d7.json",
+   "receipt_sha256": "f18a47138b60056a22387b89f772014cb1472fad35c1f141cf3b6b35716919c9",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d8",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.875,
+    "delay_asymmetry_ratio": 2.9461350900406424,
+    "onset_time_error_median": 0.003906
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d8.json",
+   "receipt_sha256": "e43eb4af46b8826cdbf5d334f79f26da365fa64b67e82ec9739c84f3556d65d1",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "cell_id": "E09-node-line-d9",
+   "classification": "rejected",
+   "contract_sha256": "b00bdf009fdf569f16a01111336ea12af8fc7c74f5d2231447a2ae8e4a5d9b4c",
+   "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_time_error_max": 0.910156,
+    "delay_asymmetry_ratio": 2.943693837837838,
+    "onset_time_error_median": 0.007812
+   },
+   "metrics": {
+    "activation_time_error_max": "FAIL",
+    "delay_asymmetry_ratio": "INCONCLUSIVE",
+    "onset_time_error_median": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+   "reasons": [
+    "per-node logistic delay fails: worst 0.941406 vs bar 0.164609 over 16 nodes - the activation deviation comes from network saturation feedback (upstream clipping), not from an isolated node delay, so E05's 1.4% needs a different account entirely",
+    "S2a_max=0.941406 S2b_rel=0.175144 rows=16 onset_med=0.0"
+   ],
+   "receipt": "b00bdf00_E09-node-line-d9.json",
+   "receipt_sha256": "3443f424ba3e9ee78b9b71492cfc67ae72070e261609b51da1a381cd5bbf8610",
+   "runtime_ms": 64349.99999999999,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 8
+ }
+}

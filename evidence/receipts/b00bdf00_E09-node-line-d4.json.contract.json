@@ -1,0 +1,317 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "predicted onset times (err_on) must be near zero if the de-saturated drive is the right input; a large err_on would mean the drive series itself is misattributed"
+  ],
+  "null_models": [
+   "per-node scalar logistic under measured linear drive (this protocol's null)",
+   "the de-saturated lattice run (E05) as the no-saturation reference"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "47f66fc1593dd213afafccc1b5e91eeaa34ba755",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E09-NODE-LOGISTIC-FEEDBACK",
+  "git_tag": null,
+  "model_id": "e09.scalar_logistic_under_measured_drive",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-28T06:50:55Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E09-per-node-saturation"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the null model deliberately contains no free parameter: a(t) is measured, not fitted, and only the (1-x) factor differs from the drive run's own dynamics",
+   "the drive run clamps x to [0,1] exactly as the committed model does (verified by tests/test_model_probe.py), so the comparison isolates upstream *timing*, not a missing cap",
+   "constant-drive logistic was refuted by measurement before use (x_inf < theta for 14/16 nodes at T=12), which is why E09 integrates the measured a(t) - PREREG section 8"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_node_logistic",
+    "text": "kappa = w*a + lam ; x(t+dt) = clamp(x + dt*(a(t)(1-x) - lam x)) ; crossings of eps and theta from x(0)=0, with a(t) taken from the de-saturated run"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "geometry",
+    "provenance": "calibrated",
+    "source": "committed E03e/E03f geometry and graded rung",
+    "unit": "-",
+    "value": [
+     25,
+     256
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "node_selection",
+    "provenance": "analytic",
+    "source": "PREREG 9b - earliest layer that can host displacement d",
+    "unit": "-",
+    "value": "(b_s+d, x_s +/- d, y_s), d in [3,10]"
+   },
+   {
+    "kind": "defined",
+    "name": "null_model",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": "x' = a(t)(1-x) - lam x with a(t) measured in linear=True"
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "PREREG sections 3 and 8; 2/W and W/(T+2) from E03d rev10 resolution",
+    "unit": "-",
+    "value": {
+     "S1_closed_vs_rk4": 1e-06,
+     "S2a_buckets": 0.164609,
+     "S2b_relative": 0.006097,
+     "skip_fraction": 0.2
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E09: is the activation-family deviation an isolated-node saturation delay, or network feedback through upstream clipping?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "scalar per-node integration under measured drive vs the full lattice run of the same node",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "the bar 2/W is a property of the fit window; it may not be replaced by a percentage of the speed ratio after seeing which passes (PREREG stop-line 4)",
+   "nodes may be skipped only when times or drive are genuinely absent, and the skip fraction is itself a failable quantity"
+  ],
+  "frozen_at_utc": "2026-12-28T06:50:55Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E09-S2a",
+    "operator": "<=",
+    "quantity": "max_abs_activation_time_error",
+    "threshold": 0.164609,
+    "unit": "DELTA"
+   },
+   {
+    "claim_id": "E09-S2b",
+    "operator": "<=",
+    "quantity": "median_activation_time_error_over_mean_delay",
+    "threshold": 0.006097,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09-S2skip",
+    "operator": "<=",
+    "quantity": "skipped_node_fraction",
+    "threshold": 0.2,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "66eacf990010feb9190f945fbe8b4676dda8e4c3bc6f2e100fa86d4c4afd5c37",
+  "stop_conditions": [
+   "S1 (closed form vs RK4+bisection) must pass at 1e-6 before S2 runs; the first 9.9e-5 failure was diagnosed as reference grid quantisation - the bar stayed, the reference got sharper (PREREG 8)",
+   "S2-a fails -> rejected/conjecture_wrong: the deviation is network-level, and E05's 1.4% must be described as upstream saturation coupling, not per-node delay"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

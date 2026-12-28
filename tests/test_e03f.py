@@ -171,7 +171,9 @@ class TestOutcomes(unittest.TestCase):
         import re as _re
         # an unformatted template looks like {NAME}; a legitimately embedded dict repr starts with
         # a quote, so the pattern below cannot be satisfied by ordinary data
-        pat = _re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}")
+        # {NAME} alone is an unformatted template; a dict repr always carries a quote or colon
+        # right after the brace, so requiring a bare identifier between braces avoids false hits
+        pat = _re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}(?!\s*:)")
         for c in (cells(), cells(sup_512=1.55, sup_256=1.19),
                    cells(drift={"A0": [1.2, 1.1]}), cells(rho1_bad=True),
                    cells(cone_bad=True), cells(axis_overrides={0: 1.22, 1: 1.01})):

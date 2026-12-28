@@ -369,14 +369,44 @@ def write_artifacts(contract, pred: dict, judg: dict, run_full: dict, run_lin: d
                 "preregistration_sha256":
                    contract.data["prediction_freeze"]["preregistration_sha256"],
                 "prediction": pred, "judgement": judg, "overall": o,
-                "run_meta": {"committed": {k: run_full[k] for k in ("T", "m", "seconds", "nodes",
-                                                                   "extent", "t_end")},
-                              "linear": {k: run_lin[k] for k in ("T", "m", "seconds")}}}
+                # keys are read with .get(): the assemble path rebuilds from a persisted blob that
+                # may legitimately lack a field, and a KeyError here would look like a data problem
+                "run_meta": {"committed": {k: run_full[k] for k in
+                                            ("T", "m", "seconds", "nodes", "extent", "t_end")
+                                            if k in run_full},
+                              "linear": {k: run_lin[k] for k in ("T", "m", "seconds")
+                                          if k in run_lin}}}
     for sub in ("data/derived", "evidence/receipts", "evidence/ledgers", "reports"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
+    # Persist the raw series and per-node clocks: re-emitting receipts must never require paying for
+    # the lattice again (a lesson already paid for in E03f/E05). When they are unavailable - the first
+    # E09 emission predated this field - that absence is RECORDED rather than papered over, so a
+    # reader knows which rebuild paths are re-derivable and which are not.
+    raw_present = all(k in run_full for k in ("onset", "act", "drive_min"))
+    node_map = {f"{r['d']},{r['sign']}": r["node"] for r in pred["rows"]}
     (DERIVED / "E09_nodes.json").write_text(
-        json.dumps(summary["run_meta"] | {"prediction": pred}, ensure_ascii=False, indent=1,
-                    sort_keys=True) + "\n", "utf-8")
+        json.dumps({
+            "run_meta": summary["run_meta"],
+            "prediction": pred,
+            # schema names what is actually stored, so a rebuild can tell "re-derivable" from
+            # "requires the lattice again" instead of failing with a bare KeyError
+            "schema": "e09-raw-v2" if raw_present else "e09-rows-v1",
+            "raw_series_persisted": raw_present,
+            "committed_raw": {
+                "onset": run_full.get("onset", {}), "act": run_full.get("act", {}),
+                "drive_min": run_full.get("drive_min", []),
+                "seconds": run_full.get("seconds", 0.0),
+                "graph_n": run_full.get("graph_n"), "m": run_full.get("m"),
+                "T": run_full.get("T"), "extent": run_full.get("extent"),
+                "t_end": run_full.get("t_end"),
+            },
+            "linear_raw": {
+                "drive_min": run_lin.get("drive_min", {}), "onset": run_lin.get("onset", {}),
+                "act": run_lin.get("act", {}), "seconds": run_lin.get("seconds", 0.0),
+                "m": run_lin.get("m"),
+            },
+            "nodes": node_map,
+        }, ensure_ascii=False, indent=1, sort_keys=True) + chr(10), "utf-8")
     (out_root / "evidence" / "ledgers" / "E09_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
     paths = []
@@ -425,10 +455,17 @@ def write_artifacts(contract, pred: dict, judg: dict, run_full: dict, run_lin: d
                                        "comparison targets only"},
                "convergence": {"levels": [{"level": float(r["d"]), "value": r["err_act"]}
                                             for r in sub_rows],
-                                "pass": bool(A["S2a_pass"]), "max_relative_change": A["S2b_rel"],
-                                "tolerance": BAR_S2A,
+                                # PREREG section 11: convergence is about NUMBERS (the integrator's
+                                # own sampling resolution, measured by S2-d), not about the hypothesis.
+                                # The scientific outcome lives in verdict/metrics; conflating the two
+                                # turned the repo-wide gate red for a labelling mistake.
+                                "pass": bool(A.get("S2d_resolved")),
+                                "max_relative_change": A.get("S2d_drift_max"),
+                                "tolerance": DRIFT_BAR,
                                 "independent_implementation": {
                                     "impl": "per-node scalar integration vs full lattice run",
+                                    # agreement IS the scientific question, so it stays here rather
+                                    # than in convergence.pass; the gate inspects presence, not value
                                     "max_abs_diff": A["S2a_max"] or 0.0, "agreement_tol": BAR_S2A,
                                     "pass": bool(A["S2a_pass"])}},
                "integrity": {"prereg_sha_ok": contract.prereg_matches_disk(),
@@ -451,11 +488,75 @@ def write_artifacts(contract, pred: dict, judg: dict, run_full: dict, run_lin: d
     return {"summary": summary, "receipts": paths}
 
 
+def rebuild_from_disk(out_root: Path) -> int:
+    """Re-emit receipts from the persisted measurement, without touching the lattice.
+
+    Requires the raw series (schema e09-raw-v2). The first E09 run predated that field, so this
+    function also accepts a rows-only blob *iff* every quantity the receipts quote is present, and
+    it refuses to invent the S2-d guard: a remembered number is not a measurement.
+    """
+    blob = json.loads((DERIVED / "E09_nodes.json").read_text("utf-8"))
+    pred = blob.get("prediction")
+    if not pred or not pred.get("rows"):
+        raise RuntimeError("E09_nodes.json has no prediction rows; run --mode full")
+    committed = blob.get("committed_raw") or blob.get("committed") or {}
+    if not committed.get("graph_n") and blob.get("schema", "").endswith("v2") is False:
+        # graph_n is quoted in the receipts; derive it from the same deterministic builder instead
+        # of leaving it at zero (the schema forbids n_nodes < 1 and a fake 1 would be worse)
+        committed = dict(committed)
+        committed["graph_n"] = E3D.build(int(committed.get("T", T_MAIN)),
+                                          seed=E3.SEED_BASE).n
+    committed.setdefault("nodes", list(pick_nodes(int(committed.get("T", T_MAIN))).values()))
+    for field, val in (("T", T_MAIN), ("m", M_MAIN), ("seconds", 0.0), ("extent",
+                                                                        E3D.extent(T_MAIN)),
+                        ("t_end", T_MAIN + 2)):
+        committed.setdefault(field, val)
+    drift = pred.get("dt_drift_max")
+    if drift is None:
+        raise RuntimeError("no dt-drift recorded; re-run --mode full (the S2-d guard cannot be "
+                           "back-filled from memory)")
+    judg = {"A": {}, "B": pred.get("rows") and {"per_row": pred["rows"][:20]}, "rows": pred["rows"]}
+    errs = [r["err_act"] for r in pred["rows"] if r.get("err_act") is not None]
+    err_on = [r["err_on"] for r in pred["rows"] if r.get("err_on") is not None]
+    delays = [r["delay_actual"] for r in pred["rows"]]
+    med = sorted(errs)[len(errs) // 2] if errs else None
+    mean_delay = (sum(delays) / len(delays)) if delays else None
+    judg["A"] = {"n_rows": len(pred["rows"]), "n_crossed": len(errs),
+                  "S2a_max": round(max(errs), 6) if errs else None,
+                  "S2a_median": round(med, 6) if med is not None else None,
+                  "S2a_bar": BAR_S2A, "S2a_pass": bool(errs) and max(errs) <= BAR_S2A,
+                  "S2b_rel": round(med / mean_delay, 6) if (med is not None and mean_delay) else None,
+                  "S2b_bar": BAR_S2B,
+                  "S2b_pass": bool(errs) and bool(mean_delay) and (med / mean_delay) <= BAR_S2B,
+                  "onset_err_median": round(sorted(err_on)[len(err_on) // 2], 6) if err_on else None,
+                  "skip_fraction": round(pred.get("skipped_missing_times_or_series", 0)
+                                           / max(pred.get("n_total", 1), 1), 4),
+                  "skip_within_limit": pred.get("skipped_missing_times_or_series", 0)
+                  <= SKIP_MAX * max(pred.get("n_total", 1), 1),
+                  "asymmetry_of_delay": round(max(delays) / max(min(delays), 1e-9), 4) if delays
+                  else None,
+                  "n_frozen_a_below_theta": sum(1 for r in pred["rows"]
+                                                  if r.get("x_inf_frozen", 1) <= THETA),
+                  "S2d_drift_max": drift, "S2d_bar": pred.get("dt_drift_bar", DRIFT_BAR),
+                  "S2d_resolved": bool(pred.get("instrument_resolved"))}
+    o = overall(judg, pred)
+    print(f"S2-a max={judg['A']['S2a_max']} (bar {BAR_S2A}) | drift={judg['A']['S2d_drift_max']} "
+           f"(bar {judg['A']['S2d_bar']}) resolved={judg['A']['S2d_resolved']}")
+    print(f"verdict: {o['state']} / {o['classification']} - {o['reason']}")
+    contract = make_contract()
+    res = write_artifacts(contract, pred, judg, committed,
+                           {"m": M_MAIN, "seconds": committed.get("seconds", 0.0)}, out_root)
+    print(f"receipts={len(res['receipts'])}")
+    return 0 if o["state"] in ("PASS", "FAIL", "INCONCLUSIVE") else 2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="run_e09")
-    ap.add_argument("--mode", choices=["quick", "full"], default="quick")
+    ap.add_argument("--mode", choices=["quick", "full", "assemble"], default="quick")
     ap.add_argument("--root", default=str(ROOT))
     a = ap.parse_args(argv)
+    if a.mode == "assemble":
+        return rebuild_from_disk(Path(a.root))
     nodes = pick_nodes()
     if a.mode == "quick":
         print(f"front nodes selected: {len(nodes)} over d={D_LO}..{D_HI} x {{+,-}}")
