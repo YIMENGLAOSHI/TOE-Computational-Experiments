@@ -27,6 +27,19 @@ class TestProbeCoverage(unittest.TestCase):
     A guard that does not look at the newest artefact is not a guard.
     """
 
+    def test_program_status_is_not_truncated(self):
+        """A `Path.write_text` opens with "w", so an exception raised *during* the write (an
+        UnicodeEncodeError from a stray emoji escape, say) leaves the file truncated rather than
+        untouched. That happened to this file on real work, and the only reason it was caught is that a
+        cross-protocol guard quoted a number that had gone missing. Structural anchors + a size floor
+        make the same accident fail loudly in one place. Fix shape: write a temp file, then os.replace."""
+        body = (ROOT / "reports" / "PROGRAM_STATUS.md").read_text("utf-8")
+        for sec in ("## 4.", "## 5. 下一步候选", "## 6. 阅读建议"):
+            self.assertIn(sec, body, f"PROGRAM_STATUS lost section {sec!r} (file truncated?)")
+        for sub in ("4a", "4b", "4c", "4d", "4e", "4f", "4g", "4h", "4i", "4j", "4k", "4l"):
+            self.assertIn(f"## {sub}.", body, f"PROGRAM_STATUS lost subsection {sub} (file truncated?)")
+        self.assertGreater(len(body), 12000, "PROGRAM_STATUS shrank below a plausible size")
+
     def test_every_ledger_is_covered_by_a_count_check(self):
         led = sorted(p.stem.replace("_summary", "")
                       for p in (ROOT / "evidence" / "ledgers").glob("*_summary.json"))

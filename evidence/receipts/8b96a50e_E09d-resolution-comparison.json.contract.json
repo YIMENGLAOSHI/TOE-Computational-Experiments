@@ -1,0 +1,316 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "E09c's 1/W run is kept as the control branch: it must reproduce E09c's undecidable verdict"
+  ],
+  "null_models": [
+   "L (per-node logistic under measured a(t))",
+   "the de-saturated front (explains none of the shift)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "9bc6f3f7c99496d8056b76b673f961c66ae14581",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E09D-SUBSTEP-RESOLUTION",
+  "git_tag": null,
+  "model_id": "e09d.interval_propagation_substep_dt",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T02:50:01Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E09d-activation-ratio-L"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the times analysed are substep-resolution arrival times, not radius stairs, so 1/m (not 1/W) is their quantisation; using 1/W made a decidable test appear undecidable (PREREG 0)",
+   "both delta_t variants are reported so the dependence of the verdict on the resolution assumption is visible rather than buried"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_substep_intervals",
+    "text": "|Delta s| <= delta_t*sum|d-dbar|/sum(d-dbar)^2 with delta_t = 1/m; A and f by endpoint arithmetic; same algebra as E09c, different resolution bound"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "delta_t_primary",
+    "provenance": "calibrated",
+    "source": "onset/act are written per substep in step(); m=256 (code fact, PREREG 2)",
+    "unit": "DELTA",
+    "value": 0.00390625
+   },
+   {
+    "kind": "defined",
+    "name": "delta_t_alternative",
+    "provenance": "analytic",
+    "source": "1/W belongs to the extremal max-radius estimator; reported side by side",
+    "unit": "DELTA",
+    "value": 0.08230453
+   },
+   {
+    "kind": "defined",
+    "name": "decision",
+    "provenance": "analytic",
+    "source": "inherited from E09c PREREG 2",
+    "unit": "-",
+    "value": {
+     "decide_bar": 0.25,
+     "half": 0.5
+    }
+   },
+   {
+    "kind": "measured_input",
+    "name": "cache_consistency",
+    "provenance": "calibrated",
+    "source": "E09b ledger read-only",
+    "unit": "-",
+    "value": {
+     "act_desat": 0.0,
+     "act_pred": 0.0,
+     "act_sat": 0.0
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E09d: is L decidable once the time bound matches the estimator that produced the numbers? Both resolutions reported.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "interval algebra reused from E09c's pure functions; inputs cross-checked against the E09b ledger",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "delta_t may not be switched to whichever branch is preferred; both are reported",
+   "if g is unresolved, no fraction may be reported (inherited from E09c PREREG 1)"
+  ],
+  "frozen_at_utc": "2026-12-29T02:50:01Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E09D-cache",
+    "operator": "<=",
+    "quantity": "max_abs_cache_mismatch",
+    "threshold": 1e-06,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09D-power",
+    "operator": "<=",
+    "quantity": "delta_f",
+    "threshold": 0.25,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09D-fhi",
+    "operator": "<=",
+    "quantity": "f_hi",
+    "threshold": 0.5,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "b646ab1fdbe90ec18d9de06cd753d87c040af115b0252ae1dda2032f2aaf7875",
+  "stop_conditions": [
+   "cache mismatch > 1e-6 -> QUARANTINED",
+   "undecidable at 1/m -> inconclusive about the instrument, not about L"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

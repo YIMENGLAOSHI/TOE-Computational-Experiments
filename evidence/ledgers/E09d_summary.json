@@ -1,0 +1,111 @@
+{
+ "cache_consistency": {
+  "act_desat": 0.0,
+  "act_pred": 0.0,
+  "act_sat": 0.0
+ },
+ "code_fingerprint": "f2d2cc7fc5bf5812",
+ "contract_sha256": "8b96a50e7712901d8b17ef9eec9d4532477723f2f4eb932449d470af6c4b968a",
+ "generated_at_utc": "2026-12-29T02:50:01Z",
+ "overall": {
+  "classification": "inconclusive",
+  "failure_type": null,
+  "reason": "at delta_t=0.00390625 the gap itself IS resolved (g=0.011514 +/- 0.005336), but dividing by that small g inflates the fraction: delta_f=1.184103 > 0.25, so f in [-1.739266,0.628939] is compatible with both 'L explains all' and 'L explains nothing'. Decidable only at delta_t <= 0.001034472 (m >= 967)",
+  "state": "INCONCLUSIVE"
+ },
+ "preregistration_sha256": "b646ab1fdbe90ec18d9de06cd753d87c040af115b0252ae1dda2032f2aaf7875",
+ "resolution_branches": {
+  "extremal_1_over_W": {
+   "A": {
+    "act_desat": {
+     "center": 1.243306,
+     "half": 0.053183
+    },
+    "act_pred": {
+     "center": 1.243232,
+     "half": 0.053179
+    },
+    "act_sat": {
+     "center": 1.25482,
+     "half": 0.059277
+    },
+    "on_pred": {
+     "center": 1.20967,
+     "half": 0.04022
+    },
+    "on_sat": {
+     "center": 1.211348,
+     "half": 0.040222
+    }
+   },
+   "D": {
+    "center": 0.011588,
+    "half": 0.112456
+   },
+   "class_about": "instrument",
+   "class_state": "INCONCLUSIVE",
+   "decidable": false,
+   "delta_f": null,
+   "delta_t": 0.08230453,
+   "f_hi": null,
+   "f_lo": null,
+   "g": {
+    "center": 0.011514,
+    "half": 0.112461,
+    "resolved": false
+   },
+   "onset_control": 0.001678
+  },
+  "substep_1_over_m": {
+   "A": {
+    "act_desat": {
+     "center": 1.243306,
+     "half": 0.002523
+    },
+    "act_pred": {
+     "center": 1.243232,
+     "half": 0.002523
+    },
+    "act_sat": {
+     "center": 1.25482,
+     "half": 0.002812
+    },
+    "on_pred": {
+     "center": 1.20967,
+     "half": 0.001908
+    },
+    "on_sat": {
+     "center": 1.211348,
+     "half": 0.001908
+    }
+   },
+   "D": {
+    "center": 0.011588,
+    "half": 0.005336
+   },
+   "class_about": "instrument",
+   "class_state": "INCONCLUSIVE",
+   "decidable": false,
+   "delta_f": 1.184103,
+   "delta_t": 0.00390625,
+   "f_hi": 0.628939,
+   "f_lo": -1.739266,
+   "g": {
+    "center": 0.011514,
+    "half": 0.005336,
+    "resolved": true
+   },
+   "onset_control": 0.001678,
+   "resolution_requirement": {
+    "already_decidable_at_current_m": false,
+    "delta_t_needed": 0.001034472,
+    "m_needed": 967
+   }
+  }
+ },
+ "resolution_requirement": {
+  "already_decidable_at_current_m": false,
+  "delta_t_needed": 0.001034472,
+  "m_needed": 967
+ }
+}

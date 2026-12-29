@@ -1,0 +1,54 @@
+{
+ "experiment": "E09d",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09d-resolution-comparison",
+   "classification": "inconclusive",
+   "contract_sha256": "8b96a50e7712901d8b17ef9eec9d4532477723f2f4eb932449d470af6c4b968a",
+   "experiment_id": "E09D-SUBSTEP-RESOLUTION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "extremal_branch_delta_f": null,
+    "max_abs_cache_mismatch": 0.0,
+    "substep_branch_delta_f": 1.184103,
+    "substep_branch_f_hi": 0.628939
+   },
+   "metrics": {
+    "extremal_branch_delta_f": "INCONCLUSIVE",
+    "max_abs_cache_mismatch": "PASS",
+    "substep_branch_delta_f": "KILL",
+    "substep_branch_f_hi": "FAIL"
+   },
+   "params": {
+    "T": 25,
+    "analysis_only": true,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "b646ab1fdbe90ec18d9de06cd753d87c040af115b0252ae1dda2032f2aaf7875",
+   "reasons": [
+    "at delta_t=0.00390625 the gap itself IS resolved (g=0.011514 +/- 0.005336), but dividing by that small g inflates the fraction: delta_f=1.184103 > 0.25, so f in [-1.739266,0.628939] is compatible with both 'L explains all' and 'L explains nothing'. Decidable only at delta_t <= 0.001034472 (m >= 967)",
+    "substep f=[-1.739266,0.628939] delta_f=1.184103",
+    "extremal (E09c) f=[None,None] delta_f=None"
+   ],
+   "receipt": "8b96a50e_E09d-resolution-comparison.json",
+   "receipt_sha256": "b393feaa676571f592e599fe7c4398620d15c87d9877572f19ac2560f2dc722b",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "INCONCLUSIVE"
+  }
+ ],
+ "verdict_tally": {
+  "INCONCLUSIVE": 1
+ }
+}
