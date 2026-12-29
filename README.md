@@ -102,6 +102,8 @@ tests/       unittest（stdlib），含反向对照
 ## 程序总况
 
 一页纸的协议一览、证据链形状、负结果台账内容与当前在跑的协议：`reports/PROGRAM_STATUS.md`
+
+**接手这份工作请先读 `reports/AGENT_HANDOFF.md`**：现状、本环境的硬约束（只通 api.github.com、后台进程会被回收、内存 $\Theta(m\times n)$）、我踩过的坑与守卫测试、以及按价值排序的后续规划（P0 让 $m\ge967$ 跑得起来 + 逐位等价性门槛；P1 把"功效阈吞掉结论"做成通用守卫；P2 用已缓存的驱动序列做 $\theta$ 稳健性，零算力）。
 （其数字全部现取于 `evidence/ledgers/`，与磁盘不符时以磁盘为准）。
 
 ## 正式回执索引
