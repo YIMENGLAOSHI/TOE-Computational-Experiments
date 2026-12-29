@@ -203,6 +203,16 @@
   },
   {
    "declared_in": [
+    "E09g-theta-0p25.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_gap_at_theta_half_minus_ledger",
+   "thresholds": [
+    1e-06
+   ]
+  },
+  {
+   "declared_in": [
     "E09b-band-sign-1.json"
    ],
    "operator": "<=",
@@ -289,6 +299,26 @@
    "quantity": "abs_ratio_drift_m128_vs_m256",
    "thresholds": [
     0.02
+   ]
+  },
+  {
+   "declared_in": [
+    "E09g-theta-0p25.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_replay_minus_ledger_desaturated_ratio_at_theta_half",
+   "thresholds": [
+    0.04
+   ]
+  },
+  {
+   "declared_in": [
+    "E09g-theta-0p25.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_replay_minus_ledger_saturated_ratio_at_theta_half",
+   "thresholds": [
+    0.04
    ]
   },
   {
@@ -650,6 +680,16 @@
   },
   {
    "declared_in": [
+    "E09g-theta-0p25.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_over_theta_abs_gap_over_min_over_theta_abs_gap",
+   "thresholds": [
+    2.0
+   ]
+  },
+  {
+   "declared_in": [
     "E05-linear-m128.json"
    ],
    "operator": "<=",
@@ -676,6 +716,16 @@
    "quantity": "median_freq_shift_drop",
    "thresholds": [
     0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E09g-theta-0p25.json"
+   ],
+   "operator": ">=",
+   "quantity": "min_band_points_per_side_per_theta",
+   "thresholds": [
+    4.0
    ]
   },
   {

@@ -41,6 +41,7 @@
 | `abs_d_s_minus_degree_null` | `>` | 0.300000 | E01-lattice_dag_d1-N1024.json |
 | `abs_d_s_minus_expected` | `<=` | 0.350000 | E01-lattice_dag_d1-N1024.json |
 | `abs_energy_rel_error` | `<=` | 3.000000 | E04-drop-E32.json |
+| `abs_gap_at_theta_half_minus_ledger` | `<=` | 0.000001 | E09g-theta-0p25.json |
 | `abs_line_desaturated_ratio_minus_published` | `<=` | 0.040000 | E09b-band-sign-1.json |
 | `abs_line_onset_ratio_minus_field_superseded` | `<=` | 0.040000 | E09b-band-sign-1.json |
 | `abs_line_saturated_ratio_minus_published` | `<=` | 0.040000 | E09b-band-sign-1.json |
@@ -50,6 +51,8 @@
 | `abs_null_anisotropy_minus_one_at_ref` | `<=` | 0.200000 | E03c-T24-fr0.2_r1.json |
 | `abs_pred_minus_meas_activation_ratio` | `<=` | 0.040000 | E09b-band-sign-1.json |
 | `abs_ratio_drift_m128_vs_m256` | `<=` | 0.020000 | E09b-band-sign-1.json |
+| `abs_replay_minus_ledger_desaturated_ratio_at_theta_half` | `<=` | 0.040000 | E09g-theta-0p25.json |
+| `abs_replay_minus_ledger_saturated_ratio_at_theta_half` | `<=` | 0.040000 | E09g-theta-0p25.json |
 | `abs_rho1_anisotropy_minus_1` | `<=` | 0.050000 | E03e-T12-ax0-rho1.0-m128.json |
 | `abs_rho1_field_minus_1` | `<=` | 0.000000 | E03f-T12-ax0-rho1.0.json |
 | `abs_sup_R_plateau_minus_1` | `<=` | 0.050000 | E03e-T12-ax0-rho1.0-m128.json |
@@ -85,9 +88,11 @@
 | `max_abs_cache_mismatch` | `<=` | 0.000001 | E09c-power-audit.json, E09d-resolution-comparison.json, E09f-m512-calibration.json |
 | `max_abs_rho1_arrival_symmetry_gap` | `<=` | 0.000000 | E08-T25-ax0-m256.json |
 | `max_omega_ratio` | `<` | 1.000000 | E04-drop-E32.json |
+| `max_over_theta_abs_gap_over_min_over_theta_abs_gap` | `<=` | 2.000000 | E09g-theta-0p25.json |
 | `max_tracial_moment_relative_difference` | `<=` | 0.000000 | E05-linear-m128.json |
 | `median_activation_time_error_over_mean_delay` | `<=` | 0.006097 | E09-node-line-d10.json |
 | `median_freq_shift_drop` | `<` | 0.000000 | E04-drop-E32.json |
+| `min_band_points_per_side_per_theta` | `>=` | 4.000000 | E09g-theta-0p25.json |
 | `min_consecutive_difference_v_plus_linear` | `>=` | 0.000000 | E05-linear-m128.json |
 | `min_first_arrival_fit_r2` | `>=` | 0.980000 | E08-T25-ax0-m256.json |
 | `null_anisotropy_deviation_ratio` | `<=` | 0.500000 | E03-lat_open_d1_T12_rho0.35.json |

@@ -1,0 +1,140 @@
+{
+ "experiment": "E09g",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 3,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09g-theta-0p25",
+   "classification": "supported",
+   "contract_sha256": "b9ad0bfbf320b42cfa285e246b06dc15606e43f4ad0c7d716a9005d831ab32cb",
+   "experiment_id": "E09G-THETA-ROBUSTNESS",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_gap_at_theta": 0.009248,
+    "activation_ratio_desaturated_at_theta": 1.244138,
+    "activation_ratio_saturated_at_theta": 1.253386,
+    "fraction_of_gap_explained_at_theta": -0.0565
+   },
+   "metrics": {
+    "activation_gap_at_theta": "PASS",
+    "activation_ratio_desaturated_at_theta": "INCONCLUSIVE",
+    "activation_ratio_saturated_at_theta": "INCONCLUSIVE",
+    "fraction_of_gap_explained_at_theta": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.25
+   },
+   "prereg_sha256": "b258a50b713f97faf16a3cb9509cabdd6ac7c61daf90520f6850bb3edfaa4e8b",
+   "reasons": [
+    "across theta=[0.25, 0.5, 0.75] the gap keeps its sign and stays within 1.4551x (bar 2.0x): A is stable under this threshold family, so the L discussion may keep speaking of A at theta=0.5 - now with cross-theta evidence rather than by default",
+    "g={0.25: 0.009248, 0.5: 0.011514, 0.75: 0.013457} ratio=1.4551 signs_agree=True G1=True G3=True"
+   ],
+   "receipt": "b9ad0bfb_E09g-theta-0p25.json",
+   "receipt_sha256": "f6047f03d9c76804032bf062f5d162ae19d7299e97ca657cdb5d22578ec958fb",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E09g-theta-0p5",
+   "classification": "supported",
+   "contract_sha256": "b9ad0bfbf320b42cfa285e246b06dc15606e43f4ad0c7d716a9005d831ab32cb",
+   "experiment_id": "E09G-THETA-ROBUSTNESS",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_gap_at_theta": 0.011514,
+    "activation_ratio_desaturated_at_theta": 1.243306,
+    "activation_ratio_saturated_at_theta": 1.25482,
+    "fraction_of_gap_explained_at_theta": -0.0064
+   },
+   "metrics": {
+    "activation_gap_at_theta": "PASS",
+    "activation_ratio_desaturated_at_theta": "INCONCLUSIVE",
+    "activation_ratio_saturated_at_theta": "INCONCLUSIVE",
+    "fraction_of_gap_explained_at_theta": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "b258a50b713f97faf16a3cb9509cabdd6ac7c61daf90520f6850bb3edfaa4e8b",
+   "reasons": [
+    "across theta=[0.25, 0.5, 0.75] the gap keeps its sign and stays within 1.4551x (bar 2.0x): A is stable under this threshold family, so the L discussion may keep speaking of A at theta=0.5 - now with cross-theta evidence rather than by default",
+    "g={0.25: 0.009248, 0.5: 0.011514, 0.75: 0.013457} ratio=1.4551 signs_agree=True G1=True G3=True"
+   ],
+   "receipt": "b9ad0bfb_E09g-theta-0p5.json",
+   "receipt_sha256": "429a18943e2c2b5f92fec8778b1a631de6ce795d1b9f922e593c92a898ecc103",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  },
+  {
+   "cell_id": "E09g-theta-0p75",
+   "classification": "supported",
+   "contract_sha256": "b9ad0bfbf320b42cfa285e246b06dc15606e43f4ad0c7d716a9005d831ab32cb",
+   "experiment_id": "E09G-THETA-ROBUSTNESS",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "activation_gap_at_theta": 0.013457,
+    "activation_ratio_desaturated_at_theta": 1.24335,
+    "activation_ratio_saturated_at_theta": 1.256808,
+    "fraction_of_gap_explained_at_theta": 0.0563
+   },
+   "metrics": {
+    "activation_gap_at_theta": "PASS",
+    "activation_ratio_desaturated_at_theta": "INCONCLUSIVE",
+    "activation_ratio_saturated_at_theta": "INCONCLUSIVE",
+    "fraction_of_gap_explained_at_theta": "INCONCLUSIVE"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "m_substeps": 256,
+    "perturbation": 1.0,
+    "rho": 0.35,
+    "rho_axis": 0.0,
+    "theta": 0.75
+   },
+   "prereg_sha256": "b258a50b713f97faf16a3cb9509cabdd6ac7c61daf90520f6850bb3edfaa4e8b",
+   "reasons": [
+    "across theta=[0.25, 0.5, 0.75] the gap keeps its sign and stays within 1.4551x (bar 2.0x): A is stable under this threshold family, so the L discussion may keep speaking of A at theta=0.5 - now with cross-theta evidence rather than by default",
+    "g={0.25: 0.009248, 0.5: 0.011514, 0.75: 0.013457} ratio=1.4551 signs_agree=True G1=True G3=True"
+   ],
+   "receipt": "b9ad0bfb_E09g-theta-0p75.json",
+   "receipt_sha256": "9969dc0b0863afcc0fdf5d516eca56d3cedda4f4f78be581574109ef1b33ea43",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 3
+ }
+}
