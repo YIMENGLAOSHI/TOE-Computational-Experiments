@@ -1,0 +1,40 @@
+{
+ "experiment": "E10d",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E10d-lattice-phase-closed-form",
+   "classification": "rejected",
+   "contract_sha256": "ac83be7d829445fb00f4060a8a174c36046144e5a002256ae90ed8d6bdb68223",
+   "experiment_id": "E10D-LATTICE-PHASE-CLOSED-FORM",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "closed_form_vs_ols_gap": 2.220446049250313e-16,
+    "distinct_jump_counts_across_rungs": 3.0,
+    "max_dev_from_committed_reading": 1.0490797546225394e-06
+   },
+   "metrics": {
+    "closed_form_vs_ols_gap": "PASS",
+    "distinct_jump_counts_across_rungs": "FAIL",
+    "max_dev_from_committed_reading": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "49244ddef56d44a8062781b091b417bb1068004523f006ae20caa8157e5bf4bd",
+   "reasons": [
+    "closed form misses the committed reading at m=128 by 1.049e-06 - the newly measured arrivals are not the quantity the ladder sees",
+    "S1=PASS S2=FAIL S3=FAIL dev={'16': 7.451820129844577e-07, '32': 7.451820129844577e-07, '64': 1.4110429447100614e-07, '128': 1.0490797546225394e-06, '256': 2.1383647808015382e-07, '512': 2.1383647808015382e-07}"
+   ],
+   "receipt": "ac83be7d_E10d-lattice-phase-closed-form.json",
+   "receipt_sha256": "b01623ebd2157de3680766fc5e333e346f97f25c863bb449a231fe673e1c8c53",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

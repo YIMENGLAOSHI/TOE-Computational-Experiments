@@ -75,6 +75,7 @@
 | `census_drift_degree_preserving` | `>` | 0.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `centre_drift_m256_m1024` | `<=` | 0.002878 | E09e-m1024-decision.json |
 | `centre_drift_m256_to_m512` | `<=` | 0.001439 | E09f-m512-calibration.json |
+| `closed_form_vs_ols_gap` | `<=` | 0.000000 | E10d-lattice-phase-closed-form.json |
 | `closure_dev` | `<=` | 0.300000 | E01-lattice_dag_d1-N1024.json |
 | `cone_ordering_violations` | `<=` | 0.000000 | E03f-T12-ax0-rho1.0.json |
 | `d_s_finite_size_range` | `<=` | 0.250000 | E01-lattice_dag_d1-N1024.json |
@@ -82,6 +83,7 @@
 | `degeneracy_error_max` | `<=` | 0.000000 | E04-drop-E32.json |
 | `delta_f` | `<=` | 0.250000, 0.700000 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
 | `delta_f` | `>=` | 0.350000 | E09f-m512-calibration.json |
+| `distinct_jump_counts_across_rungs` | `<=` | 1.000000 | E10d-lattice-phase-closed-form.json |
 | `dual_relative_gap` | `<=` | 0.000000 | E04-drop-E32.json |
 | `e_L2_fine` | `<=` | 0.050000 | E02-chain_1d-N16.json |
 | `e_energy_fine` | `<=` | 0.080000 | E02-chain_1d-N16.json |
@@ -95,6 +97,7 @@
 | `max_abs_dev_from_committed` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
 | `max_abs_dev_from_observed` | `<=` | 0.029943 | E10b-rung-dwell.json |
 | `max_abs_rho1_arrival_symmetry_gap` | `<=` | 0.000000 | E08-T25-ax0-m256.json |
+| `max_dev_from_committed_reading` | `<=` | 0.000000 | E10d-lattice-phase-closed-form.json |
 | `max_dist_to_lattice` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
 | `max_omega_ratio` | `<` | 1.000000 | E04-drop-E32.json |
 | `max_over_theta_abs_gap_over_min_over_theta_abs_gap` | `<=` | 2.000000 | E09g-theta-0p25.json |

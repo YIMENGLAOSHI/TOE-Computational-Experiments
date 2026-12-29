@@ -592,6 +592,16 @@
   },
   {
    "declared_in": [
+    "E10d-lattice-phase-closed-form.json"
+   ],
+   "operator": "<=",
+   "quantity": "closed_form_vs_ols_gap",
+   "thresholds": [
+    1e-12
+   ]
+  },
+  {
+   "declared_in": [
     "E01-lattice_dag_d1-N1024.json"
    ],
    "operator": "<=",
@@ -662,6 +672,16 @@
    "quantity": "delta_f",
    "thresholds": [
     0.35
+   ]
+  },
+  {
+   "declared_in": [
+    "E10d-lattice-phase-closed-form.json"
+   ],
+   "operator": "<=",
+   "quantity": "distinct_jump_counts_across_rungs",
+   "thresholds": [
+    1.0
    ]
   },
   {
@@ -796,6 +816,16 @@
    "quantity": "max_abs_rho1_arrival_symmetry_gap",
    "thresholds": [
     1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E10d-lattice-phase-closed-form.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_dev_from_committed_reading",
+   "thresholds": [
+    5e-07
    ]
   },
   {

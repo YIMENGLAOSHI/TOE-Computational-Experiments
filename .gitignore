@@ -37,6 +37,10 @@ reports/gate.json
 !data/derived/E08p_arrivals_m256_ax0.json
 !data/derived/E08p_arrivals_m512_ax0.json
 !data/derived/E08p_eval.json
+!data/derived/E10d_arrivals_m16_ax0.json
+!data/derived/E10d_arrivals_m32_ax0.json
+!data/derived/E10d_arrivals_m64_ax0.json
+!data/derived/E10d_arrivals_m128_ax0.json
 !data/derived/E09_nodes.json
 !data/derived/E09b_nodes.json
 !data/derived/E09b_raw.json

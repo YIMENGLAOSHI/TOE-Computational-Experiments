@@ -1,0 +1,287 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "a deliberately wrong jump weight must break the identity",
+   "the two stored rung files must not be the same bytes"
+  ],
+  "null_models": [
+   "'the lattice is one structure's phases' - supported only if the counts agree across rungs while the values differ"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "80b1a328faf5f624ceba1ef3a496166c621a3d0b",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E10D-LATTICE-PHASE-CLOSED-FORM",
+  "git_tag": null,
+  "model_id": "e10d.replay_support_front_with_closed_form_weights",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T23:02:04Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E10d-lattice-is-jump-weight-ratio"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the front is a unit-step staircase sampled at 25 equally spaced times, so a radius step between two samples is one unit jump in the gap before sample s",
+   "a two-radius jump counts twice at the same s (PREREG 4 fixes this before any data)",
+   "the four rungs measured here use E08's arrival_run with the same T, axis, rho and seed, so they are the same instrument at a different m"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_jump_weight_ratio",
+    "text": "sup_R = W+/W-, W = sum_k s_k(25-s_k) over unit radius jumps; the sample spacing cancels in the ratio"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "sample_grid",
+    "provenance": "analytic",
+    "source": "PREREG 2: E03e's window, verbatim",
+    "unit": "buckets / steps",
+    "value": [
+     12.15,
+     24.3,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "jump_weight",
+    "provenance": "analytic",
+    "source": "PREREG 1: OLS of a unit jump in gap s",
+    "unit": "-",
+    "value": "s(25-s)/2600"
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E10d: sup_R is a ratio of integer jump weights; are the four lattice values the phases of one structure?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "closed-form jump weights vs the raw OLS on the same staircase vs E03f's committed per-rung readings",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no jump may be moved, added or dropped to make the counts agree",
+   "a missing rung is reported as quarantined, never interpolated from its neighbours"
+  ],
+  "frozen_at_utc": "2026-12-29T23:02:04Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E10d-S1",
+    "operator": "<=",
+    "quantity": "closed_form_vs_ols_gap",
+    "threshold": 1e-12,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10d-S2",
+    "operator": "<=",
+    "quantity": "max_dev_from_committed_reading",
+    "threshold": 5e-07,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10d-S3",
+    "operator": "<=",
+    "quantity": "distinct_jump_counts_across_rungs",
+    "threshold": 1.0,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "49244ddef56d44a8062781b091b417bb1068004523f006ae20caa8157e5bf4bd",
+  "stop_conditions": [
+   "an arrival file missing or a side shorter than four samples -> that rung quarantined",
+   "the identity failing -> stop: the closed form is wrong and nothing downstream is readable"
+  ]
+ },
+ "schema_version": "0.1.0"
+}
