@@ -1,8 +1,8 @@
 {
- "head_commit": "e8693145a4969559aac9f16a0505300c898b232c",
+ "head_commit": "0cab7f0e6dbd54bc3234478884d054afa2067566",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 211,
+ "n_records": 212,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -24,7 +24,8 @@
   "E09g": 3,
   "E10a": 1,
   "E10b": 1,
-  "E10c": 1
+  "E10c": 1,
+  "E10d": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -1808,6 +1809,19 @@
    "superseded": false,
    "tree_at_introduction": "104e1df045b2744562ddc8e69a9dda02db88ad79",
    "verdict_state": "INCONCLUSIVE"
+  },
+  "evidence/receipts/ac83be7d_E10d-lattice-phase-closed-form.json": {
+   "cell_id": "E10d-lattice-phase-closed-form",
+   "code_fingerprint_at_head": "9676df4c3cc1f7d6",
+   "code_fingerprint_at_introduction": "9676df4c3cc1f7d6",
+   "contract_prefix": "ac83be7d",
+   "introduced_by_commit": "0cab7f0e6dbd54bc3234478884d054afa2067566",
+   "last_touched_by_commit": "0cab7f0e6dbd54bc3234478884d054afa2067566",
+   "protocol": "E10d",
+   "runner": "experiments/E10d/run_e10d.py",
+   "superseded": false,
+   "tree_at_introduction": "e615219a73502d99ba0fbf9905f8754e9a0b427f",
+   "verdict_state": "FAIL"
   },
   "evidence/receipts/b00bdf00_E09-node-line-d10.json": {
    "cell_id": "E09-node-line-d10",
