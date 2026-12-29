@@ -1,0 +1,306 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "snap is idempotent (a projection applied twice moves nothing)",
+   "an effectively infinite grid reproduces the continuous fit"
+  ],
+  "null_models": [
+   "no model runs here: the null is 'the two families differ by quantisation alone', which kappa bounds from above"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "693341141dbdf3dc87323ba24324c57bdbc7a0a0",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E10A-SUPR-RECONCILIATION",
+  "git_tag": null,
+  "model_id": "e10a.supr_lattice_vs_subbucket",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T14:18:05Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E10a-supR-two-estimators-reconciled"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the integer-ladder instrument's readings are a discrete set at fixed T, so a continuous reading between two of its levels is not a refinement of it but a different grid",
+   "snapping an arrival time to 1/m is what the ladder instrument necessarily does; it is a projection, not a new estimator",
+   "no committed number is revised: 1.220126 and 1.211348 stand as recorded, this protocol only says what their difference means"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_reconciliation",
+    "text": "sup_R = v+/v- with v = 1/slope of t(d) over the band; delta = sup_R_sub(256) - sup_R_ladder(256); kappa = max_m |sup_R(snap_m(t)) - sup_R(t)|"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "band",
+    "provenance": "analytic",
+    "source": "PREREG 2: E08's graded window, reused not re-chosen",
+    "unit": "hops",
+    "value": [
+     12,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "min_points_per_side",
+    "provenance": "analytic",
+    "source": "PREREG 2 勘误一: E08.fit_line's own floor",
+    "unit": "nodes",
+    "value": 4
+   },
+   {
+    "kind": "defined",
+    "name": "lattice_step_min",
+    "provenance": "analytic",
+    "source": "PREREG 4 S1: prior, a step must be coarser than the gap",
+    "unit": "-",
+    "value": 0.01
+   },
+   {
+    "kind": "defined",
+    "name": "sigma_ratio_max",
+    "provenance": "analytic",
+    "source": "PREREG 4 S2",
+    "unit": "-",
+    "value": 0.1
+   },
+   {
+    "kind": "defined",
+    "name": "kappa_fraction_max",
+    "provenance": "analytic",
+    "source": "PREREG 4 S3",
+    "unit": "-",
+    "value": 0.25
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E10a: are 1.220126 and 1.211348 one quantity read at two quantisation levels, or two quantities?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "refit of the same arrival files through experiments/E08/evaluate_aligned.py:fit_window vs the committed E08p_eval.json readings",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "a claim that only survives by re-choosing the band, the rung set or the lattice's admission rule is reported as a failed reconciliation",
+   "a zero kappa with arrivals already on the grid is reported as no leverage, never as 'quantisation measured to be zero'"
+  ],
+  "frozen_at_utc": "2026-12-29T14:18:05Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E10a-S1",
+    "operator": ">=",
+    "quantity": "sup_R_lattice_step_coarser_than_family_difference",
+    "threshold": 0.01,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10a-S2",
+    "operator": "<=",
+    "quantity": "sigma_continuous_over_sigma_lattice",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10a-S3",
+    "operator": "<=",
+    "quantity": "kappa_over_abs_delta",
+    "threshold": 0.25,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "94c6ed26279e22fbba0cbfd249541f0228de25b9ca5dbe848c735cb49e57610a",
+  "stop_conditions": [
+   "either input file missing or the E08 reference no longer matching E03f rung 256 -> QUARANTINED, no claim",
+   "fewer than two lattice levels, or fewer than 4 points per side -> QUARANTINED/not_estimable"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

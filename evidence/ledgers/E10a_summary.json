@@ -1,0 +1,206 @@
+{
+ "band": [
+  12,
+  24
+ ],
+ "cell": "T25|ax0|rho0.35",
+ "claims": {
+  "S1": {
+   "bracket_above": 1.220126,
+   "bracket_below": 1.190183,
+   "gap": 0.029943,
+   "gap_coarser_than_difference": true,
+   "pass": true,
+   "strictly_inside": true
+  },
+  "S2": {
+   "pass": true,
+   "ratio": 0.004018,
+   "sigma_continuous": 0.000196,
+   "sigma_lattice": 0.048777
+  },
+  "S3": {
+   "abs_delta": 0.008778,
+   "difference_is_quantisation": false,
+   "fraction": 0.0,
+   "kappa": 0.0,
+   "leverage": "none - arrivals already on the integrator grid",
+   "pass": true
+  }
+ },
+ "contract_sha256": "f57dc6488fe7fa14a30c73bda9176210f37bb59ba802444ecd53ad240e4ea77d",
+ "controls": [
+  {
+   "expected": "a second projection moves nothing (shift 0)",
+   "name": "snap_is_idempotent",
+   "observed": "max |shift| 0.000e+00 at rungs [256, 512]",
+   "ok": true
+  },
+  {
+   "expected": "snapping at m=10**6 leaves sup_R unchanged (<1e-4)",
+   "name": "infinite_grid_reproduces_the_continuous_fit",
+   "observed": "max |d sup_R| 0.000e+00",
+   "ok": true
+  }
+ ],
+ "difference": {
+  "delta": -0.008778,
+  "kappa": 0.0,
+  "kappa_by_rung": {
+   "256": 0.0,
+   "512": 0.0
+  },
+  "sigma_continuous": 0.000196,
+  "sigma_lattice": 0.048777
+ },
+ "gate": {
+  "agrees": true,
+  "e03e_contract_sha256": "fdb80e5379efbaf82ee74a3f75ab2203c9efbc89593ac37cd917c4a0b74807e4",
+  "e03f_256_sup_R": 1.220126,
+  "e08_reference_sup_R": 1.220126
+ },
+ "judgement": {
+  "classification": "supported",
+  "failure_type": null,
+  "state": "PASS"
+ },
+ "lattice": {
+  "levels": [
+   {
+    "front_far": 23.0,
+    "m": 16,
+    "sup_R": 1.220556,
+    "v_minus": 0.709592,
+    "v_plus": 0.866097
+   },
+   {
+    "front_far": 23.0,
+    "m": 32,
+    "sup_R": 1.220556,
+    "v_minus": 0.709592,
+    "v_plus": 0.866097
+   },
+   {
+    "front_far": 23.0,
+    "m": 64,
+    "sup_R": 1.171779,
+    "v_minus": 0.74302,
+    "v_plus": 0.870655
+   },
+   {
+    "front_far": 23.0,
+    "m": 128,
+    "sup_R": 1.190183,
+    "v_minus": 0.74302,
+    "v_plus": 0.88433
+   },
+   {
+    "front_far": 23.0,
+    "m": 256,
+    "sup_R": 1.220126,
+    "v_minus": 0.724786,
+    "v_plus": 0.88433
+   },
+   {
+    "front_far": 23.0,
+    "m": 512,
+    "sup_R": 1.220126,
+    "v_minus": 0.724786,
+    "v_plus": 0.88433
+   }
+  ],
+  "values": [
+   1.171779,
+   1.190183,
+   1.220126,
+   1.220556
+  ]
+ },
+ "lattice_shared_pair": {
+  "identical": true,
+  "values": [
+   1.220126,
+   1.220126
+  ],
+  "wander": 0.0
+ },
+ "link_check": {
+  "m256": {
+   "abs_diff": 0.0,
+   "committed": 1.211348,
+   "refit": 1.211348
+  },
+  "m512": {
+   "abs_diff": 0.0,
+   "committed": 1.211544,
+   "refit": 1.211544
+  }
+ },
+ "metrics": [
+  {
+   "baseline_value": 0.029943,
+   "metric_name": "sup_R_sub_inside_lattice_gap",
+   "note": "bracket 1.190183 < 1.211348 < 1.220126",
+   "separation_vs_null": 0.021165,
+   "unit": "-",
+   "value": 1.0,
+   "verdict": "PASS"
+  },
+  {
+   "metric_name": "sigma_continuous_over_sigma_lattice",
+   "null_model_value": 0.1,
+   "separation_vs_null": 0.095982,
+   "unit": "-",
+   "value": 0.004018,
+   "verdict": "PASS"
+  },
+  {
+   "metric_name": "kappa_over_abs_delta",
+   "null_model_value": 0.25,
+   "separation_vs_null": 0.25,
+   "unit": "-",
+   "value": 0.0,
+   "verdict": "PASS"
+  }
+ ],
+ "preregistration_sha256": "94c6ed26279e22fbba0cbfd249541f0228de25b9ca5dbe848c735cb49e57610a",
+ "snapped": {
+  "256": {
+   "already_on_grid": true,
+   "grid": 0.00390625,
+   "idempotent_shift": 0.0,
+   "max_abs_time_shift": 0.0,
+   "shift": 0.0,
+   "sup_R": 1.211348,
+   "v_minus": 0.73029,
+   "v_plus": 0.884636
+  },
+  "512": {
+   "already_on_grid": true,
+   "grid": 0.001953125,
+   "idempotent_shift": 0.0,
+   "max_abs_time_shift": 0.0,
+   "shift": 0.0,
+   "sup_R": 1.211544,
+   "v_minus": 0.730755,
+   "v_plus": 0.885342
+  }
+ },
+ "sub_bucket": {
+  "256": {
+   "n_minus": 11,
+   "n_plus": 13,
+   "sup_R": 1.211348,
+   "v_minus": 0.73029,
+   "v_plus": 0.884636
+  },
+  "512": {
+   "n_minus": 11,
+   "n_plus": 13,
+   "sup_R": 1.211544,
+   "v_minus": 0.730755,
+   "v_plus": 0.885342
+  }
+ },
+ "verdict_text": "same quantity at two resolutions: 1.190183 < 1.220126 bracket the continuous reading, whose own m-residual is 0.0040 of the ladder's wander across rungs, and the ladder is exactly reproducible within a rung pair - so sup_R must be quoted with (estimator, band, m), never as a bare 4-decimal value. time quantisation has no purchase here at all: the arrivals already sit on the integrator grid, so the snap test could not move them by construction"
+}

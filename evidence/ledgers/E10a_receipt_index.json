@@ -1,0 +1,40 @@
+{
+ "experiment": "E10a",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E10a-supr-reconciliation",
+   "classification": "supported",
+   "contract_sha256": "f57dc6488fe7fa14a30c73bda9176210f37bb59ba802444ecd53ad240e4ea77d",
+   "experiment_id": "E10A-SUPR-RECONCILIATION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "kappa_over_abs_delta": 0.0,
+    "sigma_continuous_over_sigma_lattice": 0.004018,
+    "sup_R_sub_inside_lattice_gap": 1.0
+   },
+   "metrics": {
+    "kappa_over_abs_delta": "PASS",
+    "sigma_continuous_over_sigma_lattice": "PASS",
+    "sup_R_sub_inside_lattice_gap": "PASS"
+   },
+   "params": {},
+   "prereg_sha256": "94c6ed26279e22fbba0cbfd249541f0228de25b9ca5dbe848c735cb49e57610a",
+   "reasons": [
+    "same quantity at two resolutions: 1.190183 < 1.220126 bracket the continuous reading, whose own m-residual is 0.0040 of the ladder's wander across rungs, and the ladder is exactly reproducible within a rung pair - so sup_R must be quoted with (estimator, band, m), never as a bare 4-decimal value. time quantisation has no purchase here at all: the arrivals already sit on the integrator grid, so the",
+    "S1=True S2=True S3=True"
+   ],
+   "receipt": "f57dc648_E10a-supr-reconciliation.json",
+   "receipt_sha256": "d776b2b0a75d18bb9df39ec6de9eec2f13fce2a7bab61e8ae06e9d9f174dc3ad",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 1
+ }
+}

@@ -717,6 +717,16 @@
   },
   {
    "declared_in": [
+    "E10a-supr-reconciliation.json"
+   ],
+   "operator": "<=",
+   "quantity": "kappa_over_abs_delta",
+   "thresholds": [
+    0.25
+   ]
+  },
+  {
+   "declared_in": [
     "E09-node-line-d10.json"
    ],
    "operator": "<=",
@@ -900,6 +910,16 @@
   },
   {
    "declared_in": [
+    "E10a-supr-reconciliation.json"
+   ],
+   "operator": "<=",
+   "quantity": "sigma_continuous_over_sigma_lattice",
+   "thresholds": [
+    0.1
+   ]
+  },
+  {
+   "declared_in": [
     "E03b-lat_open_d1-T24-rho0.35.json"
    ],
    "operator": "<=",
@@ -988,6 +1008,16 @@
    "quantity": "spread_v_plus",
    "thresholds": [
     0.15
+   ]
+  },
+  {
+   "declared_in": [
+    "E10a-supr-reconciliation.json"
+   ],
+   "operator": ">=",
+   "quantity": "sup_R_lattice_step_coarser_than_family_difference",
+   "thresholds": [
+    0.01
    ]
   },
   {
