@@ -1,8 +1,8 @@
 {
- "head_commit": "5657e94b45e39bb9789e97d1c0a3e89aa7bb557e",
+ "head_commit": "8e01d3d92733fb2b5839059dc360b7d6fd634976",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 208,
+ "n_records": 209,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -21,7 +21,8 @@
   "E09d": 1,
   "E09e": 1,
   "E09f": 1,
-  "E09g": 3
+  "E09g": 3,
+  "E10a": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -2208,6 +2209,19 @@
    "superseded": false,
    "tree_at_introduction": "1899b1c42fa1890d1a1611a5eeff4d27ffc3aa67",
    "verdict_state": "INCONCLUSIVE"
+  },
+  "evidence/receipts/f57dc648_E10a-supr-reconciliation.json": {
+   "cell_id": "E10a-supr-reconciliation",
+   "code_fingerprint_at_head": "95d2733ca14f0e52",
+   "code_fingerprint_at_introduction": "95d2733ca14f0e52",
+   "contract_prefix": "f57dc648",
+   "introduced_by_commit": "8e01d3d92733fb2b5839059dc360b7d6fd634976",
+   "last_touched_by_commit": "8e01d3d92733fb2b5839059dc360b7d6fd634976",
+   "protocol": "E10a",
+   "runner": "experiments/E10a/run_e10a.py",
+   "superseded": false,
+   "tree_at_introduction": "b422313c5ab90c20460d45a4d746b1412bc90fdf",
+   "verdict_state": "PASS"
   },
   "evidence/receipts/fdb80e53_E03e-T12-ax0-rho1.0-m128.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m128",
