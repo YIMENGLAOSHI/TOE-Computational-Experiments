@@ -1,0 +1,288 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "the replay must reproduce E08's published v+ at 256 and 512 to 5e-7",
+   "sup_R must be bit-identical at the top rung while both speeds moved"
+  ],
+  "null_models": [
+   "'the dwell is the speeds stopping' - rejected unless S1 fails"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "4836a5b26a392ac5fd6e7494433d7785a2a3dfc4",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E10E-SPEED-CANCELLATION",
+  "git_tag": null,
+  "model_id": "e10e.replay_band_speeds_from_committed_arrivals",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T23:23:58Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E10e-dwell-is-cancellation"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the frozen band fitter (|d| as abscissa, band [12,24], v = 1/slope) is the same instrument E08 and E10a-c used, so the six speeds are commensurable",
+   "arrival files at m=16..128 are E10d's measurement with the radius bound at 24; the m=256/512 files are E08's, used byte-for-byte",
+   "no limit is claimed: this protocol explains why a ratio is still, not where it goes"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_cancellation",
+    "text": "a+-a- small while |a+|,|a-| > 1e-4 means r = v+/v- is still because the two speeds move together, not because they stopped"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "fit_band",
+    "provenance": "analytic",
+    "source": "PREREG 1: E08's frozen aligned band [12,24]",
+    "unit": "hops",
+    "value": [
+     12,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "move_and_cancel_bars",
+    "provenance": "analytic",
+    "source": "PREREG 2, frozen before compute",
+    "unit": "-",
+    "value": [
+     0.0001,
+     0.1
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E10e: is the bit-identical sup_R at m=256/512 cancellation of two moving speeds, rather than convergence?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "band speeds replayed from committed arrivals vs E08's published two-rung values",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no band change, no refit variant, no rung dropped to make the increments shrink",
+   "no extrapolation to m -> infinity is reported as a measurement"
+  ],
+  "frozen_at_utc": "2026-12-29T23:23:58Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E10e-S1",
+    "operator": ">",
+    "quantity": "relative_move_of_v_plus_256_to_512",
+    "threshold": 0.0001,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10e-S2",
+    "operator": "<=",
+    "quantity": "cancellation_gap_relative",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10e-S3",
+    "operator": ">=",
+    "quantity": "v_plus_increments_shrink",
+    "threshold": 1.0,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "2784079a243c43d1db495f6d310731291e83028bce66b98420d58dad14af67bc",
+  "stop_conditions": [
+   "a rung whose band fit is empty -> quarantined, and no neighbouring rung is substituted"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

@@ -1,0 +1,163 @@
+{
+ "band": [
+  12,
+  24
+ ],
+ "claims": {
+  "S1": {
+   "a_minus": 0.0006357774000597015,
+   "a_plus": 0.0007980845969672401,
+   "pass": true,
+   "tol": 0.0001
+  },
+  "S2": {
+   "bar": 7.980845969672401e-05,
+   "gap": 0.00016230719690753855,
+   "pass": false,
+   "relative_gap": 0.2033709177251556
+  },
+  "S3": {
+   "increments": [
+    0.011776924450882076,
+    0.0056775637476745855,
+    0.0033684214384118727,
+    0.0015091024087414695,
+    0.0007060142314478934
+   ],
+   "monotone": true,
+   "pass": true,
+   "shrinking": true,
+   "v_plus": [
+    0.8623038199585431,
+    0.8740807444094252,
+    0.8797583081570998,
+    0.8831267295955116,
+    0.8846358320042531,
+    0.885341846235701
+   ]
+  }
+ },
+ "contract_sha256": "c0ab5c9a0c424903712ea1d4aeaf63482fff053507576afdec66107e54ab79a1",
+ "controls": [
+  {
+   "expected": "v+ = 0.884636 at m=256 and 0.885342 at m=512 (E08 published)",
+   "name": "the_two_stored_rungs_still_reproduce_e08s_published_speeds",
+   "observed": "0.884636 / 0.885342",
+   "ok": true
+  },
+  {
+   "expected": "sup_R(256) == sup_R(512) even though both speeds moved",
+   "name": "the_ratio_is_bit_identical_at_the_top_rung",
+   "observed": "1.211348 / 1.211544",
+   "ok": false
+  }
+ ],
+ "judgement": {
+  "classification": "rejected",
+  "failure_type": "conjecture_wrong",
+  "state": "FAIL"
+ },
+ "metrics": [
+  {
+   "metric_name": "relative_move_of_v_plus_256_to_512",
+   "null_model_value": 0.0001,
+   "separation_vs_null": 0.000698084597,
+   "unit": "-",
+   "value": 0.0007980845969672401,
+   "verdict": "PASS"
+  },
+  {
+   "baseline_value": 0.1,
+   "metric_name": "cancellation_gap_relative",
+   "separation_vs_null": -0.103370917725,
+   "unit": "-",
+   "value": 0.2033709177251556,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 1.0,
+   "metric_name": "v_plus_increments_shrink",
+   "separation_vs_null": 1.0,
+   "unit": "-",
+   "value": 1.0,
+   "verdict": "PASS"
+  }
+ ],
+ "preregistration_sha256": "2784079a243c43d1db495f6d310731291e83028bce66b98420d58dad14af67bc",
+ "rungs": [
+  16,
+  32,
+  64,
+  128,
+  256,
+  512
+ ],
+ "states": {
+  "S1": "PASS",
+  "S2": "FAIL",
+  "S3": "PASS"
+ },
+ "table": {
+  "16": {
+   "m": 16,
+   "n_minus": 10,
+   "n_plus": 13,
+   "source": "E10d_arrivals_m16_ax0.json",
+   "sup_R": 1.2036324153587996,
+   "sup_R_rounded": 1.203632,
+   "v_minus": 0.7164179104477613,
+   "v_plus": 0.8623038199585431
+  },
+  "32": {
+   "m": 32,
+   "n_minus": 10,
+   "n_plus": 13,
+   "source": "E10d_arrivals_m32_ax0.json",
+   "sup_R": 1.2053374810691333,
+   "sup_R_rounded": 1.205337,
+   "v_minus": 0.7251751133086115,
+   "v_plus": 0.8740807444094252
+  },
+  "64": {
+   "m": 64,
+   "n_minus": 11,
+   "n_plus": 13,
+   "source": "E10d_arrivals_m64_ax0.json",
+   "sup_R": 1.2101675363911015,
+   "sup_R_rounded": 1.210168,
+   "v_minus": 0.7269723254853366,
+   "v_plus": 0.8797583081570998
+  },
+  "128": {
+   "m": 128,
+   "n_minus": 11,
+   "n_plus": 13,
+   "source": "E10d_arrivals_m128_ax0.json",
+   "sup_R": 1.2108495394063459,
+   "sup_R_rounded": 1.21085,
+   "v_minus": 0.7293447293447294,
+   "v_plus": 0.8831267295955116
+  },
+  "256": {
+   "m": 256,
+   "n_minus": 11,
+   "n_plus": 13,
+   "source": "E08p_arrivals_m256_ax0.json",
+   "sup_R": 1.2113479290512785,
+   "sup_R_rounded": 1.211348,
+   "v_minus": 0.7302904564315352,
+   "v_plus": 0.8846358320042531
+  },
+  "512": {
+   "m": 512,
+   "n_minus": 11,
+   "n_plus": 13,
+   "source": "E08p_arrivals_m512_ax0.json",
+   "sup_R": 1.2115444146170404,
+   "sup_R_rounded": 1.211544,
+   "v_minus": 0.7307547585992137,
+   "v_plus": 0.885341846235701
+  }
+ },
+ "verdict_text": "not cancellation: the two relative changes differ by 1.62e-04 (20% of the larger), so something else keeps the ratio still"
+}

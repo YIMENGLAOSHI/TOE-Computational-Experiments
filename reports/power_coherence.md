@@ -72,6 +72,7 @@
 | `anisotropy_gap_A035_minus_A07` | `>=` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json |
 | `anisotropy_on_suppressed_axis` | `>=` | 1.100000 | E03d-T12-axis0-rho0.35.json |
 | `assembly_rel_diff` | `<=` | 0.000000 | E02-chain_1d-N16.json |
+| `cancellation_gap_relative` | `<=` | 0.100000 | E10e-speed-cancellation.json |
 | `census_drift_degree_preserving` | `>` | 0.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `centre_drift_m256_m1024` | `<=` | 0.002878 | E09e-m1024-decision.json |
 | `centre_drift_m256_to_m512` | `<=` | 0.001439 | E09f-m512-calibration.json |
@@ -115,6 +116,7 @@
 | `p_L2_min` | `>=` | 1.600000 | E02-chain_1d-N16.json |
 | `premature_onset_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json |
 | `reconstructed_dwell_256_512` | `<=` | 0.000000 | E10c-staircase-reconstruction.json |
+| `relative_move_of_v_plus_256_to_512` | `>` | 0.000100 | E10e-speed-cancellation.json |
 | `sigma_continuous_over_sigma_lattice` | `<=` | 0.100000 | E10a-supr-reconciliation.json |
 | `sign_preserving_anisotropy_deviation` | `<=` | -1.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `sign_preserving_null_neutral` | `==` | 1.000000 | E03b-lat_open_d1-T24-rho0.35.json |
@@ -134,4 +136,5 @@
 | `tension_min` | `>` | 0.000000 | E02-chain_1d-N16.json |
 | `unloaded_w_max` | `==` | 0.000000 | E02-chain_1d-N16.json |
 | `upstream_leak` | `==` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json |
+| `v_plus_increments_shrink` | `>=` | 1.000000 | E10e-speed-cancellation.json |
 | `violation_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json, E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json, E03c-T24-fr0.2_r1.json |

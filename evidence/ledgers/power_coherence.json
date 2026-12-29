@@ -562,6 +562,16 @@
   },
   {
    "declared_in": [
+    "E10e-speed-cancellation.json"
+   ],
+   "operator": "<=",
+   "quantity": "cancellation_gap_relative",
+   "thresholds": [
+    0.1
+   ]
+  },
+  {
+   "declared_in": [
     "E03b-lat_open_d1-T24-rho0.35.json"
    ],
    "operator": ">",
@@ -1000,6 +1010,16 @@
   },
   {
    "declared_in": [
+    "E10e-speed-cancellation.json"
+   ],
+   "operator": ">",
+   "quantity": "relative_move_of_v_plus_256_to_512",
+   "thresholds": [
+    0.0001
+   ]
+  },
+  {
+   "declared_in": [
     "E10a-supr-reconciliation.json"
    ],
    "operator": "<=",
@@ -1189,6 +1209,16 @@
    "quantity": "upstream_leak",
    "thresholds": [
     0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E10e-speed-cancellation.json"
+   ],
+   "operator": ">=",
+   "quantity": "v_plus_increments_shrink",
+   "thresholds": [
+    1.0
    ]
   },
   {

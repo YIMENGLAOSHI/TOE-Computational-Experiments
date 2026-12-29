@@ -1,0 +1,40 @@
+{
+ "experiment": "E10e",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E10e-speed-cancellation",
+   "classification": "rejected",
+   "contract_sha256": "c0ab5c9a0c424903712ea1d4aeaf63482fff053507576afdec66107e54ab79a1",
+   "experiment_id": "E10E-SPEED-CANCELLATION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "cancellation_gap_relative": 0.2033709177251556,
+    "relative_move_of_v_plus_256_to_512": 0.0007980845969672401,
+    "v_plus_increments_shrink": 1.0
+   },
+   "metrics": {
+    "cancellation_gap_relative": "FAIL",
+    "relative_move_of_v_plus_256_to_512": "PASS",
+    "v_plus_increments_shrink": "PASS"
+   },
+   "params": {},
+   "prereg_sha256": "2784079a243c43d1db495f6d310731291e83028bce66b98420d58dad14af67bc",
+   "reasons": [
+    "not cancellation: the two relative changes differ by 1.62e-04 (20% of the larger), so something else keeps the ratio still",
+    "S1=PASS S2=FAIL S3=PASS"
+   ],
+   "receipt": "c0ab5c9a_E10e-speed-cancellation.json",
+   "receipt_sha256": "d7ed1e469aa481c1c80b0f6a09cc0375a1818e35a7becc5144a6fb5a3bf2aa01",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}
