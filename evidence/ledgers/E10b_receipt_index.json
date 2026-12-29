@@ -1,0 +1,40 @@
+{
+ "experiment": "E10b",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E10b-rung-dwell",
+   "classification": "rejected",
+   "contract_sha256": "ba30867d47d837b69eb4a65d51bf7425a9afecef920726665c43d64c858fc886",
+   "experiment_id": "E10B-M-RUNG-DWELL-PROBE",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "adjacent_pair_sign_agreement_floor": 2,
+    "max_abs_dev_from_observed_floor": 0.038956,
+    "pred_dwell_256_512_floor": 2e-06
+   },
+   "metrics": {
+    "adjacent_pair_sign_agreement_floor": "FAIL",
+    "max_abs_dev_from_observed_floor": "FAIL",
+    "pred_dwell_256_512_floor": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "87fb7ca054090e6ffd3db8286aeb5796db09edef9ab65d8cd8bd3b9e2e49c3b3",
+   "reasons": [
+    "the dwell is not rounding of these arrivals (failed: S1,S2,S3); it comes from the ladder's own front fit, and E03f's stability may not be read as quantisation dwell",
+    "floor FAIL round FAIL max_dev 0.038956"
+   ],
+   "receipt": "ba30867d_E10b-rung-dwell.json",
+   "receipt_sha256": "2497ca6eb68315a60eb67fd53180cfcdd94c5a6ab2cede1bfdc27dadfc8e84c9",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

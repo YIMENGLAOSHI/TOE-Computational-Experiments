@@ -114,7 +114,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 413 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 420 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -127,7 +127,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 141 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 143 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -140,6 +140,8 @@ python3 -m experiments.E09e.run_e09e --mode shard --tag linear1024 --seconds 240
 python3 -m experiments.E09e.run_e09e --mode assemble                # 出 m=1024 判决与回执（读缓存，不重算）
 python3 -m experiments.E10a.run_e10a --mode quick   # E10a：两套 sup_R 估计器对账（零仿真，秒级）
 python3 -m experiments.E10a.run_e10a                # 同上，出回执与台账
+python3 -m experiments.E10b.run_e10b --mode quick   # E10b：把细格到达按 1/m 取整能否复现 E03f 的驻留（零仿真）
+python3 -m experiments.E10b.run_e10b                # 同上，出回执与台账（判决 FAIL，反例已登记）
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
 python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执
 python -m experiments.E05.run_e05 --mode quick          # 只跑 T1 证书（CI 用，破坏即非零退出）

@@ -1,0 +1,209 @@
+{
+ "band": [
+  12,
+  24
+ ],
+ "cell": "T25|ax0|rho0.35",
+ "claims": {
+  "floor": {
+   "S1": {
+    "abs_pred_256_minus_512": 2e-06,
+    "pass": false
+   },
+   "S2": {
+    "bar": 0.029943,
+    "max_abs_dev": 0.038956,
+    "pass": false,
+    "per_rung": {
+     "16": 0.01465,
+     "32": 0.011059,
+     "64": 0.038956,
+     "128": 0.021142,
+     "256": 0.00858,
+     "512": 0.008582
+    }
+   },
+   "S3": {
+    "agree": 2,
+    "of": 4,
+    "pairs": [
+     {
+      "agree": false,
+      "obs_sign": 0,
+      "pair": "16->32",
+      "pred_sign": 1
+     },
+     {
+      "agree": false,
+      "obs_sign": -1,
+      "pair": "32->64",
+      "pred_sign": 1
+     },
+     {
+      "agree": true,
+      "obs_sign": 1,
+      "pair": "64->128",
+      "pred_sign": 1
+     },
+     {
+      "agree": true,
+      "obs_sign": 1,
+      "pair": "128->256",
+      "pred_sign": 1
+     }
+    ],
+    "pass": false
+   },
+   "all_pass": false,
+   "predicted": {
+    "128": 1.211325,
+    "16": 1.205906,
+    "256": 1.211546,
+    "32": 1.209497,
+    "512": 1.211544,
+    "64": 1.210735
+   }
+  },
+  "round": {
+   "S1": {
+    "abs_pred_256_minus_512": 0.000133,
+    "pass": false
+   },
+   "S2": {
+    "bar": 0.029943,
+    "max_abs_dev": 0.040137,
+    "pass": false,
+    "per_rung": {
+     "16": 0.008464,
+     "32": 0.008581,
+     "64": 0.040137,
+     "128": 0.021382,
+     "256": 0.008449,
+     "512": 0.008582
+    }
+   },
+   "S3": {
+    "agree": 2,
+    "of": 4,
+    "pairs": [
+     {
+      "agree": false,
+      "obs_sign": 0,
+      "pair": "16->32",
+      "pred_sign": -1
+     },
+     {
+      "agree": true,
+      "obs_sign": -1,
+      "pair": "32->64",
+      "pred_sign": -1
+     },
+     {
+      "agree": false,
+      "obs_sign": 1,
+      "pair": "64->128",
+      "pred_sign": -1
+     },
+     {
+      "agree": true,
+      "obs_sign": 1,
+      "pair": "128->256",
+      "pred_sign": 1
+     }
+    ],
+    "pass": false
+   },
+   "all_pass": false,
+   "predicted": {
+    "128": 1.211565,
+    "16": 1.212092,
+    "256": 1.211677,
+    "32": 1.211975,
+    "512": 1.211544,
+    "64": 1.211916
+   }
+  }
+ },
+ "contract_sha256": "ba30867d47d837b69eb4a65d51bf7425a9afecef920726665c43d64c858fc886",
+ "controls": [
+  {
+   "expected": "at m=512 the floor/round rules are identity and reproduce E08's committed 1.211544",
+   "name": "unquantised_arrivals_reproduce_the_committed_m512_reading",
+   "observed": "1.211544",
+   "ok": true
+  },
+  {
+   "expected": "at m=16 quantisation is not a no-op (so the probe has leverage at coarse rungs)",
+   "name": "coarser_grid_moves_the_reading_somewhere",
+   "observed": "|pred(16)-pred(512)| = 0.005638",
+   "ok": true
+  }
+ ],
+ "fine_rung": 512,
+ "gate": {
+  "arrivals_on_1_over_512_grid_max_dev": 0.0,
+  "observed_rungs": [
+   16,
+   32,
+   64,
+   128,
+   256,
+   512
+  ],
+  "rung_set_matches_e03f": true,
+  "rungs": [
+   16,
+   32,
+   64,
+   128,
+   256,
+   512
+  ]
+ },
+ "judgement": {
+  "classification": "rejected",
+  "failure_type": "tool_wrong",
+  "state": "FAIL"
+ },
+ "lattice_gap_used": 0.029943,
+ "metrics": [
+  {
+   "metric_name": "pred_dwell_256_512_floor",
+   "null_model_value": 1e-09,
+   "separation_vs_null": -1.999e-06,
+   "unit": "-",
+   "value": 2e-06,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 0.029943,
+   "metric_name": "max_abs_dev_from_observed_floor",
+   "separation_vs_null": -0.009013,
+   "unit": "-",
+   "value": 0.038956,
+   "verdict": "FAIL"
+  },
+  {
+   "metric_name": "adjacent_pair_sign_agreement_floor",
+   "null_model_value": 3,
+   "separation_vs_null": -1,
+   "unit": "pairs",
+   "value": 2,
+   "verdict": "FAIL"
+  }
+ ],
+ "observed": {
+  "128": 1.190183,
+  "16": 1.220556,
+  "256": 1.220126,
+  "32": 1.220556,
+  "512": 1.220126,
+  "64": 1.171779
+ },
+ "preregistration_sha256": "87fb7ca054090e6ffd3db8286aeb5796db09edef9ab65d8cd8bd3b9e2e49c3b3",
+ "states": {
+  "floor": "FAIL",
+  "round": "FAIL"
+ },
+ "verdict_text": "the dwell is not rounding of these arrivals (failed: S1,S2,S3); it comes from the ladder's own front fit, and E03f's stability may not be read as quantisation dwell"
+}

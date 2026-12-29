@@ -51,6 +51,7 @@
 | `abs_loglog_slope_v_plus` | `<=` | 0.150000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `abs_model_anisotropy_minus_one` | `<=` | 0.050000 | E03c-T24-fr0.2_r1.json |
 | `abs_null_anisotropy_minus_one_at_ref` | `<=` | 0.200000 | E03c-T24-fr0.2_r1.json |
+| `abs_pred_256_minus_512` | `<=` | 0.000000 | E10b-rung-dwell.json |
 | `abs_pred_minus_meas_activation_ratio` | `<=` | 0.040000 | E09b-band-sign-1.json |
 | `abs_ratio_drift_m128_vs_m256` | `<=` | 0.020000 | E09b-band-sign-1.json |
 | `abs_replay_minus_ledger_desaturated_ratio_at_theta_half` | `<=` | 0.040000 | E09g-theta-0p25.json |
@@ -66,6 +67,7 @@
 | `abs_transposition_difference` | `<=` | 0.050000 | E03d-T12-axis0-rho0.35.json |
 | `abs_v_minus_linear_minus_measured` | `<=` | 0.164609 | E05-linear-m128.json |
 | `abs_v_plus_linear_minus_measured` | `<=` | 0.164609 | E05-linear-m128.json |
+| `adjacent_pair_sign_agreement` | `>=` | 3.000000 | E10b-rung-dwell.json |
 | `anisotropy_at_rho_0.35` | `>=` | 1.150000 | E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json |
 | `anisotropy_gap_A035_minus_A07` | `>=` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json |
 | `anisotropy_on_suppressed_axis` | `>=` | 1.100000 | E03d-T12-axis0-rho0.35.json |
@@ -90,6 +92,7 @@
 | `kappa_over_abs_delta` | `<=` | 0.250000 | E10a-supr-reconciliation.json |
 | `max_abs_activation_time_error` | `<=` | 0.164609 | E09-node-line-d10.json |
 | `max_abs_cache_mismatch` | `<=` | 0.000001 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
+| `max_abs_dev_from_observed` | `<=` | 0.029943 | E10b-rung-dwell.json |
 | `max_abs_rho1_arrival_symmetry_gap` | `<=` | 0.000000 | E08-T25-ax0-m256.json |
 | `max_omega_ratio` | `<` | 1.000000 | E04-drop-E32.json |
 | `max_over_theta_abs_gap_over_min_over_theta_abs_gap` | `<=` | 2.000000 | E09g-theta-0p25.json |

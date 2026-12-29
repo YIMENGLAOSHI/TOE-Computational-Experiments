@@ -350,6 +350,16 @@
   },
   {
    "declared_in": [
+    "E10b-rung-dwell.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_pred_256_minus_512",
+   "thresholds": [
+    1e-09
+   ]
+  },
+  {
+   "declared_in": [
     "E09b-band-sign-1.json"
    ],
    "operator": "<=",
@@ -497,6 +507,16 @@
    "quantity": "abs_v_plus_linear_minus_measured",
    "thresholds": [
     0.164609
+   ]
+  },
+  {
+   "declared_in": [
+    "E10b-rung-dwell.json"
+   ],
+   "operator": ">=",
+   "quantity": "adjacent_pair_sign_agreement",
+   "thresholds": [
+    3.0
    ]
   },
   {
@@ -746,6 +766,16 @@
    "quantity": "max_abs_cache_mismatch",
    "thresholds": [
     1e-06
+   ]
+  },
+  {
+   "declared_in": [
+    "E10b-rung-dwell.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_abs_dev_from_observed",
+   "thresholds": [
+    0.029943
    ]
   },
   {

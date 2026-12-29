@@ -1,0 +1,307 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "at m=512 the quantiser is identity and must reproduce 1.211544",
+   "at m=16 quantisation must actually move the reading"
+  ],
+  "null_models": [
+   "'the dwell is grid exhaustion' - the null this probe can only support by reproducing the observed sequence"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "913b0ca90860c849c16d24d338470a0b4e3a347b",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E10B-M-RUNG-DWELL-PROBE",
+  "git_tag": null,
+  "model_id": "e10b.quantise_fine_arrivals_to_each_rung",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T14:43:09Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E10b-rung-dwell-is-quantisation"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the ladder's own arrival times are not recorded, so this probe can only test whether rounding *these* arrivals reproduces its sequence - a FAIL is about this route, not about the ladder being wrong",
+   "floor is the physically motivated rounding for a first-passage time (arrival cannot be earlier than the substep in which it happened); round is carried as a twin and never preferred"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_rung_dwell",
+    "text": "sup_R(m) = v+/v- fitted on {floor(t*m)/m} or {round(t*m)/m} over the band; t taken from the m=512 arrival set only"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "band",
+    "provenance": "analytic",
+    "source": "PREREG 1: E08's graded window, reused",
+    "unit": "hops",
+    "value": [
+     12,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rung_set",
+    "provenance": "analytic",
+    "source": "PREREG 1: exactly E03f's scanned rungs",
+    "unit": "substeps/bucket",
+    "value": [
+     16,
+     32,
+     64,
+     128,
+     256,
+     512
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rounding_rules",
+    "provenance": "analytic",
+    "source": "PREREG 1: floor is the physical rounding, round is the twin; neither is chosen",
+    "unit": "-",
+    "value": [
+     "floor",
+     "round"
+    ]
+   },
+   {
+    "kind": "measured_input",
+    "name": "lattice_gap",
+    "provenance": "literature",
+    "source": "E10a ledger: one lattice step at T=25",
+    "unit": "-",
+    "value": 0.029943
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E10b: is E03f's rung-to-rung wander just the same arrivals rounded to 1/m?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    16.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "floor and round are two independent quantisers over the same arrivals; their predicted readings are compared rung by rung",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no rounding rule may be preferred after seeing which one agrees with the observation",
+   "the rung set may not be trimmed to the rungs where the model happens to work"
+  ],
+  "frozen_at_utc": "2026-12-29T14:43:09Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E10b-S1",
+    "operator": "<=",
+    "quantity": "abs_pred_256_minus_512",
+    "threshold": 1e-09,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10b-S2",
+    "operator": "<=",
+    "quantity": "max_abs_dev_from_observed",
+    "threshold": 0.029943,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10b-S3",
+    "operator": ">=",
+    "quantity": "adjacent_pair_sign_agreement",
+    "threshold": 3,
+    "unit": "pairs"
+   }
+  ],
+  "preregistration_sha256": "87fb7ca054090e6ffd3db8286aeb5796db09edef9ab65d8cd8bd3b9e2e49c3b3",
+  "stop_conditions": [
+   "arrivals off the 1/512 grid, or a rung set differing from E03f's -> QUARANTINED",
+   "fewer than four estimable rungs -> QUARANTINED"
+  ]
+ },
+ "schema_version": "0.1.0"
+}
