@@ -42,3 +42,4 @@ reports/gate.json
 !data/derived/E09b_raw.json
 !data/derived/E09c_*.json
 !data/derived/E09e_raw.json
+!data/derived/E09f_raw.json
