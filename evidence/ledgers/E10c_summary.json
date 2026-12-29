@@ -1,0 +1,269 @@
+{
+ "cell": "T25|ax0|rho0.35",
+ "claims": {
+  "S1": {
+   "abs_rho_256_minus_512": 0.0,
+   "pass": true
+  },
+  "S2": {
+   "bar": 0.029943,
+   "max_abs_dev": 0.0,
+   "pass": true,
+   "per_rung": {
+    "256": 0.0,
+    "512": 0.0
+   }
+  },
+  "S3": {
+   "bar": 0.029943,
+   "max_dist_to_lattice": 0.0,
+   "pass": true,
+   "per_rung": {
+    "256": 0.0,
+    "512": 0.0
+   }
+  }
+ },
+ "clamp_bite": {
+  "256": 0.0,
+  "512": 0.0
+ },
+ "clamped": {
+  "256": {
+   "n_minus": 25,
+   "n_plus": 25,
+   "r_minus": [
+    11.0,
+    11.0,
+    12.0,
+    12.0,
+    12.0,
+    13.0,
+    13.0,
+    13.0,
+    14.0,
+    14.0,
+    15.0,
+    15.0,
+    15.0,
+    16.0,
+    16.0,
+    16.0,
+    17.0,
+    17.0,
+    17.0,
+    18.0,
+    18.0,
+    19.0,
+    19.0,
+    19.0,
+    20.0
+   ],
+   "r_plus": [
+    12.0,
+    12.0,
+    13.0,
+    13.0,
+    14.0,
+    14.0,
+    15.0,
+    15.0,
+    15.0,
+    16.0,
+    16.0,
+    17.0,
+    17.0,
+    18.0,
+    18.0,
+    19.0,
+    19.0,
+    19.0,
+    20.0,
+    20.0,
+    21.0,
+    21.0,
+    22.0,
+    22.0,
+    23.0
+   ],
+   "slope_minus": 0.7247863247863248,
+   "slope_plus": 0.8843304843304841,
+   "sup_R": 1.220126
+  },
+  "512": {
+   "n_minus": 25,
+   "n_plus": 25,
+   "r_minus": [
+    11.0,
+    11.0,
+    12.0,
+    12.0,
+    12.0,
+    13.0,
+    13.0,
+    13.0,
+    14.0,
+    14.0,
+    15.0,
+    15.0,
+    15.0,
+    16.0,
+    16.0,
+    16.0,
+    17.0,
+    17.0,
+    17.0,
+    18.0,
+    18.0,
+    19.0,
+    19.0,
+    19.0,
+    20.0
+   ],
+   "r_plus": [
+    12.0,
+    12.0,
+    13.0,
+    13.0,
+    14.0,
+    14.0,
+    15.0,
+    15.0,
+    15.0,
+    16.0,
+    16.0,
+    17.0,
+    17.0,
+    18.0,
+    18.0,
+    19.0,
+    19.0,
+    19.0,
+    20.0,
+    20.0,
+    21.0,
+    21.0,
+    22.0,
+    22.0,
+    23.0
+   ],
+   "slope_minus": 0.7247863247863248,
+   "slope_plus": 0.8843304843304841,
+   "sup_R": 1.220126
+  }
+ },
+ "contract_sha256": "7debe283953705beacf21d8a9561567651a6c5d15e2c9d50c36f3b31774a14cb",
+ "controls": [
+  {
+   "expected": "on the clamped grid both sides use the same 25 samples, so n_plus == n_minus",
+   "name": "reconstruction_reproduces_a_known_ratio_on_the_full_grid",
+   "observed": "25 vs 25",
+   "ok": true
+  },
+  {
+   "expected": "clamp_bite == 0, i.e. the stored 24 hops cover the whole front window",
+   "name": "radius_cap_does_not_bite_inside_the_window",
+   "observed": "|clamped-unclamped| = {256: 0.0, 512: 0.0}",
+   "ok": true
+  }
+ ],
+ "judgement": {
+  "classification": "supported",
+  "failure_type": null,
+  "state": "PASS"
+ },
+ "lattice_used": [
+  1.171779,
+  1.190183,
+  1.220126,
+  1.220556
+ ],
+ "metrics": [
+  {
+   "metric_name": "reconstructed_dwell_256_512",
+   "null_model_value": 1e-09,
+   "separation_vs_null": 1e-09,
+   "unit": "-",
+   "value": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "baseline_value": 0.029943,
+   "metric_name": "max_abs_dev_from_committed",
+   "separation_vs_null": 0.029943,
+   "unit": "-",
+   "value": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "baseline_value": 0.029943,
+   "metric_name": "max_dist_to_lattice",
+   "separation_vs_null": 0.029943,
+   "unit": "-",
+   "value": 0.0,
+   "verdict": "PASS"
+  }
+ ],
+ "observed": {
+  "256": 1.220126,
+  "512": 1.220126
+ },
+ "pair": [
+  256,
+  512
+ ],
+ "preregistration_sha256": "e1b2940ee4a155c4ae3a2c6ba7f014ddef666c3c215a519d3ee190864d137837",
+ "states": {
+  "S1": "PASS",
+  "S2": "PASS",
+  "S3": "PASS"
+ },
+ "steps": 24,
+ "t_end": 27,
+ "times": [
+  12.15,
+  12.65625,
+  13.1625,
+  13.66875,
+  14.175,
+  14.68125,
+  15.1875,
+  15.69375,
+  16.2,
+  16.70625,
+  17.2125,
+  17.71875,
+  18.225,
+  18.73125,
+  19.2375,
+  19.74375,
+  20.25,
+  20.75625,
+  21.2625,
+  21.76875,
+  22.275,
+  22.78125,
+  23.2875,
+  23.79375,
+  24.3
+ ],
+ "unclamped": {
+  "256": {
+   "n_minus": 25,
+   "n_plus": 25,
+   "sup_R": 1.220126,
+   "times_used": 25
+  },
+  "512": {
+   "n_minus": 25,
+   "n_plus": 25,
+   "sup_R": 1.220126,
+   "times_used": 25
+  }
+ },
+ "verdict_text": "the ladder's reading is reproduced by the deterministic staircase OLS: rho=1.220126/1.220126 vs committed 1.220126/1.220126, dwell 0.0e+00, max deviation 0.0 (bar 0.029943) - so the wander is the staircase against the fixed 25-point grid",
+ "window": [
+  12.15,
+  24.3
+ ]
+}

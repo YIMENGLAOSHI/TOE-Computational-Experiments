@@ -770,6 +770,16 @@
   },
   {
    "declared_in": [
+    "E10c-staircase-reconstruction.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_abs_dev_from_committed",
+   "thresholds": [
+    0.029943
+   ]
+  },
+  {
+   "declared_in": [
     "E10b-rung-dwell.json"
    ],
    "operator": "<=",
@@ -786,6 +796,16 @@
    "quantity": "max_abs_rho1_arrival_symmetry_gap",
    "thresholds": [
     1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E10c-staircase-reconstruction.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_dist_to_lattice",
+   "thresholds": [
+    0.029943
    ]
   },
   {
@@ -936,6 +956,16 @@
    "quantity": "premature_onset_rate",
    "thresholds": [
     0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E10c-staircase-reconstruction.json"
+   ],
+   "operator": "<=",
+   "quantity": "reconstructed_dwell_256_512",
+   "thresholds": [
+    1e-09
    ]
   },
   {

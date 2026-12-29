@@ -1,0 +1,296 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "both sides of the clamped grid must use the same 25 samples",
+   "the radius clamp must actually bite before the last sample"
+  ],
+  "null_models": [
+   "'the wander is the staircase against a fixed grid' - supported only if the reconstruction lands on the committed level"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "fabe299ce291ac20f2d26615c030bde343f6f0bf",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E10C-STAIRCASE-RECONSTRUCTION",
+  "git_tag": null,
+  "model_id": "e10c.replay_support_front_from_committed_arrivals",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T15:05:20Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E10c-ladder-wander-is-staircase-ols"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the ladder's support front is exactly OLS(r(t) on t) on 25 fixed samples (causal_model.py:280-345), so it is computable from per-radius first-arrival times alone",
+   "E08 measured those first-arrival times with the same T, axis, rho, seed and m, which is what makes the replay a replay rather than a second model",
+   "the stored window stops at |d| = 24 while the true front passes it: the primary reconstruction is therefore the clamped one, and the clamp is measured, not patched"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_staircase_ols",
+    "text": "r(t) = max{|d| : tau_d <= t} clamped at 24; v = OLS(r on t) over the 25 frozen samples; sup_R = v+/v-"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "sample_grid",
+    "provenance": "analytic",
+    "source": "PREREG 1: E03e's front_window and front_steps, reused verbatim",
+    "unit": "buckets / steps",
+    "value": [
+     12.15,
+     24.3,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "radius_cap",
+    "provenance": "analytic",
+    "source": "PREREG 1: the widest radius the arrival file stores",
+    "unit": "hops",
+    "value": 24
+   },
+   {
+    "kind": "measured_input",
+    "name": "lattice",
+    "provenance": "literature",
+    "source": "E10a ledger",
+    "unit": "-",
+    "value": [
+     1.171779,
+     1.190183,
+     1.220126,
+     1.220556
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E10c: is the ladder's wander computable from E08's arrival times, or only explainable in words?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "staircase OLS over the fixed 25-sample grid vs the committed E03f per-rung readings",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no arrival time beyond |d| = 24 may be invented to relieve the clamp",
+   "the top of the sample grid may not be dropped to make the reconstruction agree"
+  ],
+  "frozen_at_utc": "2026-12-29T15:05:20Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E10c-S1",
+    "operator": "<=",
+    "quantity": "reconstructed_dwell_256_512",
+    "threshold": 1e-09,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10c-S2",
+    "operator": "<=",
+    "quantity": "max_abs_dev_from_committed",
+    "threshold": 0.029943,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E10c-S3",
+    "operator": "<=",
+    "quantity": "max_dist_to_lattice",
+    "threshold": 0.029943,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "e1b2940ee4a155c4ae3a2c6ba7f014ddef666c3c215a519d3ee190864d137837",
+  "stop_conditions": [
+   "an arrival file missing, or fewer than four usable samples on a side -> QUARANTINED",
+   "the reconstruction needing an unstated per-hop increment -> report FAIL, not a patch"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

@@ -92,8 +92,10 @@
 | `kappa_over_abs_delta` | `<=` | 0.250000 | E10a-supr-reconciliation.json |
 | `max_abs_activation_time_error` | `<=` | 0.164609 | E09-node-line-d10.json |
 | `max_abs_cache_mismatch` | `<=` | 0.000001 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
+| `max_abs_dev_from_committed` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
 | `max_abs_dev_from_observed` | `<=` | 0.029943 | E10b-rung-dwell.json |
 | `max_abs_rho1_arrival_symmetry_gap` | `<=` | 0.000000 | E08-T25-ax0-m256.json |
+| `max_dist_to_lattice` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
 | `max_omega_ratio` | `<` | 1.000000 | E04-drop-E32.json |
 | `max_over_theta_abs_gap_over_min_over_theta_abs_gap` | `<=` | 2.000000 | E09g-theta-0p25.json |
 | `max_tracial_moment_relative_difference` | `<=` | 0.000000 | E05-linear-m128.json |
@@ -109,6 +111,7 @@
 | `p_L2_max` | `<=` | 2.400000 | E02-chain_1d-N16.json |
 | `p_L2_min` | `>=` | 1.600000 | E02-chain_1d-N16.json |
 | `premature_onset_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json |
+| `reconstructed_dwell_256_512` | `<=` | 0.000000 | E10c-staircase-reconstruction.json |
 | `sigma_continuous_over_sigma_lattice` | `<=` | 0.100000 | E10a-supr-reconciliation.json |
 | `sign_preserving_anisotropy_deviation` | `<=` | -1.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `sign_preserving_null_neutral` | `==` | 1.000000 | E03b-lat_open_d1-T24-rho0.35.json |

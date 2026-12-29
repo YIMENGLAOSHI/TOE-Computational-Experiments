@@ -1,0 +1,40 @@
+{
+ "experiment": "E10c",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E10c-staircase-reconstruction",
+   "classification": "supported",
+   "contract_sha256": "7debe283953705beacf21d8a9561567651a6c5d15e2c9d50c36f3b31774a14cb",
+   "experiment_id": "E10C-STAIRCASE-RECONSTRUCTION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "max_abs_dev_from_committed": 0.0,
+    "max_dist_to_lattice": 0.0,
+    "reconstructed_dwell_256_512": 0.0
+   },
+   "metrics": {
+    "max_abs_dev_from_committed": "PASS",
+    "max_dist_to_lattice": "PASS",
+    "reconstructed_dwell_256_512": "PASS"
+   },
+   "params": {},
+   "prereg_sha256": "e1b2940ee4a155c4ae3a2c6ba7f014ddef666c3c215a519d3ee190864d137837",
+   "reasons": [
+    "the ladder's reading is reproduced by the deterministic staircase OLS: rho=1.220126/1.220126 vs committed 1.220126/1.220126, dwell 0.0e+00, max deviation 0.0 (bar 0.029943) - so the wander is the staircase against the fixed 25-point grid",
+    "S1=True S2=True S3=True dev={256: 0.0, 512: 0.0}"
+   ],
+   "receipt": "7debe283_E10c-staircase-reconstruction.json",
+   "receipt_sha256": "b7f24a6191cf34d3150d10c0e270995c529b1d1b9704d8dd6b5b812f85de3ece",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 1
+ }
+}
