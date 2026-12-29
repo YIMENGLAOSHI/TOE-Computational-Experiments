@@ -51,7 +51,7 @@ DRIFT_MAX = round(G_REF / 4.0, 6)      # PREREG 2.1 = 0.002879
 
 
 def run_resumable(linear: bool, ids: list[int], T: int, m: int, tag: str,
-                  budget_s: float = 660.0) -> dict | None:
+                  budget_s: float = 300.0) -> dict | None:
     """Layer-by-layer twin of E09.run_tracked that survives the sandbox killing long calls.
 
     budget_s is sized for one tool call (~11 min), so a full 27-layer run at m=1024 finishes in three
@@ -81,18 +81,29 @@ def run_resumable(linear: bool, ids: list[int], T: int, m: int, tag: str,
             return _package(mod, st, g, ids, src, T, m, linear, secs)
     else:
         st, done, secs = mod.initialize(prm, None, random.Random(E09.E3.SEED_BASE)), 0, 0.0
-    t0 = time.perf_counter()
+    # The checkpoint is written after EVERY layer, not once per call: a shard that dies mid-call
+    # (sandbox wall limit, or an OOM - this box has 2 cores and 3 GiB and these pickles are ~90 MB
+    # per run) must not cost more than the layer it was in.
+    call_t0 = time.perf_counter()      # wall time of THIS invocation, not of the last layer
     while done < t_end:
+        t_layer = time.perf_counter()
         st = mod.step(st, 1.0)
         done += 1
-        if time.perf_counter() - t0 >= budget_s:
+        secs += time.perf_counter() - t_layer
+        ck.write_bytes(pickle.dumps((st, done, secs)))
+        print(f"  {tag}: layer {done}/{t_end} ({secs:.0f}s sim total, "
+              f"{time.perf_counter() - call_t0:.0f}s this call)", flush=True)
+        if done < t_end and _out_of_time(call_t0, budget_s):
             break
-    secs += time.perf_counter() - t0
-    ck.write_bytes(pickle.dumps((st, done, secs)))
-    print(f"  {tag}: layer {done}/{t_end} (this call {secs:.0f}s total sim)", flush=True)
     if done < t_end:
+        print(f"  {tag} incomplete at layer {done}/{t_end} - rerun to continue from the checkpoint",
+              flush=True)
         return None
     return _package(mod, st, g, ids, src, T, m, linear, secs)
+
+
+def _out_of_time(t0: float, budget_s: float) -> bool:
+    return time.perf_counter() - t0 >= budget_s
 
 
 def _package(mod, st, g, ids, src, T, m, linear, secs) -> dict:
@@ -187,7 +198,10 @@ def names_for(run_sat: dict, run_lin: dict, nodes: dict, dt: float) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="run_e09e")
-    ap.add_argument("--mode", choices=["quick", "equiv", "full", "assemble"], default="full")
+    ap.add_argument("--mode", choices=["quick", "equiv", "shard", "full", "assemble"],
+                    default="full")
+    ap.add_argument("--tag", choices=["committed1024", "linear1024"], default="committed1024")
+    ap.add_argument("--seconds", type=float, default=300.0)
     a = ap.parse_args(argv)
 
     nodes = band_nodes()
@@ -196,6 +210,25 @@ def main(argv=None) -> int:
           f"reuse cache, m={M_RUN} -> simulate", flush=True)
     if a.mode == "equiv":
         return 0 if equiv_check() else 2
+    if a.mode == "shard":
+        nodes = band_nodes()
+        ids = sorted(nodes.values())
+        RAW = DERIVED / "E09e_raw.json"
+        e = json.loads(RAW.read_text("utf-8")) if RAW.exists() else {}
+        key = {"committed1024": ("committed1024", False), "linear1024": ("linear1024", True)}[a.tag]
+        if key[0] in e:
+            print(f"  {key[0]} already complete and cached", flush=True)
+            return 0
+        if not (DERIVED / f"E09e_ckpt_{key[0]}.pkl").exists() and not equiv_check():
+            raise SystemExit("refusing to shard an unverified simulator")
+        r = run_resumable(key[1], ids, T=T, m=M_RUN, tag=key[0], budget_s=a.seconds)
+        if r is not None:
+            e[key[0]] = r
+            RAW.write_text(json.dumps(e, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                           "utf-8")
+            print(f"  {key[0]} finished and persisted", flush=True)
+            return 0
+        return 1
     if a.mode == "quick":
         print(f"quick: frozen decision bars power<={DECIDE}, reject f_hi<={HALF}, "
               f"drift<={DRIFT_MAX}, consistency<={CONSISTENCY}")
