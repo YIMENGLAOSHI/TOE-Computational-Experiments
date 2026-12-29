@@ -1,8 +1,8 @@
 {
- "head_commit": "0cab7f0e6dbd54bc3234478884d054afa2067566",
+ "head_commit": "cb0d349a7c6a7a8cd2ea6601b266619defb83cfc",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 212,
+ "n_records": 213,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -25,7 +25,8 @@
   "E10a": 1,
   "E10b": 1,
   "E10c": 1,
-  "E10d": 1
+  "E10d": 1,
+  "E10e": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -2029,6 +2030,19 @@
    "runner": "experiments/E10b/run_e10b.py",
    "superseded": false,
    "tree_at_introduction": "975bc42ddeac7ec96c6928b781d036e75efa5947",
+   "verdict_state": "FAIL"
+  },
+  "evidence/receipts/c0ab5c9a_E10e-speed-cancellation.json": {
+   "cell_id": "E10e-speed-cancellation",
+   "code_fingerprint_at_head": "31c0d49f58a85852",
+   "code_fingerprint_at_introduction": "31c0d49f58a85852",
+   "contract_prefix": "c0ab5c9a",
+   "introduced_by_commit": "cb0d349a7c6a7a8cd2ea6601b266619defb83cfc",
+   "last_touched_by_commit": "cb0d349a7c6a7a8cd2ea6601b266619defb83cfc",
+   "protocol": "E10e",
+   "runner": "experiments/E10e/run_e10e.py",
+   "superseded": false,
+   "tree_at_introduction": "a84feb15961718f1851e358945597f1c27226c64",
    "verdict_state": "FAIL"
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho0.35.json": {
