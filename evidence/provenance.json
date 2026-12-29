@@ -1,8 +1,8 @@
 {
- "head_commit": "8e01d3d92733fb2b5839059dc360b7d6fd634976",
+ "head_commit": "5b6f9b2d825fa6201d8a34d1649c9872123268a1",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 209,
+ "n_records": 210,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -22,7 +22,8 @@
   "E09e": 1,
   "E09f": 1,
   "E09g": 3,
-  "E10a": 1
+  "E10a": 1,
+  "E10b": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -1988,6 +1989,19 @@
    "superseded": false,
    "tree_at_introduction": "d8aa8b8a133d431b7abe740af711b6c2b4ce8034",
    "verdict_state": "PASS"
+  },
+  "evidence/receipts/ba30867d_E10b-rung-dwell.json": {
+   "cell_id": "E10b-rung-dwell",
+   "code_fingerprint_at_head": "fa45cdb710e31b1d",
+   "code_fingerprint_at_introduction": "fa45cdb710e31b1d",
+   "contract_prefix": "ba30867d",
+   "introduced_by_commit": "5b6f9b2d825fa6201d8a34d1649c9872123268a1",
+   "last_touched_by_commit": "5b6f9b2d825fa6201d8a34d1649c9872123268a1",
+   "protocol": "E10b",
+   "runner": "experiments/E10b/run_e10b.py",
+   "superseded": false,
+   "tree_at_introduction": "975bc42ddeac7ec96c6928b781d036e75efa5947",
+   "verdict_state": "FAIL"
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1-T24-rho0.35",
