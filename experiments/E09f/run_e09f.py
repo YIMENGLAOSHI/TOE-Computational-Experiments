@@ -39,7 +39,7 @@ from toe_cx.contract import utcnow                             # noqa: E402
 from toe_cx.evidence import EvidenceAdapter                    # noqa: E402
 from toe_cx.hashing import sha256_file, sha256_json            # noqa: E402
 
-ROOT, PREREG = _HERE, _HERE / "PREREGISTRATION.md"
+ROOT, PREREG = _ROOT, _HERE / "PREREGISTRATION.md"
 DERIVED = ROOT / "data" / "derived"
 T, M_FROZEN, M_RUN = 25, 256, 512
 DT_RUN = round(1.0 / M_RUN, 10)

@@ -1,0 +1,54 @@
+{
+ "experiment": "E09f",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09f-m512-calibration",
+   "classification": "supported",
+   "contract_sha256": "4f21fc9ee605e5ad35dacb45d23cdda7dd8d01676b106d6b858056e8cbf257aa",
+   "experiment_id": "E09F-M512-CALIBRATION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "centre_drift_m256_to_m512": 0.000381,
+    "delta_f": 0.486002,
+    "delta_f_vs_power_bar": 0.486002,
+    "max_abs_cache_mismatch": 0.0
+   },
+   "metrics": {
+    "centre_drift_m256_to_m512": "PASS",
+    "delta_f": "PASS",
+    "delta_f_vs_power_bar": "INCONCLUSIVE",
+    "max_abs_cache_mismatch": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "lattice_runs": 2,
+    "m_substeps": 512,
+    "perturbation": 1.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "232786a6198e94b8023ce9148148895f742874bb760d43f6afd7cf657f835dc2",
+   "reasons": [
+    "delta_f shrank 1.184103 -> 0.486002, inside the predicted [0.35,0.7], and centres moved by 0.000381 <= g/8 = 0.001439: refinement buys error bars without moving the measured quantities, which is what E09e's price tag rests on. L itself is NOT judged here: delta_f > 0.25 means the power bar is unmet at m=512",
+    "guards: consistency=True drift=True calibration=True",
+    "delta_f: 1.184103 (m=256) -> 0.486002 (m=512), linear guess 0.592"
+   ],
+   "receipt": "4f21fc9e_E09f-m512-calibration.json",
+   "receipt_sha256": "9cd583567abb9dd8909696e17571cbd085f5fe14e90cc58f0a0c019f9fb63db2",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 1
+ }
+}

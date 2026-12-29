@@ -1,0 +1,128 @@
+{
+ "about_L": "not judged by this protocol (PREREG 3.4)",
+ "calibration_band": [
+  0.35,
+  0.7
+ ],
+ "centre_drift_256_to_512": {
+  "act_desat": 0.000364,
+  "act_pred": 0.000381,
+  "act_sat": 0.000374
+ },
+ "coarse_m256": {
+  "A": {
+   "act_desat": {
+    "center": 1.243306,
+    "half": 0.002523
+   },
+   "act_pred": {
+    "center": 1.243232,
+    "half": 0.002523
+   },
+   "act_sat": {
+    "center": 1.25482,
+    "half": 0.002812
+   },
+   "on_pred": {
+    "center": 1.20967,
+    "half": 0.001908
+   },
+   "on_sat": {
+    "center": 1.211348,
+    "half": 0.001908
+   }
+  },
+  "D": {
+   "center": 0.011588,
+   "half": 0.005336
+  },
+  "class_about": "instrument",
+  "class_state": "INCONCLUSIVE",
+  "decidable": false,
+  "delta_f": 1.184103,
+  "delta_t": 0.00390625,
+  "f_hi": 0.628939,
+  "f_lo": -1.739266,
+  "g": {
+   "center": 0.011514,
+   "half": 0.005336,
+   "resolved": true
+  },
+  "onset_control": 0.001678
+ },
+ "code_fingerprint": "f2d2cc7fc5bf5812",
+ "consistency_vs_e09b_ledger": {
+  "act_desat": 0.0,
+  "act_pred": 0.0,
+  "act_sat": 0.0
+ },
+ "contract_sha256": "4f21fc9ee605e5ad35dacb45d23cdda7dd8d01676b106d6b858056e8cbf257aa",
+ "drift_budget": 0.001439,
+ "drift_max": 0.000381,
+ "fine_m512": {
+  "A": {
+   "act_desat": {
+    "center": 1.24367,
+    "half": 0.001219
+   },
+   "act_pred": {
+    "center": 1.243613,
+    "half": 0.001263
+   },
+   "act_sat": {
+    "center": 1.255194,
+    "half": 0.001408
+   },
+   "on_pred": {
+    "center": 1.209962,
+    "half": 0.000955
+   },
+   "on_sat": {
+    "center": 1.211544,
+    "half": 0.000955
+   }
+  },
+  "D": {
+   "center": 0.011582,
+   "half": 0.00267
+  },
+  "class_about": "instrument",
+  "class_state": "INCONCLUSIVE",
+  "decidable": false,
+  "delta_f": 0.486002,
+  "delta_t": 0.001953125,
+  "f_hi": 0.370244,
+  "f_lo": -0.60176,
+  "g": {
+   "center": 0.011524,
+   "half": 0.002626,
+   "resolved": true
+  },
+  "onset_control": 0.001582
+ },
+ "generated_at_utc": "2026-12-29T04:45:12Z",
+ "guards": {
+  "calibration": true,
+  "consistency": true,
+  "drift": true,
+  "power_at_512": false
+ },
+ "in_band": true,
+ "linear_extrapolation": 0.592051,
+ "overall": {
+  "classification": "supported",
+  "failure_type": null,
+  "reason": "delta_f shrank 1.184103 -> 0.486002, inside the predicted [0.35,0.7], and centres moved by 0.000381 <= g/8 = 0.001439: refinement buys error bars without moving the measured quantities, which is what E09e's price tag rests on. L itself is NOT judged here: delta_f > 0.25 means the power bar is unmet at m=512",
+  "state": "PASS"
+ },
+ "params": {
+  "T": 25,
+  "band": [
+   12,
+   24
+  ],
+  "m_frozen": 256,
+  "m_run": 512
+ },
+ "preregistration_sha256": "232786a6198e94b8023ce9148148895f742874bb760d43f6afd7cf657f835dc2"
+}

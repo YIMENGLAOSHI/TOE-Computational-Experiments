@@ -36,7 +36,8 @@ class TestProbeCoverage(unittest.TestCase):
         body = (ROOT / "reports" / "PROGRAM_STATUS.md").read_text("utf-8")
         for sec in ("## 4.", "## 5. 下一步候选", "## 6. 阅读建议"):
             self.assertIn(sec, body, f"PROGRAM_STATUS lost section {sec!r} (file truncated?)")
-        for sub in ("4a", "4b", "4c", "4d", "4e", "4f", "4g", "4h", "4i", "4j", "4k", "4l"):
+        for sub in ("4a", "4b", "4c", "4d", "4e", "4f", "4g", "4h", "4i", "4j", "4k",
+                       "4l", "4m"):
             self.assertIn(f"## {sub}.", body, f"PROGRAM_STATUS lost subsection {sub} (file truncated?)")
         self.assertGreater(len(body), 12000, "PROGRAM_STATUS shrank below a plausible size")
 

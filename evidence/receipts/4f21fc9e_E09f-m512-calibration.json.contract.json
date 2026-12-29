@@ -1,0 +1,327 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "2.3.5"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "39f3f2973ccb1e96c290f5fa813f0eed70b29afc268fa0af213214ec4a62d9ce",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.13.18",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "the m=256 branch must reproduce E09d's delta_f = 1.184103 to 1e-6",
+   "centre drift against the g/8 budget"
+  ],
+  "null_models": [
+   "delta_f halves exactly (linear)",
+   "delta_f barely moves (critical damping)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "4d559f4f7538dae7befac6d9442507a012b6e079",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E09F-M512-CALIBRATION",
+  "git_tag": null,
+  "model_id": "e09f.interval_propagation_m512",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T04:45:13Z",
+  "repo": "LOCAL/working-copy",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E09f-resolution-scaling"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "E09f reports on the instrument only; its bars do not license any claim about L, because delta_f > 0.25 at m=512 by construction",
+   "the g/8 budget is half of E09e's g/4 on the argument that interval halves with m; if that is wrong the protocol says so rather than passing quietly"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_m512_scaling",
+    "text": "delta_f(m) evaluated on the real interval algebra at m=256 and m=512; centre drift epsilon_2 = max_k |A_k(512)-A_k(256)|"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "m_run",
+    "provenance": "analytic",
+    "source": "affordable rung: 2 x 14.1 min measured, vs m=1024 which needs > 3 GiB",
+    "unit": "-",
+    "value": 512
+   },
+   {
+    "kind": "defined",
+    "name": "delta_t_run",
+    "provenance": "analytic",
+    "source": "1/m, per-substep arrival times",
+    "unit": "DELTA",
+    "value": 0.001953125
+   },
+   {
+    "kind": "defined",
+    "name": "drift_budget",
+    "provenance": "analytic",
+    "source": "g/8 with g the frozen E09b gap (PREREG 1)",
+    "unit": "-",
+    "value": 0.001439
+   },
+   {
+    "kind": "defined",
+    "name": "calibration_band",
+    "provenance": "analytic",
+    "source": "PREREG 2, falsifiable prediction about delta_f(512)",
+    "unit": "-",
+    "value": [
+     0.35,
+     0.7
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E09f: how fast does the fraction's interval shrink with m, and do the centres stay put? Instrument calibration, deliberately silent on L.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "layer-checkpointed simulator proven bit-identical to the frozen one; interval algebra reused unchanged from E09c/E09d",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "a calibration miss is reported as rejected/tool_wrong - it must not be softened into support for my linear story, nor converted into a statement about L",
+   "no bar here may be retuned after seeing m=512"
+  ],
+  "frozen_at_utc": "2026-12-29T04:45:13Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E09F-cache",
+    "operator": "<=",
+    "quantity": "max_abs_cache_mismatch",
+    "threshold": 1e-06,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09F-drift",
+    "operator": "<=",
+    "quantity": "centre_drift_m256_to_m512",
+    "threshold": 0.001439,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09F-caliblo",
+    "operator": ">=",
+    "quantity": "delta_f",
+    "threshold": 0.35,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09F-calibhi",
+    "operator": "<=",
+    "quantity": "delta_f",
+    "threshold": 0.7,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09F-power",
+    "operator": "<=",
+    "quantity": "delta_f",
+    "threshold": 0.25,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "232786a6198e94b8023ce9148148895f742874bb760d43f6afd7cf657f835dc2",
+  "stop_conditions": [
+   "cache mismatch > 1e-6 -> QUARANTINED",
+   "centre drift > g/8 -> the quantity is not converged, so E09e must prove convergence first"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

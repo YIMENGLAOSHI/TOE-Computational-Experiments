@@ -77,6 +77,11 @@ def run_resumable(linear: bool, ids: list[int], T: int, m: int, tag: str,
     mod = CM.LocalCausalDAG(g)
     if ck.exists():
         st, done, secs = pickle.loads(ck.read_bytes())
+        # step() reads self.p / self._src / self._ddist / self._order, all of which initialize() sets.
+        # Restoring only the state therefore crashed on the FIRST resumed layer - a bug my equivalence
+        # check missed because that run finished inside one call and never resumed. Re-initialising
+        # reattaches the model-side caches; tests/test_e09f.py has to prove the state survives it.
+        mod.initialize(prm, None, random.Random(E09.E3.SEED_BASE))
         if done >= t_end:
             return _package(mod, st, g, ids, src, T, m, linear, secs)
     else:
