@@ -103,6 +103,15 @@ jobs:
         run: python ci/check_no_drift.py
       - name: Cross-protocol consistency probe (quotes between protocols must still agree)
         run: python ci/check_cross_protocol.py
+      - name: Power-bar / decision-point coherence audit (reports only, never re-adjudicates)
+        # E09f landed between two lines nobody had ever compared: the decision rule (f_hi <= 0.5 ->
+        # refute) fired while the power bar (delta_f <= 0.25 -> allowed to judge) refused, so a genuine
+        # refutation was withheld by procedure. The audit recomputes that relation from the committed
+        # contracts and ledgers, re-reports the three historical criteria under the same lens, and fails
+        # only if a bar moved or the committed report went stale. It must never rewrite a verdict.
+        run: |
+          python ci/check_power_coherence.py
+          python ci/check_power_coherence.py --check
       - name: E07 delay-law probe (first-arrival times on the committed graph; 2 rungs)
         # Output t(d) = (d-1) + 1/m is what made clear that E06's displacement surrogate had chosen
         # the wrong state space; the probe itself runs no protocol and asserts nothing scientific.

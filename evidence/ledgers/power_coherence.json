@@ -1,0 +1,1005 @@
+{
+ "coherence": [
+  {
+   "audit": null,
+   "branch": "resolution_branches.extremal_1_over_W",
+   "protocol": "E09d",
+   "skipped": true,
+   "why": "fraction withheld: the interval did not resolve the gap"
+  },
+  {
+   "audit": {
+    "bar_over_need": 0.23693010609256293,
+    "centre": -0.5551634999999999,
+    "decision": 0.5,
+    "decision_met": false,
+    "gate_met": false,
+    "half": 1.1841025,
+    "halfwidth_needed_to_exclude": 1.0551635,
+    "headroom": -0.12893900000000014,
+    "note": "power bar is stricter than the decision rule needs; it is idle at this interval width",
+    "power_bar": 0.25,
+    "swallow_zone": 0.8051634999999999,
+    "swallowed": false,
+    "verdict": "power_stricter",
+    "width": 2.368205
+   },
+   "branch": "resolution_branches.substep_1_over_m",
+   "delta_f": 1.184103,
+   "delta_t": 0.00390625,
+   "f_hi": 0.628939,
+   "f_lo": -1.739266,
+   "protocol": "E09d",
+   "skipped": false
+  },
+  {
+   "audit": {
+    "bar_over_need": 0.23693010609256293,
+    "centre": -0.5551634999999999,
+    "decision": 0.5,
+    "decision_met": false,
+    "gate_met": false,
+    "half": 1.1841025,
+    "halfwidth_needed_to_exclude": 1.0551635,
+    "headroom": -0.12893900000000014,
+    "note": "power bar is stricter than the decision rule needs; it is idle at this interval width",
+    "power_bar": 0.25,
+    "swallow_zone": 0.8051634999999999,
+    "swallowed": false,
+    "verdict": "power_stricter",
+    "width": 2.368205
+   },
+   "branch": "coarse_m256",
+   "delta_f": 1.184103,
+   "delta_t": 0.00390625,
+   "f_hi": 0.628939,
+   "f_lo": -1.739266,
+   "protocol": "E09f",
+   "skipped": false
+  },
+  {
+   "audit": {
+    "bar_over_need": 0.4060036572809448,
+    "centre": -0.11575799999999997,
+    "decision": 0.5,
+    "decision_met": true,
+    "gate_met": false,
+    "half": 0.486002,
+    "halfwidth_needed_to_exclude": 0.615758,
+    "headroom": 0.12975600000000004,
+    "note": "the decision rule is already satisfied while the power bar is not: the gate swallowed a verdict the rule had earned",
+    "power_bar": 0.25,
+    "swallow_zone": 0.365758,
+    "swallowed": true,
+    "verdict": "power_stricter",
+    "width": 0.972004
+   },
+   "branch": "fine_m512",
+   "delta_f": 0.486002,
+   "delta_t": 0.001953125,
+   "f_hi": 0.370244,
+   "f_lo": -0.60176,
+   "protocol": "E09f",
+   "skipped": false
+  }
+ ],
+ "decision_machinery": [
+  {
+   "candidates": [
+    0.25
+   ],
+   "decision": 0.5,
+   "decision_claims": [
+    "E09D-fhi"
+   ],
+   "power_bar": 0.25,
+   "power_claims": [
+    "E09D-power"
+   ],
+   "tag": "E09d-resolution-comparison.json",
+   "width_thresholds": [
+    0.25
+   ]
+  },
+  {
+   "candidates": [
+    0.25
+   ],
+   "decision": 0.5,
+   "decision_claims": [
+    "E09C-f"
+   ],
+   "power_bar": 0.25,
+   "power_claims": [
+    "E09C-power"
+   ],
+   "tag": "E09c-power-audit.json",
+   "width_thresholds": [
+    0.25
+   ]
+  }
+ ],
+ "decision_point": 0.5,
+ "failures": [],
+ "findings": [
+  "E09f/fine_m512: f_hi = 0.370244 <= 0.5 satisfies the decision rule while delta_f = 0.486002 > 0.25 fails the power bar; the gate is 0.406x stricter than the rule needs (swallow zone 0.365758)",
+  "E09b-B2: bar 0.04 vs effect 0.017755 (2.253x) -> uninformative (historical, verdict unchanged)",
+  "E08-G1: bar 0.1 vs effect 0.008582 (11.652x) -> uninformative (historical, verdict unchanged)",
+  "E09-S2a: observed 0.941406 vs bar 0.164609 (5.719x) -> robust (power irrelevant to this class)"
+ ],
+ "ok": true,
+ "palette": [
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "a7_cone_ordering_violations",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_A_ratio_128_over_64_minus_1",
+   "thresholds": [
+    0.02
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json",
+    "E03b-lat_open_d1-T24-rho0.35.json",
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_anisotropy_minus_one_at_rho1",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_anisotropy_minus_one_on_orthogonal_axis",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": ">",
+   "quantity": "abs_d_s_minus_degree_null",
+   "thresholds": [
+    0.3
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_d_s_minus_expected",
+   "thresholds": [
+    0.35
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_energy_rel_error",
+   "thresholds": [
+    3.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E09b-band-sign-1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_line_desaturated_ratio_minus_published",
+   "thresholds": [
+    0.04
+   ]
+  },
+  {
+   "declared_in": [
+    "E09b-band-sign-1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_line_onset_ratio_minus_field_superseded",
+   "thresholds": [
+    0.04
+   ]
+  },
+  {
+   "declared_in": [
+    "E09b-band-sign-1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_line_saturated_ratio_minus_published",
+   "thresholds": [
+    0.04
+   ]
+  },
+  {
+   "declared_in": [
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_loglog_slope_anisotropy",
+   "thresholds": [
+    0.1
+   ]
+  },
+  {
+   "declared_in": [
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_loglog_slope_v_plus",
+   "thresholds": [
+    0.15
+   ]
+  },
+  {
+   "declared_in": [
+    "E03c-T24-fr0.2_r1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_model_anisotropy_minus_one",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03c-T24-fr0.2_r1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_null_anisotropy_minus_one_at_ref",
+   "thresholds": [
+    0.2
+   ]
+  },
+  {
+   "declared_in": [
+    "E09b-band-sign-1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_pred_minus_meas_activation_ratio",
+   "thresholds": [
+    0.04
+   ]
+  },
+  {
+   "declared_in": [
+    "E09b-band-sign-1.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_ratio_drift_m128_vs_m256",
+   "thresholds": [
+    0.02
+   ]
+  },
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_rho1_anisotropy_minus_1",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03f-T12-ax0-rho1.0.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_rho1_field_minus_1",
+   "thresholds": [
+    1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_sup_R_plateau_minus_1",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_sup_R_ratio_128_over_64_minus_1",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03f-T12-ax0-rho1.0.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_sup_R_ratio_512_over_256_minus_1",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E08-T25-ax0-m256.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_sup_R_time_minus_sup_R_slope",
+   "thresholds": [
+    0.1
+   ]
+  },
+  {
+   "declared_in": [
+    "E08-T25-ax0-m256.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_sup_R_time_ratio_512_over_256_minus_1",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json",
+    "E03f-T12-ax0-rho1.0.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_sup_R_transposition_difference",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_transposition_difference",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E05-linear-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_v_minus_linear_minus_measured",
+   "thresholds": [
+    0.164609
+   ]
+  },
+  {
+   "declared_in": [
+    "E05-linear-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "abs_v_plus_linear_minus_measured",
+   "thresholds": [
+    0.164609
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json",
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": ">=",
+   "quantity": "anisotropy_at_rho_0.35",
+   "thresholds": [
+    1.15
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json"
+   ],
+   "operator": ">=",
+   "quantity": "anisotropy_gap_A035_minus_A07",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": ">=",
+   "quantity": "anisotropy_on_suppressed_axis",
+   "thresholds": [
+    1.1
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "<=",
+   "quantity": "assembly_rel_diff",
+   "thresholds": [
+    1e-08
+   ]
+  },
+  {
+   "declared_in": [
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": ">",
+   "quantity": "census_drift_degree_preserving",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E09f-m512-calibration.json"
+   ],
+   "operator": "<=",
+   "quantity": "centre_drift_m256_to_m512",
+   "thresholds": [
+    0.001439
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": "<=",
+   "quantity": "closure_dev",
+   "thresholds": [
+    0.3
+   ]
+  },
+  {
+   "declared_in": [
+    "E03f-T12-ax0-rho1.0.json"
+   ],
+   "operator": "<=",
+   "quantity": "cone_ordering_violations",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": "<=",
+   "quantity": "d_s_finite_size_range",
+   "thresholds": [
+    0.25
+   ]
+  },
+  {
+   "declared_in": [
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "debris_bias",
+   "thresholds": [
+    0.1
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": "<=",
+   "quantity": "degeneracy_error_max",
+   "thresholds": [
+    1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E09c-power-audit.json",
+    "E09d-resolution-comparison.json",
+    "E09f-m512-calibration.json"
+   ],
+   "operator": "<=",
+   "quantity": "delta_f",
+   "thresholds": [
+    0.25,
+    0.7
+   ]
+  },
+  {
+   "declared_in": [
+    "E09f-m512-calibration.json"
+   ],
+   "operator": ">=",
+   "quantity": "delta_f",
+   "thresholds": [
+    0.35
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": "<=",
+   "quantity": "dual_relative_gap",
+   "thresholds": [
+    1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "<=",
+   "quantity": "e_L2_fine",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "<=",
+   "quantity": "e_energy_fine",
+   "thresholds": [
+    0.08
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "<=",
+   "quantity": "e_freq_fine",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03f-T12-ax0-rho1.0.json"
+   ],
+   "operator": "<=",
+   "quantity": "f0_bitwise_drift_count",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E09d-resolution-comparison.json"
+   ],
+   "operator": "<=",
+   "quantity": "f_hi",
+   "thresholds": [
+    0.5
+   ]
+  },
+  {
+   "declared_in": [
+    "E09c-power-audit.json"
+   ],
+   "operator": ">=",
+   "quantity": "f_lo",
+   "thresholds": [
+    0.5
+   ]
+  },
+  {
+   "declared_in": [
+    "E09-node-line-d10.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_abs_activation_time_error",
+   "thresholds": [
+    0.164609
+   ]
+  },
+  {
+   "declared_in": [
+    "E09c-power-audit.json",
+    "E09d-resolution-comparison.json",
+    "E09f-m512-calibration.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_abs_cache_mismatch",
+   "thresholds": [
+    1e-06
+   ]
+  },
+  {
+   "declared_in": [
+    "E08-T25-ax0-m256.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_abs_rho1_arrival_symmetry_gap",
+   "thresholds": [
+    1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": "<",
+   "quantity": "max_omega_ratio",
+   "thresholds": [
+    1.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E05-linear-m128.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_tracial_moment_relative_difference",
+   "thresholds": [
+    1e-09
+   ]
+  },
+  {
+   "declared_in": [
+    "E09-node-line-d10.json"
+   ],
+   "operator": "<=",
+   "quantity": "median_activation_time_error_over_mean_delay",
+   "thresholds": [
+    0.006097
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": "<",
+   "quantity": "median_freq_shift_drop",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E05-linear-m128.json"
+   ],
+   "operator": ">=",
+   "quantity": "min_consecutive_difference_v_plus_linear",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E08-T25-ax0-m256.json"
+   ],
+   "operator": ">=",
+   "quantity": "min_first_arrival_fit_r2",
+   "thresholds": [
+    0.98
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "null_anisotropy_deviation_ratio",
+   "thresholds": [
+    0.5
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": ">=",
+   "quantity": "null_separation_fine",
+   "thresholds": [
+    3.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03c-T24-fr0.2_r1.json"
+   ],
+   "operator": ">=",
+   "quantity": "null_viable_fraction",
+   "thresholds": [
+    0.8
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": ">=",
+   "quantity": "order_log2_min_modes_in_band",
+   "thresholds": [
+    5.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "<=",
+   "quantity": "p_L2_max",
+   "thresholds": [
+    2.4
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": ">=",
+   "quantity": "p_L2_min",
+   "thresholds": [
+    1.6
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": "==",
+   "quantity": "premature_onset_rate",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "sign_preserving_anisotropy_deviation",
+   "thresholds": [
+    -1.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "==",
+   "quantity": "sign_preserving_null_neutral",
+   "thresholds": [
+    1.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E09-node-line-d10.json"
+   ],
+   "operator": "<=",
+   "quantity": "skipped_node_fraction",
+   "thresholds": [
+    0.2
+   ]
+  },
+  {
+   "declared_in": [
+    "E04-drop-E32.json"
+   ],
+   "operator": ">=",
+   "quantity": "split_gain_vs_grid",
+   "thresholds": [
+    20.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json",
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "spread_anisotropy",
+   "thresholds": [
+    0.2
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "spread_follow_axis",
+   "thresholds": [
+    0.2
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": "<=",
+   "quantity": "spread_gain",
+   "thresholds": [
+    0.15
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json"
+   ],
+   "operator": "<=",
+   "quantity": "spread_v_eff",
+   "thresholds": [
+    0.15
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json",
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "spread_v_plus",
+   "thresholds": [
+    0.15
+   ]
+  },
+  {
+   "declared_in": [
+    "E03e-T12-ax0-rho1.0-m128.json"
+   ],
+   "operator": ">=",
+   "quantity": "sup_R_plateau_H_same",
+   "thresholds": [
+    1.1
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": ">=",
+   "quantity": "support_anisotropy_on_axis",
+   "thresholds": [
+    1.1
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "support_transposition_difference",
+   "thresholds": [
+    0.05
+   ]
+  },
+  {
+   "declared_in": [
+    "E03d-T12-axis0-rho0.35.json"
+   ],
+   "operator": "<=",
+   "quantity": "sustained_minus_support_order",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "<",
+   "quantity": "swapped_control_order",
+   "thresholds": [
+    1.6
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": ">",
+   "quantity": "tension_min",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E02-chain_1d-N16.json"
+   ],
+   "operator": "==",
+   "quantity": "unloaded_w_max",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E03-lat_open_d1_T12_rho0.35.json",
+    "E03b-lat_open_d1-T24-rho0.35.json"
+   ],
+   "operator": "==",
+   "quantity": "upstream_leak",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E01-lattice_dag_d1-N1024.json",
+    "E03-lat_open_d1_T12_rho0.35.json",
+    "E03b-lat_open_d1-T24-rho0.35.json",
+    "E03c-T24-fr0.2_r1.json"
+   ],
+   "operator": "==",
+   "quantity": "violation_rate",
+   "thresholds": [
+    0.0
+   ]
+  }
+ ],
+ "power_bar": 0.25,
+ "rejection": [
+  {
+   "audit": {
+    "bar": 0.164609,
+    "note": "observation exceeds the bar; power is irrelevant to a refutation",
+    "observed": 0.941406,
+    "ratio": 5.719043308689075,
+    "robust": true,
+    "verdict": "robust"
+   },
+   "criterion": "E09-S2a",
+   "protocol": "E09"
+  }
+ ],
+ "rule": "power bar B must not be stricter than |decision - centre|; a stricter bar can refuse an interval that already excludes the decision point",
+ "schema": "power_coherence/1",
+ "sensitivity": [
+  {
+   "audit": {
+    "bar": 0.04,
+    "bar_over_effect": 2.2528865108420164,
+    "effect": 0.017755,
+    "note": "bar at least as wide as the effect: a model reproducing none of it also passes",
+    "resolvable": false,
+    "verdict": "uninformative"
+   },
+   "criterion": "E09b-B2",
+   "observed_residual": 0.011588,
+   "protocol": "E09b",
+   "registered_bar": 0.04
+  },
+  {
+   "audit": {
+    "bar": 0.1,
+    "bar_over_effect": 11.652295502213939,
+    "effect": 0.008582,
+    "note": "bar at least as wide as the effect: a model reproducing none of it also passes",
+    "resolvable": false,
+    "verdict": "uninformative"
+   },
+   "criterion": "E08-G1",
+   "observed_residual": 0.008582,
+   "protocol": "E08",
+   "registered_bar": 0.1
+  }
+ ]
+}

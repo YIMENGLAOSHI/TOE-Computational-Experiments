@@ -8,10 +8,12 @@ Fix: regex on the number itself (idempotent), plus a test that runs the probe an
 count fails CI instead of quietly living in a README.
 """
 
+import os
 import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 import os
 R = pathlib.Path(__file__).resolve().parents[1]   # lives in ci/, so the repo is one level up
@@ -20,6 +22,20 @@ os.chdir(R)
 COUNT_RE = re.compile(r"(check_cross_protocol\.py[^#\n]*#\s*)\d+ 项跨工件一致性")
 TEST_RE = re.compile(r"(discover -s tests[^#\n]*#\s*)\d+ 项")
 LINE_RE = re.compile(r"(一致性探针|跨工件一致性)[^。\n]{0,40}?\d+ 项")
+
+
+def _atomic_write(path: pathlib.Path, text: str) -> None:
+    """tmp + os.replace, never `Path.write_text`.
+
+    `write_text` opens with "w" and truncates first: an exception raised *during* the write (a stray
+    surrogate in an emoji escape did exactly this once) leaves a 440-line document empty instead of
+    untouched. This script edits the two documents that carry every published count, so it is the
+    last place that should keep the unsafe form.
+    """
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp_", suffix=path.suffix)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    os.replace(tmp, str(path))
 
 
 def probe_count() -> int:
@@ -48,7 +64,7 @@ def sync() -> tuple[int, int, dict]:
         s = re.sub(r"测试 \d+ 项", f"测试 {n_tests} 项", s)
         s = TEST_RE.sub(lambda m: f"{m.group(1)}{n_tests} 项", s)
         stats[doc] = (s != orig)
-        p.write_text(s, "utf-8")
+        _atomic_write(p, s)
     return n_probe, n_tests, stats
 
 
