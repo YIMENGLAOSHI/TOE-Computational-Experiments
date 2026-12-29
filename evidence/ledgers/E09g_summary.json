@@ -1,0 +1,173 @@
+{
+ "band": [
+  12,
+  24
+ ],
+ "cells": [
+  {
+   "A_lin_meas": 1.244138,
+   "A_lin_rep": 1.243616,
+   "A_sat_meas": 1.253386,
+   "A_sat_rep": 1.253386,
+   "estimable": true,
+   "f": -0.0565,
+   "gap_meas": 0.009248,
+   "gap_rep": 0.00977,
+   "measured": true,
+   "points": {
+    "lin": [
+     13,
+     7
+    ],
+    "sat": [
+     12,
+     7
+    ]
+   },
+   "r2": {
+    "lin": [
+     0.99999957,
+     0.99999878
+    ],
+    "sat": [
+     0.99999888,
+     0.99999705
+    ]
+   },
+   "source": "measured:E09g lattice",
+   "theta": 0.25
+  },
+  {
+   "A_lin_meas": 1.243306,
+   "A_lin_rep": 1.243232,
+   "A_sat_meas": 1.25482,
+   "A_sat_rep": 1.25482,
+   "estimable": true,
+   "f": -0.0064,
+   "gap_meas": 0.011514,
+   "gap_rep": 0.011588,
+   "measured": true,
+   "points": {
+    "lin": [
+     12,
+     7
+    ],
+    "sat": [
+     12,
+     6
+    ]
+   },
+   "r2": {
+    "lin": [
+     0.99999961,
+     0.99999909
+    ],
+    "sat": [
+     0.9999988,
+     0.99999728
+    ]
+   },
+   "source": "inherited:E09b_raw.json (committed/linear256)",
+   "theta": 0.5
+  },
+  {
+   "A_lin_meas": 1.24335,
+   "A_lin_rep": 1.244108,
+   "A_sat_meas": 1.256808,
+   "A_sat_rep": 1.256808,
+   "estimable": true,
+   "f": 0.0563,
+   "gap_meas": 0.013457,
+   "gap_rep": 0.0127,
+   "measured": true,
+   "points": {
+    "lin": [
+     12,
+     7
+    ],
+    "sat": [
+     12,
+     5
+    ]
+   },
+   "r2": {
+    "lin": [
+     0.99999967,
+     0.99999909
+    ],
+    "sat": [
+     0.99999896,
+     0.99999797
+    ]
+   },
+   "source": "measured:E09g lattice",
+   "theta": 0.75
+  }
+ ],
+ "contract_sha256": "b9ad0bfbf320b42cfa285e246b06dc15606e43f4ad0c7d716a9005d831ab32cb",
+ "generated_at_utc": "2026-12-29T13:19:46Z",
+ "judgement": {
+  "A": {
+   "BAR_B": 0.04,
+   "G1_lin_diff": 7.4e-05,
+   "G1_replay_quotable": true,
+   "G1_sat_diff": 0.0,
+   "G3_link_diff": 0.0,
+   "G3_link_ok": true,
+   "S1_claim": true,
+   "abs_gap_max_over_min": 1.4551,
+   "estimable_theta": [
+    0.25,
+    0.5,
+    0.75
+   ],
+   "f_per_theta": {
+    "0.25": -0.0565,
+    "0.5": -0.0064,
+    "0.75": 0.0563
+   },
+   "gaps": {
+    "0.25": 0.009248,
+    "0.5": 0.011514,
+    "0.75": 0.013457
+   },
+   "ledger_anchors": {
+    "A_lin": 1.243306,
+    "A_sat": 1.25482,
+    "gap": 0.011514
+   },
+   "min_points_required": 4,
+   "signs_agree": true,
+   "stability_factor": 2.0,
+   "theta_cells": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "overall": {
+   "classification": "supported",
+   "failure_type": null,
+   "reason": "across theta=[0.25, 0.5, 0.75] the gap keeps its sign and stays within 1.4551x (bar 2.0x): A is stable under this threshold family, so the L discussion may keep speaking of A at theta=0.5 - now with cross-theta evidence rather than by default",
+   "state": "PASS"
+  }
+ },
+ "overall": {
+  "classification": "supported",
+  "failure_type": null,
+  "reason": "across theta=[0.25, 0.5, 0.75] the gap keeps its sign and stays within 1.4551x (bar 2.0x): A is stable under this threshold family, so the L discussion may keep speaking of A at theta=0.5 - now with cross-theta evidence rather than by default",
+  "state": "PASS"
+ },
+ "preregistration_sha256": "b258a50b713f97faf16a3cb9509cabdd6ac7c61daf90520f6850bb3edfaa4e8b",
+ "resolution_probe": {
+  "A_lin_rep_m128": 1.242822,
+  "A_lin_rep_m256": 1.243232,
+  "diff": 0.00041,
+  "theta": 0.5
+ },
+ "theta_grid": [
+  0.25,
+  0.5,
+  0.75
+ ]
+}

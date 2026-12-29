@@ -1,0 +1,343 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "G3 link check: theta=0.5 must still equal E09b's 0.011514, otherwise the sweep measures a different estimator",
+   "G2 coverage: a theta where nodes never reach the threshold must be declared not estimable instead of fitted on the survivors"
+  ],
+  "null_models": [
+   "de-saturated band front at the same theta (A_lin)",
+   "saturated band front (A_sat)"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "6c3ee8c503fc6cee8e6a3ec1e92f30dee545793d",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E09G-THETA-ROBUSTNESS",
+  "git_tag": null,
+  "model_id": "e09g.theta_sweep_band_ratio",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-29T13:19:46Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E09g-activation-ratio-theta-robust"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "theta does not enter the dynamics x_v(t), only the event definition, which is what makes the replay tier possible at all (causal_model.py:122,214)",
+   "the replay tier is a proxy and is quotable only after G1 passes; measured and replayed numbers are never mixed inside one comparison",
+   "no verdict of E09/E09b/E09e is revisited here: this protocol is a robustness check on A"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_theta_sweep",
+    "text": "A(theta) = slope(+) / slope(-) over |d| in the band with act re-read at theta; g(theta) = A_sat(theta) - A_lin(theta); f(theta) = 1 - |A_lin_replay(theta) - A_sat_meas(theta)| / |g(theta)|"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "lambda_leak",
+    "provenance": "analytic",
+    "source": "PREREGISTRATION.md 1",
+    "unit": "1/DELTA",
+    "value": 0.05
+   },
+   {
+    "kind": "defined",
+    "name": "coupling_w",
+    "provenance": "analytic",
+    "unit": "1/DELTA",
+    "value": 0.9
+   },
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "band",
+    "provenance": "analytic",
+    "source": "inherited verbatim from E09b PREREG 1",
+    "unit": "hops",
+    "value": [
+     12,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "theta_grid",
+    "provenance": "analytic",
+    "source": "PREREG 1: symmetric around the committed 0.5; frozen before any theta!=0.5 number",
+    "unit": "-",
+    "value": [
+     0.25,
+     0.5,
+     0.75
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tolerances",
+    "provenance": "analytic",
+    "source": "PREREG 2-3; BAR_B inherited from E09b, factor 2 is a prior, not a measurement",
+    "unit": "-",
+    "value": {
+     "link_consistency": 1e-06,
+     "min_points": 4,
+     "replay_anchor": 0.04,
+     "stability_factor": 2.0
+    }
+   },
+   {
+    "kind": "measured_input",
+    "name": "anchors",
+    "provenance": "literature",
+    "source": "E09b ledger, read-only comparison targets",
+    "unit": "-",
+    "value": {
+     "A_lin": 1.243306,
+     "A_sat": 1.25482,
+     "gap": 0.011514
+    }
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E09g: is the activation-ratio gap stable under the threshold rule theta? A robustness check on A, not a re-judgement of L.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "scalar replay of the cached drive at each theta vs the lattice's own act event at the same theta",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "the theta grid may not be widened, narrowed or re-centred after seeing g(theta) (PREREG 4)",
+   "a theta with fewer than 4 band points per side is reported as not estimable, never fitted on the remaining points and never replaced by another node set",
+   "f(theta) is a point estimate and may not flip S1 or stand in for a verdict"
+  ],
+  "frozen_at_utc": "2026-12-29T13:19:46Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E09g-S1",
+    "operator": "<=",
+    "quantity": "max_over_theta_abs_gap_over_min_over_theta_abs_gap",
+    "threshold": 2.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09g-G1sat",
+    "operator": "<=",
+    "quantity": "abs_replay_minus_ledger_saturated_ratio_at_theta_half",
+    "threshold": 0.04,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09g-G1lin",
+    "operator": "<=",
+    "quantity": "abs_replay_minus_ledger_desaturated_ratio_at_theta_half",
+    "threshold": 0.04,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09g-G2",
+    "operator": ">=",
+    "quantity": "min_band_points_per_side_per_theta",
+    "threshold": 4,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E09g-G3",
+    "operator": "<=",
+    "quantity": "abs_gap_at_theta_half_minus_ledger",
+    "threshold": 1e-06,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "b258a50b713f97faf16a3cb9509cabdd6ac7c61daf90520f6850bb3edfaa4e8b",
+  "stop_conditions": [
+   "G1 fails -> the replay tier is not quotable; report lattice-only rows and say so",
+   "G3 fails -> QUARANTINED: the theta=0.5 cell stopped matching the ledger",
+   "S1 fails -> rejected/definition_wrong: A is threshold-family bound and L must be restated per theta"
+  ]
+ },
+ "schema_version": "0.1.0"
+}
