@@ -1,0 +1,121 @@
+{
+ "centre_drift_256_to_run": {
+  "act_desat": 0.000753,
+  "act_pred": 0.000356,
+  "act_sat": 0.000625
+ },
+ "coarse_m256": {
+  "A": {
+   "act_desat": {
+    "center": 1.243306,
+    "half": 0.002523
+   },
+   "act_pred": {
+    "center": 1.243232,
+    "half": 0.002523
+   },
+   "act_sat": {
+    "center": 1.25482,
+    "half": 0.002812
+   },
+   "on_pred": {
+    "center": 1.20967,
+    "half": 0.001908
+   },
+   "on_sat": {
+    "center": 1.211348,
+    "half": 0.001908
+   }
+  },
+  "D": {
+   "center": 0.011588,
+   "half": 0.005336
+  },
+  "class_about": "instrument",
+  "class_state": "INCONCLUSIVE",
+  "decidable": false,
+  "delta_f": 1.184103,
+  "delta_t": 0.00390625,
+  "f_hi": 0.628939,
+  "f_lo": -1.739266,
+  "g": {
+   "center": 0.011514,
+   "half": 0.005336,
+   "resolved": true
+  },
+  "onset_control": 0.001678
+ },
+ "code_fingerprint": "3e46db84b365557c",
+ "consistency_vs_e09b_ledger": {
+  "act_desat": 0.0,
+  "act_pred": 0.0,
+  "act_sat": 0.0
+ },
+ "contract_sha256": "7563c5d94373291dbad4982c8691a1ec91f10c8f87e39496b35a4e5b182d0774",
+ "drift_budget": 0.002878,
+ "drift_max": 0.000753,
+ "fine": {
+  "A": {
+   "act_desat": {
+    "center": 1.244059,
+    "half": 0.00061
+   },
+   "act_pred": {
+    "center": 1.243588,
+    "half": 0.000632
+   },
+   "act_sat": {
+    "center": 1.255445,
+    "half": 0.000704
+   },
+   "on_pred": {
+    "center": 1.210095,
+    "half": 0.000478
+   },
+   "on_sat": {
+    "center": 1.211526,
+    "half": 0.000478
+   }
+  },
+  "D": {
+   "center": 0.011857,
+   "half": 0.001336
+  },
+  "class_about": "L",
+  "class_state": "FAIL",
+  "decidable": true,
+  "delta_f": 0.240706,
+  "delta_t": 0.0009765625,
+  "f_hi": 0.171524,
+  "f_lo": -0.309888,
+  "g": {
+   "center": 0.011385,
+   "half": 0.001314,
+   "resolved": true
+  },
+  "onset_control": 0.001432
+ },
+ "g_fine": 0.011385,
+ "generated_at_utc": "2026-12-29T14:05:00Z",
+ "guards": {
+  "consistency": true,
+  "drift": true,
+  "power": true
+ },
+ "overall": {
+  "classification": "rejected",
+  "failure_type": "conjecture_wrong",
+  "reason": "at m=1024 f in [-0.309888,0.171524] excludes the decision point 0.5: per-node logistic delay explains at most 17% of the activation-ratio shift, so L is refuted in ratio space too, matching E09's rejection in absolute time",
+  "state": "FAIL"
+ },
+ "params": {
+  "T": 25,
+  "band": [
+   12,
+   24
+  ],
+  "m_coarse": 256,
+  "m_run": 1024
+ },
+ "preregistration_sha256": "655925aa2b3e6f9a66be6d750098f355f6b2b589bbbb75f28cb4ee77accb383a"
+}

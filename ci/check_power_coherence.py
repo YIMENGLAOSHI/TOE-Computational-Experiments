@@ -126,17 +126,27 @@ def interval_rows() -> list[dict]:
     distinction between "no verdict" and "no data".
     """
     rows = []
-    for name in ("E09d", "E09f"):
-        p = LEDGERS / f"{name}_summary.json"
-        if not p.exists():
-            continue
+    # Discovered from disk, not listed by hand: the first version named ("E09d","E09f") and silently
+    # skipped every protocol registered after it - including E09e, i.e. the very run whose
+    # delta_f=0.240706 closes the swallow zone this audit exists to expose. A hardcoded list here is
+    # the same class of bug as a gate that cannot fail.
+    for p in sorted(LEDGERS.glob("*_summary.json")):
+        name = p.stem.replace("_summary", "")
         d = _rd(p)
         branches = {}
         for k, v in (d.get("resolution_branches") or {}).items():
             branches[f"resolution_branches.{k}"] = v
-        for k in ("coarse_m256", "fine_m512"):
-            if isinstance(d.get(k), dict):
-                branches[k] = d[k]
+        m_run = (d.get("params") or {}).get("m_run")
+        for k, v in d.items():
+            if not (isinstance(v, dict) and "f_lo" in v):
+                continue
+            # coarse_* already carries its m; E09e names its run point plainly as "fine"
+            if k.startswith("coarse_"):
+                branches[k] = v
+            elif k == "fine" and m_run:
+                branches[f"fine_m{m_run}"] = v
+            elif k.startswith("fine_"):
+                branches[k] = v
         if isinstance(d.get("overall"), dict) and "f_lo" in d["overall"]:
             branches["overall"] = d["overall"]
         for label, b in branches.items():
@@ -303,17 +313,20 @@ def render_md(audit: dict) -> str:
     L.append("")
     L.append("## 1. L 线的分数区间")
     L.append("")
-    L.append("| 协议 | 档 / 分支 | $f$ 区间 | 中心 $c$ | 半宽 $h$ | $|d-c|$ | $B/|d-c|$ | 判决规则 | 功效门 | 判定 |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    L.append("| 协议 | 档 / 分支 | $f$ 区间 | 中心 $c$ | 半宽 $h$ | $|d-c|$ | $B/|d-c|$ | 判决规则 | 功效门 | 判定 | 判读 |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for r in audit["coherence"]:
         if r.get("skipped"):
-            L.append(f"| {r['protocol']} | `{r['branch']}` | 不报（{r['why']}） | — | — | — | — | — | — | — |")
+            L.append(f"| {r['protocol']} | `{r['branch']}` | 不报（{r['why']}） | — | — | — | — | — | — | — | — |")
             continue
         a = r["audit"]
-        L.append("| {} | `{}` | [{}, {}] | {} | {} | {} | {} | {} | {} | `{}` |".format(
+        # the 判定 column names the bar's *position*, not the outcome; without this column a row
+        # reading "✓ ✓ power_stricter" looks like a contradiction (E09e/fine_m1024 does exactly that)
+        L.append("| {} | `{}` | [{}, {}] | {} | {} | {} | {} | {} | {} | `{}` | {} |".format(
             r["protocol"], r["branch"], _fmt(r["f_lo"]), _fmt(r["f_hi"]), _fmt(a["centre"]),
             _fmt(a["half"]), _fmt(a["halfwidth_needed_to_exclude"]), _fmt(a["bar_over_need"], 3),
-            _fmt(a["decision_met"]), _fmt(a["gate_met"]), a["verdict"]))
+            _fmt(a["decision_met"]), _fmt(a["gate_met"]), a["verdict"],
+            ("**swallowed**" if a.get("swallowed") else a.get("note", ""))))
     L.append("")
     L.append("## 2. 回望历史判据（只报告，不改任何旧裁决）")
     L.append("")

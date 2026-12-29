@@ -347,6 +347,9 @@ def finish(summary, coarse, fine, cons, drift, eps, o, ok_cons, ok_drift, ok_pow
         return 0
     contract = build_contract(summary)
     summary["contract_sha256"] = contract.sha256()
+    # the ledger must be able to prove *which* frozen prereg it was graded against; without this the
+    # cross-protocol audit reads the hash off the contract only and cannot notice a swapped prereg
+    summary["preregistration_sha256"] = sha256_file(PREREG)
     (ROOT / "evidence" / "ledgers").mkdir(parents=True, exist_ok=True)
     (ROOT / "evidence" / "ledgers" / "E09e_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")

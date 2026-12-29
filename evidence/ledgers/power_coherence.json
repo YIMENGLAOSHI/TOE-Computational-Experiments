@@ -54,6 +54,56 @@
    "delta_t": 0.00390625,
    "f_hi": 0.628939,
    "f_lo": -1.739266,
+   "protocol": "E09e",
+   "skipped": false
+  },
+  {
+   "audit": {
+    "bar_over_need": 0.4392268202437885,
+    "centre": -0.069182,
+    "decision": 0.5,
+    "decision_met": true,
+    "gate_met": true,
+    "half": 0.240706,
+    "halfwidth_needed_to_exclude": 0.569182,
+    "headroom": 0.328476,
+    "note": "decision rule satisfied and power bar satisfied; the gate is stricter but idle here",
+    "power_bar": 0.25,
+    "swallow_zone": 0.31918199999999997,
+    "swallowed": false,
+    "verdict": "power_stricter",
+    "width": 0.481412
+   },
+   "branch": "fine_m1024",
+   "delta_f": 0.240706,
+   "delta_t": 0.0009765625,
+   "f_hi": 0.171524,
+   "f_lo": -0.309888,
+   "protocol": "E09e",
+   "skipped": false
+  },
+  {
+   "audit": {
+    "bar_over_need": 0.23693010609256293,
+    "centre": -0.5551634999999999,
+    "decision": 0.5,
+    "decision_met": false,
+    "gate_met": false,
+    "half": 1.1841025,
+    "halfwidth_needed_to_exclude": 1.0551635,
+    "headroom": -0.12893900000000014,
+    "note": "power bar is stricter than the decision rule needs; it is idle at this interval width",
+    "power_bar": 0.25,
+    "swallow_zone": 0.8051634999999999,
+    "swallowed": false,
+    "verdict": "power_stricter",
+    "width": 2.368205
+   },
+   "branch": "coarse_m256",
+   "delta_f": 1.184103,
+   "delta_t": 0.00390625,
+   "f_hi": 0.628939,
+   "f_lo": -1.739266,
    "protocol": "E09f",
    "skipped": false
   },
@@ -84,6 +134,23 @@
   }
  ],
  "decision_machinery": [
+  {
+   "candidates": [
+    0.25
+   ],
+   "decision": 0.5,
+   "decision_claims": [
+    "E09E-fhi"
+   ],
+   "power_bar": 0.25,
+   "power_claims": [
+    "E09E-power"
+   ],
+   "tag": "E09e-m1024-decision.json",
+   "width_thresholds": [
+    0.25
+   ]
+  },
   {
    "candidates": [
     0.25
@@ -485,6 +552,16 @@
   },
   {
    "declared_in": [
+    "E09e-m1024-decision.json"
+   ],
+   "operator": "<=",
+   "quantity": "centre_drift_m256_m1024",
+   "thresholds": [
+    0.002878
+   ]
+  },
+  {
+   "declared_in": [
     "E09f-m512-calibration.json"
    ],
    "operator": "<=",
@@ -547,6 +624,7 @@
    "declared_in": [
     "E09c-power-audit.json",
     "E09d-resolution-comparison.json",
+    "E09e-m1024-decision.json",
     "E09f-m512-calibration.json"
    ],
    "operator": "<=",
@@ -618,7 +696,8 @@
   },
   {
    "declared_in": [
-    "E09d-resolution-comparison.json"
+    "E09d-resolution-comparison.json",
+    "E09e-m1024-decision.json"
    ],
    "operator": "<=",
    "quantity": "f_hi",
@@ -650,6 +729,7 @@
    "declared_in": [
     "E09c-power-audit.json",
     "E09d-resolution-comparison.json",
+    "E09e-m1024-decision.json",
     "E09f-m512-calibration.json"
    ],
    "operator": "<=",

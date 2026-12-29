@@ -173,6 +173,22 @@ class TestRepoAudit(unittest.TestCase):
                          [("E09d", "resolution_branches.extremal_1_over_W")])
         self.assertTrue(skipped[0]["why"])
 
+    def test_e09e_rung_closes_the_swallow_zone(self):
+        """The audit must see E09e, the run that made both lines meet.
+
+        Its first version listed ledgers by hand ("E09d","E09f") and therefore skipped exactly the
+        protocol that answers the audit's own question. Discovery is from disk now; this asserts the
+        discovered row really carries decision_met and gate_met together.
+        """
+        rows = {r["branch"]: r["audit"] for r in self.audit["coherence"]
+                if r.get("audit") and r["protocol"] == "E09e"}
+        if "fine_m1024" not in rows:
+            self.skipTest("E09e ledger not present")
+        a = rows["fine_m1024"]
+        self.assertTrue(a["decision_met"] and a["gate_met"])
+        self.assertFalse(a["swallowed"])
+        self.assertLessEqual(a["half"], 0.25)
+
     def test_historical_rows_are_reported_and_unchanged(self):
         by = {s["criterion"]: s["audit"] for s in self.audit["sensitivity"]}
         self.assertEqual(sorted(by), ["E08-G1", "E09b-B2"])

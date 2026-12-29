@@ -1,0 +1,54 @@
+{
+ "experiment": "E09e",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E09e-m1024-decision",
+   "classification": "rejected",
+   "contract_sha256": "7563c5d94373291dbad4982c8691a1ec91f10c8f87e39496b35a4e5b182d0774",
+   "experiment_id": "E09E-M1024-DECISION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "centre_drift_m256_to_m1024": 0.000753,
+    "delta_f": 0.240706,
+    "f_hi": 0.171524,
+    "max_abs_cache_mismatch": 0.0
+   },
+   "metrics": {
+    "centre_drift_m256_to_m1024": "PASS",
+    "delta_f": "PASS",
+    "f_hi": "PASS",
+    "max_abs_cache_mismatch": "PASS"
+   },
+   "params": {
+    "T": 25,
+    "coupling_w": 0.9,
+    "epsilon_onset": 1e-06,
+    "front_steps": 24,
+    "gain_depth_cap": 4,
+    "lambda_leak": 0.05,
+    "lattice_runs": 2,
+    "m_substeps": 1024,
+    "perturbation": 1.0,
+    "theta": 0.5
+   },
+   "prereg_sha256": "655925aa2b3e6f9a66be6d750098f355f6b2b589bbbb75f28cb4ee77accb383a",
+   "reasons": [
+    "at m=1024 f in [-0.309888,0.171524] excludes the decision point 0.5: per-node logistic delay explains at most 17% of the activation-ratio shift, so L is refuted in ratio space too, matching E09's rejection in absolute time",
+    "guards: consistency=True drift=True power=True (raw classify FAIL/L)",
+    "drift max 0.000753 vs budget 0.002878"
+   ],
+   "receipt": "7563c5d9_E09e-m1024-decision.json",
+   "receipt_sha256": "a69709acd91551cee98536c82848dc7eeafe84ad000b040540dd4ec0fbb36115",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}
