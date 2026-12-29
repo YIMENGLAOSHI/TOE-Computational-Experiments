@@ -1,0 +1,28 @@
+{
+ "m128": {
+  "T": 25,
+  "field_mismatches": [],
+  "generated_at_utc": "2026-12-29T11:56:21Z",
+  "m": 128,
+  "max_time_diff": 0.0,
+  "ok": true,
+  "reference": "E09b_raw.linear128",
+  "seconds_sim": 237.3,
+  "tag": "ring128",
+  "worst_field": null
+ },
+ "m512": {
+  "T": 25,
+  "field_mismatches": [],
+  "generated_at_utc": "2026-12-29T12:18:23Z",
+  "m": 512,
+  "max_time_diff": 0.0,
+  "ok": true,
+  "reference": "E09f_raw.linear512",
+  "seconds_sim": 970.6,
+  "tag": "ring512",
+  "worst_field": null
+ },
+ "ok": true,
+ "schema": "hist_ring_equivalence/1"
+}

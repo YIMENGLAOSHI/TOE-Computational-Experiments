@@ -1,0 +1,39 @@
+{
+ "m1024": {
+  "bytes_per_row": 605000,
+  "generated_at_utc": "2026-12-29T12:22:21Z",
+  "hist_rows": 1025,
+  "m": 1024,
+  "n": 75625,
+  "peak_rss_mb": 809.0,
+  "projected_27_layers_minutes": 30.8,
+  "row_typecode": "d",
+  "rss_after_initialise_mb": 193.0,
+  "seconds_one_layer": 68.5
+ },
+ "m128": {
+  "bytes_per_row": 605000,
+  "generated_at_utc": "2026-12-29T12:20:30Z",
+  "hist_rows": 129,
+  "m": 128,
+  "n": 75625,
+  "peak_rss_mb": 296.0,
+  "projected_27_layers_minutes": 3.5,
+  "row_typecode": "d",
+  "rss_after_initialise_mb": 157.0,
+  "seconds_one_layer": 7.8
+ },
+ "m512": {
+  "bytes_per_row": 605000,
+  "generated_at_utc": "2026-12-29T12:21:07Z",
+  "hist_rows": 513,
+  "m": 512,
+  "n": 75625,
+  "peak_rss_mb": 511.0,
+  "projected_27_layers_minutes": 14.4,
+  "row_typecode": "d",
+  "rss_after_initialise_mb": 193.0,
+  "seconds_one_layer": 31.9
+ },
+ "schema": "hist_ring_memory/1"
+}

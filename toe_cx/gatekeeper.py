@@ -27,6 +27,10 @@ CORE_ALLOWED_IMPORTS = {
     "collections", "dataclasses", "enum", "hashlib", "pathlib", "typing", "datetime",
     "subprocess", "platform", "time", "functools", "statistics", "heapq", "bisect",
     "unit", "unicodedata", "copy", "__future__",
+    # array: stdlib, and the reason the history ring exists (8 bytes per double instead of ~19 per
+    # boxed float). Listed here rather than smuggled through a `toe-cx-allow` marker because core is
+    # meant to stay stdlib-only, and array is stdlib - the whitelist was incomplete, not narrowed.
+    "array",
 }
 DOMAIN_DIRS = ("toe_cx/adapters", "experiments")
 #: Leak *shapes*, not words. A playbook that discusses PII redaction must not make the

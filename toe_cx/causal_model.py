@@ -24,11 +24,16 @@ from random import Random
 from typing import Any, Mapping
 
 from . import graphfamilies as gf
+from .hist_ring import HistRing
 from .model import PhysicsModel
 
 
 #: the delay needs exactly m+1 past snapshots; keeping the whole trajectory made an
 #: 70k-node cell cost ~200 MB and the E03d T=20 rung was killed by the OOM killer.
+#: The queue length is O(m) by construction, so at n=75,625 a Python list-of-lists row (~1.4 MB)
+#: puts m=1024 over a 3.9 GB box. Rows are therefore stored by `toe_cx.hist_ring.HistRing`
+#: as array('d') (~0.61 MB/row): identical doubles, identical iteration order, so every
+#: number this model has ever produced stays byte-identical (gate: ci/check_hist_equivalence.py).
 HIST_WINDOW_MARGIN = 2
 
 
@@ -86,7 +91,7 @@ class LocalCausalDAG(PhysicsModel):
         st = CascadeState(x={i: v for i, v in enumerate(x0)},
                           onset={i: (0.0 if i == self._src else None) for i in range(g.n)},
                           act={i: (0.0 if i == self._src else None) for i in range(g.n)},
-                          t=0.0, hist=[list(x0)])
+                          t=0.0, hist=HistRing(g.n, None, [list(x0)]))
         return st
 
     def source_node(self) -> int:
@@ -121,6 +126,12 @@ class LocalCausalDAG(PhysicsModel):
         ds = dt / m
         self._slack = 2.0 * ds            # sub-grid slack admitted by the cone criterion
         keep = m + 1 + HIST_WINDOW_MARGIN
+        # Adopt whatever the state arrived with: a legacy pickle or a hand-built CascadeState still
+        # carries a list, and the ring must be substitutable for it without a migration step.
+        if not isinstance(state.hist, HistRing):
+            state.hist = HistRing.from_rows(state.hist, g.n)
+        if state.hist.capacity != keep:
+            state.hist.set_capacity(keep)
         broken = p.get("variant") == "inplace_broken"
         pin = p.get("drive", "persistent") == "persistent"
         heun = (not broken) and str(p.get("integrator", "euler")).lower() == "heun"
@@ -187,9 +198,9 @@ class LocalCausalDAG(PhysicsModel):
             state.x = cur
             t_prev = state.t
             state.t = round(state.t + ds, 12)
+            # The ring drops the oldest row when it is full, i.e. exactly the `del hist[:k]` the
+            # list needed - but without re-shifting 75k references per sub-step.
             state.hist.append([cur[i] for i in range(g.n)])
-            if len(state.hist) > keep:
-                del state.hist[:len(state.hist) - keep]
             # onset/act are recorded after the whole sub-step so the light-cone bookkeeping
             # matches the frozen convention (one edge per DELTA, measured on snapshots)
             for v, xv in cur.items():
