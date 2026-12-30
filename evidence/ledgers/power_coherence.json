@@ -521,6 +521,17 @@
   },
   {
    "declared_in": [
+    "E13b-ceiling-admission.json",
+    "E13c-ceiling-admission.json"
+   ],
+   "operator": ">=",
+   "quantity": "admitted_shells_at_m256_plus",
+   "thresholds": [
+    3.0
+   ]
+  },
+  {
+   "declared_in": [
     "E03-lat_open_d1_T12_rho0.35.json",
     "E03b-lat_open_d1-T24-rho0.35.json"
    ],
@@ -836,6 +847,17 @@
    "quantity": "max_abs_dev_from_observed",
    "thresholds": [
     0.029943
+   ]
+  },
+  {
+   "declared_in": [
+    "E13b-ceiling-admission.json",
+    "E13c-ceiling-admission.json"
+   ],
+   "operator": "<=",
+   "quantity": "max_abs_peak_on_rho0_minus_side",
+   "thresholds": [
+    0.0
    ]
   },
   {
@@ -1282,6 +1304,17 @@
    "quantity": "violation_rate",
    "thresholds": [
     0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E13b-ceiling-admission.json",
+    "E13c-ceiling-admission.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_ceiling_gap_on_admitted_shells",
+   "thresholds": [
+    1e-06
    ]
   },
   {

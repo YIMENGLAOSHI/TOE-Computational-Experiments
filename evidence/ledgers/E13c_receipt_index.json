@@ -1,0 +1,42 @@
+{
+ "experiment": "E13c",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13c-ceiling-admission",
+   "classification": "rejected",
+   "contract_sha256": "657673172338a2932bfbd038e8eff32e7c96c68cd6412f5e79775ba88ccb9029",
+   "experiment_id": "E13-CEILING-ADMISSION-BAR",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "admitted_shells_at_m256_plus": 5,
+    "admitted_shells_total": 29,
+    "max_abs_peak_on_rho0_minus_side": 0.0,
+    "worst_ceiling_gap_on_admitted_shells": 4.3270681e-05
+   },
+   "metrics": {
+    "admitted_shells_at_m256_plus": "PASS",
+    "admitted_shells_total": "FAIL",
+    "max_abs_peak_on_rho0_minus_side": "PASS",
+    "worst_ceiling_gap_on_admitted_shells": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "c3f3b85ba4bbe19a7246c76066311659e265063c37dfd8548b04d396717e0555",
+   "reasons": [
+    "the ceiling does not hold on admitted shells: worst |gap| = 4.327e-05 at ['C2+']",
+    "C1_ceiling=FAIL S1_zero=PASS S2_grid=PASS"
+   ],
+   "receipt": "65767317_E13c-ceiling-admission.json",
+   "receipt_sha256": "5a385213ed8b61b8adad74773c0476775d40fa5ddff0030e6ce37fb5f47aebc0",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

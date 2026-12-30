@@ -68,6 +68,7 @@
 | `abs_v_minus_linear_minus_measured` | `<=` | 0.164609 | E05-linear-m128.json |
 | `abs_v_plus_linear_minus_measured` | `<=` | 0.164609 | E05-linear-m128.json |
 | `adjacent_pair_sign_agreement` | `>=` | 3.000000 | E10b-rung-dwell.json |
+| `admitted_shells_at_m256_plus` | `>=` | 3.000000 | E13b-ceiling-admission.json, E13c-ceiling-admission.json |
 | `anisotropy_at_rho_0.35` | `>=` | 1.150000 | E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json |
 | `anisotropy_gap_A035_minus_A07` | `>=` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json |
 | `anisotropy_on_suppressed_axis` | `>=` | 1.100000 | E03d-T12-axis0-rho0.35.json |
@@ -99,6 +100,7 @@
 | `max_abs_cache_mismatch` | `<=` | 0.000001 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
 | `max_abs_dev_from_committed` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
 | `max_abs_dev_from_observed` | `<=` | 0.029943 | E10b-rung-dwell.json |
+| `max_abs_peak_on_rho0_minus_side` | `<=` | 0.000000 | E13b-ceiling-admission.json, E13c-ceiling-admission.json |
 | `max_abs_rho1_arrival_symmetry_gap` | `<=` | 0.000000 | E08-T25-ax0-m256.json |
 | `max_dev_from_committed_reading` | `<=` | 0.000000 | E10d-lattice-phase-closed-form.json |
 | `max_dist_to_lattice` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
@@ -143,6 +145,7 @@
 | `upstream_leak` | `==` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json |
 | `v_plus_increments_shrink` | `>=` | 1.000000 | E10e-speed-cancellation.json |
 | `violation_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json, E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json, E03c-T24-fr0.2_r1.json |
+| `worst_ceiling_gap_on_admitted_shells` | `<=` | 0.000001 | E13b-ceiling-admission.json, E13c-ceiling-admission.json |
 | `worst_ceiling_gap_vs_closed_form` | `<=` | 0.000001 | E13-front-ceiling.json |
 | `worst_gap_between_m64_and_m256_ceiling` | `<=` | 0.000001 | E13-front-ceiling.json |
 | `worst_grid_induced_plateau_gap_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |

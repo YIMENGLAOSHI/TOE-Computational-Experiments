@@ -1,0 +1,42 @@
+{
+ "experiment": "E13b",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13b-ceiling-admission",
+   "classification": "inconclusive",
+   "contract_sha256": "483afd84805058889c7b58db1d2661b2b2445cb6cde4ee67bc22c871378faa78",
+   "experiment_id": "E13-CEILING-ADMISSION",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "admitted_shells_at_m256_plus": 2,
+    "admitted_shells_total": 8,
+    "max_abs_peak_on_rho0_minus_side": 0.0,
+    "worst_ceiling_gap_on_admitted_shells": 9.51e-10
+   },
+   "metrics": {
+    "admitted_shells_at_m256_plus": "INCONCLUSIVE",
+    "admitted_shells_total": "INCONCLUSIVE",
+    "max_abs_peak_on_rho0_minus_side": "INCONCLUSIVE",
+    "worst_ceiling_gap_on_admitted_shells": "INCONCLUSIVE"
+   },
+   "params": {},
+   "prereg_sha256": "7814eca88c0ad73173090a5fce489471b1de91c6856dc87a6245a0410453bec6",
+   "reasons": [
+    "the admission rule judged 8 shells (C1 sides {'+': 2, '-': 0}) and every judged shell matches the closed form, but the counts are not enough to claim anything: fewer than 3 admitted on C1 sides ['+', '-']",
+    "C1_ceiling=INCONCLUSIVE S1_zero=INCONCLUSIVE S2_grid=INCONCLUSIVE"
+   ],
+   "receipt": "483afd84_E13b-ceiling-admission.json",
+   "receipt_sha256": "ad262905a40790ef97e33137b88f14a84a8575fbd0c3f007f1b43602718f898d",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "INCONCLUSIVE"
+  }
+ ],
+ "verdict_tally": {
+  "INCONCLUSIVE": 1
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "E13_peak_F_is_reproduced_at_1e_12",
+   "admission_rejects_something",
+   "cone_only_S_eq_3_misses_C1",
+   "one_digit_typo_rho_055_must_be_rejected"
+  ],
+  "null_models": [
+   "'the front saturates at 1.0' - the null gauge in the metric",
+   "'the ceiling is a fitted constant' - E13's blind cells already rejected it",
+   "'judge nothing and call it a pass' - rejected by the non-vacuity rule"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "ee9975e241c9ed19b6602a603b564f4d2c44d1d0",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E13-CEILING-ADMISSION",
+  "git_tag": null,
+  "model_id": "e13b.ceiling_with_stationarity_admission",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T04:24:30Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E13B-ceiling-on-settled-shells"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the admission rule is mechanical and was frozen before the run; it is not a window",
+   "a shell that is still climbing is not evidence against the ceiling, and not evidence for it",
+   "peak is a maximum over bucket-end snapshots, hence a lower bound on the intra-bucket maximum",
+   "nothing here is a statement about the front's speed; E12's plateau stays out of this claim"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_admission",
+    "text": "admit shell d iff peak_F(d) > 0 and |peak_F(d) - peak_T(d)| <= 1e-9; claim: peak_F(d) = x* = 1 - lam/(w*S) for every admitted d"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "T_end",
+    "provenance": "analytic",
+    "source": "PREREG 2: T=12 plus the two buckets the test needs",
+    "unit": "buckets",
+    "value": [
+     14
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "settle_tol",
+    "provenance": "analytic",
+    "source": "PREREG 2: a thousandth of the claim tolerance",
+    "unit": "-",
+    "value": [
+     1e-09
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "weight_sum",
+    "provenance": "analytic",
+    "source": "in-degree 9 on the 3x3 block: 3 left + 3 same-column at 1, 3 right at rho",
+    "unit": "-",
+    "value": [
+     7.05,
+     6.0,
+     7.05,
+     7.05
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E13b: E13's frozen window admitted unsettled shells and failed; this run lets the shell's own stationarity decide admission, and forbids a vacuous pass.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    64.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "closed form 1 - lam/(w*S) vs the maximum over shell snapshots of the committed integrator, with admission decided by the shell's own drift",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no change to T_end, the admission rule, the cells or the tolerance after the run",
+   "rejected shells are never counted as evidence in either direction",
+   "fewer than 8 admitted shells (or fewer than 3 per side of C1) is INCONCLUSIVE, never PASS",
+   "no inference from this ceiling to any speed, drift or asymptotic statement"
+  ],
+  "frozen_at_utc": "2026-12-30T04:24:30Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E13b-C1_ceiling",
+    "operator": "<=",
+    "quantity": "worst_ceiling_gap_on_admitted_shells",
+    "threshold": 1e-06,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E13b-S1_zero",
+    "operator": "<=",
+    "quantity": "max_abs_peak_on_rho0_minus_side",
+    "threshold": 0.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E13b-S2_grid",
+    "operator": ">=",
+    "quantity": "admitted_shells_at_m256_plus",
+    "threshold": 3.0,
+    "unit": "shells"
+   }
+  ],
+  "preregistration_sha256": "7814eca88c0ad73173090a5fce489471b1de91c6856dc87a6245a0410453bec6",
+  "stop_conditions": [
+   "a cell with no peak history -> QUARANTINED, no judgement",
+   "an instrument control fails -> readings void, tool_wrong",
+   "runtime over 20 minutes -> QUARANTINED, do not shrink cells or T"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

@@ -22,7 +22,8 @@ for _p in (ROOT, ROOT / "experiments" / "E03", ROOT / "experiments" / "E03e",
            ROOT / "experiments" / "E08", ROOT / "experiments" / "E10c",
            ROOT / "experiments" / "E10d", ROOT / "experiments" / "E10e",
            ROOT / "experiments" / "E11", ROOT / "experiments" / "E12",
-           ROOT / "experiments" / "E13"):
+           ROOT / "experiments" / "E13", ROOT / "experiments" / "E13b",
+           ROOT / "experiments" / "E13c"):
     sys.path.insert(0, str(_p))
 
 import run_e10d as E10D                                        # noqa: E402
@@ -30,9 +31,12 @@ import run_e10e as E10E                                        # noqa: E402
 import run_e11 as E11                                         # noqa: E402
 import run_e12 as E12                                         # noqa: E402
 import run_e13 as E13                                         # noqa: E402
+import run_e13b as E13B                                       # noqa: E402
+import run_e13c as E13C                                       # noqa: E402
 
 SECTIONS = ("## 4u.", "## 4v.", "## 4w.", "## 4x.")
 SECTION_Y = "## 4y."          # E13: the ceilings are arithmetic, so their table needs its own parse
+SECTION_Z = "## 4z."          # E13b/E13c: same arithmetic ceilings, now with the admission counts
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
 FRAC = re.compile(r"(\d{3,4})/(\d{3,4})")
@@ -92,9 +96,11 @@ def check_ceiling_rows(text: str) -> list[str]:
     problems: list[str] = []
     pred = {cid: E13.ceiling(rho, lam) for cid, rho, lam, _m in E13.CELLS}
     lines = text.splitlines()
-    starts = [i for i, ln in enumerate(lines) if ln.strip().startswith(SECTION_Y)]
-    if not starts:
+    starts = [i for i, ln in enumerate(lines) if ln.strip().startswith((SECTION_Y, SECTION_Z))]
+    if not any(ln.strip().startswith(SECTION_Y) for ln in lines):
         return ["§4y is missing - the ceiling table is not being scanned"]
+    if not any(ln.strip().startswith(SECTION_Z) for ln in lines):
+        return ["§4z is missing - the admission table is not being scanned"]
     for s in starts:
         e = next((j for j in range(s + 1, len(lines)) if lines[j].startswith("## ")), len(lines))
         seen = 0
@@ -109,10 +115,10 @@ def check_ceiling_rows(text: str) -> list[str]:
             allowed = {f"{pred[cid]:.6f}"}
             for num in NUM6.findall(ln):
                 if num not in allowed:
-                    problems.append("§4y %s: number %s is not the computed x* (wanted %s)"
+                    problems.append("ceiling rows %s: number %s is not the computed x* (wanted %s)"
                                      % (cid, num, sorted(allowed)))
         if seen == 0:
-            problems.append("no ceiling rows found in §4y - the scan is blind")
+            problems.append("no ceiling rows found in %s - the scan is blind" % lines[s].strip())
     return problems
 
 
@@ -173,6 +179,11 @@ def check_ledgers(recompute_d: dict, recompute_e: dict, recompute_11: dict,
     for cid, rho, lam, _m in E13.CELLS:
         if abs(l13["cells"][cid]["predicted"] - E13.ceiling(rho, lam)) > 1e-12:
             problems.append(f"E13 ledger prediction for {cid} is not 1 - lam/(w*S) any more")
+    for name, mod in (("E13b", E13B), ("E13c", E13C)):
+        led = json.loads((ROOT / "evidence" / "ledgers" / f"{name}_summary.json").read_text("utf-8"))
+        for cid, rho, lam, _m in mod.CELLS:
+            if abs(led["cells"][cid]["predicted"] - mod.ceiling(rho, lam)) > 1e-12:
+                problems.append(f"{name} ledger prediction for {cid} is not 1 - lam/(w*S) any more")
     l12 = json.loads((ROOT / "evidence" / "ledgers" / "E12_summary.json").read_text("utf-8"))
     for m in E12.RUNGS:
         for sd in ("+", "-"):

@@ -56,6 +56,12 @@ class SupportNumbersTests(unittest.TestCase):
         self.assertNotEqual(mutated, src, "the anchored §4y row moved; update this test")
         self.assertNotEqual(CSN.check_ceiling_rows(mutated), [])
 
+    def test_a_one_digit_typo_in_the_admission_table_fails(self):
+        src = CSN.DOC.read_text("utf-8")
+        mutated = src.replace("| C1 | $-$ | 1..3 | 0.992120 |", "| C1 | $-$ | 1..3 | 0.992121 |")
+        self.assertNotEqual(mutated, src, "the anchored §4z row moved; update this test")
+        self.assertNotEqual(CSN.check_ceiling_rows(mutated), [])
+
     def test_the_ceiling_scan_is_not_blind(self):
         self.assertEqual(CSN.check_ceiling_rows(CSN.DOC.read_text("utf-8")), [])
         self.assertNotEqual(CSN.check_ceiling_rows("## 4y. no table here\n\n## 5. next\n"), [])
