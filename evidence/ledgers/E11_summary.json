@@ -1,0 +1,169 @@
+{
+ "band": [
+  12,
+  24
+ ],
+ "claims": {
+  "S1": {
+   "pass": false,
+   "per_rung": {
+    "256": {
+     "bar": 0.005723825423324588,
+     "minus": {
+      "bar": 0.005723825423324588,
+      "pass": true,
+      "relative_gap": 0.0032304923790733575,
+      "v_A": 0.7302904564315352,
+      "v_B": 0.7326496541855473
+     },
+     "pass": true,
+     "plus": {
+      "bar": 0.006927206603936963,
+      "pass": true,
+      "relative_gap": 0.0023135093850328303,
+      "v_A": 0.8846358320042531,
+      "v_B": 0.8866824453039313
+     }
+    },
+    "512": {
+     "bar": 0.0028635517586980386,
+     "minus": {
+      "bar": 0.0028635517586980386,
+      "pass": false,
+      "relative_gap": 0.0031672617937115177,
+      "v_A": 0.7307547585992137,
+      "v_B": 0.7330692502266979
+     },
+     "pass": false,
+     "plus": {
+      "bar": 0.0034663046304052687,
+      "pass": true,
+      "relative_gap": 0.002295315822569588,
+      "v_A": 0.885341846235701,
+      "v_B": 0.8873739853837488
+     }
+    }
+   }
+  },
+  "S2": {
+   "D_A": 0.0001964855657619058,
+   "D_B": 0.0002506282518728309,
+   "bar": 2.506282518728309e-05,
+   "gap": 5.41426861109251e-05,
+   "pass": false,
+   "relative_gap": 0.21602786480112054
+  },
+  "S3": {
+   "pass": true,
+   "r_A": [
+    1.2113479290512785,
+    1.2115444146170404
+   ],
+   "r_B": [
+    1.210240720429487,
+    1.2104913486813598
+   ]
+  }
+ },
+ "contract_sha256": "5a4b67b78f53a05d0986956f07d22a23ce071e9d500f48cf38f713b06b5fc928",
+ "controls": [
+  {
+   "expected": "instrument B recovers a known slope 0.9 to 1e-12 from tau_d = 9 + d/0.9",
+   "name": "synthetic_straight_line_control",
+   "observed": "0.900000000000000",
+   "ok": true
+  },
+  {
+   "expected": "the same straight line fed as negative radii gives the same |v| bitwise",
+   "name": "reversed_radius_order_control",
+   "observed": "gap=1.110e-16, forward=0.900000000000",
+   "ok": true
+  },
+  {
+   "expected": "sup_R = 1.211348 at m=256 and 1.211544 at m=512 (E10e ledger, continuous)",
+   "name": "instrument_a_still_reproduces_e10e",
+   "observed": "1.211348 / 1.211544",
+   "ok": true
+  }
+ ],
+ "instrument_A": {
+  "256": {
+   "source": "E08p_arrivals_m256_ax0.json",
+   "sup_R": 1.2113479290512785,
+   "sup_R_rounded": 1.211348,
+   "v_minus": 0.7302904564315352,
+   "v_plus": 0.8846358320042531
+  },
+  "512": {
+   "source": "E08p_arrivals_m512_ax0.json",
+   "sup_R": 1.2115444146170404,
+   "sup_R_rounded": 1.211544,
+   "v_minus": 0.7307547585992137,
+   "v_plus": 0.885341846235701
+  }
+ },
+ "instrument_B": {
+  "256": {
+   "dt_minus": 1.3649088541666667,
+   "dt_plus": 1.1277994791666666,
+   "n": 9,
+   "sup_R": 1.210240720429487,
+   "v_minus": 0.7326496541855473,
+   "v_plus": 0.8866824453039313
+  },
+  "512": {
+   "dt_minus": 1.3641276041666666,
+   "dt_plus": 1.1269205729166667,
+   "n": 9,
+   "sup_R": 1.2104913486813598,
+   "v_minus": 0.7330692502266979,
+   "v_plus": 0.8873739853837488
+  }
+ },
+ "judgement": {
+  "classification": "rejected",
+  "failure_type": "conjecture_wrong",
+  "state": "FAIL"
+ },
+ "metrics": [
+  {
+   "metric_name": "worst_instrument_relative_gap_S1",
+   "null_model_value": 0.005723825423324588,
+   "separation_vs_null": 0.002493333044,
+   "unit": "-",
+   "value": 0.0032304923790733575,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 0.1,
+   "metric_name": "drift_disagreement_relative",
+   "separation_vs_null": -0.116027864801,
+   "unit": "-",
+   "value": 0.21602786480112054,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 1.0,
+   "metric_name": "both_instruments_drift_up",
+   "separation_vs_null": 1.0,
+   "unit": "-",
+   "value": 1.0,
+   "verdict": "PASS"
+  }
+ ],
+ "preregistration_sha256": "11ce5ccc4df2eddddc4eeb00d06ce2b3f7904e9d5edd2e96e1df7a9e054f14bf",
+ "rungs": [
+  256,
+  512
+ ],
+ "states": {
+  "S1": "FAIL",
+  "S2": "FAIL",
+  "S3": "PASS"
+ },
+ "verdict_text": "the two instruments are not commensurable on this window: the worst relative gap is 3.23e-03 against its own quantization bar (2.86e-03 on the minus side at m=512) - the inversion cannot resolve the fitted speed on this window, so no comparison of the two instruments' drifts is licensed",
+ "window": [
+  12,
+  20
+ ]
+}

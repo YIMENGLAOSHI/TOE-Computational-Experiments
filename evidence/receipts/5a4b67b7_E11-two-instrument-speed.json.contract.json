@@ -1,0 +1,293 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "instrument B must recover a synthetic slope 0.9 to 1e-12 (else every B reading is void)",
+   "instrument A must still reproduce E10e's 1.211348 / 1.211544 to 1e-9"
+  ],
+  "null_models": [
+   "'the 1.6e-4 drift is a property of the front' - rejected unless S2 passes"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "ebe6f3a1703308ff70c4a0998ed6ed0e146ccfd3",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E11-TWO-INSTRUMENT-SPEED",
+  "git_tag": null,
+  "model_id": "e11.arrival_inversion_vs_band_fit",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T00:27:17Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E11-drift-is-instrument-independent"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "both instruments read the same committed arrival files at m=256 and 512, byte for byte",
+   "arrival times carry quantum 1/m, hence the bar q_m = 2/(m*mean dtau) on any single inversion",
+   "no limit is claimed and no rung beyond 512 exists on this machine"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_two_instruments",
+    "text": "instrument A: v = 1/slope(OLS of r(t) over 25 samples, band [12,24]); instrument B: v = dd/dtau_d over 12..20"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "fit_band",
+    "provenance": "analytic",
+    "source": "PREREG 3: E08's frozen aligned band",
+    "unit": "hops",
+    "value": [
+     12,
+     24
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "inversion_window",
+    "provenance": "analytic",
+    "source": "PREREG 1: frozen 12..20, not the window seen earlier",
+    "unit": "hops",
+    "value": [
+     12,
+     20
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "drift_bar",
+    "provenance": "analytic",
+    "source": "PREREG 2: same 10% scale as E10e's CANCEL_TOL",
+    "unit": "-",
+    "value": 0.1
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E11: is the continuous sup_R drift between m=256 and 512 instrument-independent, or a reading of the band fitter alone?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "arrival inversion (no staircase) vs E08's aligned band fit (staircase + OLS) on the same files",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no band change, no window change, no fitter swap",
+   "no extrapolation to m -> infinity and no Richardson-style limit",
+   "a drift disagreement is reported as instrument-bound, not resolved by picking a winner"
+  ],
+  "frozen_at_utc": "2026-12-30T00:27:17Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E11-S1",
+    "operator": "<=",
+    "quantity": "worst_instrument_relative_gap_S1",
+    "threshold": 0.0069,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E11-S2",
+    "operator": "<=",
+    "quantity": "drift_disagreement_relative",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E11-S3",
+    "operator": ">=",
+    "quantity": "both_instruments_drift_up",
+    "threshold": 1.0,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "11ce5ccc4df2eddddc4eeb00d06ce2b3f7904e9d5edd2e96e1df7a9e054f14bf",
+  "stop_conditions": [
+   "a missing radius in the frozen window -> QUARANTINED, no substitute"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

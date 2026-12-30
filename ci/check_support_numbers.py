@@ -20,13 +20,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 for _p in (ROOT, ROOT / "experiments" / "E03", ROOT / "experiments" / "E03e",
            ROOT / "experiments" / "E08", ROOT / "experiments" / "E10c",
-           ROOT / "experiments" / "E10d", ROOT / "experiments" / "E10e"):
+           ROOT / "experiments" / "E10d", ROOT / "experiments" / "E10e",
+           ROOT / "experiments" / "E11"):
     sys.path.insert(0, str(_p))
 
 import run_e10d as E10D                                        # noqa: E402
 import run_e10e as E10E                                        # noqa: E402
+import run_e11 as E11                                         # noqa: E402
 
-SECTIONS = ("## 4u.", "## 4v.")
+SECTIONS = ("## 4u.", "## 4v.", "## 4w.")
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
 FRAC = re.compile(r"(\d{3,4})/(\d{3,4})")
@@ -43,7 +45,7 @@ def rung_of(cell: str) -> list[int]:
     return out
 
 
-def expected(recompute_d: dict, recompute_e: dict) -> dict[int, set[str]]:
+def expected(recompute_d: dict, recompute_e: dict, recompute_11: dict) -> dict[int, set[str]]:
     exp: dict[int, dict[str, set[str]]] = {}
     for m in E10D.RUNGS:
         v = recompute_d["views"][str(m)]
@@ -60,6 +62,10 @@ def expected(recompute_d: dict, recompute_e: dict) -> dict[int, set[str]]:
                 f"{v['closed_form']:.6f}",
             },
         }
+    # 4w quotes a second instrument on the same two rungs, so those readings are legitimate values there
+    for m in E11.RUNGS:
+        b = recompute_11["instrument_B"][m]
+        exp[m]["dec6"] |= {f"{b['v_plus']:.6f}", f"{b['v_minus']:.6f}", f"{b['sup_R']:.6f}"}
     return exp
 
 
@@ -102,7 +108,7 @@ def check_doc(text: str, exp: dict[int, set[str]]) -> list[str]:
     return problems
 
 
-def check_ledgers(recompute_d: dict, recompute_e: dict) -> list[str]:
+def check_ledgers(recompute_d: dict, recompute_e: dict, recompute_11: dict) -> list[str]:
     problems = []
     ld = json.loads((ROOT / "evidence" / "ledgers" / "E10d_summary.json").read_text("utf-8"))
     le = json.loads((ROOT / "evidence" / "ledgers" / "E10e_summary.json").read_text("utf-8"))
@@ -111,6 +117,10 @@ def check_ledgers(recompute_d: dict, recompute_e: dict) -> list[str]:
             problems.append(f"E10d ledger W+ at m={m} no longer follows from the arrivals")
         if abs(le["table"][str(m)]["v_plus"] - recompute_e["table"][m]["v_plus"]) > 1e-12:
             problems.append(f"E10e ledger v+ at m={m} no longer follows from the arrivals")
+    l11 = json.loads((ROOT / "evidence" / "ledgers" / "E11_summary.json").read_text("utf-8"))
+    for m in E11.RUNGS:
+        if abs(l11["instrument_B"][str(m)]["sup_R"] - recompute_11["instrument_B"][m]["sup_R"]) > 1e-12:
+            problems.append(f"E11 ledger B instrument at m={m} no longer follows from the arrivals")
     return problems
 
 
@@ -121,9 +131,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     recompute_d = E10D.run(mode="quick")
     recompute_e = E10E.run()
-    exp = expected(recompute_d, recompute_e)
+    recompute_11 = E11.run()
+    exp = expected(recompute_d, recompute_e, recompute_11)
     doc = Path(a.doc)
-    problems = check_ledgers(recompute_d, recompute_e)
+    problems = check_ledgers(recompute_d, recompute_e, recompute_11)
     problems += check_doc(doc.read_text("utf-8"), exp)
     if a.json:
         print(json.dumps({"doc": str(doc), "problems": problems, "ok": not problems},

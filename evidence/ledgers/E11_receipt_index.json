@@ -1,0 +1,40 @@
+{
+ "experiment": "E11",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E11-two-instrument-speed",
+   "classification": "rejected",
+   "contract_sha256": "5a4b67b78f53a05d0986956f07d22a23ce071e9d500f48cf38f713b06b5fc928",
+   "experiment_id": "E11-TWO-INSTRUMENT-SPEED",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "both_instruments_drift_up": 1.0,
+    "drift_disagreement_relative": 0.21602786480112054,
+    "worst_instrument_relative_gap_S1": 0.0032304923790733575
+   },
+   "metrics": {
+    "both_instruments_drift_up": "PASS",
+    "drift_disagreement_relative": "FAIL",
+    "worst_instrument_relative_gap_S1": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "11ce5ccc4df2eddddc4eeb00d06ce2b3f7904e9d5edd2e96e1df7a9e054f14bf",
+   "reasons": [
+    "the two instruments are not commensurable on this window: the worst relative gap is 3.23e-03 against its own quantization bar (2.86e-03 on the minus side at m=512) - the inversion cannot resolve the fitted speed on this window, so no comparison of the two instruments' drifts is licensed",
+    "S1=FAIL S2=FAIL S3=PASS"
+   ],
+   "receipt": "5a4b67b7_E11-two-instrument-speed.json",
+   "receipt_sha256": "3b56e824244c4015cabb985640003013c8b19477873169330e4aa31090aa79ec",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}
