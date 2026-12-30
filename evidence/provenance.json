@@ -1,8 +1,8 @@
 {
- "head_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
+ "head_commit": "59df7205ceb7e19607ccddfc0ff2f1bb4988492e",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 218,
+ "n_records": 219,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -31,7 +31,8 @@
   "E12": 1,
   "E13": 1,
   "E13b": 1,
-  "E13c": 1
+  "E13c": 1,
+  "E13d": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -2309,6 +2310,19 @@
    "superseded": false,
    "tree_at_introduction": "4b3e489cc605af3c219f854dfb1c2bbdc5492f03",
    "verdict_state": "INCONCLUSIVE"
+  },
+  "evidence/receipts/eb2fe1b6_E13d-ceiling-domain.json": {
+   "cell_id": "E13d-ceiling-domain",
+   "code_fingerprint_at_head": "3ecc772456a82b83",
+   "code_fingerprint_at_introduction": "3ecc772456a82b83",
+   "contract_prefix": "eb2fe1b6",
+   "introduced_by_commit": "59df7205ceb7e19607ccddfc0ff2f1bb4988492e",
+   "last_touched_by_commit": "59df7205ceb7e19607ccddfc0ff2f1bb4988492e",
+   "protocol": "E13d",
+   "runner": "experiments/E13d/run_e13d.py",
+   "superseded": false,
+   "tree_at_introduction": "50e6d823efc9c05b97c09a3b50fbe286ef43eda1",
+   "verdict_state": "FAIL"
   },
   "evidence/receipts/f5174b24_E09b-band-sign-1.json": {
    "cell_id": "E09b-band-sign-1",
