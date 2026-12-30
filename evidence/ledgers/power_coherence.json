@@ -798,6 +798,16 @@
   },
   {
    "declared_in": [
+    "E13d-ceiling-domain.json"
+   ],
+   "operator": ">=",
+   "quantity": "judged_shells_at_m256_lam015_plus",
+   "thresholds": [
+    3.0
+   ]
+  },
+  {
+   "declared_in": [
     "E10a-supr-reconciliation.json"
    ],
    "operator": "<=",
@@ -852,7 +862,8 @@
   {
    "declared_in": [
     "E13b-ceiling-admission.json",
-    "E13c-ceiling-admission.json"
+    "E13c-ceiling-admission.json",
+    "E13d-ceiling-domain.json"
    ],
    "operator": "<=",
    "quantity": "max_abs_peak_on_rho0_minus_side",
@@ -1313,6 +1324,16 @@
    ],
    "operator": "<=",
    "quantity": "worst_ceiling_gap_on_admitted_shells",
+   "thresholds": [
+    1e-06
+   ]
+  },
+  {
+   "declared_in": [
+    "E13d-ceiling-domain.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_ceiling_gap_on_judged_in_domain_shells",
    "thresholds": [
     1e-06
    ]

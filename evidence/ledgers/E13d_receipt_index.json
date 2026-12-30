@@ -1,0 +1,43 @@
+{
+ "experiment": "E13d",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13d-ceiling-domain",
+   "classification": "rejected",
+   "contract_sha256": "eb2fe1b676ae864a04d390f43c40e6169fa89f25a7127310d25a89bfe78eeb8c",
+   "experiment_id": "E13-CEILING-DOMAIN-D-GE-2",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "judged_in_domain_shells_total": 41,
+    "judged_shells_at_m256_lam015_plus": 4,
+    "max_abs_peak_on_rho0_minus_side": 0.0,
+    "worst_ceiling_gap_on_judged_in_domain_shells": 0.991386269328
+   },
+   "metrics": {
+    "judged_in_domain_shells_total": "FAIL",
+    "judged_shells_at_m256_lam015_plus": "PASS",
+    "max_abs_peak_on_rho0_minus_side": "PASS",
+    "worst_ceiling_gap_on_judged_in_domain_shells": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "a61232adf2addbd4d4e4fca9ef8dc06b4a5c058db12711b126d5034bcbb9422b",
+   "reasons": [
+    "the ceiling does not hold on the domain as frozen: worst |gap| = 9.914e-01 at ['C4-'] - C4- d=11 reads 4.662e-07 (9.9e-01 off)",
+    "that shell reads far below x*, which is a hole in the admission rule and not a ceiling that moved: a shell whose entire value is smaller than the settle bar cannot move by more than the bar, so stationarity holds vacuously and the front's unarrived tip is admitted. The FAIL stands as recorded; defining the domain by the front's arrival is left to a new protocol, not to a post-run edit of this one",
+    "C1_domain_ceiling=FAIL S1_zero=PASS S2_grid=PASS"
+   ],
+   "receipt": "eb2fe1b6_E13d-ceiling-domain.json",
+   "receipt_sha256": "4461f597bbe87ccedb3965369c5e1c3a6e3dc5f4be7a3052e82d4088ce4f2731",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

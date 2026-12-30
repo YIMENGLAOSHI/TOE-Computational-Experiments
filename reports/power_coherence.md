@@ -95,12 +95,13 @@
 | `f0_bitwise_drift_count` | `<=` | 0.000000 | E03f-T12-ax0-rho1.0.json |
 | `f_hi` | `<=` | 0.500000 | E09d-resolution-comparison.json, E09e-m1024-decision.json |
 | `f_lo` | `>=` | 0.500000 | E09c-power-audit.json |
+| `judged_shells_at_m256_lam015_plus` | `>=` | 3.000000 | E13d-ceiling-domain.json |
 | `kappa_over_abs_delta` | `<=` | 0.250000 | E10a-supr-reconciliation.json |
 | `max_abs_activation_time_error` | `<=` | 0.164609 | E09-node-line-d10.json |
 | `max_abs_cache_mismatch` | `<=` | 0.000001 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
 | `max_abs_dev_from_committed` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
 | `max_abs_dev_from_observed` | `<=` | 0.029943 | E10b-rung-dwell.json |
-| `max_abs_peak_on_rho0_minus_side` | `<=` | 0.000000 | E13b-ceiling-admission.json, E13c-ceiling-admission.json |
+| `max_abs_peak_on_rho0_minus_side` | `<=` | 0.000000 | E13b-ceiling-admission.json, E13c-ceiling-admission.json, E13d-ceiling-domain.json |
 | `max_abs_rho1_arrival_symmetry_gap` | `<=` | 0.000000 | E08-T25-ax0-m256.json |
 | `max_dev_from_committed_reading` | `<=` | 0.000000 | E10d-lattice-phase-closed-form.json |
 | `max_dist_to_lattice` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
@@ -146,6 +147,7 @@
 | `v_plus_increments_shrink` | `>=` | 1.000000 | E10e-speed-cancellation.json |
 | `violation_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json, E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json, E03c-T24-fr0.2_r1.json |
 | `worst_ceiling_gap_on_admitted_shells` | `<=` | 0.000001 | E13b-ceiling-admission.json, E13c-ceiling-admission.json |
+| `worst_ceiling_gap_on_judged_in_domain_shells` | `<=` | 0.000001 | E13d-ceiling-domain.json |
 | `worst_ceiling_gap_vs_closed_form` | `<=` | 0.000001 | E13-front-ceiling.json |
 | `worst_gap_between_m64_and_m256_ceiling` | `<=` | 0.000001 | E13-front-ceiling.json |
 | `worst_grid_induced_plateau_gap_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
