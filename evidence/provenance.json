@@ -1,8 +1,8 @@
 {
- "head_commit": "e6b11b904a0974e60416f0426e5c55239025d071",
+ "head_commit": "046379693370642632d0652d51dbfb1bfd44bfba",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 214,
+ "n_records": 215,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -27,7 +27,8 @@
   "E10c": 1,
   "E10d": 1,
   "E10e": 1,
-  "E11": 1
+  "E11": 1,
+  "E12": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -1811,6 +1812,19 @@
    "superseded": false,
    "tree_at_introduction": "104e1df045b2744562ddc8e69a9dda02db88ad79",
    "verdict_state": "INCONCLUSIVE"
+  },
+  "evidence/receipts/ac5c5415_E12-per-hop-delay.json": {
+   "cell_id": "E12-per-hop-delay",
+   "code_fingerprint_at_head": "de4d18ac60861aa4",
+   "code_fingerprint_at_introduction": "de4d18ac60861aa4",
+   "contract_prefix": "ac5c5415",
+   "introduced_by_commit": "046379693370642632d0652d51dbfb1bfd44bfba",
+   "last_touched_by_commit": "046379693370642632d0652d51dbfb1bfd44bfba",
+   "protocol": "E12",
+   "runner": "experiments/E12/run_e12.py",
+   "superseded": false,
+   "tree_at_introduction": "210e30743f55bfed4a7cd9b051616e2a2e3a2573",
+   "verdict_state": "PASS"
   },
   "evidence/receipts/ac83be7d_E10d-lattice-phase-closed-form.json": {
    "cell_id": "E10d-lattice-phase-closed-form",
