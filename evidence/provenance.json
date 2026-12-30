@@ -1,8 +1,8 @@
 {
- "head_commit": "112388404fed5820ea87643e64207a4e18db8903",
+ "head_commit": "e6b11b904a0974e60416f0426e5c55239025d071",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 213,
+ "n_records": 214,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -26,11 +26,10 @@
   "E10b": 1,
   "E10c": 1,
   "E10d": 1,
-  "E10e": 1
+  "E10e": 1,
+  "E11": 1
  },
- "receipts_without_history": [
-  "evidence/receipts/dcc64ea1_E11-two-instrument-speed.json"
- ],
+ "receipts_without_history": [],
  "records": {
   "evidence/receipts/2bb508ba_E02-chain_1d-N16.json": {
    "cell_id": "E02-chain_1d-N16",
@@ -2045,6 +2044,19 @@
    "runner": "experiments/E10e/run_e10e.py",
    "superseded": false,
    "tree_at_introduction": "a84feb15961718f1851e358945597f1c27226c64",
+   "verdict_state": "FAIL"
+  },
+  "evidence/receipts/dcc64ea1_E11-two-instrument-speed.json": {
+   "cell_id": "E11-two-instrument-speed",
+   "code_fingerprint_at_head": "e26204fdec1ca573",
+   "code_fingerprint_at_introduction": "e26204fdec1ca573",
+   "contract_prefix": "dcc64ea1",
+   "introduced_by_commit": "e6b11b904a0974e60416f0426e5c55239025d071",
+   "last_touched_by_commit": "e6b11b904a0974e60416f0426e5c55239025d071",
+   "protocol": "E11",
+   "runner": "experiments/E11/run_e11.py",
+   "superseded": false,
+   "tree_at_introduction": "f3d7963a4ba31a2dc85743bd34f5a3c1068c7541",
    "verdict_state": "FAIL"
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho0.35.json": {
