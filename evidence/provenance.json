@@ -1,8 +1,8 @@
 {
- "head_commit": "b683df87220fc0c15ebf3564f848416a19fbd366",
+ "head_commit": "1f4e6ef32946f14c652c00826c18480b872165cc",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 221,
- "n_records": 222,
+ "n_records": 224,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -35,7 +35,9 @@
   "E13d": 1,
   "E13e": 1,
   "E13f": 1,
-  "E13g": 1
+  "E13g": 1,
+  "E14": 1,
+  "E14b": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -1872,6 +1874,19 @@
    "tree_at_introduction": "239380aefcd3b6b8c50551a59f3bd886aa1189b6",
    "verdict_state": "INCONCLUSIVE"
   },
+  "evidence/receipts/9af441d7_E14b-local-rate.json": {
+   "cell_id": "E14b-local-rate",
+   "code_fingerprint_at_head": "eab2c04b34f765cf",
+   "code_fingerprint_at_introduction": "eab2c04b34f765cf",
+   "contract_prefix": "9af441d7",
+   "introduced_by_commit": "1f4e6ef32946f14c652c00826c18480b872165cc",
+   "last_touched_by_commit": "1f4e6ef32946f14c652c00826c18480b872165cc",
+   "protocol": "E14b",
+   "runner": "experiments/E14b/run_e14b.py",
+   "superseded": false,
+   "tree_at_introduction": "92b72f9fe13c1883a336b174c11ae247e299af81",
+   "verdict_state": "PASS"
+  },
   "evidence/receipts/a11da83e_E09c-power-audit.json": {
    "cell_id": "E09c-power-audit",
    "code_fingerprint_at_head": "17255c2dcafd6e04",
@@ -2130,6 +2145,19 @@
    "runner": "experiments/E10e/run_e10e.py",
    "superseded": false,
    "tree_at_introduction": "a84feb15961718f1851e358945597f1c27226c64",
+   "verdict_state": "FAIL"
+  },
+  "evidence/receipts/d0ece18b_E14-chain-gradient-control.json": {
+   "cell_id": "E14-chain-gradient-control",
+   "code_fingerprint_at_head": "79cfdf954fe92a6c",
+   "code_fingerprint_at_introduction": "79cfdf954fe92a6c",
+   "contract_prefix": "d0ece18b",
+   "introduced_by_commit": "1f4e6ef32946f14c652c00826c18480b872165cc",
+   "last_touched_by_commit": "1f4e6ef32946f14c652c00826c18480b872165cc",
+   "protocol": "E14",
+   "runner": "experiments/E14/run_e14.py",
+   "superseded": false,
+   "tree_at_introduction": "92b72f9fe13c1883a336b174c11ae247e299af81",
    "verdict_state": "FAIL"
   },
   "evidence/receipts/dcc64ea1_E11-two-instrument-speed.json": {
