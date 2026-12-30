@@ -47,6 +47,7 @@ SECTION_AA = "## 4aa."        # E13d: the ceiling on its own domain, at four cel
 SECTION_AB = "## 4ab."        # E13e: the ceiling where the front has arrived, with the K sweep
 SECTION_AC = "## 4ac."        # E13f: the approach rate - a root of the delayed equation, still arithmetic
 SECTION_AD = "## 4ad."        # E13g: the same root at sub-step resolution on named nodes, which fails
+SECTION_AE = "## 4ae."        # E14b: the driven tail is the local coefficient b_d, not kappa
 NUM4 = re.compile(r"(?<![\d.])(\d+\.\d{4})(?![\d.])")
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
@@ -238,6 +239,48 @@ def check_tail_rows(text: str) -> list[str]:
     return problems
 
 
+def check_local_rate_rows(text: str) -> list[str]:
+    """§4ae: every 4/6-decimal number must be a computed b_d, a computed reading, a root, or a claim."""
+    problems: list[str] = []
+    led = json.loads((ROOT / "evidence" / "ledgers" / "E14b_summary.json").read_text("utf-8"))
+    allowed6: set[str] = set()
+    allowed4: set[str] = set()
+    for cid, c in led["cells"].items():
+        allowed6.add(f"{c['kappa_pred']:.6f}")
+        for d, r in c["rows"].items():
+            allowed6.add(f"{r['kappa']:.6f}")
+            allowed6.add(f"{led['b'][cid]['b'][d]:.6f}")
+            allowed4.add(f"{r['kappa']:.4f}")
+            allowed4.add(f"{led['b'][cid]['b'][d]:.4f}")
+    allowed6.add(f"{led['claims']['worst_b']:.6f}")
+    allowed6.add(f"{led['claims']['min_ratio']:.6f}")
+    lines = text.splitlines()
+    if not any(ln.strip().startswith(SECTION_AE) for ln in lines):
+        return problems + ["§4ae is missing - the local-rate table is not being scanned"]
+    s = next(i for i, ln in enumerate(lines) if ln.strip().startswith(SECTION_AE))
+    e = next((j for j in range(s + 1, len(lines)) if lines[j].startswith("## ")), len(lines))
+    seen = 0
+    for ln in lines[s:e]:
+        if not ln.startswith("|") or set(ln.replace("|", "").strip()) <= set("-: "):
+            continue
+        head = ln.split("|")[1].strip()
+        if not head.isdigit():
+            continue                                          # header row
+        seen += 1
+        for num in NUM4.findall(ln):
+            if num not in allowed4:
+                problems.append("§4ae row d=%s: %s is neither b_d nor a reading in the ledger" % (head, num))
+        for num in NUM6.findall(ln + " "):
+            if num not in allowed6:
+                problems.append("§4ae row d=%s: %s is not a computed value in the ledger" % (head, num))
+    for num in NUM6.findall("\n".join(lines[s:e])):
+        if num not in allowed6:
+            problems.append("§4ae prose: number %s is not a computed value in the ledger" % num)
+    if seen != 12:
+        problems.append("§4ae: %d of 12 layers found - the scan is blind" % seen)
+    return problems
+
+
 def check_doc(text: str, exp: dict[int, set[str]]) -> list[str]:
     problems: list[str] = []
     lines = text.splitlines()
@@ -325,6 +368,7 @@ def main(argv=None) -> int:
     problems += check_ceiling_rows(doc.read_text("utf-8"))
     problems += check_rate_rows(doc.read_text("utf-8"))
     problems += check_tail_rows(doc.read_text("utf-8"))
+    problems += check_local_rate_rows(doc.read_text("utf-8"))
     if a.json:
         print(json.dumps({"doc": str(doc), "problems": problems, "ok": not problems},
                           ensure_ascii=False, indent=1))

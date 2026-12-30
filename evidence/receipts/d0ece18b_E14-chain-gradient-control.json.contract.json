@@ -1,0 +1,295 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "deterministic_replay",
+   "the_pinned_source_does_not_move",
+   "the_reading_is_integrator_insensitive",
+   "the_deep_end_sits_on_the_asymptote",
+   "the_probe_is_default_off"
+  ],
+  "null_models": [
+   "'the chain reproduces the lattice gradient' - refuted if P3 holds",
+   "'the rate is w*S - lam (delay-free)' - reported by kappa_null",
+   "'one hop is enough' - refuted by P1's shallow rows"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "dce73d3a0bb16c62177bcf3f446a0c413c385d93",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E14-CHAIN-GRADIENT",
+  "git_tag": null,
+  "model_id": "e14.minimal_chain_tail_rate",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T14:50:13Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E14-chain-gradient-is-not-the-lattice-gradient"
+ },
+ "math_definition": {
+  "assumptions": [
+   "the chain is the same ODE at S=1, not a new model",
+   "every layer is read, none is chosen by its value",
+   "the asymptote is the node's own maximum, no closed form enters the estimator",
+   "the window and the resolution are E13f/E13g's, so a rate here and a rate there are comparable"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq_chain_gradient",
+    "text": "d(delta_d)/dt = lam*delta_{d-1}(t-1) - w*S*delta_d, S=1; claim P1: the read rate falls with d and saturates at the root of kappa = w*S - lam*exp(kappa) within five hops; P2: the linear reference matches the nonlinear model within 2%"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "m_substeps",
+    "provenance": "analytic",
+    "source": "PREREG 2: frozen resolution variable",
+    "unit": "sub-steps/bucket",
+    "value": [
+     256
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "S_chain",
+    "provenance": "analytic",
+    "source": "PREREG 2: one parent, weight 1",
+    "unit": "-",
+    "value": [
+     1.0
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "wS_cells",
+    "provenance": "analytic",
+    "source": "PREREG 2: 0.9 and 6.345 (E13g C1's wS)",
+    "unit": "-",
+    "value": [
+     0.9,
+     6.345
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "window",
+    "provenance": "analytic",
+    "source": "PREREG 2: E13f/E13g window, unchanged",
+    "unit": "-",
+    "value": [
+     0.0001,
+     0.01
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E14: the control E13g's explanation never had. A chain cannot have a d-dependent root, so whatever d-dependence it shows is the read window; its size and its saturation hop are the yardstick the lattice numbers must be judged against.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "the linear delay recursion (derivation, stepped on the same grid) vs the nonlinear LocalCausalDAG on the same chain",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no change to the cells, the layers, the window or either bar after the run",
+   "a layer without 20 sub-steps in the window is not judged",
+   "no inference from this control to the CAUSE of the lattice gradient; only its exclusion"
+  ],
+  "frozen_at_utc": "2026-12-30T14:50:13Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E14-P1_window",
+    "operator": "<=",
+    "quantity": "shallow_ratio_and_saturation_band",
+    "threshold": 0.02,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E14-P2_linear_reference",
+    "operator": ">=",
+    "quantity": "share_within_2pct",
+    "threshold": 0.8,
+    "unit": "share"
+   },
+   {
+    "claim_id": "E14-P3_discriminator",
+    "operator": "<=",
+    "quantity": "chain_rate_spread_worst_cell",
+    "threshold": 1.35,
+    "unit": "x"
+   }
+  ],
+  "preregistration_sha256": "6496519e611287efe5afb7e5cb96c7c1cbb607d877cca44aad86794a2dd6a7a0",
+  "stop_conditions": [
+   "a cell with no judged layer -> QUARANTINED",
+   "an instrument control fails -> readings void, tool_wrong",
+   "runtime over 10 minutes -> QUARANTINED, do not shrink the layer set"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

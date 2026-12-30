@@ -643,6 +643,16 @@
   },
   {
    "declared_in": [
+    "E14-chain-gradient-control.json"
+   ],
+   "operator": "<=",
+   "quantity": "chain_rate_spread_worst_cell",
+   "thresholds": [
+    1.35
+   ]
+  },
+  {
+   "declared_in": [
     "E10d-lattice-phase-closed-form.json"
    ],
    "operator": "<=",
@@ -879,6 +889,16 @@
   },
   {
    "declared_in": [
+    "E14b-local-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "layers_where_b_beats_kappa",
+   "thresholds": [
+    12.0
+   ]
+  },
+  {
+   "declared_in": [
     "E09-node-line-d10.json"
    ],
    "operator": "<=",
@@ -1075,6 +1095,16 @@
   },
   {
    "declared_in": [
+    "E14b-local-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "min_reading_over_coupled_root",
+   "thresholds": [
+    1.15
+   ]
+  },
+  {
+   "declared_in": [
     "E03-lat_open_d1_T12_rho0.35.json"
    ],
    "operator": "<=",
@@ -1161,6 +1191,26 @@
    "quantity": "relative_move_of_v_plus_256_to_512",
    "thresholds": [
     0.0001
+   ]
+  },
+  {
+   "declared_in": [
+    "E14-chain-gradient-control.json"
+   ],
+   "operator": "<=",
+   "quantity": "shallow_ratio_and_saturation_band",
+   "thresholds": [
+    0.02
+   ]
+  },
+  {
+   "declared_in": [
+    "E14-chain-gradient-control.json"
+   ],
+   "operator": ">=",
+   "quantity": "share_within_2pct",
+   "thresholds": [
+    0.8
    ]
   },
   {
@@ -1458,6 +1508,16 @@
    "quantity": "worst_monotonicity_drop_in_quanta",
    "thresholds": [
     1.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E14b-local-rate.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_relative_error_against_the_local_coefficient",
+   "thresholds": [
+    0.1
    ]
   },
   {

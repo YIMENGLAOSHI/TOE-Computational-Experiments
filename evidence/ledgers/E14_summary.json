@@ -1,0 +1,645 @@
+{
+ "T": {
+  "C_hi": 16,
+  "C_lo": 26
+ },
+ "cells": {
+  "C_hi": {
+   "T": 16,
+   "cell_id": "C_hi",
+   "in_degree": [
+    1
+   ],
+   "integrator": "euler",
+   "kappa_null": 6.295,
+   "kappa_pred": 3.901282853245,
+   "lam": 0.05,
+   "m": 256,
+   "n_nodes": 13,
+   "rows": {
+    "1": {
+     "final": 0.992181391712,
+     "judged": true,
+     "kappa": 6.476230694686,
+     "layer": 1,
+     "peak": 0.992181391712,
+     "rate": {
+      "kappa": 6.476230694686329,
+      "span": 181,
+      "steps": 182
+     },
+     "ratio_to_root": 1.660026,
+     "steps_total": 4096
+    },
+    "2": {
+     "final": 0.992120264843,
+     "judged": true,
+     "kappa": 6.403418124351,
+     "layer": 2,
+     "peak": 0.992120264843,
+     "rate": {
+      "kappa": 6.40341812435126,
+      "span": 183,
+      "steps": 184
+     },
+     "ratio_to_root": 1.641362,
+     "steps_total": 4096
+    },
+    "3": {
+     "final": 0.99211978318,
+     "judged": true,
+     "kappa": 6.394019819494,
+     "layer": 3,
+     "peak": 0.99211978318,
+     "rate": {
+      "kappa": 6.39401981949387,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.638953,
+     "steps_total": 4096
+    },
+    "4": {
+     "final": 0.992119779384,
+     "judged": true,
+     "kappa": 6.390068382217,
+     "layer": 4,
+     "peak": 0.992119779384,
+     "rate": {
+      "kappa": 6.3900683822173,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.63794,
+     "steps_total": 4096
+    },
+    "5": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.38789062422,
+     "layer": 5,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.387890624219773,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.637382,
+     "steps_total": 4096
+    },
+    "6": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.386421771415,
+     "layer": 6,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.386421771414967,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.637006,
+     "steps_total": 4096
+    },
+    "7": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.385402564926,
+     "layer": 7,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.385402564926336,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.636744,
+     "steps_total": 4096
+    },
+    "8": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.384597053119,
+     "layer": 8,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.384597053119128,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.636538,
+     "steps_total": 4096
+    },
+    "9": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.384087536003,
+     "layer": 9,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.384087536002766,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.636407,
+     "steps_total": 4096
+    },
+    "10": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.383747892217,
+     "layer": 10,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.383747892216958,
+      "span": 183,
+      "steps": 184
+     },
+     "ratio_to_root": 1.63632,
+     "steps_total": 4096
+    },
+    "11": {
+     "final": 0.992119779354,
+     "judged": true,
+     "kappa": 6.38339528368,
+     "layer": 11,
+     "peak": 0.992119779354,
+     "rate": {
+      "kappa": 6.383395283679759,
+      "span": 183,
+      "steps": 184
+     },
+     "ratio_to_root": 1.63623,
+     "steps_total": 4096
+    },
+    "12": {
+     "final": 0.992119779347,
+     "judged": true,
+     "kappa": 6.382989891247,
+     "layer": 12,
+     "peak": 0.992119779347,
+     "rate": {
+      "kappa": 6.38298989124665,
+      "span": 184,
+      "steps": 185
+     },
+     "ratio_to_root": 1.636126,
+     "steps_total": 4096
+    }
+   },
+   "seconds": 0.14,
+   "source_final": 1.0,
+   "w": 6.345,
+   "wS": 6.345,
+   "x_final": [
+    1.0,
+    0.992181391712,
+    0.992120264843,
+    0.99211978318,
+    0.992119779384,
+    0.992119779354,
+    0.992119779354,
+    0.992119779354,
+    0.992119779354,
+    0.992119779354,
+    0.992119779354,
+    0.992119779354,
+    0.992119779347
+   ],
+   "x_star_closed_form": 0.992119779354,
+   "x_star_final": 0.992119779347
+  },
+  "C_lo": {
+   "T": 26,
+   "cell_id": "C_lo",
+   "in_degree": [
+    1
+   ],
+   "integrator": "euler",
+   "kappa_null": 0.8,
+   "kappa_pred": 0.699650335675,
+   "lam": 0.1,
+   "m": 256,
+   "n_nodes": 13,
+   "rows": {
+    "1": {
+     "final": 0.899999999996,
+     "judged": true,
+     "kappa": 1.001958234842,
+     "layer": 1,
+     "peak": 0.899999999996,
+     "rate": {
+      "kappa": 1.0019582348418166,
+      "span": 1176,
+      "steps": 1177
+     },
+     "ratio_to_root": 1.432084,
+     "steps_total": 6656
+    },
+    "2": {
+     "final": 0.890109889734,
+     "judged": true,
+     "kappa": 0.895679013982,
+     "layer": 2,
+     "peak": 0.890109889734,
+     "rate": {
+      "kappa": 0.8956790139820925,
+      "span": 1315,
+      "steps": 1316
+     },
+     "ratio_to_root": 1.280181,
+     "steps_total": 6656
+    },
+    "3": {
+     "final": 0.889024386316,
+     "judged": true,
+     "kappa": 0.864805046954,
+     "layer": 3,
+     "peak": 0.889024386316,
+     "rate": {
+      "kappa": 0.8648050469540836,
+      "span": 1362,
+      "steps": 1363
+     },
+     "ratio_to_root": 1.236053,
+     "steps_total": 6656
+    },
+    "4": {
+     "final": 0.888903919015,
+     "judged": true,
+     "kappa": 0.851994764361,
+     "layer": 4,
+     "peak": 0.888903919015,
+     "rate": {
+      "kappa": 0.8519947643608838,
+      "span": 1383,
+      "steps": 1384
+     },
+     "ratio_to_root": 1.217744,
+     "steps_total": 6656
+    },
+    "5": {
+     "final": 0.888890450677,
+     "judged": true,
+     "kappa": 0.845827391294,
+     "layer": 5,
+     "peak": 0.888890450677,
+     "rate": {
+      "kappa": 0.8458273912942478,
+      "span": 1393,
+      "steps": 1394
+     },
+     "ratio_to_root": 1.208929,
+     "steps_total": 6656
+    },
+    "6": {
+     "final": 0.888888611611,
+     "judged": true,
+     "kappa": 0.842919403767,
+     "layer": 6,
+     "peak": 0.888888611611,
+     "rate": {
+      "kappa": 0.8429194037670272,
+      "span": 1397,
+      "steps": 1398
+     },
+     "ratio_to_root": 1.204772,
+     "steps_total": 6656
+    },
+    "7": {
+     "final": 0.888887094732,
+     "judged": true,
+     "kappa": 0.843327386515,
+     "layer": 7,
+     "peak": 0.888887094732,
+     "rate": {
+      "kappa": 0.8433273865154458,
+      "span": 1397,
+      "steps": 1398
+     },
+     "ratio_to_root": 1.205356,
+     "steps_total": 6656
+    },
+    "8": {
+     "final": 0.888882048872,
+     "judged": true,
+     "kappa": 0.851601950532,
+     "layer": 8,
+     "peak": 0.888882048872,
+     "rate": {
+      "kappa": 0.8516019505320971,
+      "span": 1383,
+      "steps": 1384
+     },
+     "ratio_to_root": 1.217182,
+     "steps_total": 6656
+    },
+    "9": {
+     "final": 0.888863739946,
+     "judged": true,
+     "kappa": 0.884062295828,
+     "layer": 9,
+     "peak": 0.888863739946,
+     "rate": {
+      "kappa": 0.8840622958279801,
+      "span": 1333,
+      "steps": 1334
+     },
+     "ratio_to_root": 1.263577,
+     "steps_total": 6656
+    },
+    "10": {
+     "final": 0.888798103268,
+     "judged": true,
+     "kappa": 0.983918364332,
+     "layer": 10,
+     "peak": 0.888798103268,
+     "rate": {
+      "kappa": 0.9839183643316836,
+      "span": 1197,
+      "steps": 1198
+     },
+     "ratio_to_root": 1.4063,
+     "steps_total": 6656
+    },
+    "11": {
+     "final": 0.88856555489,
+     "judged": true,
+     "kappa": 1.235563364453,
+     "layer": 11,
+     "peak": 0.88856555489,
+     "rate": {
+      "kappa": 1.2355633644530661,
+      "span": 952,
+      "steps": 953
+     },
+     "ratio_to_root": 1.765973,
+     "steps_total": 6656
+    },
+    "12": {
+     "final": 0.88774961725,
+     "judged": true,
+     "kappa": 1.814709809953,
+     "layer": 12,
+     "peak": 0.88774961725,
+     "rate": {
+      "kappa": 1.8147098099529793,
+      "span": 643,
+      "steps": 644
+     },
+     "ratio_to_root": 2.593738,
+     "steps_total": 6656
+    }
+   },
+   "seconds": 0.35,
+   "source_final": 1.0,
+   "w": 0.9,
+   "wS": 0.9,
+   "x_final": [
+    1.0,
+    0.899999999996,
+    0.890109889734,
+    0.889024386316,
+    0.888903919015,
+    0.888890450677,
+    0.888888611611,
+    0.888887094732,
+    0.888882048872,
+    0.888863739946,
+    0.888798103268,
+    0.88856555489,
+    0.88774961725
+   ],
+   "x_star_closed_form": 0.888888888889,
+   "x_star_final": 0.88774961725
+  }
+ },
+ "claims": {
+  "P1": {
+   "note": "shallow above 1.05x and saturated within 2% beyond the frozen hop",
+   "pass": false,
+   "violations": [
+    {
+     "cell": "C_lo",
+     "layer": 6,
+     "ratio": 1.204772,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": 7,
+     "ratio": 1.205356,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": 8,
+     "ratio": 1.217182,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": 9,
+     "ratio": 1.263577,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": 10,
+     "ratio": 1.4063,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": 11,
+     "ratio": 1.765973,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": 12,
+     "ratio": 2.593738,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_lo",
+     "layer": null,
+     "ratio": null,
+     "why": "rate is not decreasing with d"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 4,
+     "ratio": 1.63794,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 5,
+     "ratio": 1.637382,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 6,
+     "ratio": 1.637006,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 7,
+     "ratio": 1.636744,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 8,
+     "ratio": 1.636538,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 9,
+     "ratio": 1.636407,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 10,
+     "ratio": 1.63632,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 11,
+     "ratio": 1.63623,
+     "why": "not saturated within 2%"
+    },
+    {
+     "cell": "C_hi",
+     "layer": 12,
+     "ratio": 1.636126,
+     "why": "not saturated within 2%"
+    }
+   ]
+  },
+  "P2": {
+   "bar": 0.02,
+   "ok": 1,
+   "pass": false,
+   "share": 0.041667,
+   "total": 24
+  },
+  "P3": {
+   "bar": 1.35,
+   "chain_spreads": {
+    "C_hi": 1.014608,
+    "C_lo": 2.152887
+   },
+   "pass": false,
+   "trend_negative": false
+  },
+  "trend_negative": false
+ },
+ "coarse_rung": {
+  "kappa": {
+   "4": 0.853538055662,
+   "5": 0.847355516193,
+   "6": 0.844426684119,
+   "7": 0.844782221382,
+   "8": 0.852947347316
+  },
+  "m": 128,
+  "worst_rel_change": 0.001811385898
+ },
+ "contract_sha256": "d0ece18b71f110c4263a4ca852f26c7a404824872cf0c50ed0a5f2084824646a",
+ "controls": [
+  {
+   "expected": "same parameters, bit-identical rates",
+   "name": "deterministic_replay",
+   "observed": "identical",
+   "ok": true
+  },
+  {
+   "expected": "x[source] == 1.0 for the whole run",
+   "name": "the_pinned_source_does_not_move",
+   "observed": "max |x0-1| 0.000e+00",
+   "ok": true
+  },
+  {
+   "expected": "heun vs euler shifts the rate by < 1% for d >= 4",
+   "name": "the_reading_is_integrator_insensitive",
+   "observed": "worst 0.0099",
+   "ok": true
+  },
+  {
+   "expected": "d >= 8 reads within 0.5% of kappa in every cell",
+   "name": "the_deep_end_sits_on_the_asymptote",
+   "observed": "worst 1.59374",
+   "ok": false
+  },
+  {
+   "expected": "without track_values the final state is bit-identical",
+   "name": "the_probe_is_default_off",
+   "observed": "identical",
+   "ok": true
+  }
+ ],
+ "diagnosis": "the frozen window prediction is refuted, and by its own numbers the refutation is not about the window: C_hi reads 6.383 at layer 12 against a local coefficient w*S = 6.345 (0.6% off) and a coupled root 3.901 (64% off), and C_lo's deep layers read 0.835-0.838 against 0.901 (7% off) and 0.700 (19% off). A driven node's tail is its LOCAL relaxation coefficient b_d = w*x*_{d-1} + lam, not the homogeneous root kappa; the pinned-source cascade cannot excite the homogeneous mode at all. Two defects are recorded here rather than repaired: control 4 (deep end on the asymptote) encodes the hypothesis under test, so an instrument control was made to fail by a theory error - controls must not depend on the claim; and T was frozen from kappa-based arithmetic, which left layers 10-12 reading a window that touches the converged end (C_lo d=12 reads 1.81 instead of 0.83). The next protocol (E14b) freezes a coverage rule for T, an independent control set, and the local-rate hypothesis itself",
+ "judgement": {
+  "classification": "rejected",
+  "failure_type": "tool_wrong",
+  "state": "FAIL"
+ },
+ "m": 256,
+ "metrics": [
+  {
+   "baseline_value": 0.02,
+   "metric_name": "worst_relative_error_of_the_linear_reference",
+   "separation_vs_null": -0.938333,
+   "unit": "-",
+   "value": 0.958333,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 1.35,
+   "metric_name": "chain_rate_spread_worst_cell",
+   "separation_vs_null": 0.802887,
+   "unit": "x",
+   "value": 2.152887,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 1.05,
+   "metric_name": "layer_1_to_root_ratio",
+   "separation_vs_null": 1.543738,
+   "unit": "x",
+   "value": 2.593738,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 1.35,
+   "metric_name": "lattice_spread_from_e13g",
+   "separation_vs_null": 3.196,
+   "unit": "x",
+   "value": 4.546,
+   "verdict": "FAIL"
+  }
+ ],
+ "preregistration_sha256": "6496519e611287efe5afb7e5cb96c7c1cbb607d877cca44aad86794a2dd6a7a0",
+ "sat_hop": {
+  "C_hi": 4,
+  "C_lo": 6
+ },
+ "seconds": 1.54,
+ "states": {
+  "P1": "FAIL",
+  "P2": "FAIL",
+  "P3": "FAIL"
+ },
+ "tolerance": 0.02,
+ "verdict_text": "an instrument control failed (the_deep_end_sits_on_the_asymptote) - readings void",
+ "window": [
+  0.0001,
+  0.01
+ ]
+}

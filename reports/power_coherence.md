@@ -80,6 +80,7 @@
 | `census_drift_degree_preserving` | `>` | 0.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `centre_drift_m256_m1024` | `<=` | 0.002878 | E09e-m1024-decision.json |
 | `centre_drift_m256_to_m512` | `<=` | 0.001439 | E09f-m512-calibration.json |
+| `chain_rate_spread_worst_cell` | `<=` | 1.350000 | E14-chain-gradient-control.json |
 | `closed_form_vs_ols_gap` | `<=` | 0.000000 | E10d-lattice-phase-closed-form.json |
 | `closure_dev` | `<=` | 0.300000 | E01-lattice_dag_d1-N1024.json |
 | `cone_ordering_violations` | `<=` | 0.000000 | E03f-T12-ax0-rho1.0.json |
@@ -103,6 +104,7 @@
 | `judged_shells_total` | `>=` | 7.000000 | E13f-ceiling-rate.json |
 | `k_values_with_an_all_matching_verdict` | `>=` | 5.000000 | E13e-ceiling-arrived.json |
 | `kappa_over_abs_delta` | `<=` | 0.250000 | E10a-supr-reconciliation.json |
+| `layers_where_b_beats_kappa` | `>=` | 12.000000 | E14b-local-rate.json |
 | `max_abs_activation_time_error` | `<=` | 0.164609 | E09-node-line-d10.json |
 | `max_abs_cache_mismatch` | `<=` | 0.000001 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
 | `max_abs_dev_from_committed` | `<=` | 0.029943 | E10c-staircase-reconstruction.json |
@@ -122,6 +124,7 @@
 | `min_distance_between_C1_value_and_blind_cell` | `>` | 0.001000 | E13-front-ceiling.json |
 | `min_first_arrival_fit_r2` | `>=` | 0.980000 | E08-T25-ax0-m256.json |
 | `min_per_hop_delay_over_cone_bound` | `>=` | 1.000000 | E12-per-hop-delay.json |
+| `min_reading_over_coupled_root` | `>=` | 1.150000 | E14b-local-rate.json |
 | `null_anisotropy_deviation_ratio` | `<=` | 0.500000 | E03-lat_open_d1_T12_rho0.35.json |
 | `null_separation_fine` | `>=` | 3.000000 | E02-chain_1d-N16.json |
 | `null_viable_fraction` | `>=` | 0.800000 | E03c-T24-fr0.2_r1.json |
@@ -131,6 +134,8 @@
 | `premature_onset_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json |
 | `reconstructed_dwell_256_512` | `<=` | 0.000000 | E10c-staircase-reconstruction.json |
 | `relative_move_of_v_plus_256_to_512` | `>` | 0.000100 | E10e-speed-cancellation.json |
+| `shallow_ratio_and_saturation_band` | `<=` | 0.020000 | E14-chain-gradient-control.json |
+| `share_within_2pct` | `>=` | 0.800000 | E14-chain-gradient-control.json |
 | `sigma_continuous_over_sigma_lattice` | `<=` | 0.100000 | E10a-supr-reconciliation.json |
 | `sign_preserving_anisotropy_deviation` | `<=` | -1.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `sign_preserving_null_neutral` | `==` | 1.000000 | E03b-lat_open_d1-T24-rho0.35.json |
@@ -160,6 +165,7 @@
 | `worst_grid_induced_plateau_gap_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
 | `worst_instrument_relative_gap_S1` | `<=` | 0.006900 | E11-two-instrument-speed.json |
 | `worst_monotonicity_drop_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
+| `worst_relative_error_against_the_local_coefficient` | `<=` | 0.100000 | E14b-local-rate.json |
 | `worst_relative_error_of_a_nodes_tail_rate` | `<=` | 0.020000 | E13g-node-tail-rate.json |
 | `worst_relative_error_of_the_approach_rate` | `<=` | 0.030000 | E13f-ceiling-rate.json |
 | `worst_single_rate_gap` | `<=` | 1.050000 | E13g-node-tail-rate.json |

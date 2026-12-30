@@ -1,0 +1,41 @@
+{
+ "experiment": "E14b",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E14b-local-rate",
+   "classification": "supported",
+   "contract_sha256": "9af441d7cce571631de3aec7fa3b02ac0b03ca0a0aa27970bcb1c71236c5c66b",
+   "experiment_id": "E14B-LOCAL-RATE",
+   "family": "lattice_open_d1_extent1",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "layers_where_b_beats_kappa": 12,
+    "min_reading_over_coupled_root": 1.1938467135203379,
+    "worst_relative_error_against_the_local_coefficient": 0.07191638460403199
+   },
+   "metrics": {
+    "layers_where_b_beats_kappa": "PASS",
+    "min_reading_over_coupled_root": "PASS",
+    "worst_relative_error_against_the_local_coefficient": "PASS"
+   },
+   "params": {},
+   "prereg_sha256": "ae1a25820ba3073837c26990db3e52b071ba7ee4ca5dc99f750efd8b05111e83",
+   "reasons": [
+    "a driven node's tail is its own relaxation coefficient b_d = w*x*_{d-1} + lambda, not the coupled root: worst |rate-b|/b 0.0719 against a 10% bar, and every judged layer reads at least 1.15 x kappa (min 1.194), so E13f/E13g's 2% bar on kappa could not be passed by construction",
+    "the mechanism is structural, not numerical: the source is pinned, so each node settles after its parent has settled, and the local decay coefficient w*x*_{d-1} + lambda governs the tail while the homogeneous root kappa (which needs every node to carry the same delta) is never excited. b/kappa = 1.29 (C_lo) and 1.63 (C_hi) - the 2% bar was aimed at a mode this apparatus cannot produce. E14 also sho",
+    "H1=PASS H2=PASS H3=PASS"
+   ],
+   "receipt": "9af441d7_E14b-local-rate.json",
+   "receipt_sha256": "726b12962f24e04769b03b049cc9dff6d8913893dd125ec03ea265dbbaffffbc",
+   "runtime_ms": 5910.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 1
+ }
+}

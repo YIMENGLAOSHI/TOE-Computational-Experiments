@@ -1,0 +1,295 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "deterministic_replay",
+   "the_pinned_source_does_not_move",
+   "the_reading_is_integrator_insensitive",
+   "the_window_is_fully_interior",
+   "the_probe_is_default_off",
+   "the_two_rungs_agree"
+  ],
+  "null_models": [
+   "'the tail is the coupled root kappa' - refuted by H2",
+   "'the rate is w*S - lam (delay-free)' - reported as kappa_null",
+   "'the E14 window reading' - retested under the coverage rule"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "dce73d3a0bb16c62177bcf3f446a0c413c385d93",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E14B-LOCAL-RATE",
+  "git_tag": null,
+  "model_id": "e14b.minimal_chain_local_rate",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T14:47:45Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E14B-driven-tail-is-the-local-coefficient"
+ },
+ "math_definition": {
+  "assumptions": [
+   "the source is pinned, so the homogeneous mode cannot be excited - this is the point, not a defect",
+   "b_d is computed from the steady recursion before the run and is not fitted",
+   "T is set by a coverage rule that reads no rate"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq_local_rate",
+    "text": "d(delta_d)/dt = lam*delta_{d-1}(t-1) - w*S*delta_d with the parent settled; b_d = w*x*_{d-1} + lam = lam/(1-x*_d). Claim: the driven tail reads b_d (<=10%), not kappa (=w*S-lam*exp(kappa)), rate/kappa >= 1.15"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "m_substeps",
+    "provenance": "analytic",
+    "source": "PREREG_b 2",
+    "unit": "sub-steps/bucket",
+    "value": [
+     256
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "b_d",
+    "provenance": "analytic",
+    "source": "PREREG_b 2: b_d = w*x*_{d-1} + lam from the steady recursion",
+    "unit": "-",
+    "value": [
+     0.9000000000028325,
+     6.345
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "window",
+    "provenance": "analytic",
+    "source": "PREREG_b 2: unchanged",
+    "unit": "-",
+    "value": [
+     0.0001,
+     0.01
+    ]
+   },
+   {
+    "kind": "measured_input",
+    "name": "T_used",
+    "provenance": "analytic",
+    "source": "PREREG_b 2 coverage rule: dist/peak <= 1e-6 at every judged layer",
+    "unit": "buckets",
+    "value": [
+     36,
+     16
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E14b: the correction E14's FAIL pointed at. E13f/E13g aimed a 2% bar at kappa; a pinned-source cascade reads b_d instead, so that bar was unreachable by construction - a claim-classification finding, not a physics one.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    128.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "the steady-recursion coefficient b_d (analytic) vs the sub-step log drop of the same node's distance to its own maximum",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no change to the cells, the layers, the window, the coverage rule or either bar after the run",
+   "a layer without 20 sub-steps in the window is not judged",
+   "no inference from the chain to the lattice gradient's sign"
+  ],
+  "frozen_at_utc": "2026-12-30T14:47:45Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E14B-H1_local_rate",
+    "operator": "<=",
+    "quantity": "worst_relative_error_against_the_local_coefficient",
+    "threshold": 0.1,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E14B-H2_not_kappa",
+    "operator": ">=",
+    "quantity": "min_reading_over_coupled_root",
+    "threshold": 1.15,
+    "unit": "x"
+   },
+   {
+    "claim_id": "E14B-H3_closer",
+    "operator": ">=",
+    "quantity": "layers_where_b_beats_kappa",
+    "threshold": 12.0,
+    "unit": "layers"
+   }
+  ],
+  "preregistration_sha256": "ae1a25820ba3073837c26990db3e52b071ba7ee4ca5dc99f750efd8b05111e83",
+  "stop_conditions": [
+   "T hits the 60-bucket cap without coverage -> QUARANTINED",
+   "an instrument control fails -> readings void, tool_wrong"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

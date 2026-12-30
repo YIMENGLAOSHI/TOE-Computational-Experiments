@@ -1,0 +1,43 @@
+{
+ "experiment": "E14",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E14-chain-gradient-control",
+   "classification": "rejected",
+   "contract_sha256": "d0ece18b71f110c4263a4ca852f26c7a404824872cf0c50ed0a5f2084824646a",
+   "experiment_id": "E14-CHAIN-GRADIENT",
+   "family": "lattice_open_d1_extent1",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "chain_rate_spread_worst_cell": 2.152887,
+    "lattice_spread_from_e13g": 4.546,
+    "layer_1_to_root_ratio": 2.593738,
+    "worst_relative_error_of_the_linear_reference": 0.958333
+   },
+   "metrics": {
+    "chain_rate_spread_worst_cell": "FAIL",
+    "lattice_spread_from_e13g": "FAIL",
+    "layer_1_to_root_ratio": "FAIL",
+    "worst_relative_error_of_the_linear_reference": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "6496519e611287efe5afb7e5cb96c7c1cbb607d877cca44aad86794a2dd6a7a0",
+   "reasons": [
+    "an instrument control failed (the_deep_end_sits_on_the_asymptote) - readings void",
+    "the frozen window prediction is refuted, and by its own numbers the refutation is not about the window: C_hi reads 6.383 at layer 12 against a local coefficient w*S = 6.345 (0.6% off) and a coupled root 3.901 (64% off), and C_lo's deep layers read 0.835-0.838 against 0.901 (7% off) and 0.700 (19% off). A driven node's tail is its LOCAL relaxation coefficient b_d = w*x*_{d-1} + lam, not the homogen",
+    "P1=FAIL P2=FAIL P3=FAIL"
+   ],
+   "receipt": "d0ece18b_E14-chain-gradient-control.json",
+   "receipt_sha256": "5697a9571c9a898d5c40c23cbde8d3739ddba6c8d9f2baf173ef3a3038ec3a3d",
+   "runtime_ms": 1550.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}
