@@ -1,8 +1,8 @@
 {
- "head_commit": "a02791b1a1b1c6ae896e225041e3b67f902b5d51",
+ "head_commit": "b683df87220fc0c15ebf3564f848416a19fbd366",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
- "n_code_changed_since_emission": 204,
- "n_records": 221,
+ "n_code_changed_since_emission": 221,
+ "n_records": 222,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -34,13 +34,27 @@
   "E13c": 1,
   "E13d": 1,
   "E13e": 1,
-  "E13f": 1
+  "E13f": 1,
+  "E13g": 1
  },
  "receipts_without_history": [],
  "records": {
+  "evidence/receipts/107ae989_E13g-node-tail-rate.json": {
+   "cell_id": "E13g-node-tail-rate",
+   "code_fingerprint_at_head": "a85c17a695c5cb74",
+   "code_fingerprint_at_introduction": "a85c17a695c5cb74",
+   "contract_prefix": "107ae989",
+   "introduced_by_commit": "b683df87220fc0c15ebf3564f848416a19fbd366",
+   "last_touched_by_commit": "b683df87220fc0c15ebf3564f848416a19fbd366",
+   "protocol": "E13g",
+   "runner": "experiments/E13g/run_e13g.py",
+   "superseded": false,
+   "tree_at_introduction": "eb3cf5cef5078a7c6bc8c08ab5b508e39b341f7b",
+   "verdict_state": "FAIL"
+  },
   "evidence/receipts/2bb508ba_E02-chain_1d-N16.json": {
    "cell_id": "E02-chain_1d-N16",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -53,7 +67,7 @@
   },
   "evidence/receipts/2bb508ba_E02-chain_1d-N32.json": {
    "cell_id": "E02-chain_1d-N32",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -66,7 +80,7 @@
   },
   "evidence/receipts/2bb508ba_E02-chain_1d-N64.json": {
    "cell_id": "E02-chain_1d-N64",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -79,7 +93,7 @@
   },
   "evidence/receipts/2bb508ba_E02-chain_1d-N8.json": {
    "cell_id": "E02-chain_1d-N8",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -92,7 +106,7 @@
   },
   "evidence/receipts/2bb508ba_E02-chain_1d_swapped-N16.json": {
    "cell_id": "E02-chain_1d|swapped-N16",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -105,7 +119,7 @@
   },
   "evidence/receipts/2bb508ba_E02-chain_1d_swapped-N32.json": {
    "cell_id": "E02-chain_1d|swapped-N32",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -118,7 +132,7 @@
   },
   "evidence/receipts/2bb508ba_E02-chain_1d_swapped-N8.json": {
    "cell_id": "E02-chain_1d|swapped-N8",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -131,7 +145,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d-N17.json": {
    "cell_id": "E02-net_2d-N17",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -144,7 +158,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d-N33.json": {
    "cell_id": "E02-net_2d-N33",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -157,7 +171,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d-N9.json": {
    "cell_id": "E02-net_2d-N9",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -170,7 +184,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_diag_only-N17.json": {
    "cell_id": "E02-net_2d|diag_only-N17",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -183,7 +197,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_diag_only-N9.json": {
    "cell_id": "E02-net_2d|diag_only-N9",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -196,7 +210,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_drop20-N17.json": {
    "cell_id": "E02-net_2d|drop20-N17",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -209,7 +223,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_drop20-N33.json": {
    "cell_id": "E02-net_2d|drop20-N33",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -222,7 +236,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_drop20-N9.json": {
    "cell_id": "E02-net_2d|drop20-N9",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -235,7 +249,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_rewire-N17.json": {
    "cell_id": "E02-net_2d|rewire-N17",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -248,7 +262,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_rewire-N33.json": {
    "cell_id": "E02-net_2d|rewire-N33",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -261,7 +275,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_rewire-N9.json": {
    "cell_id": "E02-net_2d|rewire-N9",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -274,7 +288,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_swapped-N17.json": {
    "cell_id": "E02-net_2d|swapped-N17",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -287,7 +301,7 @@
   },
   "evidence/receipts/2bb508ba_E02-net_2d_swapped-N9.json": {
    "cell_id": "E02-net_2d|swapped-N9",
-   "code_fingerprint_at_head": "8c69fa17244255b6",
+   "code_fingerprint_at_head": "ba92b4953e6639ca",
    "code_fingerprint_at_introduction": "0a04194e3d9799f1",
    "contract_prefix": "2bb508ba",
    "introduced_by_commit": "090105b8e0694f502da121ae46523351e9759e8f",
@@ -300,7 +314,7 @@
   },
   "evidence/receipts/419ea9b7_E13f-ceiling-rate.json": {
    "cell_id": "E13f-ceiling-rate",
-   "code_fingerprint_at_head": "ba95a5b7989b84a5",
+   "code_fingerprint_at_head": "2a0255a30f0cb76a",
    "code_fingerprint_at_introduction": "ba95a5b7989b84a5",
    "contract_prefix": "419ea9b7",
    "introduced_by_commit": "a02791b1a1b1c6ae896e225041e3b67f902b5d51",
@@ -313,7 +327,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d1-N1024.json": {
    "cell_id": "E01-lattice_dag_d1-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -326,7 +340,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d1-N128.json": {
    "cell_id": "E01-lattice_dag_d1-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -339,7 +353,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d1-N256.json": {
    "cell_id": "E01-lattice_dag_d1-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -352,7 +366,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d1-N512.json": {
    "cell_id": "E01-lattice_dag_d1-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -365,7 +379,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d1-N64.json": {
    "cell_id": "E01-lattice_dag_d1-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -378,7 +392,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d2-N1024.json": {
    "cell_id": "E01-lattice_dag_d2-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -391,7 +405,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d2-N128.json": {
    "cell_id": "E01-lattice_dag_d2-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -404,7 +418,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d2-N256.json": {
    "cell_id": "E01-lattice_dag_d2-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -417,7 +431,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d2-N512.json": {
    "cell_id": "E01-lattice_dag_d2-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -430,7 +444,7 @@
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d2-N64.json": {
    "cell_id": "E01-lattice_dag_d2-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -443,7 +457,7 @@
   },
   "evidence/receipts/4587f302_E01-random_layered-N1024.json": {
    "cell_id": "E01-random_layered-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -456,7 +470,7 @@
   },
   "evidence/receipts/4587f302_E01-random_layered-N128.json": {
    "cell_id": "E01-random_layered-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -469,7 +483,7 @@
   },
   "evidence/receipts/4587f302_E01-random_layered-N256.json": {
    "cell_id": "E01-random_layered-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -482,7 +496,7 @@
   },
   "evidence/receipts/4587f302_E01-random_layered-N512.json": {
    "cell_id": "E01-random_layered-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -495,7 +509,7 @@
   },
   "evidence/receipts/4587f302_E01-random_layered-N64.json": {
    "cell_id": "E01-random_layered-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -508,7 +522,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1-N1024.json": {
    "cell_id": "E01-sprinkling_d1-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -521,7 +535,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1-N128.json": {
    "cell_id": "E01-sprinkling_d1-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -534,7 +548,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1-N256.json": {
    "cell_id": "E01-sprinkling_d1-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -547,7 +561,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1-N512.json": {
    "cell_id": "E01-sprinkling_d1-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -560,7 +574,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1-N64.json": {
    "cell_id": "E01-sprinkling_d1-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -573,7 +587,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_degree_preserving-N1024.json": {
    "cell_id": "E01-sprinkling_d1|degree_preserving-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -586,7 +600,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_degree_preserving-N128.json": {
    "cell_id": "E01-sprinkling_d1|degree_preserving-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -599,7 +613,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_degree_preserving-N256.json": {
    "cell_id": "E01-sprinkling_d1|degree_preserving-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -612,7 +626,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_degree_preserving-N512.json": {
    "cell_id": "E01-sprinkling_d1|degree_preserving-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -625,7 +639,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_degree_preserving-N64.json": {
    "cell_id": "E01-sprinkling_d1|degree_preserving-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -638,7 +652,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_shuffled_links-N1024.json": {
    "cell_id": "E01-sprinkling_d1|shuffled_links-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -651,7 +665,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_shuffled_links-N128.json": {
    "cell_id": "E01-sprinkling_d1|shuffled_links-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -664,7 +678,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_shuffled_links-N256.json": {
    "cell_id": "E01-sprinkling_d1|shuffled_links-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -677,7 +691,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_shuffled_links-N512.json": {
    "cell_id": "E01-sprinkling_d1|shuffled_links-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -690,7 +704,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d1_shuffled_links-N64.json": {
    "cell_id": "E01-sprinkling_d1|shuffled_links-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -703,7 +717,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2-N1024.json": {
    "cell_id": "E01-sprinkling_d2-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -716,7 +730,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2-N128.json": {
    "cell_id": "E01-sprinkling_d2-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -729,7 +743,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2-N256.json": {
    "cell_id": "E01-sprinkling_d2-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -742,7 +756,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2-N512.json": {
    "cell_id": "E01-sprinkling_d2-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -755,7 +769,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2-N64.json": {
    "cell_id": "E01-sprinkling_d2-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -768,7 +782,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2_degree_preserving-N1024.json": {
    "cell_id": "E01-sprinkling_d2|degree_preserving-N1024",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -781,7 +795,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2_degree_preserving-N128.json": {
    "cell_id": "E01-sprinkling_d2|degree_preserving-N128",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -794,7 +808,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2_degree_preserving-N256.json": {
    "cell_id": "E01-sprinkling_d2|degree_preserving-N256",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -807,7 +821,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2_degree_preserving-N512.json": {
    "cell_id": "E01-sprinkling_d2|degree_preserving-N512",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -820,7 +834,7 @@
   },
   "evidence/receipts/4587f302_E01-sprinkling_d2_degree_preserving-N64.json": {
    "cell_id": "E01-sprinkling_d2|degree_preserving-N64",
-   "code_fingerprint_at_head": "13fabc1e87a1ab89",
+   "code_fingerprint_at_head": "7b2d12fe09783f5d",
    "code_fingerprint_at_introduction": "1cebf8f05a2f2951",
    "contract_prefix": "4587f302",
    "introduced_by_commit": "dc32d7f7ab641e4b6c7f973f69cfbc5930e03601",
@@ -833,7 +847,7 @@
   },
   "evidence/receipts/483afd84_E13b-ceiling-admission.json": {
    "cell_id": "E13b-ceiling-admission",
-   "code_fingerprint_at_head": "471e1f71e73ebceb",
+   "code_fingerprint_at_head": "26fe557fec8543ce",
    "code_fingerprint_at_introduction": "471e1f71e73ebceb",
    "contract_prefix": "483afd84",
    "introduced_by_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
@@ -846,7 +860,7 @@
   },
   "evidence/receipts/4f21fc9e_E09f-m512-calibration.json": {
    "cell_id": "E09f-m512-calibration",
-   "code_fingerprint_at_head": "816839274dc45146",
+   "code_fingerprint_at_head": "ce70b282be340003",
    "code_fingerprint_at_introduction": "e9bc94754f5f03e6",
    "contract_prefix": "4f21fc9e",
    "introduced_by_commit": "5e68d1bcdfea562a36c49f6c6cf8df9b40868493",
@@ -859,7 +873,7 @@
   },
   "evidence/receipts/5fa44ecb_E03f-T12-ax0-rho1.0.json": {
    "cell_id": "E03f-T12-ax0-rho1.0",
-   "code_fingerprint_at_head": "fb51306c6983fb92",
+   "code_fingerprint_at_head": "7ce7067ff66f44a3",
    "code_fingerprint_at_introduction": "bf64d5979c32b90d",
    "contract_prefix": "5fa44ecb",
    "introduced_by_commit": "6dec1d501fa073a35e429c0cea5eac150759b4d4",
@@ -872,7 +886,7 @@
   },
   "evidence/receipts/5fa44ecb_E03f-T25-ax0-rho0.35.json": {
    "cell_id": "E03f-T25-ax0-rho0.35",
-   "code_fingerprint_at_head": "fb51306c6983fb92",
+   "code_fingerprint_at_head": "7ce7067ff66f44a3",
    "code_fingerprint_at_introduction": "bf64d5979c32b90d",
    "contract_prefix": "5fa44ecb",
    "introduced_by_commit": "6dec1d501fa073a35e429c0cea5eac150759b4d4",
@@ -885,7 +899,7 @@
   },
   "evidence/receipts/5fa44ecb_E03f-T25-ax1-rho0.35.json": {
    "cell_id": "E03f-T25-ax1-rho0.35",
-   "code_fingerprint_at_head": "fb51306c6983fb92",
+   "code_fingerprint_at_head": "7ce7067ff66f44a3",
    "code_fingerprint_at_introduction": "bf64d5979c32b90d",
    "contract_prefix": "5fa44ecb",
    "introduced_by_commit": "6dec1d501fa073a35e429c0cea5eac150759b4d4",
@@ -898,7 +912,7 @@
   },
   "evidence/receipts/60121e49_E08-T25-ax0-m256.json": {
    "cell_id": "E08-T25-ax0-m256",
-   "code_fingerprint_at_head": "5d8126514f3082d9",
+   "code_fingerprint_at_head": "0953638f84a67401",
    "code_fingerprint_at_introduction": "36541afadafbb910",
    "contract_prefix": "60121e49",
    "introduced_by_commit": "ce5018b108ca2b57e05cd8cae5885553f6ca4509",
@@ -911,7 +925,7 @@
   },
   "evidence/receipts/60121e49_E08-T25-ax0-m512.json": {
    "cell_id": "E08-T25-ax0-m512",
-   "code_fingerprint_at_head": "5d8126514f3082d9",
+   "code_fingerprint_at_head": "0953638f84a67401",
    "code_fingerprint_at_introduction": "36541afadafbb910",
    "contract_prefix": "60121e49",
    "introduced_by_commit": "ce5018b108ca2b57e05cd8cae5885553f6ca4509",
@@ -924,7 +938,7 @@
   },
   "evidence/receipts/60121e49_E08-cal-T25-rho1.json": {
    "cell_id": "E08-cal-T25-rho1",
-   "code_fingerprint_at_head": "5d8126514f3082d9",
+   "code_fingerprint_at_head": "0953638f84a67401",
    "code_fingerprint_at_introduction": "36541afadafbb910",
    "contract_prefix": "60121e49",
    "introduced_by_commit": "ce5018b108ca2b57e05cd8cae5885553f6ca4509",
@@ -937,7 +951,7 @@
   },
   "evidence/receipts/65767317_E13c-ceiling-admission.json": {
    "cell_id": "E13c-ceiling-admission",
-   "code_fingerprint_at_head": "792eab1f29840ed1",
+   "code_fingerprint_at_head": "e93c01eeef77ba31",
    "code_fingerprint_at_introduction": "792eab1f29840ed1",
    "contract_prefix": "65767317",
    "introduced_by_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
@@ -950,7 +964,7 @@
   },
   "evidence/receipts/70f81d05_E04-drop-E32.json": {
    "cell_id": "E04-drop-E32",
-   "code_fingerprint_at_head": "ff27d1da6350ec61",
+   "code_fingerprint_at_head": "98e7123e97159176",
    "code_fingerprint_at_introduction": "b3d7834af5d1a8fd",
    "contract_prefix": "70f81d05",
    "introduced_by_commit": "5c252a71e167ee9aaa6aec33edaa0cfe71559175",
@@ -963,7 +977,7 @@
   },
   "evidence/receipts/70f81d05_E04-grid-E16.json": {
    "cell_id": "E04-grid-E16",
-   "code_fingerprint_at_head": "ff27d1da6350ec61",
+   "code_fingerprint_at_head": "98e7123e97159176",
    "code_fingerprint_at_introduction": "b3d7834af5d1a8fd",
    "contract_prefix": "70f81d05",
    "introduced_by_commit": "5c252a71e167ee9aaa6aec33edaa0cfe71559175",
@@ -976,7 +990,7 @@
   },
   "evidence/receipts/70f81d05_E04-grid-E32.json": {
    "cell_id": "E04-grid-E32",
-   "code_fingerprint_at_head": "ff27d1da6350ec61",
+   "code_fingerprint_at_head": "98e7123e97159176",
    "code_fingerprint_at_introduction": "b3d7834af5d1a8fd",
    "contract_prefix": "70f81d05",
    "introduced_by_commit": "5c252a71e167ee9aaa6aec33edaa0cfe71559175",
@@ -989,7 +1003,7 @@
   },
   "evidence/receipts/70f81d05_E04-grid-E64.json": {
    "cell_id": "E04-grid-E64",
-   "code_fingerprint_at_head": "ff27d1da6350ec61",
+   "code_fingerprint_at_head": "98e7123e97159176",
    "code_fingerprint_at_introduction": "b3d7834af5d1a8fd",
    "contract_prefix": "70f81d05",
    "introduced_by_commit": "5c252a71e167ee9aaa6aec33edaa0cfe71559175",
@@ -1002,7 +1016,7 @@
   },
   "evidence/receipts/70f81d05_E04-rewire-E32.json": {
    "cell_id": "E04-rewire-E32",
-   "code_fingerprint_at_head": "ff27d1da6350ec61",
+   "code_fingerprint_at_head": "98e7123e97159176",
    "code_fingerprint_at_introduction": "b3d7834af5d1a8fd",
    "contract_prefix": "70f81d05",
    "introduced_by_commit": "5c252a71e167ee9aaa6aec33edaa0cfe71559175",
@@ -1015,7 +1029,7 @@
   },
   "evidence/receipts/7563c5d9_E09e-m1024-decision.json": {
    "cell_id": "E09e-m1024-decision",
-   "code_fingerprint_at_head": "5c2c94d1ae046bd6",
+   "code_fingerprint_at_head": "259e6615143a415a",
    "code_fingerprint_at_introduction": "5c2c94d1ae046bd6",
    "contract_prefix": "7563c5d9",
    "introduced_by_commit": "5657e94b45e39bb9789e97d1c0a3e89aa7bb557e",
@@ -1028,7 +1042,7 @@
   },
   "evidence/receipts/7debe283_E10c-staircase-reconstruction.json": {
    "cell_id": "E10c-staircase-reconstruction",
-   "code_fingerprint_at_head": "03a5d48965bac4e4",
+   "code_fingerprint_at_head": "7058251729c19291",
    "code_fingerprint_at_introduction": "03a5d48965bac4e4",
    "contract_prefix": "7debe283",
    "introduced_by_commit": "e8693145a4969559aac9f16a0505300c898b232c",
@@ -1041,7 +1055,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T12_rho0.35.json": {
    "cell_id": "E03-lat_open_d1@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1054,7 +1068,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T12_rho0.7.json": {
    "cell_id": "E03-lat_open_d1@T12@rho0.7",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1067,7 +1081,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T12_rho1.0.json": {
    "cell_id": "E03-lat_open_d1@T12@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1080,7 +1094,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T16_rho0.35.json": {
    "cell_id": "E03-lat_open_d1@T16@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1093,7 +1107,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T16_rho0.7.json": {
    "cell_id": "E03-lat_open_d1@T16@rho0.7",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1106,7 +1120,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T16_rho1.0.json": {
    "cell_id": "E03-lat_open_d1@T16@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1119,7 +1133,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T24_rho0.35.json": {
    "cell_id": "E03-lat_open_d1@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1132,7 +1146,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T24_rho0.7.json": {
    "cell_id": "E03-lat_open_d1@T24@rho0.7",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1145,7 +1159,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T24_rho1.0.json": {
    "cell_id": "E03-lat_open_d1@T24@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1158,7 +1172,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T32_rho0.35.json": {
    "cell_id": "E03-lat_open_d1@T32@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1171,7 +1185,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T32_rho0.7.json": {
    "cell_id": "E03-lat_open_d1@T32@rho0.7",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1184,7 +1198,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T32_rho1.0.json": {
    "cell_id": "E03-lat_open_d1@T32@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1197,7 +1211,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T8_rho0.35.json": {
    "cell_id": "E03-lat_open_d1@T8@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1210,7 +1224,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T8_rho0.7.json": {
    "cell_id": "E03-lat_open_d1@T8@rho0.7",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1223,7 +1237,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_T8_rho1.0.json": {
    "cell_id": "E03-lat_open_d1@T8@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1236,7 +1250,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_degree_preserving_T12_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|degree_preserving@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1249,7 +1263,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_degree_preserving_T24_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|degree_preserving@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1262,7 +1276,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_empty_T12_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|empty@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1275,7 +1289,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_empty_T16_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|empty@T16@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1288,7 +1302,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_empty_T24_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|empty@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1301,7 +1315,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_empty_T32_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|empty@T32@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1314,7 +1328,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_empty_T8_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|empty@T8@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1327,7 +1341,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_shuffled_links_T12_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|shuffled_links@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1340,7 +1354,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d1_shuffled_links_T24_rho0.35.json": {
    "cell_id": "E03-lat_open_d1|shuffled_links@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1353,7 +1367,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T12_rho0.35.json": {
    "cell_id": "E03-lat_open_d2@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1366,7 +1380,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T12_rho1.0.json": {
    "cell_id": "E03-lat_open_d2@T12@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1379,7 +1393,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T16_rho0.35.json": {
    "cell_id": "E03-lat_open_d2@T16@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1392,7 +1406,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T16_rho1.0.json": {
    "cell_id": "E03-lat_open_d2@T16@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1405,7 +1419,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T24_rho0.35.json": {
    "cell_id": "E03-lat_open_d2@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1418,7 +1432,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T24_rho1.0.json": {
    "cell_id": "E03-lat_open_d2@T24@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1431,7 +1445,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T32_rho0.35.json": {
    "cell_id": "E03-lat_open_d2@T32@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1444,7 +1458,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T32_rho1.0.json": {
    "cell_id": "E03-lat_open_d2@T32@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1457,7 +1471,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T8_rho0.35.json": {
    "cell_id": "E03-lat_open_d2@T8@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1470,7 +1484,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-lat_open_d2_T8_rho1.0.json": {
    "cell_id": "E03-lat_open_d2@T8@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1483,7 +1497,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-random_layered_T12_rho1.0.json": {
    "cell_id": "E03-random_layered@T12@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1496,7 +1510,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-random_layered_T24_rho1.0.json": {
    "cell_id": "E03-random_layered@T24@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1509,7 +1523,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d1_T12_rho1.0.json": {
    "cell_id": "E03-sprinkling_d1@T12@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1522,7 +1536,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d1_T24_rho1.0.json": {
    "cell_id": "E03-sprinkling_d1@T24@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1535,7 +1549,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d1_degree_preserving_T12_rho0.35.json": {
    "cell_id": "E03-sprinkling_d1|degree_preserving@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1548,7 +1562,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d1_degree_preserving_T24_rho0.35.json": {
    "cell_id": "E03-sprinkling_d1|degree_preserving@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1561,7 +1575,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d1_shuffled_links_T12_rho0.35.json": {
    "cell_id": "E03-sprinkling_d1|shuffled_links@T12@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1574,7 +1588,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d1_shuffled_links_T24_rho0.35.json": {
    "cell_id": "E03-sprinkling_d1|shuffled_links@T24@rho0.35",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1587,7 +1601,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d2_T12_rho1.0.json": {
    "cell_id": "E03-sprinkling_d2@T12@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1600,7 +1614,7 @@
   },
   "evidence/receipts/7f9fba2c_E03-sprinkling_d2_T24_rho1.0.json": {
    "cell_id": "E03-sprinkling_d2@T24@rho1.0",
-   "code_fingerprint_at_head": "dc9dfec4152d452b",
+   "code_fingerprint_at_head": "0f7daf12d647e6e6",
    "code_fingerprint_at_introduction": "6025c98b02fe6892",
    "contract_prefix": "7f9fba2c",
    "introduced_by_commit": "eb17b1525945a7c9a8c41b8a2e616955ee45a7d4",
@@ -1613,7 +1627,7 @@
   },
   "evidence/receipts/81956558_E03d-T12-axis0-rho0.35.json": {
    "cell_id": "E03d-T12-axis0-rho0.35",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1626,7 +1640,7 @@
   },
   "evidence/receipts/81956558_E03d-T12-axis0-rho1.0.json": {
    "cell_id": "E03d-T12-axis0-rho1.0",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1639,7 +1653,7 @@
   },
   "evidence/receipts/81956558_E03d-T12-axis1-rho0.35.json": {
    "cell_id": "E03d-T12-axis1-rho0.35",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1652,7 +1666,7 @@
   },
   "evidence/receipts/81956558_E03d-T12-axis1-rho1.0.json": {
    "cell_id": "E03d-T12-axis1-rho1.0",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1665,7 +1679,7 @@
   },
   "evidence/receipts/81956558_E03d-T16-axis0-rho0.35.json": {
    "cell_id": "E03d-T16-axis0-rho0.35",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1678,7 +1692,7 @@
   },
   "evidence/receipts/81956558_E03d-T16-axis0-rho1.0.json": {
    "cell_id": "E03d-T16-axis0-rho1.0",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1691,7 +1705,7 @@
   },
   "evidence/receipts/81956558_E03d-T16-axis1-rho0.35.json": {
    "cell_id": "E03d-T16-axis1-rho0.35",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1704,7 +1718,7 @@
   },
   "evidence/receipts/81956558_E03d-T16-axis1-rho1.0.json": {
    "cell_id": "E03d-T16-axis1-rho1.0",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1717,7 +1731,7 @@
   },
   "evidence/receipts/81956558_E03d-T20-axis0-rho0.35.json": {
    "cell_id": "E03d-T20-axis0-rho0.35",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1730,7 +1744,7 @@
   },
   "evidence/receipts/81956558_E03d-T20-axis0-rho1.0.json": {
    "cell_id": "E03d-T20-axis0-rho1.0",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1743,7 +1757,7 @@
   },
   "evidence/receipts/81956558_E03d-T20-axis1-rho0.35.json": {
    "cell_id": "E03d-T20-axis1-rho0.35",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1756,7 +1770,7 @@
   },
   "evidence/receipts/81956558_E03d-T20-axis1-rho1.0.json": {
    "cell_id": "E03d-T20-axis1-rho1.0",
-   "code_fingerprint_at_head": "6cedf17995658b0c",
+   "code_fingerprint_at_head": "a8c89d5101595276",
    "code_fingerprint_at_introduction": "2dbde86fe9d74f13",
    "contract_prefix": "81956558",
    "introduced_by_commit": "193d0b310d87573fa2690f4b68ec705c98452ae6",
@@ -1769,7 +1783,7 @@
   },
   "evidence/receipts/8558bb1c_E05-linear-m128.json": {
    "cell_id": "E05-linear-m128",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "591a1ede03e35cdc",
    "contract_prefix": "8558bb1c",
    "introduced_by_commit": "5521c3428811b165080f561c4ab65812eec6400c",
@@ -1782,7 +1796,7 @@
   },
   "evidence/receipts/8558bb1c_E05-linear-m16.json": {
    "cell_id": "E05-linear-m16",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "591a1ede03e35cdc",
    "contract_prefix": "8558bb1c",
    "introduced_by_commit": "5521c3428811b165080f561c4ab65812eec6400c",
@@ -1795,7 +1809,7 @@
   },
   "evidence/receipts/8558bb1c_E05-linear-m256.json": {
    "cell_id": "E05-linear-m256",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "591a1ede03e35cdc",
    "contract_prefix": "8558bb1c",
    "introduced_by_commit": "5521c3428811b165080f561c4ab65812eec6400c",
@@ -1808,7 +1822,7 @@
   },
   "evidence/receipts/8558bb1c_E05-linear-m32.json": {
    "cell_id": "E05-linear-m32",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "591a1ede03e35cdc",
    "contract_prefix": "8558bb1c",
    "introduced_by_commit": "5521c3428811b165080f561c4ab65812eec6400c",
@@ -1821,7 +1835,7 @@
   },
   "evidence/receipts/8558bb1c_E05-linear-m64.json": {
    "cell_id": "E05-linear-m64",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "591a1ede03e35cdc",
    "contract_prefix": "8558bb1c",
    "introduced_by_commit": "5521c3428811b165080f561c4ab65812eec6400c",
@@ -1834,7 +1848,7 @@
   },
   "evidence/receipts/896590a1_E13e-ceiling-arrived.json": {
    "cell_id": "E13e-ceiling-arrived",
-   "code_fingerprint_at_head": "7d1a6094338ed77c",
+   "code_fingerprint_at_head": "1b3011dff07ae281",
    "code_fingerprint_at_introduction": "7d1a6094338ed77c",
    "contract_prefix": "896590a1",
    "introduced_by_commit": "0cf38721cb110c33db6201e166dff60f77d720f8",
@@ -1847,7 +1861,7 @@
   },
   "evidence/receipts/8b96a50e_E09d-resolution-comparison.json": {
    "cell_id": "E09d-resolution-comparison",
-   "code_fingerprint_at_head": "46c28e2a9cbf4f83",
+   "code_fingerprint_at_head": "14c8eb7c23ac44ff",
    "code_fingerprint_at_introduction": "1c8f4e678f302a76",
    "contract_prefix": "8b96a50e",
    "introduced_by_commit": "f12d7975fb567ffa5bf7811c0233de6a29acc689",
@@ -1860,7 +1874,7 @@
   },
   "evidence/receipts/a11da83e_E09c-power-audit.json": {
    "cell_id": "E09c-power-audit",
-   "code_fingerprint_at_head": "6a0d885caf597800",
+   "code_fingerprint_at_head": "17255c2dcafd6e04",
    "code_fingerprint_at_introduction": "c9b418a1ca205622",
    "contract_prefix": "a11da83e",
    "introduced_by_commit": "e540bd68d590b6b8900ef58a561c01e718d0781d",
@@ -1873,7 +1887,7 @@
   },
   "evidence/receipts/ac5c5415_E12-per-hop-delay.json": {
    "cell_id": "E12-per-hop-delay",
-   "code_fingerprint_at_head": "de4d18ac60861aa4",
+   "code_fingerprint_at_head": "e82e74f10b58429c",
    "code_fingerprint_at_introduction": "de4d18ac60861aa4",
    "contract_prefix": "ac5c5415",
    "introduced_by_commit": "046379693370642632d0652d51dbfb1bfd44bfba",
@@ -1886,7 +1900,7 @@
   },
   "evidence/receipts/ac83be7d_E10d-lattice-phase-closed-form.json": {
    "cell_id": "E10d-lattice-phase-closed-form",
-   "code_fingerprint_at_head": "9676df4c3cc1f7d6",
+   "code_fingerprint_at_head": "4eee0df5f279500d",
    "code_fingerprint_at_introduction": "9676df4c3cc1f7d6",
    "contract_prefix": "ac83be7d",
    "introduced_by_commit": "0cab7f0e6dbd54bc3234478884d054afa2067566",
@@ -1899,7 +1913,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d10.json": {
    "cell_id": "E09-node-line-d10",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1912,7 +1926,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d3.json": {
    "cell_id": "E09-node-line-d3",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1925,7 +1939,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d4.json": {
    "cell_id": "E09-node-line-d4",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1938,7 +1952,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d5.json": {
    "cell_id": "E09-node-line-d5",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1951,7 +1965,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d6.json": {
    "cell_id": "E09-node-line-d6",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1964,7 +1978,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d7.json": {
    "cell_id": "E09-node-line-d7",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1977,7 +1991,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d8.json": {
    "cell_id": "E09-node-line-d8",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -1990,7 +2004,7 @@
   },
   "evidence/receipts/b00bdf00_E09-node-line-d9.json": {
    "cell_id": "E09-node-line-d9",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "b00bdf00",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2003,7 +2017,7 @@
   },
   "evidence/receipts/b30898c8_E03c-T24-fr0.2_r1.json": {
    "cell_id": "E03c-T24-fr0.2@r1",
-   "code_fingerprint_at_head": "fa490cf9f971f8df",
+   "code_fingerprint_at_head": "5f134a8f3e831d25",
    "code_fingerprint_at_introduction": "0bfe06f0f0517044",
    "contract_prefix": "b30898c8",
    "introduced_by_commit": "cbe3247d126497855fc640ffed78e37bb9821b1f",
@@ -2016,7 +2030,7 @@
   },
   "evidence/receipts/b30898c8_E03c-T24-fr0.2_r3.json": {
    "cell_id": "E03c-T24-fr0.2@r3",
-   "code_fingerprint_at_head": "fa490cf9f971f8df",
+   "code_fingerprint_at_head": "5f134a8f3e831d25",
    "code_fingerprint_at_introduction": "0bfe06f0f0517044",
    "contract_prefix": "b30898c8",
    "introduced_by_commit": "cbe3247d126497855fc640ffed78e37bb9821b1f",
@@ -2029,7 +2043,7 @@
   },
   "evidence/receipts/b30898c8_E03c-T32-fr0.2_r1.json": {
    "cell_id": "E03c-T32-fr0.2@r1",
-   "code_fingerprint_at_head": "fa490cf9f971f8df",
+   "code_fingerprint_at_head": "5f134a8f3e831d25",
    "code_fingerprint_at_introduction": "0bfe06f0f0517044",
    "contract_prefix": "b30898c8",
    "introduced_by_commit": "cbe3247d126497855fc640ffed78e37bb9821b1f",
@@ -2042,7 +2056,7 @@
   },
   "evidence/receipts/b30898c8_E03c-T32-fr0.2_r3.json": {
    "cell_id": "E03c-T32-fr0.2@r3",
-   "code_fingerprint_at_head": "fa490cf9f971f8df",
+   "code_fingerprint_at_head": "5f134a8f3e831d25",
    "code_fingerprint_at_introduction": "0bfe06f0f0517044",
    "contract_prefix": "b30898c8",
    "introduced_by_commit": "cbe3247d126497855fc640ffed78e37bb9821b1f",
@@ -2055,7 +2069,7 @@
   },
   "evidence/receipts/b9ad0bfb_E09g-theta-0p25.json": {
    "cell_id": "E09g-theta-0p25",
-   "code_fingerprint_at_head": "a6ebe4962ef8e158",
+   "code_fingerprint_at_head": "6db5884fa4cca81c",
    "code_fingerprint_at_introduction": "a6ebe4962ef8e158",
    "contract_prefix": "b9ad0bfb",
    "introduced_by_commit": "dabc75929634c133b6e7e2a57893d34a2ae4670c",
@@ -2068,7 +2082,7 @@
   },
   "evidence/receipts/b9ad0bfb_E09g-theta-0p5.json": {
    "cell_id": "E09g-theta-0p5",
-   "code_fingerprint_at_head": "a6ebe4962ef8e158",
+   "code_fingerprint_at_head": "6db5884fa4cca81c",
    "code_fingerprint_at_introduction": "a6ebe4962ef8e158",
    "contract_prefix": "b9ad0bfb",
    "introduced_by_commit": "dabc75929634c133b6e7e2a57893d34a2ae4670c",
@@ -2081,7 +2095,7 @@
   },
   "evidence/receipts/b9ad0bfb_E09g-theta-0p75.json": {
    "cell_id": "E09g-theta-0p75",
-   "code_fingerprint_at_head": "a6ebe4962ef8e158",
+   "code_fingerprint_at_head": "6db5884fa4cca81c",
    "code_fingerprint_at_introduction": "a6ebe4962ef8e158",
    "contract_prefix": "b9ad0bfb",
    "introduced_by_commit": "dabc75929634c133b6e7e2a57893d34a2ae4670c",
@@ -2094,7 +2108,7 @@
   },
   "evidence/receipts/ba30867d_E10b-rung-dwell.json": {
    "cell_id": "E10b-rung-dwell",
-   "code_fingerprint_at_head": "fa45cdb710e31b1d",
+   "code_fingerprint_at_head": "37d3db5c9935c8b7",
    "code_fingerprint_at_introduction": "fa45cdb710e31b1d",
    "contract_prefix": "ba30867d",
    "introduced_by_commit": "5b6f9b2d825fa6201d8a34d1649c9872123268a1",
@@ -2107,7 +2121,7 @@
   },
   "evidence/receipts/c0ab5c9a_E10e-speed-cancellation.json": {
    "cell_id": "E10e-speed-cancellation",
-   "code_fingerprint_at_head": "31c0d49f58a85852",
+   "code_fingerprint_at_head": "497f3ef28d74097d",
    "code_fingerprint_at_introduction": "31c0d49f58a85852",
    "contract_prefix": "c0ab5c9a",
    "introduced_by_commit": "cb0d349a7c6a7a8cd2ea6601b266619defb83cfc",
@@ -2120,7 +2134,7 @@
   },
   "evidence/receipts/dcc64ea1_E11-two-instrument-speed.json": {
    "cell_id": "E11-two-instrument-speed",
-   "code_fingerprint_at_head": "e26204fdec1ca573",
+   "code_fingerprint_at_head": "8e1fc62e6261b7e0",
    "code_fingerprint_at_introduction": "e26204fdec1ca573",
    "contract_prefix": "dcc64ea1",
    "introduced_by_commit": "e6b11b904a0974e60416f0426e5c55239025d071",
@@ -2133,7 +2147,7 @@
   },
   "evidence/receipts/de7707b4_E13-front-ceiling.json": {
    "cell_id": "E13-front-ceiling",
-   "code_fingerprint_at_head": "81ac48a8d0b3f110",
+   "code_fingerprint_at_head": "4bbd473bc96264c3",
    "code_fingerprint_at_introduction": "81ac48a8d0b3f110",
    "contract_prefix": "de7707b4",
    "introduced_by_commit": "5640bffa0930ff65910678e3dedcc43bf9624add",
@@ -2146,7 +2160,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1-T24-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2159,7 +2173,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho0.7.json": {
    "cell_id": "E03b-lat_open_d1-T24-rho0.7",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2172,7 +2186,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho1.0.json": {
    "cell_id": "E03b-lat_open_d1-T24-rho1.0",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2185,7 +2199,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T32-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1-T32-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2198,7 +2212,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T32-rho0.7.json": {
    "cell_id": "E03b-lat_open_d1-T32-rho0.7",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2211,7 +2225,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T32-rho1.0.json": {
    "cell_id": "E03b-lat_open_d1-T32-rho1.0",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2224,7 +2238,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T48-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1-T48-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2237,7 +2251,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T48-rho0.7.json": {
    "cell_id": "E03b-lat_open_d1-T48-rho0.7",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2250,7 +2264,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T48-rho1.0.json": {
    "cell_id": "E03b-lat_open_d1-T48-rho1.0",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2263,7 +2277,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T64-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1-T64-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2276,7 +2290,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T64-rho1.0.json": {
    "cell_id": "E03b-lat_open_d1-T64-rho1.0",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2289,7 +2303,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1_degree_preserving-T48-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1|degree_preserving-T48-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2302,7 +2316,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1_empty-T48-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1|empty-T48-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2315,7 +2329,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1_shuffled_links-T48-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1|shuffled_links-T48-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2328,7 +2342,7 @@
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1_sign_preserving-T48-rho0.35.json": {
    "cell_id": "E03b-lat_open_d1|sign_preserving-T48-rho0.35",
-   "code_fingerprint_at_head": "89b7549562181235",
+   "code_fingerprint_at_head": "520335631696b989",
    "code_fingerprint_at_introduction": "d467c68cfaa7e7b0",
    "contract_prefix": "e7c9d728",
    "introduced_by_commit": "1f253e6e55a97341d3b1ddf5629be1ae94dec4af",
@@ -2341,7 +2355,7 @@
   },
   "evidence/receipts/eb2fe1b6_E13d-ceiling-domain.json": {
    "cell_id": "E13d-ceiling-domain",
-   "code_fingerprint_at_head": "3ecc772456a82b83",
+   "code_fingerprint_at_head": "a3e2d56a038e1fac",
    "code_fingerprint_at_introduction": "3ecc772456a82b83",
    "contract_prefix": "eb2fe1b6",
    "introduced_by_commit": "59df7205ceb7e19607ccddfc0ff2f1bb4988492e",
@@ -2354,7 +2368,7 @@
   },
   "evidence/receipts/f5174b24_E09b-band-sign-1.json": {
    "cell_id": "E09b-band-sign-1",
-   "code_fingerprint_at_head": "6aff6061b91e67ab",
+   "code_fingerprint_at_head": "3f9df20ed6070b6d",
    "code_fingerprint_at_introduction": "663d150b20992d20",
    "contract_prefix": "f5174b24",
    "introduced_by_commit": "287ba053b0029e38f7b2a6130209b1a238455e71",
@@ -2367,7 +2381,7 @@
   },
   "evidence/receipts/f5174b24_E09b-band-sign1.json": {
    "cell_id": "E09b-band-sign1",
-   "code_fingerprint_at_head": "6aff6061b91e67ab",
+   "code_fingerprint_at_head": "3f9df20ed6070b6d",
    "code_fingerprint_at_introduction": "663d150b20992d20",
    "contract_prefix": "f5174b24",
    "introduced_by_commit": "287ba053b0029e38f7b2a6130209b1a238455e71",
@@ -2380,7 +2394,7 @@
   },
   "evidence/receipts/f57dc648_E10a-supr-reconciliation.json": {
    "cell_id": "E10a-supr-reconciliation",
-   "code_fingerprint_at_head": "95d2733ca14f0e52",
+   "code_fingerprint_at_head": "1d1d325258c8095d",
    "code_fingerprint_at_introduction": "95d2733ca14f0e52",
    "contract_prefix": "f57dc648",
    "introduced_by_commit": "8e01d3d92733fb2b5839059dc360b7d6fd634976",
@@ -2393,7 +2407,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T12-ax0-rho1.0-m128.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m128",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2406,7 +2420,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T12-ax0-rho1.0-m16.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m16",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2419,7 +2433,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T12-ax0-rho1.0-m32.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m32",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2432,7 +2446,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T12-ax0-rho1.0-m64.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m64",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2445,7 +2459,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax0-rho0.35-m128.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m128",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2458,7 +2472,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax0-rho0.35-m16.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m16",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2471,7 +2485,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax0-rho0.35-m256.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m256",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2484,7 +2498,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax0-rho0.35-m32.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m32",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2497,7 +2511,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax0-rho0.35-m64.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m64",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2510,7 +2524,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax1-rho0.35-m128.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m128",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2523,7 +2537,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax1-rho0.35-m16.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m16",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2536,7 +2550,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax1-rho0.35-m256.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m256",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2549,7 +2563,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax1-rho0.35-m32.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m32",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2562,7 +2576,7 @@
   },
   "evidence/receipts/fdb80e53_E03e-T25-ax1-rho0.35-m64.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m64",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "fdb80e53",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2575,7 +2589,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d10.json": {
    "cell_id": "E09-node-line-d10",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2588,7 +2602,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d3.json": {
    "cell_id": "E09-node-line-d3",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2601,7 +2615,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d4.json": {
    "cell_id": "E09-node-line-d4",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2614,7 +2628,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d5.json": {
    "cell_id": "E09-node-line-d5",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2627,7 +2641,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d6.json": {
    "cell_id": "E09-node-line-d6",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2640,7 +2654,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d7.json": {
    "cell_id": "E09-node-line-d7",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2653,7 +2667,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d8.json": {
    "cell_id": "E09-node-line-d8",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2666,7 +2680,7 @@
   },
   "evidence/receipts/superseded/1c7cf577/1c7cf577_E09-node-line-d9.json": {
    "cell_id": "E09-node-line-d9",
-   "code_fingerprint_at_head": "97bb77ec80028a46",
+   "code_fingerprint_at_head": "68accd546ca796df",
    "code_fingerprint_at_introduction": "c7c7923cdffffc0f",
    "contract_prefix": "1c7cf577",
    "introduced_by_commit": "4c11d374242efa60a8e7dd09415c461c68ada2c2",
@@ -2679,7 +2693,7 @@
   },
   "evidence/receipts/superseded/8177add5/8177add5_E05-linear-m128.json": {
    "cell_id": "E05-linear-m128",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "1591c36a9676f20b",
    "contract_prefix": "8177add5",
    "introduced_by_commit": "8cd667554a72ddbf7b8e184167774465c6ea12af",
@@ -2692,7 +2706,7 @@
   },
   "evidence/receipts/superseded/8177add5/8177add5_E05-linear-m16.json": {
    "cell_id": "E05-linear-m16",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "1591c36a9676f20b",
    "contract_prefix": "8177add5",
    "introduced_by_commit": "8cd667554a72ddbf7b8e184167774465c6ea12af",
@@ -2705,7 +2719,7 @@
   },
   "evidence/receipts/superseded/8177add5/8177add5_E05-linear-m256.json": {
    "cell_id": "E05-linear-m256",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "1591c36a9676f20b",
    "contract_prefix": "8177add5",
    "introduced_by_commit": "8cd667554a72ddbf7b8e184167774465c6ea12af",
@@ -2718,7 +2732,7 @@
   },
   "evidence/receipts/superseded/8177add5/8177add5_E05-linear-m32.json": {
    "cell_id": "E05-linear-m32",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "1591c36a9676f20b",
    "contract_prefix": "8177add5",
    "introduced_by_commit": "8cd667554a72ddbf7b8e184167774465c6ea12af",
@@ -2731,7 +2745,7 @@
   },
   "evidence/receipts/superseded/8177add5/8177add5_E05-linear-m64.json": {
    "cell_id": "E05-linear-m64",
-   "code_fingerprint_at_head": "c727b02cb7384a9e",
+   "code_fingerprint_at_head": "61ec70ac60e43ffd",
    "code_fingerprint_at_introduction": "1591c36a9676f20b",
    "contract_prefix": "8177add5",
    "introduced_by_commit": "8cd667554a72ddbf7b8e184167774465c6ea12af",
@@ -2744,7 +2758,7 @@
   },
   "evidence/receipts/superseded/a11da83e/a11da83e_E09c-power-audit.json": {
    "cell_id": "E09c-power-audit",
-   "code_fingerprint_at_head": "6a0d885caf597800",
+   "code_fingerprint_at_head": "17255c2dcafd6e04",
    "code_fingerprint_at_introduction": "c9b418a1ca205622",
    "contract_prefix": "a11da83e",
    "introduced_by_commit": "e540bd68d590b6b8900ef58a561c01e718d0781d",
@@ -2757,7 +2771,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T12-ax0-rho1.0-m128.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m128",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2770,7 +2784,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T12-ax0-rho1.0-m16.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m16",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2783,7 +2797,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T12-ax0-rho1.0-m32.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m32",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2796,7 +2810,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T12-ax0-rho1.0-m64.json": {
    "cell_id": "E03e-T12-ax0-rho1.0-m64",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2809,7 +2823,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax0-rho0.35-m128.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m128",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2822,7 +2836,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax0-rho0.35-m16.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m16",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2835,7 +2849,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax0-rho0.35-m32.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m32",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2848,7 +2862,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax0-rho0.35-m64.json": {
    "cell_id": "E03e-T25-ax0-rho0.35-m64",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2861,7 +2875,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax1-rho0.35-m128.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m128",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2874,7 +2888,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax1-rho0.35-m16.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m16",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2887,7 +2901,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax1-rho0.35-m32.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m32",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
@@ -2900,7 +2914,7 @@
   },
   "evidence/receipts/superseded/b76e7b22/b76e7b22_E03e-T25-ax1-rho0.35-m64.json": {
    "cell_id": "E03e-T25-ax1-rho0.35-m64",
-   "code_fingerprint_at_head": "df9ef8d7f9512de0",
+   "code_fingerprint_at_head": "2979cacf1f772aae",
    "code_fingerprint_at_introduction": "87bae2f292a5bbac",
    "contract_prefix": "b76e7b22",
    "introduced_by_commit": "bd979226873e9bfce71f66385c63474651f98ef9",
