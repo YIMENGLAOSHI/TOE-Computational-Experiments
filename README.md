@@ -114,7 +114,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 526 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 541 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -127,7 +127,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 163 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 165 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -156,6 +156,7 @@ python3 -m experiments.E13b.run_e13b              # E13b：准入改成"壳层�
 python3 -m experiments.E13c.run_e13c              # E13c：准入门槛从主张里推出（SETTLE=TOL），29 层准入、28 层对上、C2 第 1 层例外（FAIL）
 python3 -m experiments.E13d.run_e13d              # E13d：把适用域冻结成 d>=2，再用四个没跑过的 (rho, lam) 去问——41 层 40 层对上，C4 负侧第 11 层是"前缘未到"（FAIL）
 python3 -m experiments.E13e.run_e13e             # E13e：准入改成"前缘到了没有"（onset 测得）+ K 扫描必须不变——53 层全对上，含 rho=0.05/0.90 两个新格（PASS，条件式）
+python3 -m experiments.E13f.run_e13f             # E13f：天花板的"接近速率"是不是延迟方程的根（3.93 而非 6.30）——桶末包络是阶梯，仪表资格先判不合格（FAIL/tool_wrong，读数作废；速率需子步探针）
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）

@@ -573,6 +573,16 @@
   },
   {
    "declared_in": [
+    "E13f-ceiling-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "blind_cells_with_two_plus_shells",
+   "thresholds": [
+    3.0
+   ]
+  },
+  {
+   "declared_in": [
     "E11-two-instrument-speed.json"
    ],
    "operator": ">=",
@@ -798,6 +808,16 @@
   },
   {
    "declared_in": [
+    "E13f-ceiling-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "judged_plus_shells_at_m256_rung",
+   "thresholds": [
+    2.0
+   ]
+  },
+  {
+   "declared_in": [
     "E13d-ceiling-domain.json",
     "E13e-ceiling-arrived.json"
    ],
@@ -805,6 +825,16 @@
    "quantity": "judged_shells_at_m256_lam015_plus",
    "thresholds": [
     3.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E13f-ceiling-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "judged_shells_total",
+   "thresholds": [
+    7.0
    ]
   },
   {
@@ -1408,6 +1438,16 @@
    "quantity": "worst_monotonicity_drop_in_quanta",
    "thresholds": [
     1.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E13f-ceiling-rate.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_relative_error_of_the_approach_rate",
+   "thresholds": [
+    0.03
    ]
   }
  ],

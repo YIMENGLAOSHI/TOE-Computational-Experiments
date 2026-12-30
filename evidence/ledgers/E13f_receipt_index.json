@@ -1,0 +1,43 @@
+{
+ "experiment": "E13f",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13f-ceiling-rate",
+   "classification": "rejected",
+   "contract_sha256": "419ea9b7f6383fc2c10e50cd504de70932d510f09fd3c31cd1b65fa41487d3d1",
+   "experiment_id": "E13-CEILING-RATE",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "blind_cells_with_two_plus_shells": 3,
+    "judged_plus_shells_at_m256_rung": 5,
+    "judged_shells_total": 27,
+    "worst_relative_error_of_the_approach_rate": 0.490136760207
+   },
+   "metrics": {
+    "blind_cells_with_two_plus_shells": "QUARANTINED",
+    "judged_plus_shells_at_m256_rung": "QUARANTINED",
+    "judged_shells_total": "QUARANTINED",
+    "worst_relative_error_of_the_approach_rate": "QUARANTINED"
+   },
+   "params": {},
+   "prereg_sha256": "6b2615da3858b5cc83f63454fb99d20e2d6d36419ce052046bd55d327b4ebf6c",
+   "reasons": [
+    "the bucket-end shell maximum cannot carry a rate: on C1 its tail is a staircase (worst CV 0.50 against the frozen 0.15), so no reading here is evidence about the delayed root",
+    "a shell is 462 sub-nodes over 14 intra-site states on a 33x33 lattice, so the maximum of their tails changes argmax as it decays and the local log-slope jumps (0.024, 0.136, 0.462, 0.016, 0.003 over five buckets at d=3). The rate lives inside one bucket - a node crosses from below onset to 1% of x* within a single bucket - so it needs sub-step recording (E09's track_inputs pattern, default-off wit",
+    "C1_rate=QUARANTINED S1_blind_counts=QUARANTINED S2_second_rung=QUARANTINED"
+   ],
+   "receipt": "419ea9b7_E13f-ceiling-rate.json",
+   "receipt_sha256": "2fa80b27d414e2e856a434d7877440c7469ce5af1d2816389e4e407e360f7b35",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "E13e_peak_F_is_reproduced_at_1e_12",
+   "the_window_is_a_decay_not_a_fit_to_noise",
+   "delay_free_null_is_rejected",
+   "the_prediction_has_power_in_every_cell",
+   "the_rate_is_m_free_as_predicted",
+   "bucket_end_envelope_qualifies_as_a_trajectory"
+  ],
+  "null_models": [
+   "'the rate is w*S - lam, the delay-free root' - rejected by control 3",
+   "'the rate is a fit to noise' - rejected by control 2",
+   "'one root covers every cell' - the metric's null, control 4 keeps it live",
+   "'the sub-step discretisation moves the rate' - rejected by control 5",
+   "'judge nothing and call it a pass' - rejected by the frozen counts"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "289151ce00b1a33c3e8cca7d08a57a7371eee3ed",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E13-CEILING-RATE",
+  "git_tag": null,
+  "model_id": "e13f.ceiling_rate_is_the_delayed_root",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T10:55:25Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E13F-ceiling-approach-rate-with-delay"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the lag is one bucket because of the code's retarded snapshot, not because of a modelling choice made here",
+   "all nodes of a shell solve the same linear operator, so the envelope observable shares the root",
+   "the estimator uses the shell's own final value as the asymptote, so no closed form enters it",
+   "shells are judged only where E13e already admitted them: d >= 2, arrived, stationary",
+   "a rate is not a speed: nothing here is a statement about the front's plateau (E12 stays out)"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_ceiling_rate",
+    "text": "d(d)/dt = lam*d(t-1) - w*S*d(t) with d = x* - x, tau = 1 bucket; per-bucket attenuation exp(-kappa), kappa = w*S - lam*exp(kappa); claim: kappa_meas = kappa within 3% on every judged shell"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "T_end",
+    "provenance": "analytic",
+    "source": "PREREG 2: T=12 plus the two buckets E13e's test needs",
+    "unit": "buckets",
+    "value": [
+     14
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "lag_buckets",
+    "provenance": "analytic",
+    "source": "PREREG 1.1: hist is appended once per sub-step and the retarded snapshot sits m rows back, so the lag is one bucket",
+    "unit": "buckets",
+    "value": [
+     1.0
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rate_bar",
+    "provenance": "analytic",
+    "source": "PREREG 1.2: 1% nonlinearity at d/x*=1e-2 plus 1e-7 noise",
+    "unit": "-",
+    "value": [
+     0.03
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "window",
+    "provenance": "analytic",
+    "source": "PREREG 1.3: 1e-2 upper bound from the dropped term, 1e-9 floor",
+    "unit": "-",
+    "value": [
+     1e-09,
+     0.01
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "weight_sum",
+    "provenance": "analytic",
+    "source": "in-degree 9 on the 3x3 block: 3 left + 3 same-column at 1, 3 right at rho",
+    "unit": "-",
+    "value": [
+     7.05,
+     6.75,
+     7.35,
+     7.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "kappa_predicted",
+    "provenance": "analytic",
+    "source": "PREREG 1.1: root of kappa = w*S - lam*exp(kappa), obtained by iterating the sub-step recursion from a flat seed, computed before any cell ran",
+    "unit": "-",
+    "value": [
+     3.926519214678,
+     3.846611243825,
+     4.375901393263,
+     4.343149321611
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E13f: E13e settled where the front stops; this measures how fast it gets there. The predicted rate is the root of the one-bucket delayed equation, computed before the run, and the delay-free root w*S - lam is 53-60% away in every cell.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    64.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "the scalar delayed root kappa = w*S - lam*exp(kappa), iterated at sub-step resolution from (w*S, lam, m) alone, vs the log drop of the committed nonlinear integrator's shell maxima",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no change to the cells, the window, the bar, the pair rule or the estimator after the run",
+   "a shell with fewer than two usable pairs is not judged, and is not evidence in either direction",
+   "fewer than 7 judged shells, or fewer than 2 plus-side per never-run cell, is INCONCLUSIVE",
+   "no inference to the ceiling value (E13e), to d = 1, to lam outside [0.02, 0.03, 0.05, 0.15], to rho outside [0.25, 0.45], or to any speed"
+  ],
+  "frozen_at_utc": "2026-12-30T10:55:25Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E13f-C1_rate",
+    "operator": "<=",
+    "quantity": "worst_relative_error_of_the_approach_rate",
+    "threshold": 0.03,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E13f-C1_rate",
+    "operator": ">=",
+    "quantity": "judged_shells_total",
+    "threshold": 7.0,
+    "unit": "shells"
+   },
+   {
+    "claim_id": "E13f-S1_blind_counts",
+    "operator": ">=",
+    "quantity": "blind_cells_with_two_plus_shells",
+    "threshold": 3.0,
+    "unit": "cells"
+   },
+   {
+    "claim_id": "E13f-S2_second_rung",
+    "operator": ">=",
+    "quantity": "judged_plus_shells_at_m256_rung",
+    "threshold": 2.0,
+    "unit": "shells"
+   }
+  ],
+  "preregistration_sha256": "6b2615da3858b5cc83f63454fb99d20e2d6d36419ce052046bd55d327b4ebf6c",
+  "stop_conditions": [
+   "a cell with no peak history -> QUARANTINED, no judgement",
+   "an instrument control fails -> readings void, tool_wrong",
+   "runtime over 20 minutes -> QUARANTINED, do not shrink cells or the window"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

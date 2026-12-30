@@ -24,7 +24,7 @@ for _p in (ROOT, ROOT / "experiments" / "E03", ROOT / "experiments" / "E03e",
            ROOT / "experiments" / "E11", ROOT / "experiments" / "E12",
            ROOT / "experiments" / "E13", ROOT / "experiments" / "E13b",
            ROOT / "experiments" / "E13c", ROOT / "experiments" / "E13d",
-           ROOT / "experiments" / "E13e"):
+           ROOT / "experiments" / "E13e", ROOT / "experiments" / "E13f"):
     sys.path.insert(0, str(_p))
 
 import run_e10d as E10D                                        # noqa: E402
@@ -36,12 +36,14 @@ import run_e13b as E13B                                       # noqa: E402
 import run_e13c as E13C                                       # noqa: E402
 import run_e13d as E13D                                       # noqa: E402
 import run_e13e as E13E                                       # noqa: E402
+import run_e13f as E13F                                       # noqa: E402
 
 SECTIONS = ("## 4u.", "## 4v.", "## 4w.", "## 4x.")
 SECTION_Y = "## 4y."          # E13: the ceilings are arithmetic, so their table needs its own parse
 SECTION_Z = "## 4z."          # E13b/E13c: same arithmetic ceilings, now with the admission counts
 SECTION_AA = "## 4aa."        # E13d: the ceiling on its own domain, at four cells never run before
 SECTION_AB = "## 4ab."        # E13e: the ceiling where the front has arrived, with the K sweep
+SECTION_AC = "## 4ac."        # E13f: the approach rate - a root of the delayed equation, still arithmetic
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
 FRAC = re.compile(r"(\d{3,4})/(\d{3,4})")
@@ -136,6 +138,43 @@ def check_ceiling_rows(text: str) -> list[str]:
     return problems
 
 
+def check_rate_rows(text: str) -> list[str]:
+    """§4ac quotes the delayed root kappa = w*S - lam*exp(kappa) and the delay-free w*S - lam.
+
+    Both are arithmetic on (rho, lam) alone, so they are recomputed here without a simulation. The
+    measured rates in the same rows are quoted with four decimals on purpose: this gate checks the
+    predictions, and PREREG 4a A1 voids those readings anyway."""
+    problems: list[str] = []
+    pred = {}
+    for cid, rho, lam, m in E13F.CELLS:
+        pred[cid] = (f"{E13F.kappa_pred(rho, lam, m):.6f}",
+                     f"{E13F.kappa_delay_free(rho, lam):.6f}",
+                     f"{1.0 - lam / (E13F.W * E13F.weight_sum(rho)):.6f}")
+    lines = text.splitlines()
+    if not any(ln.strip().startswith(SECTION_AC) for ln in lines):
+        return ["§4ac is missing - the rate table is not being scanned"]
+    s = next(i for i, ln in enumerate(lines) if ln.strip().startswith(SECTION_AC))
+    e = next((j for j in range(s + 1, len(lines)) if lines[j].startswith("## ")), len(lines))
+    seen = 0
+    for ln in lines[s:e]:
+        if not ln.startswith("|") or set(ln.replace("|", "").strip()) <= set("-: "):
+            continue
+        head = ln.split("|")[1] if ln.count("|") >= 2 else ""
+        # C11p must win over C11, C11 over C10/C1: the longer id has to be matched first
+        cid = next((c for c in ("C11p", "C11", "C10", "C1") if head.strip().startswith(c)), None)
+        if cid is None:
+            continue
+        seen += 1
+        allowed = set(pred[cid])
+        for num in NUM6.findall(ln):
+            if num not in allowed:
+                problems.append("rate rows %s: number %s is neither the delayed root nor the "
+                                 "delay-free rate (wanted %s)" % (cid, num, sorted(allowed)))
+    if seen == 0:
+        problems.append("no rate rows found in %s - the scan is blind" % lines[s].strip())
+    return problems
+
+
 def check_doc(text: str, exp: dict[int, set[str]]) -> list[str]:
     problems: list[str] = []
     lines = text.splitlines()
@@ -221,6 +260,7 @@ def main(argv=None) -> int:
     problems = check_ledgers(recompute_d, recompute_e, recompute_11, recompute_12)
     problems += check_doc(doc.read_text("utf-8"), exp)
     problems += check_ceiling_rows(doc.read_text("utf-8"))
+    problems += check_rate_rows(doc.read_text("utf-8"))
     if a.json:
         print(json.dumps({"doc": str(doc), "problems": problems, "ok": not problems},
                           ensure_ascii=False, indent=1))

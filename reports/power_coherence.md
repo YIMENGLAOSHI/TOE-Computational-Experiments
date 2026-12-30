@@ -73,6 +73,7 @@
 | `anisotropy_gap_A035_minus_A07` | `>=` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json |
 | `anisotropy_on_suppressed_axis` | `>=` | 1.100000 | E03d-T12-axis0-rho0.35.json |
 | `assembly_rel_diff` | `<=` | 0.000000 | E02-chain_1d-N16.json |
+| `blind_cells_with_two_plus_shells` | `>=` | 3.000000 | E13f-ceiling-rate.json |
 | `both_instruments_drift_up` | `>=` | 1.000000 | E11-two-instrument-speed.json |
 | `cancellation_gap_relative` | `<=` | 0.100000 | E10e-speed-cancellation.json |
 | `census_drift_degree_preserving` | `>` | 0.000000 | E03b-lat_open_d1-T24-rho0.35.json |
@@ -95,7 +96,9 @@
 | `f0_bitwise_drift_count` | `<=` | 0.000000 | E03f-T12-ax0-rho1.0.json |
 | `f_hi` | `<=` | 0.500000 | E09d-resolution-comparison.json, E09e-m1024-decision.json |
 | `f_lo` | `>=` | 0.500000 | E09c-power-audit.json |
+| `judged_plus_shells_at_m256_rung` | `>=` | 2.000000 | E13f-ceiling-rate.json |
 | `judged_shells_at_m256_lam015_plus` | `>=` | 3.000000 | E13d-ceiling-domain.json, E13e-ceiling-arrived.json |
+| `judged_shells_total` | `>=` | 7.000000 | E13f-ceiling-rate.json |
 | `k_values_with_an_all_matching_verdict` | `>=` | 5.000000 | E13e-ceiling-arrived.json |
 | `kappa_over_abs_delta` | `<=` | 0.250000 | E10a-supr-reconciliation.json |
 | `max_abs_activation_time_error` | `<=` | 0.164609 | E09-node-line-d10.json |
@@ -155,3 +158,4 @@
 | `worst_grid_induced_plateau_gap_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
 | `worst_instrument_relative_gap_S1` | `<=` | 0.006900 | E11-two-instrument-speed.json |
 | `worst_monotonicity_drop_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
+| `worst_relative_error_of_the_approach_rate` | `<=` | 0.030000 | E13f-ceiling-rate.json |
