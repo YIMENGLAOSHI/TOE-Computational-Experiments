@@ -1,8 +1,8 @@
 {
- "head_commit": "046379693370642632d0652d51dbfb1bfd44bfba",
+ "head_commit": "5640bffa0930ff65910678e3dedcc43bf9624add",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 215,
+ "n_records": 216,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -28,7 +28,8 @@
   "E10d": 1,
   "E10e": 1,
   "E11": 1,
-  "E12": 1
+  "E12": 1,
+  "E13": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -2071,6 +2072,19 @@
    "runner": "experiments/E11/run_e11.py",
    "superseded": false,
    "tree_at_introduction": "f3d7963a4ba31a2dc85743bd34f5a3c1068c7541",
+   "verdict_state": "FAIL"
+  },
+  "evidence/receipts/de7707b4_E13-front-ceiling.json": {
+   "cell_id": "E13-front-ceiling",
+   "code_fingerprint_at_head": "81ac48a8d0b3f110",
+   "code_fingerprint_at_introduction": "81ac48a8d0b3f110",
+   "contract_prefix": "de7707b4",
+   "introduced_by_commit": "5640bffa0930ff65910678e3dedcc43bf9624add",
+   "last_touched_by_commit": "5640bffa0930ff65910678e3dedcc43bf9624add",
+   "protocol": "E13",
+   "runner": "experiments/E13/run_e13.py",
+   "superseded": false,
+   "tree_at_introduction": "8495d376a2b6cfb6e3bc26b014c8e364770eccd2",
    "verdict_state": "FAIL"
   },
   "evidence/receipts/e7c9d728_E03b-lat_open_d1-T24-rho0.35.json": {
