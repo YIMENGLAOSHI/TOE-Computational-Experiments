@@ -1,0 +1,43 @@
+{
+ "experiment": "E13g",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13g-node-tail-rate",
+   "classification": "rejected",
+   "contract_sha256": "107ae989425dc37af983ad3bea519f53710893eb06f96a64e879ad7ed64de759",
+   "experiment_id": "E13-GTAIL-RATE",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "blind_cells_with_two_plus_nodes": 3,
+    "judged_nodes_total": 64,
+    "worst_relative_error_of_a_nodes_tail_rate": 1.112953671562,
+    "worst_single_rate_gap": 32.391125
+   },
+   "metrics": {
+    "blind_cells_with_two_plus_nodes": "PASS",
+    "judged_nodes_total": "FAIL",
+    "worst_relative_error_of_a_nodes_tail_rate": "FAIL",
+    "worst_single_rate_gap": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "0676cb3f7c1e6550a5481b48e517f37984a347ed423edb3b12de34f5176398ac",
+   "reasons": [
+    "a node's tail is not the delayed root: 61 of 64 judged nodes miss the 2% bar, and 54 of 64 fail the single-rate test at 5%; worst single-rate gap 32.39x. C1/L4-3 reads 0.954 vs root 3.927 and delay-free 6.295 (75.7% off); C1/L4-2 reads 0.922 vs root 3.927 and delay-free 6.295 (76.5% off); C1/L4+2 reads 4.982 vs root 3.927 and delay-free 6.295 (26.9% off)",
+    "the local rate slides as the distance shrinks, band by band: C1/L4-3: [1.0852, 0.8514, 1.4708]; C1/L4-2: [1.1645, 0.7636, 0.9766]; C1/L4+2: [5.7387, 4.3793, 2.5743]; C1/L4+3: [4.5916, 3.4862, 2.3605]. It does not decrease monotonically everywhere, see the band table. The cause is the architecture in PREREG 0.5: a node's input sum is its parents one layer back, so the slowest parent sets the tail a",
+    "C1_root=FAIL S1_single_rate=FAIL S2_blind_counts=PASS"
+   ],
+   "receipt": "107ae989_E13g-node-tail-rate.json",
+   "receipt_sha256": "90d0e8e0a5ef7ac63225cc398b2d9022237786ec947c6549e4b9f73caea41da6",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

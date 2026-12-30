@@ -573,6 +573,16 @@
   },
   {
    "declared_in": [
+    "E13g-node-tail-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "blind_cells_with_two_plus_nodes",
+   "thresholds": [
+    3.0
+   ]
+  },
+  {
+   "declared_in": [
     "E13f-ceiling-rate.json"
    ],
    "operator": ">=",
@@ -804,6 +814,16 @@
    "quantity": "f_lo",
    "thresholds": [
     0.5
+   ]
+  },
+  {
+   "declared_in": [
+    "E13g-node-tail-rate.json"
+   ],
+   "operator": ">=",
+   "quantity": "judged_nodes_total",
+   "thresholds": [
+    8.0
    ]
   },
   {
@@ -1442,12 +1462,32 @@
   },
   {
    "declared_in": [
+    "E13g-node-tail-rate.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_relative_error_of_a_nodes_tail_rate",
+   "thresholds": [
+    0.02
+   ]
+  },
+  {
+   "declared_in": [
     "E13f-ceiling-rate.json"
    ],
    "operator": "<=",
    "quantity": "worst_relative_error_of_the_approach_rate",
    "thresholds": [
     0.03
+   ]
+  },
+  {
+   "declared_in": [
+    "E13g-node-tail-rate.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_single_rate_gap",
+   "thresholds": [
+    1.05
    ]
   }
  ],

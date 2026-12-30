@@ -43,6 +43,10 @@ class CascadeState:
     onset: dict[int, float | None] = field(default_factory=dict)
     # E09 only: w*sum(f*x_lag) minima per tracked node, empty unless `track_inputs` is passed
     tracked_inputs: dict[int, float] = field(default_factory=dict)
+    # E13g only: per-sub-step values of named nodes, empty unless `track_values` is passed.
+    # A bucket is m sub-steps and a node crosses from below onset to its ceiling inside one bucket,
+    # so the rate at which it approaches that ceiling exists only at this resolution.
+    tracked_values: dict[int, list[float]] = field(default_factory=dict)
     act: dict[int, float | None] = field(default_factory=dict)
     t: float = 0.0
     hist: list[list[float]] = field(default_factory=list)
@@ -170,6 +174,14 @@ class LocalCausalDAG(PhysicsModel):
             for v in sorted(track_nodes):
                 state.tracked_inputs.setdefault(v, [])
 
+        # E13g probe: the value of named nodes at every sub-step. Same default-off contract as
+        # track_inputs (nothing reaches state.x, hist, onset or act), because the claim it serves is
+        # about a rate that only exists between two bucket ends.
+        track_vals = tuple(sorted(set(int(v) for v in p.get("track_values") or ())))
+        if track_vals:
+            for v in track_vals:
+                state.tracked_values.setdefault(v, [])
+
         t_prev = state.t                       # clock before this substep; t_act is recorded at
                                                # t_prev + ds, so the probe must compare against that
         for _ in range(m):
@@ -201,6 +213,9 @@ class LocalCausalDAG(PhysicsModel):
             # The ring drops the oldest row when it is full, i.e. exactly the `del hist[:k]` the
             # list needed - but without re-shifting 75k references per sub-step.
             state.hist.append([cur[i] for i in range(g.n)])
+            if track_vals:
+                for v in track_vals:
+                    state.tracked_values[v].append(cur[v])
             # onset/act are recorded after the whole sub-step so the light-cone bookkeeping
             # matches the frozen convention (one edge per DELTA, measured on snapshots)
             for v, xv in cur.items():
@@ -216,6 +231,9 @@ class LocalCausalDAG(PhysicsModel):
         if track_nodes:
             state.tracked_inputs = {v: [round(x, 12) for x in seq]
                                      for v, seq in state.tracked_inputs.items()}
+        if track_vals:
+            state.tracked_values = {v: [round(x, 12) for x in seq]
+                                     for v, seq in state.tracked_values.items()}
         return state
 
     # ---------------------------------------------------------------- observables

@@ -1,0 +1,349 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "the_probe_left_every_frozen_number_alone",
+   "the_window_is_populated",
+   "the_frozen_window_reading_is_closer_to_the_root_than_to_the_null",
+   "the_prediction_has_power_in_every_cell",
+   "the_two_rungs_agree"
+  ],
+  "null_models": [
+   "'the tail is w*S - lam, the delay-free root' - reported by control 3",
+   "'one band is enough' - rejected by S1, which needs three to agree",
+   "'the envelope was the whole problem' - E13f said so; this node-level probe tests it directly",
+   "'judge nothing and call it a pass' - rejected by the frozen counts"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "28c477ee129337820649578c0809dc3f5aacd627",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E13-GTAIL-RATE",
+  "git_tag": null,
+  "model_id": "e13g.named_node_tail_at_substep_resolution",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T11:28:18Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E13G-node-tail-rate-at-substep"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the node is chosen by layer and site only, never by its value",
+   "the asymptote is the node's own maximum, so no closed form enters the estimator",
+   "a sub-step is 1/m of a bucket, and the probe writes to state.tracked_values only",
+   "nothing here revisits E13e's conditional value claim or E12's front speed"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_node_tail_rate",
+    "text": "d(delta)/dt = lam*delta(t-1) - w*S*delta(t); claim: a named node's sub-step log drop equals the root of kappa = w*S - lam*exp(kappa) within 2%, and the three bands agree within 5%"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "T_end",
+    "provenance": "analytic",
+    "source": "PREREG 2: layer 7 plus seven buckets of tail",
+    "unit": "buckets",
+    "value": [
+     14
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "tracked_layers",
+    "provenance": "analytic",
+    "source": "PREREG 2: geometry only, no value used in the choice",
+    "unit": "-",
+    "value": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "main_window",
+    "provenance": "analytic",
+    "source": "PREREG 1: E13f's window, unchanged",
+    "unit": "-",
+    "value": [
+     0.0001,
+     0.01
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "bands",
+    "provenance": "analytic",
+    "source": "PREREG 1: three decades for the single-rate test",
+    "unit": "-",
+    "value": [
+     0.01,
+     0.001,
+     0.0001
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rate_bar",
+    "provenance": "analytic",
+    "source": "PREREG 1: 1% dropped term at the window edge + noise",
+    "unit": "-",
+    "value": [
+     0.02
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "kappa_predicted",
+    "provenance": "analytic",
+    "source": "PREREG 1: root of kappa = w*S - lam*exp(kappa), computed before the run",
+    "unit": "-",
+    "value": [
+     3.926519214678,
+     3.656175137166,
+     3.30337481817,
+     3.640327843519
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E13g: the sub-step probe E13f's A1 named. PREREG 0.3 discloses that C1's instrument validation already shows a sliding rate, so the protocol records a negative rather than discovering one.",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    64.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "the scalar delayed root from (w*S, lam, m) vs the sub-step log drop of a named node's own distance to its own maximum",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no change to the cells, the node set, the window, the bands or either bar after the run",
+   "a node without 20 sub-steps in the main window and three non-empty bands is not judged",
+   "fewer than 8 judged nodes, or fewer than 2 plus-side per never-run cell, is INCONCLUSIVE",
+   "no inference to a scalar rate for this family if S1 fails; no inference to E13e's value claim"
+  ],
+  "frozen_at_utc": "2026-12-30T11:28:18Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E13g-C1_root",
+    "operator": "<=",
+    "quantity": "worst_relative_error_of_a_nodes_tail_rate",
+    "threshold": 0.02,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E13g-C1_root",
+    "operator": ">=",
+    "quantity": "judged_nodes_total",
+    "threshold": 8.0,
+    "unit": "nodes"
+   },
+   {
+    "claim_id": "E13g-S1_single_rate",
+    "operator": "<=",
+    "quantity": "worst_single_rate_gap",
+    "threshold": 1.05,
+    "unit": "x"
+   },
+   {
+    "claim_id": "E13g-S2_blind_counts",
+    "operator": ">=",
+    "quantity": "blind_cells_with_two_plus_nodes",
+    "threshold": 3.0,
+    "unit": "cells"
+   }
+  ],
+  "preregistration_sha256": "0676cb3f7c1e6550a5481b48e517f37984a347ed423edb3b12de34f5176398ac",
+  "stop_conditions": [
+   "a cell with no tracked node -> QUARANTINED, no judgement",
+   "an instrument control fails -> readings void, tool_wrong",
+   "runtime over 20 minutes -> QUARANTINED, do not shrink the node set"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

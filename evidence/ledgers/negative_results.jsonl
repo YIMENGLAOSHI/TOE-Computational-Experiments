@@ -17,3 +17,4 @@
 {"at":"2026-12-30T04:27:29Z","cell_id":"E13c-ceiling-admission","falsified_id":"FC-6576731723","state":"FAIL"}
 {"at":"2026-12-30T08:07:00Z","cell_id":"E13d-ceiling-domain","falsified_id":"FC-eb2fe1b676","state":"FAIL"}
 {"at":"2026-12-30T10:55:25Z","cell_id":"E13f-ceiling-rate","falsified_id":"FC-419ea9b7f6","state":"FAIL"}
+{"at":"2026-12-30T11:28:18Z","cell_id":"E13g-node-tail-rate","falsified_id":"FC-107ae98942","state":"FAIL"}
