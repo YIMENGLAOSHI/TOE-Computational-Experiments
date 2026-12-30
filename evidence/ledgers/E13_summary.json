@@ -1,0 +1,522 @@
+{
+ "cells": {
+  "C1": {
+   "T": 12,
+   "cell_id": "C1",
+   "lam": 0.05,
+   "m": 64,
+   "n": 10092,
+   "note": "peak is a maximum over bucket-end snapshots of the shell, so a lower bound on the true intra-bucket maximum",
+   "outside_window_observation": {
+    "10": 0.990578276747,
+    "11": 0.96781101286,
+    "7": 0.992119686573,
+    "8": 0.992117654498,
+    "9": 0.992082805329
+   },
+   "predicted": 0.992119779354,
+   "rho": 0.35,
+   "seconds": 6.89,
+   "sides": {
+    "+": {
+     "1": {
+      "peak": 0.992119779353,
+      "seed_first_nonzero": 0.58358208115574
+     },
+     "2": {
+      "peak": 0.992119779351,
+      "seed_first_nonzero": 0.255444322294615
+     },
+     "3": {
+      "peak": 0.992119779344,
+      "seed_first_nonzero": 0.080491353549687
+     },
+     "4": {
+      "peak": 0.992119779306,
+      "seed_first_nonzero": 0.018633739883944
+     },
+     "5": {
+      "peak": 0.992119777195,
+      "seed_first_nonzero": 0.003321210535356
+     },
+     "6": {
+      "peak": 0.992119758234,
+      "seed_first_nonzero": 0.000476829265141
+     }
+    },
+    "-": {
+     "1": {
+      "peak": 0.992119779303,
+      "seed_first_nonzero": 0.264538090225075
+     },
+     "2": {
+      "peak": 0.992119778943,
+      "seed_first_nonzero": 0.041938074893105
+     },
+     "3": {
+      "peak": 0.992119771671,
+      "seed_first_nonzero": 0.004389292874204
+     },
+     "4": {
+      "peak": 0.992119652632,
+      "seed_first_nonzero": 0.000335673820854
+     },
+     "5": {
+      "peak": 0.992116752266,
+      "seed_first_nonzero": 2.007267994e-05
+     },
+     "6": {
+      "peak": 0.992065694264,
+      "seed_first_nonzero": 9.80065393e-07
+     }
+    }
+   },
+   "source": 420,
+   "worst_gap": {
+    "+": 2.1119821891346646e-08,
+    "-": 5.408508982185367e-05
+   }
+  },
+  "C1p": {
+   "T": 12,
+   "cell_id": "C1p",
+   "lam": 0.05,
+   "m": 256,
+   "n": 10092,
+   "note": "peak is a maximum over bucket-end snapshots of the shell, so a lower bound on the true intra-bucket maximum",
+   "outside_window_observation": {
+    "10": 0.990582181507,
+    "11": 0.968780036612,
+    "7": 0.992119674217,
+    "8": 0.992117624088,
+    "9": 0.992083620931
+   },
+   "predicted": 0.992119779354,
+   "rho": 0.35,
+   "seconds": 25.97,
+   "sides": {
+    "+": {
+     "1": {
+      "peak": 0.992119779353,
+      "seed_first_nonzero": 0.581629046121916
+     },
+     "2": {
+      "peak": 0.992119779351,
+      "seed_first_nonzero": 0.256228982042396
+     },
+     "3": {
+      "peak": 0.992119779337,
+      "seed_first_nonzero": 0.082376276671635
+     },
+     "4": {
+      "peak": 0.992119779298,
+      "seed_first_nonzero": 0.019738423052389
+     },
+     "5": {
+      "peak": 0.992119777183,
+      "seed_first_nonzero": 0.003691346754388
+     },
+     "6": {
+      "peak": 0.992119751871,
+      "seed_first_nonzero": 0.000563420122203
+     }
+    },
+    "-": {
+     "1": {
+      "peak": 0.992119779282,
+      "seed_first_nonzero": 0.264068496574953
+     },
+     "2": {
+      "peak": 0.99211977888,
+      "seed_first_nonzero": 0.042290106225175
+     },
+     "3": {
+      "peak": 0.992119771557,
+      "seed_first_nonzero": 0.004528656405396
+     },
+     "4": {
+      "peak": 0.992119653405,
+      "seed_first_nonzero": 0.000358842079478
+     },
+     "5": {
+      "peak": 0.99211684446,
+      "seed_first_nonzero": 2.2516218621e-05
+     },
+     "6": {
+      "peak": 0.992068073415,
+      "seed_first_nonzero": 1.16851578e-06
+     }
+    }
+   },
+   "source": 420,
+   "worst_gap": {
+    "+": 2.7482821907121036e-08,
+    "-": 5.170593882186658e-05
+   }
+  },
+  "C2": {
+   "T": 12,
+   "cell_id": "C2",
+   "lam": 0.05,
+   "m": 64,
+   "n": 10092,
+   "note": "peak is a maximum over bucket-end snapshots of the shell, so a lower bound on the true intra-bucket maximum",
+   "outside_window_observation": {
+    "10": 0.990578276747,
+    "11": 0.96781101286,
+    "7": 0.99074073765,
+    "8": 0.990740510421,
+    "9": 0.990736043523
+   },
+   "predicted": 0.990740740741,
+   "rho": 0.0,
+   "seconds": 6.43,
+   "sides": {
+    "+": {
+     "1": {
+      "peak": 0.99069747006,
+      "seed_first_nonzero": 0.58358208115574
+     },
+     "2": {
+      "peak": 0.990740539393,
+      "seed_first_nonzero": 0.255444322294615
+     },
+     "3": {
+      "peak": 0.99074073979,
+      "seed_first_nonzero": 0.080491353549687
+     },
+     "4": {
+      "peak": 0.990740740733,
+      "seed_first_nonzero": 0.018633739883944
+     },
+     "5": {
+      "peak": 0.990740740733,
+      "seed_first_nonzero": 0.003321210535356
+     },
+     "6": {
+      "peak": 0.99074073979,
+      "seed_first_nonzero": 0.000476829265141
+     }
+    },
+    "-": {
+     "1": {
+      "peak": 0.0,
+      "seed_first_nonzero": 0.0
+     },
+     "2": {
+      "peak": 0.0,
+      "seed_first_nonzero": 0.0
+     },
+     "3": {
+      "peak": 0.0,
+      "seed_first_nonzero": 0.0
+     },
+     "4": {
+      "peak": 0.0,
+      "seed_first_nonzero": 0.0
+     },
+     "5": {
+      "peak": 0.0,
+      "seed_first_nonzero": 0.0
+     },
+     "6": {
+      "peak": 0.0,
+      "seed_first_nonzero": 0.0
+     }
+    }
+   },
+   "source": 420,
+   "worst_gap": {
+    "+": 4.327068074072571e-05,
+    "-": 0.9907407407407407
+   }
+  },
+  "C3": {
+   "T": 12,
+   "cell_id": "C3",
+   "lam": 0.1,
+   "m": 64,
+   "n": 10092,
+   "note": "peak is a maximum over bucket-end snapshots of the shell, so a lower bound on the true intra-bucket maximum",
+   "outside_window_observation": {
+    "10": 0.981081213335,
+    "11": 0.948182642935,
+    "7": 0.984239168579,
+    "8": 0.984230975512,
+    "9": 0.984126410549
+   },
+   "predicted": 0.984239558708,
+   "rho": 0.35,
+   "seconds": 6.41,
+   "sides": {
+    "+": {
+     "1": {
+      "peak": 0.984239558691,
+      "seed_first_nonzero": 0.571512128180483
+     },
+     "2": {
+      "peak": 0.984239558695,
+      "seed_first_nonzero": 0.248310049238205
+     },
+     "3": {
+      "peak": 0.984239558648,
+      "seed_first_nonzero": 0.077880749550338
+     },
+     "4": {
+      "peak": 0.984239558037,
+      "seed_first_nonzero": 0.017977395089232
+     },
+     "5": {
+      "peak": 0.984239544034,
+      "seed_first_nonzero": 0.003199030218534
+     },
+     "6": {
+      "peak": 0.984239513542,
+      "seed_first_nonzero": 0.000458909293443
+     }
+    },
+    "-": {
+     "1": {
+      "peak": 0.984239558215,
+      "seed_first_nonzero": 0.258490874279933
+     },
+     "2": {
+      "peak": 0.984239553353,
+      "seed_first_nonzero": 0.040644693839232
+     },
+     "3": {
+      "peak": 0.984239481003,
+      "seed_first_nonzero": 0.004237243995233
+     },
+     "4": {
+      "peak": 0.984238618226,
+      "seed_first_nonzero": 0.00032339834701
+     },
+     "5": {
+      "peak": 0.984224500793,
+      "seed_first_nonzero": 1.9318706099e-05
+     },
+     "6": {
+      "peak": 0.984051336513,
+      "seed_first_nonzero": 9.42788499e-07
+     }
+    }
+   },
+   "source": 420,
+   "worst_gap": {
+    "+": 4.516564378054255e-08,
+    "-": 0.00018822219464376122
+   }
+  }
+ },
+ "claims": {
+  "C1_ceiling": {
+   "pass": false,
+   "rows": {
+    "C1+": {
+     "bad_shells": [],
+     "ok": true,
+     "predicted": 0.992119779354,
+     "worst_gap": 2.1119821891346646e-08
+    },
+    "C1-": {
+     "bad_shells": [
+      "5",
+      "6"
+     ],
+     "ok": false,
+     "predicted": 0.992119779354,
+     "worst_gap": 5.408508982185367e-05
+    },
+    "C1p+": {
+     "bad_shells": [],
+     "ok": true,
+     "predicted": 0.992119779354,
+     "worst_gap": 2.7482821907121036e-08
+    },
+    "C1p-": {
+     "bad_shells": [
+      "5",
+      "6"
+     ],
+     "ok": false,
+     "predicted": 0.992119779354,
+     "worst_gap": 5.170593882186658e-05
+    },
+    "C2+": {
+     "bad_shells": [
+      "1"
+     ],
+     "ok": false,
+     "predicted": 0.990740740741,
+     "worst_gap": 4.327068074072571e-05
+    },
+    "C2-": {
+     "bad_shells": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "ok": false,
+     "predicted": 0.990740740741,
+     "worst_gap": 0.9907407407407407
+    },
+    "C3+": {
+     "bad_shells": [],
+     "ok": true,
+     "predicted": 0.984239558708,
+     "worst_gap": 4.516564378054255e-08
+    },
+    "C3-": {
+     "bad_shells": [
+      "5",
+      "6"
+     ],
+     "ok": false,
+     "predicted": 0.984239558708,
+     "worst_gap": 0.00018822219464376122
+    }
+   }
+  },
+  "S1_grid": {
+   "pass": false,
+   "refinement_pass": false,
+   "rows": {
+    "+": {
+     "ok": true,
+     "per_d": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 7e-12,
+      "4": 8e-12,
+      "5": 1.2e-11,
+      "6": 6.363e-09
+     },
+     "refinement_ok": true,
+     "worst": 6.363000015774389e-09
+    },
+    "-": {
+     "ok": false,
+     "per_d": {
+      "1": 2.1e-11,
+      "2": 6.3e-11,
+      "3": 1.14e-10,
+      "4": 7.73e-10,
+      "5": 9.2194e-08,
+      "6": 2.379151e-06
+     },
+     "refinement_ok": false,
+     "worst": 2.3791509999870897e-06
+    }
+   },
+   "worst": 2.3791509999870897e-06
+  },
+  "S2_transfer": {
+   "pass": false,
+   "rows": {
+    "C2+": {
+     "c1_value_gap": 0.001379038612821848,
+     "ok": false,
+     "predicted": 0.990740740741,
+     "worst_gap": 4.327068074072571e-05
+    },
+    "C2-": {
+     "c1_value_gap": 0.001379038612821848,
+     "ok": false,
+     "predicted": 0.990740740741,
+     "worst_gap": 0.9907407407407407
+    },
+    "C3+": {
+     "c1_value_gap": 0.007880220645821945,
+     "ok": true,
+     "predicted": 0.984239558708,
+     "worst_gap": 4.516564378054255e-08
+    },
+    "C3-": {
+     "c1_value_gap": 0.007880220645821945,
+     "ok": false,
+     "predicted": 0.984239558708,
+     "worst_gap": 0.00018822219464376122
+    }
+   }
+  }
+ },
+ "contract_sha256": "de7707b4bdbdf45996eb7aef9a74184cd058e927138881a27773e36e32ad3a7b",
+ "controls": [
+  {
+   "expected": "S=3 formula 0.981481481 differs from the measured ceiling by > 1e-3",
+   "name": "cone_only_S_eq_3_must_not_match_C1",
+   "observed": "gap 1.064e-02",
+   "ok": true
+  },
+  {
+   "expected": "|1 - x*| > 1e-3 for C1",
+   "name": "no_saturation_null_x_eq_1_must_not_match_C1",
+   "observed": "gap 7.880e-03",
+   "ok": true
+  },
+  {
+   "expected": "the S=6 formula reproduces C2 exactly and misses C1 and C3 by > 1e-3",
+   "name": "rho_blind_S_eq_6_matches_C2_only",
+   "observed": "C2 gap 2.6e-13; C1 1.379e-03; C3 6.501e-03",
+   "ok": true
+  },
+  {
+   "expected": "x*(0.55) = 0.993464052 differs from C1's measured ceiling by > 1e-6",
+   "name": "one_digit_typo_rho_055_must_be_rejected_for_C1",
+   "observed": "gap 6.181e-04",
+   "ok": true
+  }
+ ],
+ "diagnostics": {
+  "note": "reported, not judged: these shells have not finished settling, so the two rungs are not expected to agree there yet",
+  "rung_disagreement_on_settling_shells_4_to_6": 2.379151e-06
+ },
+ "judgement": {
+  "classification": "rejected",
+  "failure_type": "conjecture_wrong",
+  "state": "FAIL"
+ },
+ "metrics": [
+  {
+   "metric_name": "worst_ceiling_gap_vs_closed_form",
+   "null_model_value": 0.007880220646,
+   "separation_vs_null": -0.982860520095,
+   "unit": "-",
+   "value": 0.990740740741,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 1e-06,
+   "gain_vs_baseline_pct": -137.9151,
+   "metric_name": "worst_gap_between_m64_and_m256_ceiling",
+   "separation_vs_null": -1.379151e-06,
+   "unit": "-",
+   "value": 2.379151e-06,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_value": 0.001,
+   "metric_name": "min_distance_between_C1_value_and_blind_cell",
+   "separation_vs_null": 0.000379038613,
+   "unit": "-",
+   "value": 0.001379038613,
+   "verdict": "FAIL"
+  }
+ ],
+ "preregistration_sha256": "4355d0cc4f0272941cf2473e072ccba953d1387739e6a9a326aa7f7709a59f55",
+ "states": {
+  "C1_ceiling": "FAIL",
+  "S1_grid": "FAIL",
+  "S2_transfer": "FAIL"
+ },
+ "tolerance": 1e-06,
+ "verdict_text": "the ceiling is not 1 - lam/(w*S): worst |gap| = 9.907e-01 at ['C1-', 'C2+', 'C2-', 'C3-'], so the saturation value is not booked arithmetic and the analytic object for section 5 has to be sought elsewhere",
+ "window": [
+  1,
+  6
+ ]
+}

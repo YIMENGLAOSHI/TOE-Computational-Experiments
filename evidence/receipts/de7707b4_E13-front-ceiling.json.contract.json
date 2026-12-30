@@ -1,0 +1,318 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "cone_only_S_eq_3_must_not_match_C1",
+   "no_saturation_null_x_eq_1_must_not_match_C1",
+   "rho_blind_S_eq_6_matches_C2_only",
+   "one_digit_typo_rho_055_must_be_rejected_for_C1"
+  ],
+  "null_models": [
+   "'the front saturates at 1.0' - rejected by the no-saturation null control",
+   "'the ceiling is a fitted constant' - rejected by S2_transfer"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "aa41fac01eff018012b24e7b2a64392082027c57",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E13-FRONT-CEILING",
+  "git_tag": null,
+  "model_id": "e13.ceiling_from_neighbour_weight_sum",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T01:39:03Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E13-front-ceiling-is-arithmetic"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the ceiling is read as a maximum over bucket-end snapshots, hence a lower bound on the intra-bucket maximum; a shell that has not finished climbing is outside the window",
+   "S = 6 + 3*rho assumes the interior in-degree of the committed 3x3 block (9) and the weight rule f = rho for neighbours to the right on the suppressed axis",
+   "x* is a fixed point of the Euler map as well, so the integration scheme does not move it",
+   "nothing here is a statement about the front's speed; E12's plateau stays out of this claim"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_ceiling",
+    "text": "x* = 1 - lambda/(w*S) with S = 6 + 3*rho; claim: max over t of x_shell(d,t) equals x* for every shell d in the frozen window"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "shell_window",
+    "provenance": "analytic",
+    "source": "PREREG 3: shells 1..6, admitted by d+2 <= 2T/3",
+    "unit": "hops",
+    "value": [
+     1,
+     6
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "weight_sum",
+    "provenance": "analytic",
+    "source": "in-degree 9 on the 3x3 block: 3 left + 3 same-column at 1, 3 right at rho",
+    "unit": "-",
+    "value": [
+     7.05,
+     6.0,
+     7.05,
+     7.05
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "rho_cells",
+    "provenance": "analytic",
+    "source": "PREREG 2: 0.35/0.00/0.35/0.35",
+    "unit": "-",
+    "value": [
+     0.35,
+     0.0,
+     0.35,
+     0.35
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "lambda_cells",
+    "provenance": "analytic",
+    "source": "PREREG 2: 0.05/0.05/0.10/0.05",
+    "unit": "-",
+    "value": [
+     0.05,
+     0.05,
+     0.1,
+     0.05
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E13: every shell of the front tops out at the same value; is that value the fixed point 1 - lambda/(w*S) of the rule, or a fitted number?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    64.0,
+    256.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "closed form from the weight sum vs the maximum over shell snapshots of the committed integrator",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no cell, window, tolerance or prediction may change after the run",
+   "shells 7..11 stay outside the window even if they happen to match",
+   "no inference from this ceiling to any speed, drift or asymptotic statement"
+  ],
+  "frozen_at_utc": "2026-12-30T01:39:03Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E13-C1_ceiling",
+    "operator": "<=",
+    "quantity": "worst_ceiling_gap_vs_closed_form",
+    "threshold": 1e-06,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E13-S1_grid",
+    "operator": "<=",
+    "quantity": "worst_gap_between_m64_and_m256_ceiling",
+    "threshold": 1e-06,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E13-S2_transfer",
+    "operator": ">",
+    "quantity": "min_distance_between_C1_value_and_blind_cell",
+    "threshold": 0.001,
+    "unit": "-"
+   }
+  ],
+  "preregistration_sha256": "4355d0cc4f0272941cf2473e072ccba953d1387739e6a9a326aa7f7709a59f55",
+  "stop_conditions": [
+   "a cell with no non-zero shell in the window -> QUARANTINED, no judgement",
+   "any instrument control fails -> readings void, tool_wrong"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

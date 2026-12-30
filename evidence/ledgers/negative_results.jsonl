@@ -13,3 +13,4 @@
 {"at":"2026-12-29T23:23:58Z","cell_id":"E10e-speed-cancellation","falsified_id":"FC-c0ab5c9a0c","state":"FAIL"}
 {"at":"2026-12-30T00:27:17Z","cell_id":"E11-two-instrument-speed","falsified_id":"FC-5a4b67b78f","state":"FAIL"}
 {"at":"2026-12-30T00:44:40Z","cell_id":"E11-two-instrument-speed","falsified_id":"FC-dcc64ea16e","state":"FAIL"}
+{"at":"2026-12-30T01:34:24Z","cell_id":"E13-front-ceiling","falsified_id":"FC-de7707b4bd","state":"FAIL"}

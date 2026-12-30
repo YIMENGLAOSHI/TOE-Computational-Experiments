@@ -1,0 +1,40 @@
+{
+ "experiment": "E13",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13-front-ceiling",
+   "classification": "rejected",
+   "contract_sha256": "de7707b4bdbdf45996eb7aef9a74184cd058e927138881a27773e36e32ad3a7b",
+   "experiment_id": "E13-FRONT-CEILING",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "min_distance_between_C1_value_and_blind_cell": 0.001379038613,
+    "worst_ceiling_gap_vs_closed_form": 0.990740740741,
+    "worst_gap_between_m64_and_m256_ceiling": 2.379151e-06
+   },
+   "metrics": {
+    "min_distance_between_C1_value_and_blind_cell": "FAIL",
+    "worst_ceiling_gap_vs_closed_form": "FAIL",
+    "worst_gap_between_m64_and_m256_ceiling": "FAIL"
+   },
+   "params": {},
+   "prereg_sha256": "4355d0cc4f0272941cf2473e072ccba953d1387739e6a9a326aa7f7709a59f55",
+   "reasons": [
+    "the ceiling is not 1 - lam/(w*S): worst |gap| = 9.907e-01 at ['C1-', 'C2+', 'C2-', 'C3-'], so the saturation value is not booked arithmetic and the analytic object for section 5 has to be sought elsewhere",
+    "C1_ceiling=FAIL S1_grid=FAIL S2_transfer=FAIL"
+   ],
+   "receipt": "de7707b4_E13-front-ceiling.json",
+   "receipt_sha256": "383a827a0c3503f184cabf0628944122627aa893c9f1d2762988e488717ac375",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict_tally": {
+  "FAIL": 1
+ }
+}

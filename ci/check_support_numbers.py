@@ -21,15 +21,18 @@ ROOT = Path(__file__).resolve().parents[1]
 for _p in (ROOT, ROOT / "experiments" / "E03", ROOT / "experiments" / "E03e",
            ROOT / "experiments" / "E08", ROOT / "experiments" / "E10c",
            ROOT / "experiments" / "E10d", ROOT / "experiments" / "E10e",
-           ROOT / "experiments" / "E11", ROOT / "experiments" / "E12"):
+           ROOT / "experiments" / "E11", ROOT / "experiments" / "E12",
+           ROOT / "experiments" / "E13"):
     sys.path.insert(0, str(_p))
 
 import run_e10d as E10D                                        # noqa: E402
 import run_e10e as E10E                                        # noqa: E402
 import run_e11 as E11                                         # noqa: E402
 import run_e12 as E12                                         # noqa: E402
+import run_e13 as E13                                         # noqa: E402
 
 SECTIONS = ("## 4u.", "## 4v.", "## 4w.", "## 4x.")
+SECTION_Y = "## 4y."          # E13: the ceilings are arithmetic, so their table needs its own parse
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
 FRAC = re.compile(r"(\d{3,4})/(\d{3,4})")
@@ -80,6 +83,37 @@ def expected(recompute_d: dict, recompute_e: dict, recompute_11: dict,
             row = recompute_12["claims"]["S2"]["rows"][f"m{m}{sd}"]
             exp[m]["dec6"] |= {f"{row['delta_bar']:.6f}", f"{row['v_inf']:.6f}"}
     return exp
+
+
+def check_ceiling_rows(text: str) -> list[str]:
+    """§4y quotes x* = 1 - lam/(w*S) per cell. Those numbers are pure arithmetic, so they can be
+    recomputed without a simulation; the measured gaps in the same rows are written in exponent form
+    and are checked against the ledger rather than against the document."""
+    problems: list[str] = []
+    pred = {cid: E13.ceiling(rho, lam) for cid, rho, lam, _m in E13.CELLS}
+    lines = text.splitlines()
+    starts = [i for i, ln in enumerate(lines) if ln.strip().startswith(SECTION_Y)]
+    if not starts:
+        return ["§4y is missing - the ceiling table is not being scanned"]
+    for s in starts:
+        e = next((j for j in range(s + 1, len(lines)) if lines[j].startswith("## ")), len(lines))
+        seen = 0
+        for ln in lines[s:e]:
+            if not ln.startswith("|") or set(ln.replace("|", "").strip()) <= set("-: "):
+                continue
+            head = ln.split("|")[1] if ln.count("|") >= 2 else ""
+            cid = next((c for c in ("C1p", "C1", "C2", "C3") if head.strip().startswith(c)), None)
+            if cid is None:
+                continue
+            seen += 1
+            allowed = {f"{pred[cid]:.6f}"}
+            for num in NUM6.findall(ln):
+                if num not in allowed:
+                    problems.append("§4y %s: number %s is not the computed x* (wanted %s)"
+                                     % (cid, num, sorted(allowed)))
+        if seen == 0:
+            problems.append("no ceiling rows found in §4y - the scan is blind")
+    return problems
 
 
 def check_doc(text: str, exp: dict[int, set[str]]) -> list[str]:
@@ -135,6 +169,10 @@ def check_ledgers(recompute_d: dict, recompute_e: dict, recompute_11: dict,
     for m in E11.RUNGS:
         if abs(l11["instrument_B"][str(m)]["sup_R"] - recompute_11["instrument_B"][m]["sup_R"]) > 1e-12:
             problems.append(f"E11 ledger B instrument at m={m} no longer follows from the arrivals")
+    l13 = json.loads((ROOT / "evidence" / "ledgers" / "E13_summary.json").read_text("utf-8"))
+    for cid, rho, lam, _m in E13.CELLS:
+        if abs(l13["cells"][cid]["predicted"] - E13.ceiling(rho, lam)) > 1e-12:
+            problems.append(f"E13 ledger prediction for {cid} is not 1 - lam/(w*S) any more")
     l12 = json.loads((ROOT / "evidence" / "ledgers" / "E12_summary.json").read_text("utf-8"))
     for m in E12.RUNGS:
         for sd in ("+", "-"):
@@ -157,6 +195,7 @@ def main(argv=None) -> int:
     doc = Path(a.doc)
     problems = check_ledgers(recompute_d, recompute_e, recompute_11, recompute_12)
     problems += check_doc(doc.read_text("utf-8"), exp)
+    problems += check_ceiling_rows(doc.read_text("utf-8"))
     if a.json:
         print(json.dumps({"doc": str(doc), "problems": problems, "ok": not problems},
                           ensure_ascii=False, indent=1))

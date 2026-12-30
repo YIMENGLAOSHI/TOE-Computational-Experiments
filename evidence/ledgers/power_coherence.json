@@ -950,6 +950,16 @@
   },
   {
    "declared_in": [
+    "E13-front-ceiling.json"
+   ],
+   "operator": ">",
+   "quantity": "min_distance_between_C1_value_and_blind_cell",
+   "thresholds": [
+    0.001
+   ]
+  },
+  {
+   "declared_in": [
     "E08-T25-ax0-m256.json"
    ],
    "operator": ">=",
@@ -1272,6 +1282,26 @@
    "quantity": "violation_rate",
    "thresholds": [
     0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E13-front-ceiling.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_ceiling_gap_vs_closed_form",
+   "thresholds": [
+    1e-06
+   ]
+  },
+  {
+   "declared_in": [
+    "E13-front-ceiling.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_gap_between_m64_and_m256_ceiling",
+   "thresholds": [
+    1e-06
    ]
   },
   {

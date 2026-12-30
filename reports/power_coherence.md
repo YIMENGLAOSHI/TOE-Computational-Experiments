@@ -110,6 +110,7 @@
 | `min_band_minus_plateau_speed` | `>` | 0.000000 | E12-per-hop-delay.json |
 | `min_band_points_per_side_per_theta` | `>=` | 4.000000 | E09g-theta-0p25.json |
 | `min_consecutive_difference_v_plus_linear` | `>=` | 0.000000 | E05-linear-m128.json |
+| `min_distance_between_C1_value_and_blind_cell` | `>` | 0.001000 | E13-front-ceiling.json |
 | `min_first_arrival_fit_r2` | `>=` | 0.980000 | E08-T25-ax0-m256.json |
 | `min_per_hop_delay_over_cone_bound` | `>=` | 1.000000 | E12-per-hop-delay.json |
 | `null_anisotropy_deviation_ratio` | `<=` | 0.500000 | E03-lat_open_d1_T12_rho0.35.json |
@@ -142,6 +143,8 @@
 | `upstream_leak` | `==` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json |
 | `v_plus_increments_shrink` | `>=` | 1.000000 | E10e-speed-cancellation.json |
 | `violation_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json, E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json, E03c-T24-fr0.2_r1.json |
+| `worst_ceiling_gap_vs_closed_form` | `<=` | 0.000001 | E13-front-ceiling.json |
+| `worst_gap_between_m64_and_m256_ceiling` | `<=` | 0.000001 | E13-front-ceiling.json |
 | `worst_grid_induced_plateau_gap_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
 | `worst_instrument_relative_gap_S1` | `<=` | 0.006900 | E11-two-instrument-speed.json |
 | `worst_monotonicity_drop_in_quanta` | `<=` | 1.000000 | E12-per-hop-delay.json |
