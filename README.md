@@ -114,7 +114,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 457 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 464 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -127,7 +127,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 151 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 153 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -150,6 +150,7 @@ python3 -m experiments.E10d.run_e10d                # 同上，出回执与台�
 python3 -m experiments.E10e.run_e10e --mode quick   # E10e：六档两个速度，比值驻留是抵消还是量化（零仿真）
 python3 -m experiments.E10e.run_e10e                # 同上，出回执与台账（判决 FAIL，猜想被否）
 python3 -m experiments.E11.run_e11                # E11：到达时间反演 vs band 拟合，量同一个速度（零仿真；判决 FAIL）
+python3 -m experiments.E12.run_e12                # E12：每跳延迟 Δ(d) 与平台，band 速度是窗口平均（零仿真；判决 PASS）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比都必须是算出来的
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
 python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执

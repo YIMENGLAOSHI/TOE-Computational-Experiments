@@ -1,0 +1,304 @@
+{
+ "artifact_refs": {},
+ "environment": {
+  "deps": [
+   {
+    "name": "numpy",
+    "version": "1.26.4"
+   },
+   {
+    "name": "scipy",
+    "version": "1.17.1"
+   }
+  ],
+  "lockfile_sha256": "ef3f75bdbc148e468239c96240aabf3d53dba7c3dd020ce2c0613db0264b98c8",
+  "os_arch": "linux-x86_64",
+  "python_version": "3.12.11",
+  "seed_list_sha256": "7f1791a2d1f36fb6986a43f45f2f9fb84367330816650233b1489f4c242ee96b",
+  "seeds_locked": true
+ },
+ "evidence_design": {
+  "ablations": [
+   "impulse drive",
+   "noise_xi>0",
+   "support-front speeds reported alongside"
+  ],
+  "baselines": [
+   "graph light cone: v_bound = 1 hop/DELTA (baselines/ballistic.py)",
+   "isotropic lattice at rho=1.0 must give A = 1 (calibration baseline)"
+  ],
+  "evidence_level": "E4_local_numeric",
+  "negative_controls": [
+   "Delta(1) must equal 1 + 1/m bitwise (else the instrument is not the one E07 measured)",
+   "the stored tau(12) at m=512 must still be E08's committed value"
+  ],
+  "null_models": [
+   "'the per-hop delay is constant' - rejected unless S1 and S2 both pass"
+  ],
+  "self_grading_forbidden": true,
+  "sim_only": true,
+  "splits": {
+   "blind": "A/B/C applied only after the matrix completed",
+   "calibration": "none - rho/lambda/w/theta are all defined constants",
+   "grouping_key": "family x rho x T",
+   "validation": "median across the declared seed list"
+  }
+ },
+ "identity": {
+  "commit_sha": "00d78e4b374562792b370a42a817724e891efd53",
+  "executor": "QwenWork(agent, session 2026-12-26)",
+  "experiment_id": "E12-PER-HOP-DELAY",
+  "git_tag": null,
+  "model_id": "e12.per_hop_delay_from_committed_arrivals",
+  "model_version": "0.1.0",
+  "ran_at_utc": "2026-12-30T01:08:06Z",
+  "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
+  "reviewer": "YIMENGLAOSHI (pending human review)",
+  "theory_claim_id": "TOE-CNFC-E12-front-decelerates-to-a-plateau"
+ },
+ "math_definition": {
+  "assumptions": [
+   "directional projection is only defined with open spatial boundaries: an MIC ring lets a right-moving signal re-enter the negative half (rev4/rev5)",
+   "sustained (theta-activation) fronts carry the anisotropy claim; epsilon-support fronts ride the graph light cone and are used for the cone bound only (rev3)",
+   "the fit window must lie inside the unsaturated regime, else v measures boundary saturation (rev5, caught by the calibration control)",
+   "all graphs are synthetic; 'effective speed' is a property of rule+graph, never a physical velocity",
+   "sprinkling/null families are evaluated at the frozen node caps, not on the (T,E) ladder",
+   "the stored arrival files are E08's, used byte for byte; no new simulation runs",
+   "Delta(d) >= 1 + 1/m is geometry plus the substep booking convention, not an empirical bar",
+   "1/m is the smallest resolvable change in Delta, so one quantum is the monotonicity slack",
+   "no limit is claimed: the plateau is a reading on d<=21, not an asymptote"
+  ],
+  "boundary_conditions": [
+   {
+    "id": "bc",
+    "text": "open spatial boundaries (no wrap) for the anisotropy families; period=None recorded on the graph"
+   }
+  ],
+  "control_inputs": [
+   {
+    "id": "ci1",
+    "text": "rho (planted left-moving suppression)"
+   },
+   {
+    "id": "ci2",
+    "text": "drive=persistent (ablation: impulse)"
+   }
+  ],
+  "coord_frame": "not_applicable",
+  "equations": [
+   {
+    "id": "eq1",
+    "symbols": "lambda, w_uv, DELTA=1",
+    "text": "dx_v/dt = -lambda x_v + (1-x_v) sum_{u in Pa(v)} w_uv x_u(t-DELTA)"
+   },
+   {
+    "id": "eq2",
+    "text": "w_uv = rho if pos[v][0] - pos[u][0] < 0 else 1  (planted anisotropy)"
+   },
+   {
+    "id": "eq3",
+    "text": "v_+- = OLS slopes of the +- signed-projection sustained front; A = v_+/v_-"
+   },
+   {
+    "id": "eq_per_hop",
+    "text": "Delta(d) = tau_{d+1} - tau_d; plateau Delta_bar = mean over 16..21; v_inf = 1/Delta_bar compared with the band-fitted v_pm"
+   }
+  ],
+  "initial_conditions": [
+   {
+    "id": "ic",
+    "text": "x_src = 1 pinned, all others 0"
+   }
+  ],
+  "parameters": [
+   {
+    "kind": "defined",
+    "name": "theta",
+    "provenance": "analytic",
+    "unit": "-",
+    "value": 0.5
+   },
+   {
+    "kind": "defined",
+    "name": "per_hop_window",
+    "provenance": "analytic",
+    "source": "PREREG 1: frozen d=1..21 on both sides",
+    "unit": "hops",
+    "value": [
+     1,
+     21
+    ]
+   },
+   {
+    "kind": "defined",
+    "name": "plateau_window",
+    "provenance": "analytic",
+    "source": "PREREG 2: frozen plateau average 16..21",
+    "unit": "hops",
+    "value": [
+     16,
+     21
+    ]
+   },
+   {
+    "kind": "measured_input",
+    "name": "quantum",
+    "provenance": "analytic",
+    "source": "1/m, the substep the onset is booked on",
+    "unit": "buckets",
+    "value": [
+     0.00390625,
+     0.001953125
+    ]
+   }
+  ],
+  "state_variables": [
+   {
+    "id": "x",
+    "symbols": "x_v",
+    "text": "x_v in [0,1] per node"
+   },
+   {
+    "id": "lag",
+    "text": "delayed history buffer, one DELTA back"
+   }
+  ]
+ },
+ "notes": "E12: is the front moving at constant speed (so v_pm is a speed) or decelerating toward a plateau (so v_pm is a window average)?",
+ "numerics": {
+  "convergence_suite": true,
+  "discretization": {
+   "levels": [
+    256.0,
+    512.0
+   ],
+   "variable": "m_substeps"
+  },
+  "independent_implementation": "per-hop differences of first-arrival times vs the band fit quoted in E10e's ledger",
+  "parallel": "none",
+  "runtime_budget_s": 2400.0,
+  "solver": "explicit Euler on the retarded system, one call per DELTA, m sub-steps",
+  "solver_version": "0.1.0",
+  "tolerances": {
+   "numerical_tolerance": 0.05,
+   "richardson_tolerance": 0.03
+  }
+ },
+ "observation_and_error": {
+  "error_budget": [
+   "Euler delay-grid error O(1/m) via the convergence ladder",
+   "window saturation bias, controlled by the aspect rule (rev5)",
+   "seed sampling error, bootstrap 95% CI (stochastic families)"
+  ],
+  "measurement_model": "identity on x; threshold readings for onset and act; no sensor noise",
+  "observables": [
+   {
+    "definition": "r_+(t)=max{proj: act<=t, proj>0}",
+    "estimator": "OLS slope of the sustained +x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_plus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "r_-(t)=max{-proj: act<=t, proj<0}",
+    "estimator": "OLS slope of the sustained -x projection front",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "v_minus",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "dimensionless directional ratio",
+    "estimator": "v_plus / v_minus",
+    "fit_window": null,
+    "name": "anisotropy",
+    "unit": "-"
+   },
+   {
+    "definition": "light-cone riding front, bound check only",
+    "estimator": "max over signs of the onset-front slope",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "support_cone_speed",
+    "unit": "nodes/DELTA"
+   },
+   {
+    "definition": "subluminal deficit in hop metric",
+    "estimator": "1 - v_eff(hop)/1.0",
+    "fit_window": [
+     0.2,
+     0.8
+    ],
+    "name": "cone_slack",
+    "unit": "-"
+   },
+   {
+    "definition": "A1 hard zero",
+    "estimator": "count(onset outside reach)/count(influenced)",
+    "fit_window": null,
+    "name": "violation_rate",
+    "unit": "-"
+   },
+   {
+    "definition": "A2 hard zero",
+    "estimator": "count(onset outside forward reach and ranked before source)",
+    "fit_window": null,
+    "name": "upstream_leak",
+    "unit": "-"
+   }
+  ],
+  "statistics": "median across seeds; percentile bootstrap (nb=600, seed 20261225); spread = max/min - 1"
+ },
+ "prediction_freeze": {
+  "deadline_utc": null,
+  "exclusion_rules": [
+   "no window change, no rung change, no plateau index change",
+   "v_inf is never reported as an asymptotic speed",
+   "no inference from 1.2201 being close to the staircase's 1.220126"
+  ],
+  "frozen_at_utc": "2026-12-30T01:08:06Z",
+  "frozen_before_run": true,
+  "predictions": [
+   {
+    "claim_id": "E12-C1",
+    "operator": ">=",
+    "quantity": "min_per_hop_delay_over_cone_bound",
+    "threshold": 1.0,
+    "unit": "buckets"
+   },
+   {
+    "claim_id": "E12-S1",
+    "operator": "<=",
+    "quantity": "worst_monotonicity_drop_in_quanta",
+    "threshold": 1.0,
+    "unit": "quanta"
+   },
+   {
+    "claim_id": "E12-S2",
+    "operator": ">",
+    "quantity": "min_band_minus_plateau_speed",
+    "threshold": 0.0,
+    "unit": "-"
+   },
+   {
+    "claim_id": "E12-S3",
+    "operator": "<=",
+    "quantity": "worst_grid_induced_plateau_gap_in_quanta",
+    "threshold": 1.0,
+    "unit": "quanta"
+   }
+  ],
+  "preregistration_sha256": "e62a800f79002badc72aec78ffb4fb87bdf8644cc293add899be0b17652497e1",
+  "stop_conditions": [
+   "a missing radius in the frozen window -> that series is QUARANTINED"
+  ]
+ },
+ "schema_version": "0.1.0"
+}

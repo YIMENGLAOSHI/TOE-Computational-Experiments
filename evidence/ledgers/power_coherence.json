@@ -920,6 +920,16 @@
   },
   {
    "declared_in": [
+    "E12-per-hop-delay.json"
+   ],
+   "operator": ">",
+   "quantity": "min_band_minus_plateau_speed",
+   "thresholds": [
+    0.0
+   ]
+  },
+  {
+   "declared_in": [
     "E09g-theta-0p25.json"
    ],
    "operator": ">=",
@@ -946,6 +956,16 @@
    "quantity": "min_first_arrival_fit_r2",
    "thresholds": [
     0.98
+   ]
+  },
+  {
+   "declared_in": [
+    "E12-per-hop-delay.json"
+   ],
+   "operator": ">=",
+   "quantity": "min_per_hop_delay_over_cone_bound",
+   "thresholds": [
+    1.0
    ]
   },
   {
@@ -1256,12 +1276,32 @@
   },
   {
    "declared_in": [
+    "E12-per-hop-delay.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_grid_induced_plateau_gap_in_quanta",
+   "thresholds": [
+    1.0
+   ]
+  },
+  {
+   "declared_in": [
     "E11-two-instrument-speed.json"
    ],
    "operator": "<=",
    "quantity": "worst_instrument_relative_gap_S1",
    "thresholds": [
     0.0069
+   ]
+  },
+  {
+   "declared_in": [
+    "E12-per-hop-delay.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_monotonicity_drop_in_quanta",
+   "thresholds": [
+    1.0
    ]
   }
  ],

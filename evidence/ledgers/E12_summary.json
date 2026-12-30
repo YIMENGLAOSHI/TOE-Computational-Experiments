@@ -1,0 +1,365 @@
+{
+ "claims": {
+  "C1": {
+   "pass": true,
+   "rows": {
+    "m256+": {
+     "bound": 1.00390625,
+     "min": 1.00390625,
+     "ok": true
+    },
+    "m256-": {
+     "bound": 1.00390625,
+     "min": 1.00390625,
+     "ok": true
+    },
+    "m512+": {
+     "bound": 1.001953125,
+     "min": 1.001953125,
+     "ok": true
+    },
+    "m512-": {
+     "bound": 1.001953125,
+     "min": 1.001953125,
+     "ok": true
+    }
+   }
+  },
+  "S1": {
+   "pass": true,
+   "rows": {
+    "m256+": {
+     "bad": [],
+     "ok": true,
+     "quantum": 0.00390625,
+     "worst_drop": 0.00390625
+    },
+    "m256-": {
+     "bad": [],
+     "ok": true,
+     "quantum": 0.00390625,
+     "worst_drop": 0.0
+    },
+    "m512+": {
+     "bad": [],
+     "ok": true,
+     "quantum": 0.001953125,
+     "worst_drop": 0.0
+    },
+    "m512-": {
+     "bad": [],
+     "ok": true,
+     "quantum": 0.001953125,
+     "worst_drop": -0.001953125
+    }
+   },
+   "worst_drop_in_quanta": 1.0
+  },
+  "S2": {
+   "pass": true,
+   "rows": {
+    "m256+": {
+     "delta_bar": 1.1328125,
+     "gap": 0.0018772113145979485,
+     "ok": true,
+     "v_band": 0.8846358320042531,
+     "v_inf": 0.8827586206896552
+    },
+    "m256-": {
+     "delta_bar": 1.3782552083333333,
+     "gap": 0.0047354257277090195,
+     "ok": true,
+     "v_band": 0.7302904564315352,
+     "v_inf": 0.7255550307038262
+    },
+    "m512+": {
+     "delta_bar": 1.1311848958333333,
+     "gap": 0.0013130692572836944,
+     "ok": true,
+     "v_band": 0.885341846235701,
+     "v_inf": 0.8840287769784173
+    },
+    "m512-": {
+     "delta_bar": 1.3776041666666667,
+     "gap": 0.004856837994298813,
+     "ok": true,
+     "v_band": 0.7307547585992137,
+     "v_inf": 0.7258979206049149
+    }
+   }
+  },
+  "S3": {
+   "pass": true,
+   "rows": {
+    "+": {
+     "ok": true,
+     "per_d": {
+      "12": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "13": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "14": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "15": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "16": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "17": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "18": {
+       "gap": 0.0,
+       "ok": true
+      },
+      "19": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "20": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "21": {
+       "gap": 0.001953125,
+       "ok": true
+      }
+     }
+    },
+    "-": {
+     "ok": true,
+     "per_d": {
+      "12": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "13": {
+       "gap": 0.0,
+       "ok": true
+      },
+      "14": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "15": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "16": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "17": {
+       "gap": 0.0,
+       "ok": true
+      },
+      "18": {
+       "gap": 0.00390625,
+       "ok": true
+      },
+      "19": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "20": {
+       "gap": 0.001953125,
+       "ok": true
+      },
+      "21": {
+       "gap": 0.0,
+       "ok": true
+      }
+     }
+    }
+   },
+   "worst_in_quanta": 1.0
+  }
+ },
+ "contract_sha256": "ac5c54153ea01d6eb5a6e6162189d592094f71e5f3cd10e5e2d3219916bf0b90",
+ "controls": [
+  {
+   "expected": "Delta(1) = 1 + 1/m bitwise on both sides (E07's t(1)=1/m, seen from the other end)",
+   "name": "delta_of_one_is_exactly_one_plus_one_over_m",
+   "observed": "1.003906250 / 1.001953125",
+   "ok": true
+  },
+  {
+   "expected": "every stored arrival time is an exact multiple of 1/m (m=256 and m=512)",
+   "name": "arrivals_sit_on_the_1_over_m_grid",
+   "observed": "max off-grid residual 0.000e+00 (256) / 0.000e+00 (512)",
+   "ok": true
+  }
+ ],
+ "delta": {
+  "m256+": {
+   "1": 1.00390625,
+   "2": 1.0078125,
+   "3": 1.03125,
+   "4": 1.046875,
+   "5": 1.06640625,
+   "6": 1.078125,
+   "7": 1.08984375,
+   "8": 1.09765625,
+   "9": 1.10546875,
+   "10": 1.11328125,
+   "11": 1.1171875,
+   "12": 1.1171875,
+   "13": 1.125,
+   "14": 1.125,
+   "15": 1.125,
+   "16": 1.1328125,
+   "17": 1.12890625,
+   "18": 1.1328125,
+   "19": 1.1328125,
+   "20": 1.1328125,
+   "21": 1.13671875
+  },
+  "m256-": {
+   "1": 1.00390625,
+   "2": 1.02734375,
+   "3": 1.078125,
+   "4": 1.13671875,
+   "5": 1.1796875,
+   "6": 1.22265625,
+   "7": 1.2578125,
+   "8": 1.28125,
+   "9": 1.30078125,
+   "10": 1.31640625,
+   "11": 1.33203125,
+   "12": 1.33984375,
+   "13": 1.3515625,
+   "14": 1.35546875,
+   "15": 1.3671875,
+   "16": 1.3671875,
+   "17": 1.375,
+   "18": 1.375,
+   "19": 1.3828125,
+   "20": 1.3828125,
+   "21": 1.38671875
+  },
+  "m512+": {
+   "1": 1.001953125,
+   "2": 1.009765625,
+   "3": 1.02734375,
+   "4": 1.046875,
+   "5": 1.064453125,
+   "6": 1.078125,
+   "7": 1.08984375,
+   "8": 1.09765625,
+   "9": 1.10546875,
+   "10": 1.109375,
+   "11": 1.115234375,
+   "12": 1.119140625,
+   "13": 1.12109375,
+   "14": 1.125,
+   "15": 1.126953125,
+   "16": 1.12890625,
+   "17": 1.12890625,
+   "18": 1.130859375,
+   "19": 1.1328125,
+   "20": 1.1328125,
+   "21": 1.1328125
+  },
+  "m512-": {
+   "1": 1.001953125,
+   "2": 1.029296875,
+   "3": 1.078125,
+   "4": 1.1328125,
+   "5": 1.181640625,
+   "6": 1.220703125,
+   "7": 1.25390625,
+   "8": 1.28125,
+   "9": 1.298828125,
+   "10": 1.31640625,
+   "11": 1.330078125,
+   "12": 1.341796875,
+   "13": 1.349609375,
+   "14": 1.357421875,
+   "15": 1.361328125,
+   "16": 1.369140625,
+   "17": 1.373046875,
+   "18": 1.376953125,
+   "19": 1.37890625,
+   "20": 1.3828125,
+   "21": 1.384765625
+  }
+ },
+ "diagnostics": {
+  "S1_worst_drop_in_quanta": 1.0,
+  "S3_worst_gap_in_quanta": 1.0,
+  "claims_at_the_bar": [
+   "S1",
+   "S3"
+  ],
+  "note": "a value of exactly 1.0 quantum means the claim holds only up to one grid step; the slack is spent, not spare"
+ },
+ "judgement": {
+  "classification": "supported",
+  "failure_type": null,
+  "state": "PASS"
+ },
+ "metrics": [
+  {
+   "metric_name": "min_per_hop_delay_over_cone_bound",
+   "null_model_value": 1.0,
+   "separation_vs_null": 0.001953125,
+   "unit": "buckets",
+   "value": 1.001953125,
+   "verdict": "PASS"
+  },
+  {
+   "baseline_value": 1.0,
+   "metric_name": "worst_monotonicity_drop_in_quanta",
+   "separation_vs_null": 0.0,
+   "unit": "quanta",
+   "value": 1.0,
+   "verdict": "PASS"
+  },
+  {
+   "metric_name": "min_band_minus_plateau_speed",
+   "null_model_value": 0.0,
+   "separation_vs_null": 0.001313069257,
+   "unit": "-",
+   "value": 0.0013130692572836944,
+   "verdict": "PASS"
+  },
+  {
+   "baseline_value": 1.0,
+   "metric_name": "worst_grid_induced_plateau_gap_in_quanta",
+   "separation_vs_null": 0.0,
+   "unit": "quanta",
+   "value": 1.0,
+   "verdict": "PASS"
+  }
+ ],
+ "plateau": [
+  16,
+  21
+ ],
+ "preregistration_sha256": "e62a800f79002badc72aec78ffb4fb87bdf8644cc293add899be0b17652497e1",
+ "rungs": [
+  256,
+  512
+ ],
+ "states": {
+  "C1": "PASS",
+  "S1": "PASS",
+  "S2": "PASS",
+  "S3": "PASS"
+ },
+ "verdict_text": "the cone is exact (Delta(1) = 1+1/m bitwise), the per-hop delay climbs monotonically toward a plateau (worst drop 1.0 quanta, none above one), the plateau speed sits below every band speed, and the plateau is grid-independent after removing the 1/m booking delay (worst 1.0 quanta) - so v_pm as quoted is a window average, not a front speed [at the bar: S1, S3 - the claim is only as tight as one grid step, not tighter]",
+ "window": [
+  1,
+  21
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "experiment": "E12",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E12-per-hop-delay",
+   "classification": "supported",
+   "contract_sha256": "ac5c54153ea01d6eb5a6e6162189d592094f71e5f3cd10e5e2d3219916bf0b90",
+   "experiment_id": "E12-PER-HOP-DELAY",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "min_band_minus_plateau_speed": 0.0013130692572836944,
+    "min_per_hop_delay_over_cone_bound": 1.001953125,
+    "worst_grid_induced_plateau_gap_in_quanta": 1.0,
+    "worst_monotonicity_drop_in_quanta": 1.0
+   },
+   "metrics": {
+    "min_band_minus_plateau_speed": "PASS",
+    "min_per_hop_delay_over_cone_bound": "PASS",
+    "worst_grid_induced_plateau_gap_in_quanta": "PASS",
+    "worst_monotonicity_drop_in_quanta": "PASS"
+   },
+   "params": {},
+   "prereg_sha256": "e62a800f79002badc72aec78ffb4fb87bdf8644cc293add899be0b17652497e1",
+   "reasons": [
+    "the cone is exact (Delta(1) = 1+1/m bitwise), the per-hop delay climbs monotonically toward a plateau (worst drop 1.0 quanta, none above one), the plateau speed sits below every band speed, and the plateau is grid-independent after removing the 1/m booking delay (worst 1.0 quanta) - so v_pm as quoted is a window average, not a front speed [at the bar: S1, S3 - the claim is only as tight as one gri",
+    "C1=PASS S1=PASS S2=PASS S3=PASS"
+   ],
+   "receipt": "ac5c5415_E12-per-hop-delay.json",
+   "receipt_sha256": "9e64d5c5a640c5173512612bd7df6988b5a5da1fcc4ed669606e2d0fb104afe2",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 1
+ }
+}

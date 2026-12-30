@@ -21,14 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 for _p in (ROOT, ROOT / "experiments" / "E03", ROOT / "experiments" / "E03e",
            ROOT / "experiments" / "E08", ROOT / "experiments" / "E10c",
            ROOT / "experiments" / "E10d", ROOT / "experiments" / "E10e",
-           ROOT / "experiments" / "E11"):
+           ROOT / "experiments" / "E11", ROOT / "experiments" / "E12"):
     sys.path.insert(0, str(_p))
 
 import run_e10d as E10D                                        # noqa: E402
 import run_e10e as E10E                                        # noqa: E402
 import run_e11 as E11                                         # noqa: E402
+import run_e12 as E12                                         # noqa: E402
 
-SECTIONS = ("## 4u.", "## 4v.", "## 4w.")
+SECTIONS = ("## 4u.", "## 4v.", "## 4w.", "## 4x.")
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
 FRAC = re.compile(r"(\d{3,4})/(\d{3,4})")
@@ -45,7 +46,8 @@ def rung_of(cell: str) -> list[int]:
     return out
 
 
-def expected(recompute_d: dict, recompute_e: dict, recompute_11: dict) -> dict[int, set[str]]:
+def expected(recompute_d: dict, recompute_e: dict, recompute_11: dict,
+             recompute_12: dict) -> dict[int, set[str]]:
     exp: dict[int, dict[str, set[str]]] = {}
     for m in E10D.RUNGS:
         v = recompute_d["views"][str(m)]
@@ -66,6 +68,17 @@ def expected(recompute_d: dict, recompute_e: dict, recompute_11: dict) -> dict[i
     for m in E11.RUNGS:
         b = recompute_11["instrument_B"][m]
         exp[m]["dec6"] |= {f"{b['v_plus']:.6f}", f"{b['v_minus']:.6f}", f"{b['sup_R']:.6f}"}
+    # 4x quotes the per-hop delays and the resulting plateau speeds. Those rows name only m, so both
+    # sides of that rung are admissible for that row - the sides differ by a factor 1.2, so a mixup
+    # between rungs still fails, which is the error this gate is here to catch.
+    for m in E12.RUNGS:
+        for sd in ("+", "-"):
+            for d in range(1, E12.D_MAX + 1):
+                series = recompute_12["delta"][f"m{m}{sd}"]
+                val = series[d] if d in series else series[str(d)]
+                exp[m]["dec6"].add(f"{val:.6f}")
+            row = recompute_12["claims"]["S2"]["rows"][f"m{m}{sd}"]
+            exp[m]["dec6"] |= {f"{row['delta_bar']:.6f}", f"{row['v_inf']:.6f}"}
     return exp
 
 
@@ -108,7 +121,8 @@ def check_doc(text: str, exp: dict[int, set[str]]) -> list[str]:
     return problems
 
 
-def check_ledgers(recompute_d: dict, recompute_e: dict, recompute_11: dict) -> list[str]:
+def check_ledgers(recompute_d: dict, recompute_e: dict, recompute_11: dict,
+                  recompute_12: dict) -> list[str]:
     problems = []
     ld = json.loads((ROOT / "evidence" / "ledgers" / "E10d_summary.json").read_text("utf-8"))
     le = json.loads((ROOT / "evidence" / "ledgers" / "E10e_summary.json").read_text("utf-8"))
@@ -121,6 +135,12 @@ def check_ledgers(recompute_d: dict, recompute_e: dict, recompute_11: dict) -> l
     for m in E11.RUNGS:
         if abs(l11["instrument_B"][str(m)]["sup_R"] - recompute_11["instrument_B"][m]["sup_R"]) > 1e-12:
             problems.append(f"E11 ledger B instrument at m={m} no longer follows from the arrivals")
+    l12 = json.loads((ROOT / "evidence" / "ledgers" / "E12_summary.json").read_text("utf-8"))
+    for m in E12.RUNGS:
+        for sd in ("+", "-"):
+            if abs(l12["claims"]["S2"]["rows"][f"m{m}{sd}"]["delta_bar"]
+                   - recompute_12["claims"]["S2"]["rows"][f"m{m}{sd}"]["delta_bar"]) > 1e-12:
+                problems.append(f"E12 ledger plateau at m={m} side {sd} no longer follows from the arrivals")
     return problems
 
 
@@ -132,9 +152,10 @@ def main(argv=None) -> int:
     recompute_d = E10D.run(mode="quick")
     recompute_e = E10E.run()
     recompute_11 = E11.run()
-    exp = expected(recompute_d, recompute_e, recompute_11)
+    recompute_12 = E12.run()
+    exp = expected(recompute_d, recompute_e, recompute_11, recompute_12)
     doc = Path(a.doc)
-    problems = check_ledgers(recompute_d, recompute_e, recompute_11)
+    problems = check_ledgers(recompute_d, recompute_e, recompute_11, recompute_12)
     problems += check_doc(doc.read_text("utf-8"), exp)
     if a.json:
         print(json.dumps({"doc": str(doc), "problems": problems, "ok": not problems},
