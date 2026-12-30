@@ -562,6 +562,16 @@
   },
   {
    "declared_in": [
+    "E11-two-instrument-speed.json"
+   ],
+   "operator": ">=",
+   "quantity": "both_instruments_drift_up",
+   "thresholds": [
+    1.0
+   ]
+  },
+  {
+   "declared_in": [
     "E10e-speed-cancellation.json"
    ],
    "operator": "<=",
@@ -692,6 +702,16 @@
    "quantity": "distinct_jump_counts_across_rungs",
    "thresholds": [
     1.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E11-two-instrument-speed.json"
+   ],
+   "operator": "<=",
+   "quantity": "drift_disagreement_relative",
+   "thresholds": [
+    0.1
    ]
   },
   {
@@ -1232,6 +1252,16 @@
    "quantity": "violation_rate",
    "thresholds": [
     0.0
+   ]
+  },
+  {
+   "declared_in": [
+    "E11-two-instrument-speed.json"
+   ],
+   "operator": "<=",
+   "quantity": "worst_instrument_relative_gap_S1",
+   "thresholds": [
+    0.0069
    ]
   }
  ],

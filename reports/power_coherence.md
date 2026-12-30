@@ -72,6 +72,7 @@
 | `anisotropy_gap_A035_minus_A07` | `>=` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json |
 | `anisotropy_on_suppressed_axis` | `>=` | 1.100000 | E03d-T12-axis0-rho0.35.json |
 | `assembly_rel_diff` | `<=` | 0.000000 | E02-chain_1d-N16.json |
+| `both_instruments_drift_up` | `>=` | 1.000000 | E11-two-instrument-speed.json |
 | `cancellation_gap_relative` | `<=` | 0.100000 | E10e-speed-cancellation.json |
 | `census_drift_degree_preserving` | `>` | 0.000000 | E03b-lat_open_d1-T24-rho0.35.json |
 | `centre_drift_m256_m1024` | `<=` | 0.002878 | E09e-m1024-decision.json |
@@ -85,6 +86,7 @@
 | `delta_f` | `<=` | 0.250000, 0.700000 | E09c-power-audit.json, E09d-resolution-comparison.json, E09e-m1024-decision.json, E09f-m512-calibration.json |
 | `delta_f` | `>=` | 0.350000 | E09f-m512-calibration.json |
 | `distinct_jump_counts_across_rungs` | `<=` | 1.000000 | E10d-lattice-phase-closed-form.json |
+| `drift_disagreement_relative` | `<=` | 0.100000 | E11-two-instrument-speed.json |
 | `dual_relative_gap` | `<=` | 0.000000 | E04-drop-E32.json |
 | `e_L2_fine` | `<=` | 0.050000 | E02-chain_1d-N16.json |
 | `e_energy_fine` | `<=` | 0.080000 | E02-chain_1d-N16.json |
@@ -138,3 +140,4 @@
 | `upstream_leak` | `==` | 0.000000 | E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json |
 | `v_plus_increments_shrink` | `>=` | 1.000000 | E10e-speed-cancellation.json |
 | `violation_rate` | `==` | 0.000000 | E01-lattice_dag_d1-N1024.json, E03-lat_open_d1_T12_rho0.35.json, E03b-lat_open_d1-T24-rho0.35.json, E03c-T24-fr0.2_r1.json |
+| `worst_instrument_relative_gap_S1` | `<=` | 0.006900 | E11-two-instrument-speed.json |
