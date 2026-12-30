@@ -1,8 +1,8 @@
 {
- "head_commit": "5640bffa0930ff65910678e3dedcc43bf9624add",
+ "head_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 216,
+ "n_records": 218,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -29,7 +29,9 @@
   "E10e": 1,
   "E11": 1,
   "E12": 1,
-  "E13": 1
+  "E13": 1,
+  "E13b": 1,
+  "E13c": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -813,6 +815,19 @@
    "tree_at_introduction": "816cd7472a69e7b8ee224f82eedab511315e9da5",
    "verdict_state": "FAIL"
   },
+  "evidence/receipts/483afd84_E13b-ceiling-admission.json": {
+   "cell_id": "E13b-ceiling-admission",
+   "code_fingerprint_at_head": "471e1f71e73ebceb",
+   "code_fingerprint_at_introduction": "471e1f71e73ebceb",
+   "contract_prefix": "483afd84",
+   "introduced_by_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
+   "last_touched_by_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
+   "protocol": "E13b",
+   "runner": "experiments/E13b/run_e13b.py",
+   "superseded": false,
+   "tree_at_introduction": "6fab10081337547563da4ca6366e13ab37909676",
+   "verdict_state": "INCONCLUSIVE"
+  },
   "evidence/receipts/4f21fc9e_E09f-m512-calibration.json": {
    "cell_id": "E09f-m512-calibration",
    "code_fingerprint_at_head": "816839274dc45146",
@@ -903,6 +918,19 @@
    "superseded": false,
    "tree_at_introduction": "cd7d93dd2fb8e14ab93b95f75c72e13cb9146605",
    "verdict_state": "PASS"
+  },
+  "evidence/receipts/65767317_E13c-ceiling-admission.json": {
+   "cell_id": "E13c-ceiling-admission",
+   "code_fingerprint_at_head": "792eab1f29840ed1",
+   "code_fingerprint_at_introduction": "792eab1f29840ed1",
+   "contract_prefix": "65767317",
+   "introduced_by_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
+   "last_touched_by_commit": "c32e834bd961dc5f58997c2cde55a11a64cf461f",
+   "protocol": "E13c",
+   "runner": "experiments/E13c/run_e13c.py",
+   "superseded": false,
+   "tree_at_introduction": "6fab10081337547563da4ca6366e13ab37909676",
+   "verdict_state": "FAIL"
   },
   "evidence/receipts/70f81d05_E04-drop-E32.json": {
    "cell_id": "E04-drop-E32",
