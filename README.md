@@ -114,7 +114,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 446 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 449 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -149,6 +149,7 @@ python3 -m experiments.E10d.run_e10d --mode quick   # E10d：sup_R 的闭式＝�
 python3 -m experiments.E10d.run_e10d                # 同上，出回执与台账
 python3 -m experiments.E10e.run_e10e --mode quick   # E10e：六档两个速度，比值驻留是抵消还是量化（零仿真）
 python3 -m experiments.E10e.run_e10e                # 同上，出回执与台账（判决 FAIL，猜想被否）
+python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比都必须是算出来的
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
 python -m experiments.E05.run_e05 --mode assemble       # 用缓存重判定 + 落回执
 python -m experiments.E05.run_e05 --mode quick          # 只跑 T1 证书（CI 用，破坏即非零退出）

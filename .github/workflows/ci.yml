@@ -103,6 +103,11 @@ jobs:
         run: python ci/check_no_drift.py
       - name: Cross-protocol consistency probe (quotes between protocols must still agree)
         run: python ci/check_cross_protocol.py
+      - name: Support-front numbers must be the computed ones, cell by cell
+        # E10d made sup_R an integer quotient and E10e put six band speeds on the table; both are now
+        # quoted inside tables. This gate recomputes them from the committed arrivals and fails on any
+        # table cell that is not a computed value - so a hand-typed digit cannot survive a merge.
+        run: python ci/check_support_numbers.py
       - name: Power-bar / decision-point coherence audit (reports only, never re-adjudicates)
         # E09f landed between two lines nobody had ever compared: the decision rule (f_hi <= 0.5 ->
         # refute) fired while the power bar (delta_f <= 0.25 -> allowed to judge) refused, so a genuine

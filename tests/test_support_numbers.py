@@ -1,0 +1,53 @@
+"""The support-front numbers gate must pass on the committed document and fail on a typo."""
+
+from __future__ import annotations
+
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+_ROOT = _HERE.parents[0]
+for _p in (_ROOT, _ROOT / "ci"):
+    sys.path.insert(0, str(_p))
+
+import check_support_numbers as CSN                          # noqa: E402
+
+
+class SupportNumbersTests(unittest.TestCase):
+
+    def test_the_committed_document_passes(self):
+        self.assertEqual(CSN.main([]), 0)
+
+    def test_a_one_digit_typo_in_a_table_fails(self):
+        src = CSN.DOC.read_text("utf-8")
+        mutated = src.replace("| 64 | $(10,9)$ | $1146/978$ | 1.171779 | 1.171779 |",
+                               "| 64 | $(10,9)$ | $1146/978$ | 1.171780 | 1.171779 |")
+        self.assertNotEqual(mutated, src, "the anchored table row moved; update this test")
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8",
+                                          newline="\n") as fh:
+            fh.write(mutated)
+            path = fh.name
+        try:
+            self.assertEqual(CSN.main(["--doc", path]), 1)
+        finally:
+            Path(path).unlink()
+
+    def test_a_wrong_jump_weight_fraction_fails(self):
+        src = CSN.DOC.read_text("utf-8")
+        mutated = src.replace("$1164/954$", "$1164/955$")
+        self.assertNotEqual(mutated, src)
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8",
+                                          newline="\n") as fh:
+            fh.write(mutated)
+            path = fh.name
+        try:
+            self.assertEqual(CSN.main(["--doc", path]), 1)
+        finally:
+            Path(path).unlink()
+
+
+if __name__ == "__main__":
+    unittest.main()
