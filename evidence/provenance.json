@@ -1,8 +1,8 @@
 {
- "head_commit": "0cf38721cb110c33db6201e166dff60f77d720f8",
+ "head_commit": "a02791b1a1b1c6ae896e225041e3b67f902b5d51",
  "method": "derived from one git history traversal; renames inherit their origin; no receipt is rewritten by this tool",
  "n_code_changed_since_emission": 204,
- "n_records": 220,
+ "n_records": 221,
  "per_protocol": {
   "E01": 40,
   "E02": 20,
@@ -33,7 +33,8 @@
   "E13b": 1,
   "E13c": 1,
   "E13d": 1,
-  "E13e": 1
+  "E13e": 1,
+  "E13f": 1
  },
  "receipts_without_history": [],
  "records": {
@@ -296,6 +297,19 @@
    "superseded": false,
    "tree_at_introduction": "769c8382242e04626bf3b5c10fc481af4a8c3099",
    "verdict_state": "PASS"
+  },
+  "evidence/receipts/419ea9b7_E13f-ceiling-rate.json": {
+   "cell_id": "E13f-ceiling-rate",
+   "code_fingerprint_at_head": "ba95a5b7989b84a5",
+   "code_fingerprint_at_introduction": "ba95a5b7989b84a5",
+   "contract_prefix": "419ea9b7",
+   "introduced_by_commit": "a02791b1a1b1c6ae896e225041e3b67f902b5d51",
+   "last_touched_by_commit": "a02791b1a1b1c6ae896e225041e3b67f902b5d51",
+   "protocol": "E13f",
+   "runner": "experiments/E13f/run_e13f.py",
+   "superseded": false,
+   "tree_at_introduction": "825867bea30639aa7dd24c0da7d23062cab83f4a",
+   "verdict_state": "FAIL"
   },
   "evidence/receipts/4587f302_E01-lattice_dag_d1-N1024.json": {
    "cell_id": "E01-lattice_dag_d1-N1024",
