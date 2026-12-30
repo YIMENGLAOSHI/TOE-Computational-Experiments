@@ -1,4 +1,12 @@
 {
+ "a_repro": {
+  "256": {
+   "gap": 0.0
+  },
+  "512": {
+   "gap": 0.0
+  }
+ },
  "band": [
   12,
   24
@@ -65,7 +73,7 @@
    ]
   }
  },
- "contract_sha256": "5a4b67b78f53a05d0986956f07d22a23ce071e9d500f48cf38f713b06b5fc928",
+ "contract_sha256": "dcc64ea16e5cc4c70a170671854197977e1b1e0fb2325a856d55271348e8865d",
  "controls": [
   {
    "expected": "instrument B recovers a known slope 0.9 to 1e-12 from tau_d = 9 + d/0.9",
@@ -151,7 +159,7 @@
    "verdict": "PASS"
   }
  ],
- "preregistration_sha256": "11ce5ccc4df2eddddc4eeb00d06ce2b3f7904e9d5edd2e96e1df7a9e054f14bf",
+ "preregistration_sha256": "661834faac6e94d22205f5b10b8329fa52536d01ae02ff8d45addc333e956935",
  "rungs": [
   256,
   512

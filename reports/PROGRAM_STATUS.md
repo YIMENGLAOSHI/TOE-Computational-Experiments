@@ -743,7 +743,12 @@ ho=0.35$ 的这条格网，在 $m\le512$ 上只说明**仪器分辨率**，不�
 * **S3 成立**——两台仪器都把 $sup\_R$ 放在 $512$ 高于 $256$，两侧速度也都上升。
 
 判决 `FAIL`/`rejected`（`conjecture_wrong`，按冻结优先级先遇 S1），回执
-`evidence/receipts/5a4b67b7_E11-two-instrument-speed.json`，反例 `FC-5a4b67b78f`。
+`evidence/receipts/dcc64ea1_E11-two-instrument-speed.json`，反例 `FC-dcc64ea16e`。
+
+（回执发了三次：第一份 `5a4b67b7` 把"两仪器是否一致"写进 `convergence` 块，被 gatekeeper 的 d4 判 RED，
+第二份 `7d8bb889` 仍带同一问题——两份作废件已从活动目录删除、`5a4b67b7` 的历史留在提交 `ead5d08` 里
+可直接查看；第三份把该块换成"仪器 A 逐位复现 E10e 存值（gap 0.0，容差 $10^{-9}$）"。**判据、容差、
+判决点一字未动**，变的只是哪一句写在哪一块里。勘误 4 在 `experiments/E11/PREREGISTRATION.md` §8。）
 
 这条否证的用处不是"再找到一台仪器来确认 $1.6\times10^{-4}$"，而是**把它的地位降一级**：
 $1.62\times10^{-4}$（相对漂移）与 $1.96\times10^{-4}$（绝对差）至今**只有 band 拟合器这一个来源**。

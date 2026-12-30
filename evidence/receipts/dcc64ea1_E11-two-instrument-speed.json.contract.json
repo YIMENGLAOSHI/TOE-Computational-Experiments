@@ -45,13 +45,13 @@
   }
  },
  "identity": {
-  "commit_sha": "ebe6f3a1703308ff70c4a0998ed6ed0e146ccfd3",
+  "commit_sha": "112388404fed5820ea87643e64207a4e18db8903",
   "executor": "QwenWork(agent, session 2026-12-26)",
   "experiment_id": "E11-TWO-INSTRUMENT-SPEED",
   "git_tag": null,
   "model_id": "e11.arrival_inversion_vs_band_fit",
   "model_version": "0.1.0",
-  "ran_at_utc": "2026-12-30T00:27:17Z",
+  "ran_at_utc": "2026-12-30T00:44:40Z",
   "repo": "YIMENGLAOSHI/TOE-Computational-Experiments",
   "reviewer": "YIMENGLAOSHI (pending human review)",
   "theory_claim_id": "TOE-CNFC-E11-drift-is-instrument-independent"
@@ -259,7 +259,7 @@
    "no extrapolation to m -> infinity and no Richardson-style limit",
    "a drift disagreement is reported as instrument-bound, not resolved by picking a winner"
   ],
-  "frozen_at_utc": "2026-12-30T00:27:17Z",
+  "frozen_at_utc": "2026-12-30T00:44:40Z",
   "frozen_before_run": true,
   "predictions": [
    {
@@ -284,7 +284,7 @@
     "unit": "-"
    }
   ],
-  "preregistration_sha256": "11ce5ccc4df2eddddc4eeb00d06ce2b3f7904e9d5edd2e96e1df7a9e054f14bf",
+  "preregistration_sha256": "661834faac6e94d22205f5b10b8329fa52536d01ae02ff8d45addc333e956935",
   "stop_conditions": [
    "a missing radius in the frozen window -> QUARANTINED, no substitute"
   ]

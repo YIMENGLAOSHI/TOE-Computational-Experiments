@@ -2,15 +2,15 @@
 
 - 来源目录：`evidence/receipts`（索引只由磁盘上的回执推导，不重跑实验）
 - 回执数：**1** · 裁决分布：`{'FAIL': 1}`
-- 契约 SHA-256（同批）：`5a4b67b78f53a05d0986956f07d22a23ce071e9d500f48cf38f713b06b5fc928`
-- 预注册 SHA-256（同批）：`11ce5ccc4df2eddddc4eeb00d06ce2b3f7904e9d5edd2e96e1df7a9e054f14bf`
+- 契约 SHA-256（同批）：`dcc64ea16e5cc4c70a170671854197977e1b1e0fb2325a856d55271348e8865d`
+- 预注册 SHA-256（同批）：`661834faac6e94d22205f5b10b8329fa52536d01ae02ff8d45addc333e956935`
 - 逐条 schema + 契约哈希已在此过程中复核；任何不合格项都会列入 problems 而不是被略过。
 
 ## 单元格索引
 
 | cell | family | 参数 | seeds | verdict | 关键度量（判定=值） | 回执 sha256(12) |
 |---|---|---|---|---|---|---|
-| `E11-two-instrument-speed` | lattice_open_d2 | - | 1 | **FAIL** | - | `3b56e824244c` |
+| `E11-two-instrument-speed` | lattice_open_d2 | - | 1 | **FAIL** | - | `ac59aa8b6f47` |
 
 ## 裁决理由（逐格）
 
