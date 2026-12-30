@@ -75,6 +75,19 @@ class SupportNumbersTests(unittest.TestCase):
         self.assertNotEqual(mutated, src, "the §4aa heading moved; update this test")
         self.assertTrue(any("4aa" in p for p in CSN.check_ceiling_rows(mutated)))
 
+    def test_a_one_digit_typo_in_the_arrived_table_fails(self):
+        src = CSN.DOC.read_text("utf-8")
+        mutated = src.replace("| C9 | 盲 | $(0.90,0.05,64)$ | 0.993614 |",
+                               "| C9 | 盲 | $(0.90,0.05,64)$ | 0.993615 |")
+        self.assertNotEqual(mutated, src, "the anchored §4ab row moved; update this test")
+        self.assertNotEqual(CSN.check_ceiling_rows(mutated), [])
+
+    def test_the_arrived_section_must_be_present(self):
+        src = CSN.DOC.read_text("utf-8")
+        mutated = src.replace(CSN.SECTION_AB, "## 4ab (renamed)")
+        self.assertNotEqual(mutated, src, "the §4ab heading moved; update this test")
+        self.assertTrue(any("4ab" in p for p in CSN.check_ceiling_rows(mutated)))
+
     def test_the_ceiling_scan_is_not_blind(self):
         self.assertEqual(CSN.check_ceiling_rows(CSN.DOC.read_text("utf-8")), [])
         self.assertNotEqual(CSN.check_ceiling_rows("## 4y. no table here\n\n## 5. next\n"), [])

@@ -1,0 +1,45 @@
+{
+ "experiment": "E13e",
+ "generated_from": "evidence/receipts",
+ "n_receipts": 1,
+ "problems": [],
+ "receipts": [
+  {
+   "cell_id": "E13e-ceiling-arrived",
+   "classification": "supported",
+   "contract_sha256": "896590a189892e7ecd4869f78f58213f621bb2370ad0689709af20a6ee519c1c",
+   "experiment_id": "E13-CEILING-ARRIVED",
+   "family": "lattice_open_d2",
+   "grade_allowed": "E4_local_numeric",
+   "metric_values": {
+    "judged_arrived_shells_total": 53,
+    "judged_shells_at_m256_lam015_plus": 4,
+    "k_values_with_an_all_matching_verdict": 5,
+    "max_abs_peak_on_rho0_minus_side": 0.0,
+    "worst_ceiling_gap_on_judged_arrived_shells": 2.01348e-07
+   },
+   "metrics": {
+    "judged_arrived_shells_total": "PASS",
+    "judged_shells_at_m256_lam015_plus": "PASS",
+    "k_values_with_an_all_matching_verdict": "PASS",
+    "max_abs_peak_on_rho0_minus_side": "PASS",
+    "worst_ceiling_gap_on_judged_arrived_shells": "PASS"
+   },
+   "params": {},
+   "prereg_sha256": "0ccecb8255e78a3abd8c1ea7599e5ad4aa97cf734a7cba8ebdcb669a2d8a03ee",
+   "reasons": [
+    "on shells the front has arrived at (arrival bucket <= T-4 by the repo's own epsilon_onset=1e-06) and d >= 2, the ceiling equals 1 - lam/(w*S) on 53 judged shells across nine cells, including two never run (rho=0.05, rho=0.90), worst |gap| = 2.01e-07; the same holds at every K in [2, 3, 4, 5, 6], so the answer is a property of the ceiling and not of the margin; the rho=0 minus side is still exactly",
+    "the two restrictions that make it conditional - d >= 2 and arrived - exclude exactly the shells that failed E13c and E13d, which is the price of the conditional claim and is disclosed in PREREG 0 rather than argued away",
+    "C1_arrived_ceiling=PASS S1_zero=PASS S2_grid=PASS"
+   ],
+   "receipt": "896590a1_E13e-ceiling-arrived.json",
+   "receipt_sha256": "993d787f839d93cd47965bbaaf46c96de4274948651dad9353034f783549cdc3",
+   "runtime_ms": 0.0,
+   "seeds": 1,
+   "verdict": "PASS"
+  }
+ ],
+ "verdict_tally": {
+  "PASS": 1
+ }
+}

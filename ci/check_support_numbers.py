@@ -23,7 +23,8 @@ for _p in (ROOT, ROOT / "experiments" / "E03", ROOT / "experiments" / "E03e",
            ROOT / "experiments" / "E10d", ROOT / "experiments" / "E10e",
            ROOT / "experiments" / "E11", ROOT / "experiments" / "E12",
            ROOT / "experiments" / "E13", ROOT / "experiments" / "E13b",
-           ROOT / "experiments" / "E13c", ROOT / "experiments" / "E13d"):
+           ROOT / "experiments" / "E13c", ROOT / "experiments" / "E13d",
+           ROOT / "experiments" / "E13e"):
     sys.path.insert(0, str(_p))
 
 import run_e10d as E10D                                        # noqa: E402
@@ -34,11 +35,13 @@ import run_e13 as E13                                         # noqa: E402
 import run_e13b as E13B                                       # noqa: E402
 import run_e13c as E13C                                       # noqa: E402
 import run_e13d as E13D                                       # noqa: E402
+import run_e13e as E13E                                       # noqa: E402
 
 SECTIONS = ("## 4u.", "## 4v.", "## 4w.", "## 4x.")
 SECTION_Y = "## 4y."          # E13: the ceilings are arithmetic, so their table needs its own parse
 SECTION_Z = "## 4z."          # E13b/E13c: same arithmetic ceilings, now with the admission counts
 SECTION_AA = "## 4aa."        # E13d: the ceiling on its own domain, at four cells never run before
+SECTION_AB = "## 4ab."        # E13e: the ceiling where the front has arrived, with the K sweep
 DOC = ROOT / "reports" / "PROGRAM_STATUS.md"
 NUM6 = re.compile(r"(?<![\d.])(\d+\.\d{6})(?![\d.])")
 FRAC = re.compile(r"(\d{3,4})/(\d{3,4})")
@@ -98,14 +101,18 @@ def check_ceiling_rows(text: str) -> list[str]:
     problems: list[str] = []
     pred = {cid: E13.ceiling(rho, lam) for cid, rho, lam, _m in E13.CELLS}
     pred.update({cid: E13D.ceiling(rho, lam) for cid, rho, lam, _m in E13D.CELLS})
+    pred.update({cid: E13E.ceiling(rho, lam) for cid, rho, lam, _m in E13E.CELLS})
     lines = text.splitlines()
-    starts = [i for i, ln in enumerate(lines) if ln.strip().startswith((SECTION_Y, SECTION_Z, SECTION_AA))]
+    starts = [i for i, ln in enumerate(lines)
+              if ln.strip().startswith((SECTION_Y, SECTION_Z, SECTION_AA, SECTION_AB))]
     if not any(ln.strip().startswith(SECTION_Y) for ln in lines):
         return ["§4y is missing - the ceiling table is not being scanned"]
     if not any(ln.strip().startswith(SECTION_Z) for ln in lines):
         return ["§4z is missing - the admission table is not being scanned"]
     if not any(ln.strip().startswith(SECTION_AA) for ln in lines):
         return ["§4aa is missing - the domain table is not being scanned"]
+    if not any(ln.strip().startswith(SECTION_AB) for ln in lines):
+        return ["§4ab is missing - the arrived table is not being scanned"]
     for s in starts:
         e = next((j for j in range(s + 1, len(lines)) if lines[j].startswith("## ")), len(lines))
         seen = 0
@@ -114,8 +121,8 @@ def check_ceiling_rows(text: str) -> list[str]:
                 continue
             head = ln.split("|")[1] if ln.count("|") >= 2 else ""
             # C7p before C7 and C1p before C1: the longer id has to win the prefix match
-            cid = next((c for c in ("C1p", "C7p", "C1", "C2", "C3", "C4", "C5", "C6", "C7")
-                        if head.strip().startswith(c)), None)
+            cid = next((c for c in ("C1p", "C7p", "C1", "C2", "C3", "C4", "C5", "C6", "C7",
+                                    "C8", "C9") if head.strip().startswith(c)), None)
             if cid is None:
                 continue
             seen += 1
