@@ -114,7 +114,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 619 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 629 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -127,7 +127,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 183 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 185 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -167,6 +167,7 @@ python3 -m experiments.E16b.run_e16b              # E16b：深窗仪器、换新
 python3 -m experiments.E17.run_e17               # E17：塌缩读数归谁所有——环的值也是某个节点的 b，读数+b 不含环信息（~32 s；判决 FAIL）
 python3 -m experiments.E18.run_e18               # E18：换观测量——推一下稳态看谁动，DAG 假阳 0.000（~90 s；判决 FAIL，原因是标签）
 python3 -m experiments.E18b.run_e18b             # E18b：同一台门，推动幅度 5%→50%→500%，检出率一位小数不变（~273 s；判决 FAIL）
+python3 -m experiments.E19.run_e19               # E19：3 规模 × 4 环长、标签按构造给出，假阳 0.000 / 植入回路 60/60（~38 min；判决 PASS）
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）

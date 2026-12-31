@@ -1,0 +1,1151 @@
+{
+ "protocol": "E19",
+ "prereg_sha256": "9b60b217e70e890658c6aee088229fb1a52af53b9dd306707bf82d2bb13a64e3",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "sizes": [
+  12,
+  24,
+  48
+ ],
+ "k_values": [
+  2,
+  3,
+  4,
+  6
+ ],
+ "families": {
+  "DAG": 180,
+  "CYC": 60
+ },
+ "claims": {
+  "P1": {
+   "fp_by_size": {
+    "12": 0.0,
+    "24": 0.0,
+    "48": 0.0
+   },
+   "max_fp": 0.0,
+   "threshold": 0.02,
+   "n": 180,
+   "pass": true
+  },
+  "P2": {
+   "tp_planted": 1.0,
+   "n": 60,
+   "threshold": 1.0,
+   "missed": [],
+   "pass": true
+  },
+  "P3": {
+   "tp_k2": 1.0,
+   "tp_k6": 1.0,
+   "tp_by_k": {
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "6": 1.0
+   },
+   "gap": 0.0,
+   "max_gap": 0.0,
+   "pass": true
+  },
+  "P4": {
+   "shorter_frac": 1.0,
+   "n_long": 30,
+   "n_shorter": 30,
+   "threshold": 0.5,
+   "witness_len_by_k": {
+    "2": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "3": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "4": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "6": [
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     2
+    ]
+   },
+   "pass": true
+  },
+  "P5": {
+   "fp_by_size": {
+    "theta": {
+     "12": 0.0,
+     "24": 0.0,
+     "48": 0.0
+    },
+    "theta/10": {
+     "12": 0.0,
+     "24": 0.0,
+     "48": 0.0
+    }
+   },
+   "max_fp_theta_tenth": 0.0,
+   "max_fp_theta": 0.0,
+   "threshold": 0.05,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "fail_tags": [],
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 192,
+   "detail": [
+    {
+     "tag": "DAG-0-00",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-01",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-02",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-03",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-04",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-05",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-06",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-07",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-08",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-09",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-10",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-11",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-12",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-13",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-14",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-15",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-16",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-17",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-18",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-19",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-20",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-21",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-22",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-23",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-24",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-25",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-26",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-27",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-28",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-29",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-30",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-31",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-32",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-33",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-34",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-35",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-36",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-37",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-38",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-39",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-40",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-41",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-42",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-43",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-44",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-45",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-46",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-47",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-48",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-49",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-50",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-51",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-52",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-53",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-54",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-55",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-56",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-57",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-58",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-0-59",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-00",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-01",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-02",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-03",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-04",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-05",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-06",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-07",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-08",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-09",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-10",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-11",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-12",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-13",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-14",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-15",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-16",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-17",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-18",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-19",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-20",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-21",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-22",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-23",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-24",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-25",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-26",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-27",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-28",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-29",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-30",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-31",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-32",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-33",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-34",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-35",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-36",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-37",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-38",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-39",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-40",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-41",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-42",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-43",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-44",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-45",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-46",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-47",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-48",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-49",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-50",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-51",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-52",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-53",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-54",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-55",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-56",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-57",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-58",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-1-59",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-00",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-01",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-02",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-03",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-04",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-05",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-06",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-07",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-08",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-09",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-10",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-11",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-12",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-13",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-14",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-15",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-16",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-17",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-18",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-19",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-20",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-21",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-22",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-23",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-24",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-25",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-26",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-27",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-28",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-29",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-30",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-31",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-32",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-33",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-34",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-35",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-36",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-37",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-38",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-39",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-40",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-41",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-42",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-43",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-44",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-45",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-46",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-47",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-48",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-49",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-50",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-51",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-52",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-53",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-54",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-55",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-56",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-57",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-58",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "DAG-2-59",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-2-0-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-2-1-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-2-2-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-3-0-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-3-1-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-3-2-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-4-0-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-4-1-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-4-2-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-6-0-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-6-1-0",
+     "bitwise": true,
+     "movers": 0
+    },
+    {
+     "tag": "CYC-6-2-0",
+     "bitwise": true,
+     "movers": 0
+    }
+   ]
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "9b60b217e70e890658c6aee088229fb1a52af53b9dd306707bf82d2bb13a64e3"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "causal_gate(M, n); AST-pinned in tests/test_e19.py"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "DAG-0-00": {
+     "M_identical": true,
+     "x_star_identical": true
+    },
+    "CYC-2-0-0": {
+     "M_identical": true,
+     "x_star_identical": true
+    }
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  }
+ },
+ "state": "PASS",
+ "seconds": 2274.94,
+ "note": "labels are by construction (generators.py); no label function is called anywhere.",
+ "preregistration_sha256": "9b60b217e70e890658c6aee088229fb1a52af53b9dd306707bf82d2bb13a64e3"
+}
