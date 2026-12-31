@@ -16,7 +16,15 @@ import math
 
 UPSTREAM_REPO = "YIMENGLAOSHI/garden-simulator"
 UPSTREAM_FILE = "engine/sim_engine.py"
-UPSTREAM_PIN = "main@2026-12-24"
+# T1: 上游引用必须是**不可变 commit SHA**。此前为 `main@日期` 标签——同名分支会继续前进，
+# 于是"已固定快照"只是措辞：同一份适配器声明会随上游新提交指向不同代码，
+# 历史实验无法长期复现。日期保留为注释性元数据，不再充当身份。
+UPSTREAM_COMMIT = "ecb3d8617f7636a27e2d5de3fcf9d78f5e433fd3"
+UPSTREAM_COMMIT_DATE = "2026-12-24T23:55:16Z"
+UPSTREAM_FILE_BLOBS = {
+    "engine/sim_engine.py": "9f79e5989e05f05ce86d15dee53bc929883377ba"
+}
+UPSTREAM_PIN = UPSTREAM_COMMIT
 EDGE_KINDS = ("prereq", "data", "acceptance", "sink", "schema", "audit")
 
 #: the negative result that must travel with this tool (plan 2.2, plan 4.4)

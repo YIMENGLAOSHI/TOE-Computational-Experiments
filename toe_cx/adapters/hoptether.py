@@ -20,7 +20,15 @@ from typing import Any, Mapping
 
 UPSTREAM_REPO = "YIMENGLAOSHI/hoptether"
 UPSTREAM_FILE = "sim/tether_sim.py"
-UPSTREAM_PIN = "main@2026-12-25"
+# T1: 上游引用必须是**不可变 commit SHA**。此前为 `main@日期` 标签——同名分支会继续前进，
+# 于是"已固定快照"只是措辞：同一份适配器声明会随上游新提交指向不同代码，
+# 历史实验无法长期复现。日期保留为注释性元数据，不再充当身份。
+UPSTREAM_COMMIT = "5868a67528f09efeff30448448ddef5e200becc3"
+UPSTREAM_COMMIT_DATE = "2026-12-25T13:46:08Z"
+UPSTREAM_FILE_BLOBS = {
+    "sim/tether_sim.py": "9a1195815ebfc6a779692c4b19a76046d19c727a"
+}
+UPSTREAM_PIN = UPSTREAM_COMMIT
 
 G = 9.81                # m/s^2
 MASS = 1.0              # kg   [assumed upstream]
@@ -38,7 +46,9 @@ ALPHA_GRID = [0.0, 2.0, 5.0, 15.0, 90.0]
 
 def hoptether_provenance() -> dict[str, Any]:
     return {"upstream_repo": UPSTREAM_REPO, "upstream_file": UPSTREAM_FILE,
-            "pinned": UPSTREAM_PIN, "path": "reference_reimplementation",
+            "pinned": UPSTREAM_PIN, "pin_kind": "immutable_commit",
+             "commit_sha": UPSTREAM_COMMIT, "commit_date": UPSTREAM_COMMIT_DATE,
+             "file_blob_sha1": dict(UPSTREAM_FILE_BLOBS), "path": "reference_reimplementation",
             "local_fixes": ["mass passed as parameter, no module global mutation",
                             "event-locating integrator paired as independent check"]}
 
