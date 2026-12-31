@@ -24,7 +24,7 @@
 
 合计 **165 张现行回执**（本文件末尾有两次对我自己的公开勘误：凭空写数、乱编因果）（另有整批被取代执行归档：E03e rev1 12 张 `b76e7b22/`、E05 字段修订 5 张 `8177add5/`，加上 `EvidenceAdapter` 自动保留的 `*.vN` 历史件；布局见 `evidence/receipts/superseded/INDEX.md`），`ci/verify_receipts.py` 全通过（`failed: []`），
 五维验收闸 `python -m toe_cx.gatekeeper --dir evidence/receipts` = **GREEN**，
-CI（`sanity` + `e01-smoke` + `gate`）在 `main` 上为 **绿色**；测试 601 项（1 个**预期失败**：E06 位移代理的已知缺陷，故意留着而不是删断言换绿）；另有两个探针脚本常驻 CI —— `ci/check_cross_protocol.py`（179 项跨工件一致性）与 `ci/check_e06_status.py`（断言 E06 仍未执行）。
+CI（`sanity` + `e01-smoke` + `gate`）在 `main` 上为 **绿色**；测试 605 项（1 个**预期失败**：E06 位移代理的已知缺陷，故意留着而不是删断言换绿）；另有两个探针脚本常驻 CI —— `ci/check_cross_protocol.py`（179 项跨工件一致性）与 `ci/check_e06_status.py`（断言 E06 仍未执行）。
 
 ## 2. 证据链的形状
 
@@ -1217,6 +1217,35 @@ $\rho_C$ 为 0.0026 / 0.0023 / 0.0011 / 0.0024 / 0.0033 / 0.0028 / 0.0008 / 0.01
 且原因不是阈值——在"读数 + $b$"这对观测量里再加条件（本协议加的是理论上最强的那一个：归属）
 只会同时杀掉真阳。要再用读数识别环，必须换观测量（同一节点在两个 $T$ 上的读数差、
 或对源施加脉冲后的返回时间），这条作为**排除结论**记录，不再列为候选。
+
+## 4aj. 一条闸门从来没被执行过：E15/E16b/E17 的测试是 pytest 风格，而 CI 跑的是 unittest discover
+
+`4a4b181` 与它之后的推送在 `sanity` 上连续变红。红的不是数字，是一行：
+`ERROR: test_e15 (unittest.loader._FailedTest.test_e15)`。`tests/test_e15.py` 在模块顶层
+`import pytest`、用 `@pytest.fixture` 与裸 `assert` 写，而 CI 的单元测试步是
+`python -m unittest discover -s tests -v`，且安装的只有 `.[fast,ref]`——**没有 pytest**。
+于是这个模块在 CI 上不是断言失败，而是**整个模块导入失败**，并连带把整个 job 拉红。
+
+更要紧的是反向那条：在这行红字出现之前，`test_e15.py` 在 CI 上**一个测试也没有跑过**。
+本地装了 pytest，`pytest -q` 能跑，看着是绿的；CI 用 unittest 收集，从函数式 pytest 模块里
+收到零个用例，返回 0 个失败。**它有闸门的样子，没有闸门的动作**——这正是本仓 `ci/` 一直在抓的
+那一类（`FALSIFIED_CLAIMS` 里"看起来有闸门、实际没人核"的第三种形态，只不过这次发生在测试自己身上）。
+
+按根因修，不按症状修：
+* `tests/test_e15.py`（11 项）、`tests/test_e16b.py`（7 项）、`tests/test_e17_gate.py`（5 项）全部改写成
+  `unittest.TestCase`，断言逐条保留（E16b 里原来的 `not F3 and not F5 and not F6` 是一条合取，
+  改写成三条独立 `assertFalse` 才**不变弱**；写成单条 `assertFalse(a and b and c)` 会弱掉，已避开）。
+* 新增 `tests/test_tests_are_unittest_runnable.py`，三条结构检查：① `tests/*.py` 里出现
+  `import pytest` 即失败（AST 判定，不导入被测文件）；② `ci.yml` 的单元测试步必须仍是
+  `unittest discover -s tests` 且不含 pytest；③ 每个 `test_*.py` 必须声明 `unittest.TestCase`
+  子类——"导入得通但收集到零个用例"同样是死闸门。
+* 文档计数随之从 CI 的收集口径重算：unittest 收 **605** 项（原 579，差 26 项正是这三个文件此前
+  没被收集到的用例），`README` 与本节第 27 行同步；跨工件探针 **179** 项不变。
+
+这次修的是**闸门的执行路径**，不是任何判据：E15 的四条主张、E16/E16b 的 F1–F6、E17 的 G1–G4
+一个数字都没动，E16/E16b/E17 的 `FAIL` 判决照旧入库。两边都收 605 项：`pytest` 604 通过 + 1 项预期失败，
+`unittest discover` 605 项全过（含 1 项预期失败），`ci/check_cross_protocol.py` 179/179，
+`python ci/scan_workflows.py --fail` 0 findings，`toe_cx.gatekeeper --self-test` OK。
 
 ## 5. 下一步候选（尚未注册；注册意味着先冻结预注册，再计算）
 
