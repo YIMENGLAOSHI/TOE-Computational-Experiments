@@ -1,0 +1,866 @@
+{
+ "preregistered": false,
+ "source": "evidence/ledgers/E22_raw.json (M) + steady states (x*)",
+ "note": "no kicks are repeated; only run_to_steady is called to read x*",
+ "graphs": [
+  {
+   "tag": "RING-4-0",
+   "L": 4,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.3462,
+     "x_max": 0.9777,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.6079,
+     "x_max": 0.9794,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.4147,
+     "x_max": 0.9537,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": true,
+   "modal_block": 4,
+   "largest_block": 4
+  },
+  {
+   "tag": "RING-4-1",
+   "L": 4,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.9441,
+     "x_max": 0.9848,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.6234,
+     "x_max": 0.9807,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.8348,
+     "x_max": 0.9353,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": true,
+   "modal_block": 4,
+   "largest_block": 4
+  },
+  {
+   "tag": "RING-4-2",
+   "L": 4,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 2,
+     "pairs_max": 6,
+     "x_min": 0.8819,
+     "x_max": 0.996,
+     "deg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "complete": false
+    },
+    {
+     "row": 2,
+     "pairs": 2,
+     "pairs_max": 6,
+     "x_min": 0.9535,
+     "x_max": 0.9977,
+     "deg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "complete": false
+    },
+    {
+     "row": 3,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.3907,
+     "x_max": 0.9905,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 4,
+   "largest_block": 4
+  },
+  {
+   "tag": "RING-4-3",
+   "L": 4,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.4831,
+     "x_max": 0.9938,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.5158,
+     "x_max": 0.9937,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 6,
+     "pairs_max": 6,
+     "x_min": 0.8346,
+     "x_max": 0.9861,
+     "deg": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": true,
+   "modal_block": 4,
+   "largest_block": 4
+  },
+  {
+   "tag": "RING-5-0",
+   "L": 5,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 4,
+     "pairs_max": 10,
+     "x_min": 0.5496,
+     "x_max": 0.9921,
+     "deg": [
+      1,
+      2,
+      1,
+      2,
+      2
+     ],
+     "complete": false
+    },
+    {
+     "row": 2,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.6199,
+     "x_max": 0.9688,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.3964,
+     "x_max": 0.9865,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.3981,
+     "x_max": 0.984,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 5,
+   "largest_block": 5
+  },
+  {
+   "tag": "RING-5-1",
+   "L": 5,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.6448,
+     "x_max": 0.9927,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 5,
+     "pairs_max": 10,
+     "x_min": 0.8259,
+     "x_max": 0.996,
+     "deg": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "complete": false
+    },
+    {
+     "row": 3,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.7398,
+     "x_max": 0.9889,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.1823,
+     "x_max": 0.9953,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 5,
+   "largest_block": 5
+  },
+  {
+   "tag": "RING-5-2",
+   "L": 5,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.3257,
+     "x_max": 0.84,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.4477,
+     "x_max": 0.949,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.1684,
+     "x_max": 0.9534,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 5,
+     "pairs_max": 10,
+     "x_min": 0.6242,
+     "x_max": 0.9804,
+     "deg": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "complete": false
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 5,
+   "largest_block": 5
+  },
+  {
+   "tag": "RING-5-3",
+   "L": 5,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.3448,
+     "x_max": 0.9961,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.3013,
+     "x_max": 0.9832,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 1,
+     "pairs_max": 10,
+     "x_min": 0.92,
+     "x_max": 0.9968,
+     "deg": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "complete": false
+    },
+    {
+     "row": 4,
+     "pairs": 10,
+     "pairs_max": 10,
+     "x_min": 0.6638,
+     "x_max": 0.9815,
+     "deg": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "complete": true
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 5,
+   "largest_block": 5
+  },
+  {
+   "tag": "RING-6-0",
+   "L": 6,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 3,
+     "pairs_max": 15,
+     "x_min": 0.6311,
+     "x_max": 0.9955,
+     "deg": [
+      0,
+      2,
+      1,
+      0,
+      1,
+      2
+     ],
+     "complete": false
+    },
+    {
+     "row": 2,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.3313,
+     "x_max": 0.9893,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.4313,
+     "x_max": 0.9779,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.4039,
+     "x_max": 0.9601,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 5,
+     "pairs": 6,
+     "pairs_max": 15,
+     "x_min": 0.2587,
+     "x_max": 0.9894,
+     "deg": [
+      2,
+      2,
+      2,
+      2,
+      1,
+      3
+     ],
+     "complete": false
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 6,
+   "largest_block": 6
+  },
+  {
+   "tag": "RING-6-1",
+   "L": 6,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 10,
+     "pairs_max": 15,
+     "x_min": 0.6312,
+     "x_max": 0.978,
+     "deg": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      4
+     ],
+     "complete": false
+    },
+    {
+     "row": 2,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.3343,
+     "x_max": 0.9615,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.2742,
+     "x_max": 0.9798,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.391,
+     "x_max": 0.9772,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 5,
+     "pairs": 9,
+     "pairs_max": 15,
+     "x_min": 0.7965,
+     "x_max": 0.9755,
+     "deg": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": false
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 6,
+   "largest_block": 6
+  },
+  {
+   "tag": "RING-6-2",
+   "L": 6,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 5,
+     "pairs_max": 15,
+     "x_min": 0.7794,
+     "x_max": 0.9913,
+     "deg": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "complete": false
+    },
+    {
+     "row": 2,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.2601,
+     "x_max": 0.9705,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.2127,
+     "x_max": 0.9918,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.414,
+     "x_max": 0.975,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 5,
+     "pairs": 9,
+     "pairs_max": 15,
+     "x_min": 0.7507,
+     "x_max": 0.9833,
+     "deg": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "complete": false
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 6,
+   "largest_block": 6
+  },
+  {
+   "tag": "RING-6-3",
+   "L": 6,
+   "rows": [
+    {
+     "row": 1,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.1764,
+     "x_max": 0.9868,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 2,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.5544,
+     "x_max": 0.9456,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 3,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.4705,
+     "x_max": 0.9938,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 4,
+     "pairs": 15,
+     "pairs_max": 15,
+     "x_min": 0.5701,
+     "x_max": 0.9521,
+     "deg": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "complete": true
+    },
+    {
+     "row": 5,
+     "pairs": 3,
+     "pairs_max": 15,
+     "x_min": 0.4385,
+     "x_max": 0.996,
+     "deg": [
+      1,
+      1,
+      0,
+      2,
+      1,
+      1
+     ],
+     "complete": false
+    }
+   ],
+   "strict_blocks": false,
+   "modal_block": 6,
+   "largest_block": 6
+  }
+ ],
+ "summary": {
+  "graphs": 12,
+  "all_rows_complete": 3,
+  "strict_blocks_correct": 3,
+  "modal_block_correct": 12,
+  "largest_block_correct": 12,
+  "holes_per_graph": {
+   "RING-4-0": 0,
+   "RING-4-1": 0,
+   "RING-4-2": 2,
+   "RING-4-3": 0,
+   "RING-5-0": 1,
+   "RING-5-1": 1,
+   "RING-5-2": 1,
+   "RING-5-3": 1,
+   "RING-6-0": 2,
+   "RING-6-1": 2,
+   "RING-6-2": 2,
+   "RING-6-3": 1
+  },
+  "rows_total": 48,
+  "rows_complete": 35
+ }
+}

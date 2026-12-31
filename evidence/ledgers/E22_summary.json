@@ -1,0 +1,363 @@
+{
+ "protocol": "E22",
+ "prereg_sha256": "bcbc5f86be595ab71ba0a4d543ab2950cff72195a5dceef29ca056e57f3a9760",
+ "preregistration_sha256": "bcbc5f86be595ab71ba0a4d543ab2950cff72195a5dceef29ca056e57f3a9760",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "L_values": [
+  4,
+  5,
+  6
+ ],
+ "families": {
+  "RING": 12,
+  "OPEN": 12
+ },
+ "claims": {
+  "V1": {
+   "detected": 1.0,
+   "n": 12,
+   "pass": true
+  },
+  "V2": {
+   "blocks_exact": 3,
+   "n": 12,
+   "detail": [
+    {
+     "tag": "RING-4-0",
+     "L": 4,
+     "blocks": [
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "RING-4-1",
+     "L": 4,
+     "blocks": [
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "RING-4-2",
+     "L": 4,
+     "blocks": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "RING-4-3",
+     "L": 4,
+     "blocks": [
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "RING-5-0",
+     "L": 5,
+     "blocks": [
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       10
+      ]
+     ]
+    },
+    {
+     "tag": "RING-5-1",
+     "L": 5,
+     "blocks": [
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       10
+      ]
+     ]
+    },
+    {
+     "tag": "RING-5-2",
+     "L": 5,
+     "blocks": [
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "RING-5-3",
+     "L": 5,
+     "blocks": [
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       5,
+       10
+      ]
+     ]
+    },
+    {
+     "tag": "RING-6-0",
+     "L": 6,
+     "blocks": [
+      [
+       4,
+       3
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "RING-6-1",
+     "L": 6,
+     "blocks": [
+      [
+       6,
+       10
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       9
+      ]
+     ]
+    },
+    {
+     "tag": "RING-6-2",
+     "L": 6,
+     "blocks": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       9
+      ]
+     ]
+    },
+    {
+     "tag": "RING-6-3",
+     "L": 6,
+     "blocks": [
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   ],
+   "pass": false
+  },
+  "V2b": {
+   "row0_zero_pairs": 12,
+   "n": 12,
+   "pass": true
+  },
+  "V3": {
+   "order_ok": 11,
+   "n": 12,
+   "threshold": 10,
+   "pass": true
+  },
+  "V4": {
+   "open_acyclic": 12,
+   "n": 12,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 3
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "bcbc5f86be595ab71ba0a4d543ab2950cff72195a5dceef29ca056e57f3a9760"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "decide(M, n) takes the matrix only"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "RING-4-0": true,
+    "OPEN-6-0": true
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "kicks_per_graph": [
+    15,
+    24,
+    35
+   ],
+   "seconds": 169.09
+  }
+ },
+ "state": "FAIL",
+ "seconds": 169.09,
+ "note": "out-of-sample family; cycle structure is by construction (generators.py)."
+}
