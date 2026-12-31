@@ -28,11 +28,11 @@ UPSTREAM_FILES = ("cdsi/mechanics.py", "cdsi/geometry.py", "docs/M1_SYMBOL_CONTR
 # T1: 上游引用必须是**不可变 commit SHA**。此前为 `main@日期` 标签——同名分支会继续前进，
 # 于是"已固定快照"只是措辞：同一份适配器声明会随上游新提交指向不同代码，
 # 历史实验无法长期复现。日期保留为注释性元数据，不再充当身份。
-UPSTREAM_COMMIT = "8b1aec1e0792bc6f1a27ac5e77364055ba701320"
-UPSTREAM_COMMIT_DATE = "2026-12-31T04:49:27Z"
+UPSTREAM_COMMIT = "ddfb9e3d6be7c9b3122c2273c686948c7cdc72af"
+UPSTREAM_COMMIT_DATE = "2026-12-31T07:30:30Z"
 UPSTREAM_FILE_BLOBS = {
     "cdsi/geometry.py": "11e89a9a41269102bc3182224dbbd46f5acb72e6",
-    "cdsi/mechanics.py": "6f2be5d839559277089cc73a994b3c57790dae3b",
+    "cdsi/mechanics.py": "bbfcc3c1e312feb64b615fb3f4ccbea9c48d1fb2",
     "docs/M1_SYMBOL_CONTRACT.md": "3d039c76b2747241e404386c91b3fcc00a1d8e62"
 }
 UPSTREAM_PIN = UPSTREAM_COMMIT
