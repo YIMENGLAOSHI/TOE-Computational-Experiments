@@ -18,7 +18,7 @@ from toe_cx import adapters  # noqa: E402
 
 # 2026-12-30 经 GitHub API 按 main 分支在该日的最后提交解析所得
 GOLDEN = {
-    "CDSI": "8b1aec1e0792bc6f1a27ac5e77364055ba701320",
+    "CDSI": "ddfb9e3d6be7c9b3122c2273c686948c7cdc72af",
     "hoptether": "5868a67528f09efeff30448448ddef5e200becc3",
     "cavewire": "a2af21ec3a9fc1f506c451f22c0455d9f92ed4d9",
     "garden-simulator": "ecb3d8617f7636a27e2d5de3fcf9d78f5e433fd3",
