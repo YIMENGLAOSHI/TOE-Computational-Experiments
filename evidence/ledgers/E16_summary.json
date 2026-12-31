@@ -1,0 +1,168 @@
+{
+ "protocol": "E16",
+ "preregistration_sha256": "1daac74d05493ccbd785939e7df78a32c792e9493505e75c256d0417a97dc8a3",
+ "m": 256,
+ "window": [
+  0.0001,
+  0.01
+ ],
+ "coverage_threshold": 1e-06,
+ "families": {
+  "DAG": 40,
+  "DEGEN": 10,
+  "LOOP1": 12,
+  "LOOP2": 12
+ },
+ "claims": {
+  "H1": {
+   "n": 271,
+   "frac_within_10pct": 0.8265682656826568,
+   "median": 0.0027639406405380288,
+   "worst": 0.4691632780854492,
+   "pass": false
+  },
+  "H2": {
+   "n": 128,
+   "frac_within_10pct": 0.34375,
+   "median": 0.21535568593679408,
+   "worst": 8.94584775617912,
+   "pass": false
+  },
+  "H3b": {
+   "n": 78,
+   "frac_ambiguous": 0.6794871794871795,
+   "pass": false
+  },
+  "H3a": {
+   "n": 10,
+   "frac_rules_within_5pct": 1.0,
+   "frac_undecidable": 1.0,
+   "pass": true
+  },
+  "H4": {
+   "LOOP1": 0.0,
+   "LOOP2": 0.0,
+   "pass": false
+  },
+  "H5": {
+   "dominance_acc": 0.28721174004192873,
+   "dominance_n": 477,
+   "merge_acc": 0.6161616161616161,
+   "merge_n": 99,
+   "dag_false_positive_rate": 0.5,
+   "loop_true_positive_rate": 0.4166666666666667,
+   "pass": false
+  }
+ },
+ "controls": {
+  "pinned_sources_do_not_move": true,
+  "no_node_overshoots": true,
+  "every_window_is_fully_interior": false,
+  "coverage_every_graph": false,
+  "classification_is_not_fit": true,
+  "integrator_insensitive": true
+ },
+ "state": "FAIL",
+ "m128_check": [
+  {
+   "tag": "DAG-00",
+   "worst_rel": 0.0016850853329126298
+  },
+  {
+   "tag": "DEGEN-02",
+   "worst_rel": 0.0012212561155068105
+  },
+  {
+   "tag": "LOOP2-11",
+   "worst_rel": 0.0012340287596404637
+  }
+ ],
+ "loop_stats": {
+  "LOOP1": {
+   "graphs": 11,
+   "collapsed": 0,
+   "frac_collapsed": 0.0,
+   "spreads": [
+    0.4888,
+    0.9572,
+    2.4383,
+    0.2118,
+    20.4189,
+    37.874,
+    31.142,
+    6.2507,
+    2.2253,
+    43.7607,
+    3.818
+   ]
+  },
+  "LOOP2": {
+   "graphs": 12,
+   "collapsed": 0,
+   "frac_collapsed": 0.0,
+   "spreads": [
+    26.2315,
+    0.6371,
+    9.0196,
+    0.5508,
+    2.8651,
+    0.0982,
+    1.2341,
+    1.687,
+    0.7521,
+    1.6444,
+    14.5528,
+    0.2717
+   ]
+  },
+  "DAG": {
+   "graphs": 40,
+   "collapsed": 0,
+   "frac_collapsed": 0.0,
+   "spreads": [
+    3.2148,
+    0.7996,
+    56.4727,
+    8.3237,
+    107.7493,
+    19.3714,
+    28.1728,
+    15.8245,
+    24.9484,
+    8.3514,
+    9.8916,
+    1.2636,
+    25.0217,
+    19.9527,
+    0.4404,
+    37.0323,
+    5.274,
+    7.3964,
+    38.1664,
+    10.9539,
+    4.9544,
+    9.3841,
+    4.2525,
+    3.3197,
+    23.5755,
+    40.345,
+    3.1342,
+    3.6481,
+    28.6667,
+    2.3904,
+    2.496,
+    49.4913,
+    2.1979,
+    43.4318,
+    55.5308,
+    1.2312,
+    0.8203,
+    27.3084,
+    4.9488,
+    23.9434
+   ]
+  }
+ },
+ "seconds": 55.3,
+ "note": "E16 has no result_receipt: the four families are generated graphs, not a toe_cx.graphfamilies family, so the E03 Contract baseline does not describe them."
+}

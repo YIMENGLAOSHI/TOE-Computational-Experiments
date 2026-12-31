@@ -127,7 +127,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 171 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 177 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -160,6 +160,10 @@ python3 -m experiments.E13f.run_e13f             # E13f：天花板的"接近速
 python3 -m experiments.E13g.run_e13g             # E13g：同一个根，换单点逐子步——速率是从 0.7 铺到 7.7 的坡度，3.93 只是它经过的一层（FAIL/conjecture_wrong，64 个节点 61 个超 2%）
 python3 -m experiments.E14.run_e14              # E14：一维链上的梯度控制——冻结的窗口预言被否证，但读数指向 b_d 而非 κ；仪器控制把假设写进了仪器（FAIL/tool_wrong，读数作废）
 python3 -m experiments.E14b.run_e14b             # E14b：T 由覆盖规则定、b_d 先算后跑——被驱动节点读到的是自己的松弛系数 b_d（最差 7.2%），2% 架在 κ 上的刀按构造不可能通过（PASS/supported）
+python3 -m experiments.E15.run_e15                # E15：两个父、一条回边——尾部读数跟谁走（四主张 PASS，三格，无回执）
+python3 -m experiments.E16.run_e16 --predict-only  # E16：判别式做成三个纯函数，先只算预言（不碰模型）
+python3 -m experiments.E16.run_e16                # E16：四个种子族 74 图，量判别式自己声明的失效边界（~55 s；判决 FAIL）
+python3 -m experiments.E16b.run_e16b              # E16b：深窗仪器、换新种子复验——F1/F2/F4 站住，F3/F5/F6 塌（~28 s；判决 FAIL）
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
 python -m experiments.E05.run_e05 --mode full           # E05：线性极限复现 onset 前沿（~25 min，含 T1 谱证书）
