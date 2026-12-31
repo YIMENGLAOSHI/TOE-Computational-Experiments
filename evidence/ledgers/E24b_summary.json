@@ -1,0 +1,77 @@
+{
+ "protocol": "E24b",
+ "prereg_sha256": "73a03eb257a087302224bd553ef446f1fb8b0f007e9a3c8e61203464b3149c69",
+ "preregistration_sha256": "73a03eb257a087302224bd553ef446f1fb8b0f007e9a3c8e61203464b3149c69",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "cell": "(1,2.0)",
+ "lengths": [
+  4,
+  5,
+  6
+ ],
+ "families": {
+  "SEG": 4,
+  "TWIN": 4
+ },
+ "claims": {
+  "Y1": {
+   "detected": 4,
+   "n": 4,
+   "pass": true
+  },
+  "Y2": {
+   "missing_pairs": 0,
+   "segments": 12,
+   "n": 4,
+   "pass": true
+  },
+  "Y3": {
+   "acyclic": 4,
+   "n": 4,
+   "pass": true
+  },
+  "Y4": {
+   "x_star_max_mean": 0.9699,
+   "reference_(1,1.0)": 0.9912,
+   "drop": 0.0213,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 1
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "73a03eb257a087302224bd553ef446f1fb8b0f007e9a3c8e61203464b3149c69"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "decide(M, n) takes the matrix only"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "(1,2.0)-0": true
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "kicks_per_graph": 15,
+   "seconds": 36.39
+  }
+ },
+ "state": "PASS",
+ "seconds": 36.39,
+ "note": "operating point opened the other way; leaves never kicked."
+}

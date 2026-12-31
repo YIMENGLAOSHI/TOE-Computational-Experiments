@@ -1,0 +1,114 @@
+{
+ "protocol": "E24",
+ "prereg_sha256": "8e1c1b137b929e4e387b9fd47baec9d65b974718ac7a79c9f57a39f7dfaa4c20",
+ "preregistration_sha256": "8e1c1b137b929e4e387b9fd47baec9d65b974718ac7a79c9f57a39f7dfaa4c20",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "cells": [
+  "(0,1.0)",
+  "(1,1.0)",
+  "(0,0.5)",
+  "(1,0.5)"
+ ],
+ "families": {
+  "SEG": 16,
+  "TWIN": 16
+ },
+ "claims": {
+  "X1": {
+   "cell": "(0,1.0)",
+   "clean": 4,
+   "n": 4,
+   "pass": true
+  },
+  "X2": {
+   "cell": "(1,1.0)",
+   "clean": 3,
+   "n": 4,
+   "pass": false
+  },
+  "X3": {
+   "cell": "(0,0.5)",
+   "graphs_with_holes": 0,
+   "n": 4,
+   "pass": false
+  },
+  "X4": {
+   "detected": 16,
+   "n": 16,
+   "pass": true
+  },
+  "X5": {
+   "acyclic": 16,
+   "n": 16,
+   "pass": true
+  }
+ },
+ "cells_summary": {
+  "(0,1.0)": {
+   "graphs": 4,
+   "holes": 0,
+   "segments": 12,
+   "complete_segments": 12,
+   "x_star_max_mean": 0.9884
+  },
+  "(1,1.0)": {
+   "graphs": 4,
+   "holes": 1,
+   "segments": 12,
+   "complete_segments": 11,
+   "x_star_max_mean": 0.9912
+  },
+  "(0,0.5)": {
+   "graphs": 4,
+   "holes": 0,
+   "segments": 12,
+   "complete_segments": 12,
+   "x_star_max_mean": 0.9942
+  },
+  "(1,0.5)": {
+   "graphs": 4,
+   "holes": 1,
+   "segments": 12,
+   "complete_segments": 11,
+   "x_star_max_mean": 0.9919
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 4
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "8e1c1b137b929e4e387b9fd47baec9d65b974718ac7a79c9f57a39f7dfaa4c20"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "decide(M, n) takes the matrix only"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "(0,1.0)-0": true,
+    "(1,0.5)-0": true
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "kicks_per_graph": 15,
+   "seconds": 101.48
+  }
+ },
+ "state": "FAIL",
+ "seconds": 101.48,
+ "note": "mechanism discrimination; leaves are never kicked (no out-edges)."
+}

@@ -114,7 +114,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 670 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 685 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -127,7 +127,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 193 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 197 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -174,6 +174,8 @@ python3 -m experiments.E21.posthoc_order         # E21 事后：按幅度排序�
 python3 -m experiments.E22.run_e22               # E22：出样族（LxL 环面网格，L-1 条互不相交的 L-环）——有无/序站住，环长的"划分"读法塌（~169 s；判决 FAIL）
 python3 -m experiments.E22.posthoc_blocks        # E22 事后：三种环长读法一起报——划分 3/12、众数块 12/12、最大块 12/12（非预注册）
 python3 -m experiments.E23.run_e23               # E23：环长互不相等的环串联——逐段环长 40/40 读对，而"划分必须不成立"的负向预言被推翻（~54 s；判决 FAIL）
+python3 -m experiments.E24.run_e24               # E24：出边分岔 × 工作点 2×2——孔洞只在有出边的格子里出现，两个预测都塌（~101 s；判决 FAIL）
+python3 -m experiments.E24b.run_e24b             # E24b：把工作点真的拉下来（λ×2），缺失的对一处不剩（~36 s；判决 PASS，余量薄）
 python3 -c "from experiments.E22.decide import decide; print(decide({\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]}, 3))"  # 第三方入口：只吃影响矩阵
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
