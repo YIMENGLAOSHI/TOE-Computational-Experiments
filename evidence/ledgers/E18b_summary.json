@@ -1,0 +1,326 @@
+{
+ "protocol": "E18b",
+ "prereg_sha256": "ef53addb783db83f497ba72d655b7fc7b7d055bf762d2f22afb3a5a7f9c5d68b",
+ "preregistration_sha256": "ef53addb783db83f497ba72d655b7fc7b7d055bf762d2f22afb3a5a7f9c5d68b",
+ "seeds": {
+  "DAG": 16100,
+  "LOOP1": 17100,
+  "LOOP2": 17600
+ },
+ "theta": 1e-09,
+ "eps_ladder": [
+  0.05,
+  0.5,
+  5.0
+ ],
+ "ladder": {
+  "0.05": {
+   "eps": 0.05,
+   "dag_cyclic": 0.0,
+   "loop1_cyclic": 0.4166666666666667,
+   "loop2_cyclic": 0.8333333333333334,
+   "dag_per_graph": {
+    "DAG-00": false,
+    "DAG-01": false,
+    "DAG-02": false,
+    "DAG-03": false,
+    "DAG-04": false,
+    "DAG-05": false,
+    "DAG-06": false,
+    "DAG-07": false,
+    "DAG-08": false,
+    "DAG-09": false,
+    "DAG-10": false,
+    "DAG-11": false,
+    "DAG-12": false,
+    "DAG-13": false,
+    "DAG-14": false,
+    "DAG-15": false,
+    "DAG-16": false,
+    "DAG-17": false,
+    "DAG-18": false,
+    "DAG-19": false,
+    "DAG-20": false,
+    "DAG-21": false,
+    "DAG-22": false,
+    "DAG-23": false,
+    "DAG-24": false,
+    "DAG-25": false,
+    "DAG-26": false,
+    "DAG-27": false,
+    "DAG-28": false,
+    "DAG-29": false,
+    "DAG-30": false,
+    "DAG-31": false,
+    "DAG-32": false,
+    "DAG-33": false,
+    "DAG-34": false,
+    "DAG-35": false,
+    "DAG-36": false,
+    "DAG-37": false,
+    "DAG-38": false,
+    "DAG-39": false
+   },
+   "loop1_per_graph": {
+    "LOOP1-00": true,
+    "LOOP1-01": true,
+    "LOOP1-02": true,
+    "LOOP1-03": true,
+    "LOOP1-04": false,
+    "LOOP1-05": false,
+    "LOOP1-06": false,
+    "LOOP1-07": true,
+    "LOOP1-08": false,
+    "LOOP1-09": false,
+    "LOOP1-10": false,
+    "LOOP1-11": false
+   },
+   "loop2_per_graph": {
+    "LOOP2-00": true,
+    "LOOP2-01": true,
+    "LOOP2-02": true,
+    "LOOP2-03": true,
+    "LOOP2-04": true,
+    "LOOP2-05": true,
+    "LOOP2-06": false,
+    "LOOP2-07": true,
+    "LOOP2-08": true,
+    "LOOP2-09": false,
+    "LOOP2-10": true,
+    "LOOP2-11": true
+   },
+   "n_pairs_dag": 0,
+   "n_pairs_loop1": 20,
+   "n_pairs_loop2": 44
+  },
+  "0.5": {
+   "eps": 0.5,
+   "dag_cyclic": 0.0,
+   "loop1_cyclic": 0.4166666666666667,
+   "loop2_cyclic": 0.8333333333333334,
+   "dag_per_graph": {
+    "DAG-00": false,
+    "DAG-01": false,
+    "DAG-02": false,
+    "DAG-03": false,
+    "DAG-04": false,
+    "DAG-05": false,
+    "DAG-06": false,
+    "DAG-07": false,
+    "DAG-08": false,
+    "DAG-09": false,
+    "DAG-10": false,
+    "DAG-11": false,
+    "DAG-12": false,
+    "DAG-13": false,
+    "DAG-14": false,
+    "DAG-15": false,
+    "DAG-16": false,
+    "DAG-17": false,
+    "DAG-18": false,
+    "DAG-19": false,
+    "DAG-20": false,
+    "DAG-21": false,
+    "DAG-22": false,
+    "DAG-23": false,
+    "DAG-24": false,
+    "DAG-25": false,
+    "DAG-26": false,
+    "DAG-27": false,
+    "DAG-28": false,
+    "DAG-29": false,
+    "DAG-30": false,
+    "DAG-31": false,
+    "DAG-32": false,
+    "DAG-33": false,
+    "DAG-34": false,
+    "DAG-35": false,
+    "DAG-36": false,
+    "DAG-37": false,
+    "DAG-38": false,
+    "DAG-39": false
+   },
+   "loop1_per_graph": {
+    "LOOP1-00": true,
+    "LOOP1-01": true,
+    "LOOP1-02": true,
+    "LOOP1-03": true,
+    "LOOP1-04": false,
+    "LOOP1-05": false,
+    "LOOP1-06": false,
+    "LOOP1-07": true,
+    "LOOP1-08": false,
+    "LOOP1-09": false,
+    "LOOP1-10": false,
+    "LOOP1-11": false
+   },
+   "loop2_per_graph": {
+    "LOOP2-00": true,
+    "LOOP2-01": true,
+    "LOOP2-02": true,
+    "LOOP2-03": true,
+    "LOOP2-04": true,
+    "LOOP2-05": true,
+    "LOOP2-06": false,
+    "LOOP2-07": true,
+    "LOOP2-08": true,
+    "LOOP2-09": false,
+    "LOOP2-10": true,
+    "LOOP2-11": true
+   },
+   "n_pairs_dag": 0,
+   "n_pairs_loop1": 20,
+   "n_pairs_loop2": 44
+  },
+  "5": {
+   "eps": 5.0,
+   "dag_cyclic": 0.0,
+   "loop1_cyclic": 0.4166666666666667,
+   "loop2_cyclic": 0.8333333333333334,
+   "dag_per_graph": {
+    "DAG-00": false,
+    "DAG-01": false,
+    "DAG-02": false,
+    "DAG-03": false,
+    "DAG-04": false,
+    "DAG-05": false,
+    "DAG-06": false,
+    "DAG-07": false,
+    "DAG-08": false,
+    "DAG-09": false,
+    "DAG-10": false,
+    "DAG-11": false,
+    "DAG-12": false,
+    "DAG-13": false,
+    "DAG-14": false,
+    "DAG-15": false,
+    "DAG-16": false,
+    "DAG-17": false,
+    "DAG-18": false,
+    "DAG-19": false,
+    "DAG-20": false,
+    "DAG-21": false,
+    "DAG-22": false,
+    "DAG-23": false,
+    "DAG-24": false,
+    "DAG-25": false,
+    "DAG-26": false,
+    "DAG-27": false,
+    "DAG-28": false,
+    "DAG-29": false,
+    "DAG-30": false,
+    "DAG-31": false,
+    "DAG-32": false,
+    "DAG-33": false,
+    "DAG-34": false,
+    "DAG-35": false,
+    "DAG-36": false,
+    "DAG-37": false,
+    "DAG-38": false,
+    "DAG-39": false
+   },
+   "loop1_per_graph": {
+    "LOOP1-00": true,
+    "LOOP1-01": true,
+    "LOOP1-02": true,
+    "LOOP1-03": true,
+    "LOOP1-04": false,
+    "LOOP1-05": false,
+    "LOOP1-06": false,
+    "LOOP1-07": true,
+    "LOOP1-08": false,
+    "LOOP1-09": false,
+    "LOOP1-10": false,
+    "LOOP1-11": false
+   },
+   "loop2_per_graph": {
+    "LOOP2-00": true,
+    "LOOP2-01": true,
+    "LOOP2-02": true,
+    "LOOP2-03": true,
+    "LOOP2-04": true,
+    "LOOP2-05": true,
+    "LOOP2-06": false,
+    "LOOP2-07": true,
+    "LOOP2-08": true,
+    "LOOP2-09": false,
+    "LOOP2-10": true,
+    "LOOP2-11": true
+   },
+   "n_pairs_dag": 0,
+   "n_pairs_loop1": 20,
+   "n_pairs_loop2": 44
+  }
+ },
+ "claims": {
+  "K1": {
+   "eps": 0.5,
+   "loop1_cyclic": 0.4166666666666667,
+   "dag_cyclic": 0.0,
+   "needs": "loop1 >= 0.75 and dag <= 0.05",
+   "pass": false
+  },
+  "K2": {
+   "loop1_by_eps": {
+    "0.05": 0.4166666666666667,
+    "0.5": 0.4166666666666667,
+    "5": 0.4166666666666667
+   },
+   "loop2_by_eps": {
+    "0.05": 0.8333333333333334,
+    "0.5": 0.8333333333333334,
+    "5": 0.8333333333333334
+   },
+   "pass": true
+  },
+  "K3": {
+   "eps": 5.0,
+   "loop1_cyclic": 0.4166666666666667,
+   "needs": ">= 0.90",
+   "pass": false
+  },
+  "K4": {
+   "dag_by_eps": {
+    "0.05": 0.0,
+    "0.5": 0.0,
+    "5": 0.0
+   },
+   "needs": "<= 0.05 at every eps",
+   "pass": true
+  }
+ },
+ "controls": {
+  "coverage_every_integration": {
+   "ok": true,
+   "worst_end_delta": 0.0
+  },
+  "anchor_reproduces_e18": {
+   "ok": true,
+   "anchor": {
+    "dag_cyclic": 0.0,
+    "loop1_cyclic": 0.4166666666666667,
+    "loop2_cyclic": 0.8333333333333334
+   },
+   "e18": {
+    "dag_cyclic": 0.0,
+    "loop1_cyclic": 0.4166666666666667,
+    "loop2_cyclic": 0.8333333333333334
+   }
+  },
+  "prereg_sha": {
+   "ok": true,
+   "sha256": "ef53addb783db83f497ba72d655b7fc7b7d055bf762d2f22afb3a5a7f9c5d68b"
+  },
+  "gate_sees_no_labels": {
+   "ok": true,
+   "value": "experiments/E18/causal.py, unchanged"
+  },
+  "determinism": {
+   "ok": true,
+   "value": "DAG-00 rerun, M compared"
+  }
+ },
+ "state": "FAIL",
+ "seconds": 273.29,
+ "note": "reuse of E18's families and seeds is disclosed in PREREG 1; this is not an independent replication."
+}

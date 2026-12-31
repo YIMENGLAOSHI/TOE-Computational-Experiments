@@ -1,0 +1,231 @@
+{
+ "protocol": "E18",
+ "prereg_sha256": "9f60ae8b970e8586b692331ce06ea5c0c4d4eb012674f6dc5a94fd725d02de94",
+ "preregistration_sha256": "9f60ae8b970e8586b692331ce06ea5c0c4d4eb012674f6dc5a94fd725d02de94",
+ "seeds": {
+  "DAG": 16100,
+  "LOOP1": 17100,
+  "LOOP2": 17600
+ },
+ "eps": 0.05,
+ "theta": 1e-09,
+ "families": {
+  "DAG": 40,
+  "LOOP1": 12,
+  "LOOP2": 12
+ },
+ "claims": {
+  "H1": {
+   "null_movers_total": 0,
+   "bitwise_total": 64,
+   "n": 64,
+   "pass": true
+  },
+  "H2": {
+   "dag_acyclic_rate": 1.0,
+   "dag_cyclic_rate": 0.0,
+   "n": 40,
+   "threshold": 0.95,
+   "pass": true
+  },
+  "H3": {
+   "loop1_cyclic_rate": 0.4166666666666667,
+   "n": 12,
+   "threshold": 0.75,
+   "pass": false
+  },
+  "H4": {
+   "loop2_cyclic_rate": 0.8333333333333334,
+   "n": 12,
+   "threshold": 0.75,
+   "pass": true
+  },
+  "H5": {
+   "loop1_mutual_pairs_found": 5,
+   "loop1_n": 12,
+   "dag_mutual_pairs": 0,
+   "detail": [
+    {
+     "tag": "LOOP1-00",
+     "wants": [
+      [
+       1,
+       2
+      ]
+     ],
+     "got": [
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "tag": "LOOP1-01",
+     "wants": [
+      [
+       6,
+       9
+      ]
+     ],
+     "got": [
+      [
+       6,
+       9
+      ]
+     ]
+    },
+    {
+     "tag": "LOOP1-02",
+     "wants": [
+      [
+       3,
+       5
+      ]
+     ],
+     "got": [
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "LOOP1-03",
+     "wants": [
+      [
+       1,
+       5
+      ]
+     ],
+     "got": [
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "LOOP1-04",
+     "wants": [
+      [
+       2,
+       5
+      ]
+     ],
+     "got": []
+    },
+    {
+     "tag": "LOOP1-05",
+     "wants": [
+      [
+       2,
+       4
+      ]
+     ],
+     "got": []
+    },
+    {
+     "tag": "LOOP1-06",
+     "wants": [
+      [
+       3,
+       10
+      ]
+     ],
+     "got": []
+    },
+    {
+     "tag": "LOOP1-07",
+     "wants": [
+      [
+       1,
+       5
+      ]
+     ],
+     "got": [
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "LOOP1-08",
+     "wants": [
+      [
+       5,
+       6
+      ]
+     ],
+     "got": []
+    },
+    {
+     "tag": "LOOP1-09",
+     "wants": [
+      [
+       2,
+       3
+      ]
+     ],
+     "got": []
+    },
+    {
+     "tag": "LOOP1-10",
+     "wants": [
+      [
+       3,
+       8
+      ]
+     ],
+     "got": []
+    },
+    {
+     "tag": "LOOP1-11",
+     "wants": [
+      [
+       4,
+       5
+      ]
+     ],
+     "got": []
+    }
+   ],
+   "pass": false
+  }
+ },
+ "controls": {
+  "coverage_every_integration": {
+   "ok": true,
+   "worst_baseline_end": 0.0,
+   "worst_kick_end": 0.0,
+   "fail_tags": []
+  },
+  "separation": {
+   "ok": false,
+   "min_mover_delta": 1.216475328727301e-09,
+   "max_nonmover_delta": 8.460647605528463e-10,
+   "theta": 1e-09,
+   "requires": "max_nonmover == 0.0 exactly and min_mover >= theta"
+  },
+  "prereg_sha": {
+   "ok": true,
+   "sha256": "9f60ae8b970e8586b692331ce06ea5c0c4d4eb012674f6dc5a94fd725d02de94"
+  },
+  "gate_sees_no_labels": {
+   "ok": true,
+   "value": "causal_gate(M, n) only"
+  },
+  "determinism": {
+   "ok": true,
+   "value": "checked in tests/test_e18_causal.py (repeat run, same M)"
+  },
+  "null_kick_bitwise": {
+   "ok": true,
+   "detail": "eps=0 reproduces the baseline bit for bit on every graph"
+  }
+ },
+ "state": "FAIL",
+ "seconds": 90.0,
+ "note": "no result_receipt: family is not a toe_cx.graphfamilies family; evidence stops at prereg + ledger."
+}
