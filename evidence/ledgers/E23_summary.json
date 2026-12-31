@@ -1,0 +1,387 @@
+{
+ "protocol": "E23",
+ "prereg_sha256": "2dd0ddb36d264d84709e21460375e31c480e605190639627be9fd314cdb29855",
+ "preregistration_sha256": "2dd0ddb36d264d84709e21460375e31c480e605190639627be9fd314cdb29855",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "length_sets": [
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   4,
+   5,
+   6
+  ],
+  [
+   3,
+   4,
+   5,
+   6
+  ]
+ ],
+ "families": {
+  "SEG": 12,
+  "CHAIN": 12
+ },
+ "claims": {
+  "W1": {
+   "detected": 12,
+   "n": 12,
+   "pass": true
+  },
+  "W2": {
+   "one_block_per_segment": 12,
+   "n": 12,
+   "pass": true
+  },
+  "W3": {
+   "all_segments_right": 12,
+   "n": 12,
+   "threshold": 10,
+   "per_segment": 40,
+   "segments_total": 40,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-13-1",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-13-2",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-13-3",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-16-0",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-16-1",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-16-2",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-16-3",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-19-0",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-19-1",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-19-2",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "tag": "SEG-19-3",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "W4": {
+   "strict_partition_graphs": 12,
+   "n": 12,
+   "claim": "<=6",
+   "pass": false
+  },
+  "W5": {
+   "acyclic_on_twin": 12,
+   "n": 12,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 2
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "2dd0ddb36d264d84709e21460375e31c480e605190639627be9fd314cdb29855"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "decide(M, n) takes the matrix only"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "SEG-13-0": true,
+    "CHAIN-16-0": true
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "kicks_per_graph": [
+    12,
+    15,
+    18
+   ],
+   "seconds": 54.08
+  }
+ },
+ "state": "FAIL",
+ "seconds": 54.08,
+ "note": "unequal cycle lengths chained in series; structure is by construction."
+}
