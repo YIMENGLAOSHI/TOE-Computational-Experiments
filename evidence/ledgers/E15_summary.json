@@ -1,0 +1,148 @@
+{
+ "T_start": {
+  "LOOP": 64,
+  "MERGE_FAST": 32,
+  "MERGE_SLOW": 48
+ },
+ "T_used": {
+  "LOOP": 72,
+  "MERGE_FAST": 32,
+  "MERGE_SLOW": 72
+ },
+ "commit_at_run": "5869c8ad40789c5351bd645f3ba25ff38a8eaba2",
+ "controls": [
+  {
+   "name": "the_two_parent_chains_read_different_rates",
+   "ok": true
+  },
+  {
+   "name": "the_pinned_sources_do_not_move",
+   "ok": true
+  },
+  {
+   "name": "the_reading_is_integrator_insensitive",
+   "ok": true
+  },
+  {
+   "name": "every_tail_window_is_fully_interior",
+   "ok": true
+  },
+  {
+   "name": "no_node_overshoots",
+   "ok": true
+  },
+  {
+   "name": "every_cell_covers_its_own_steady_state",
+   "ok": true
+  }
+ ],
+ "controls_ok": true,
+ "coverage_worst": {
+  "LOOP": 4.887900548132436e-07,
+  "MERGE_FAST": 7.481087910880748e-10,
+  "MERGE_SLOW": 5.259206386393897e-07
+ },
+ "m": 256,
+ "note": "no signed result_receipt: the three cells are not a graphfamilies family, so the E03 contract base does not describe them; the evidence stands at preregistration + ledger and is labelled as such in reports/E15_receipts.md",
+ "predictions": {
+  "fast_b_own": 5.843031022542083,
+  "fast_b_slave": 0.9000135482996884,
+  "loop_b_local": {
+   "2": 0.5706656498697054,
+   "3": 0.46600434505918886,
+   "4": 0.42468021250603666
+  },
+  "loop_dev_sweep": {
+   "2": 0.18653111139595882,
+   "3": 0.12863050396716802,
+   "4": 0.09443253696183243
+  },
+  "loop_root": 0.2270088366302374,
+  "loop_spread_local": 0.34375380124778854,
+  "slow_b_M1": 0.5843031022542082,
+  "slow_b_max": 0.31763593380621785,
+  "slow_b_min": 0.2866671684479904,
+  "slow_sum_over_min": 2.038263067994888
+ },
+ "preregistration_sha256": "c944a340d5453a1ebca837ce179c856354a45b1d8e8d1bb9569c4b34fe66f43a",
+ "protocol": "E15",
+ "readings": {
+  "LOOP": {
+   "Q1": 0.6508265948501379,
+   "Q2": 0.22692890800070484,
+   "Q3": 0.227087132377631,
+   "Q4": 0.227314268335329
+  },
+  "MERGE_FAST": {
+   "A5": 6.387890620228571,
+   "B5": 0.8456021054117104,
+   "M1": 0.8343747256442584,
+   "M2": 1.1094969358574076,
+   "M3": 2.550028462416935,
+   "M4": 2.878958721812744,
+   "M5": 2.894205010084711,
+   "M6": 2.891089095445569
+  },
+  "MERGE_SLOW": {
+   "A5": 6.387890620228571,
+   "B5": 0.8456007462423296,
+   "M1": 0.583619477068607,
+   "M2": 0.3098736726378773,
+   "M3": 0.29458736135002433,
+   "M4": 0.2904409160936481,
+   "M5": 0.28896567903331105,
+   "M6": 0.28838855203300934
+  }
+ },
+ "seconds": 0.66,
+ "state": "PASS",
+ "verdict": {
+  "H1": {
+   "bar": 0.1,
+   "cell": "MERGE_SLOW",
+   "err_min": 1.0358783331495884,
+   "err_sum": 0.0011699838370939507,
+   "min_rule": 0.2866671684479904,
+   "observed": 0.583619477068607,
+   "pass": true,
+   "predicted": 0.5843031022542082,
+   "sum_over_min": 2.038263067994888
+  },
+  "H2": {
+   "cell": "MERGE_FAST",
+   "err_own": 0.8572017293036288,
+   "err_slave": 0.07293092729485603,
+   "observed": 0.8343747256442584,
+   "own_b": 5.843031022542083,
+   "pass": true,
+   "predicted_slave": 0.9000135482996884
+  },
+  "H3": {
+   "bar": 0.05,
+   "pass": true,
+   "per_node": {
+    "2": 0.18653111139595882,
+    "3": 0.12863050396716802,
+    "4": 0.09443253696183243
+   },
+   "worst_sweep_gap": 0.18653111139595882
+  },
+  "H4": {
+   "bar": 0.05,
+   "err_root": [
+    0.0003520947938373136,
+    0.0003449017604593482,
+    0.0013454617433641693
+   ],
+   "null_spread": 0.34375380124778854,
+   "pass": true,
+   "root": 0.2270088366302374,
+   "spread": 0.001698154448541933,
+   "tails": [
+    0.22692890800070484,
+    0.227087132377631,
+    0.227314268335329
+   ]
+  }
+ }
+}
