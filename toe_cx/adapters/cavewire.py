@@ -15,7 +15,15 @@ import math
 
 UPSTREAM_REPO = "YIMENGLAOSHI/cavewire"
 UPSTREAM_FILE = "tools/tether_physics.py"
-UPSTREAM_PIN = "main@2026-12-25"
+# T1: 上游引用必须是**不可变 commit SHA**。此前为 `main@日期` 标签——同名分支会继续前进，
+# 于是"已固定快照"只是措辞：同一份适配器声明会随上游新提交指向不同代码，
+# 历史实验无法长期复现。日期保留为注释性元数据，不再充当身份。
+UPSTREAM_COMMIT = "a2af21ec3a9fc1f506c451f22c0455d9f92ed4d9"
+UPSTREAM_COMMIT_DATE = "2026-12-25T13:45:50Z"
+UPSTREAM_FILE_BLOBS = {
+    "tools/tether_physics.py": "1b0699256c20b3b3556ffbdc4d55ac24e046298f"
+}
+UPSTREAM_PIN = UPSTREAM_COMMIT
 
 #: name: (value, unit, provenance, note)
 PARAMS = {
@@ -44,7 +52,9 @@ COAX_DB_PER_100M = {2.4e9: 66.0, 900e6: 41.0, 433e6: 29.0, 150e6: 16.0}
 
 def cavewire_provenance() -> dict:
     return {"upstream_repo": UPSTREAM_REPO, "upstream_file": UPSTREAM_FILE,
-            "pinned": UPSTREAM_PIN, "path": "reference_reimplementation",
+            "pinned": UPSTREAM_PIN, "pin_kind": "immutable_commit",
+             "commit_sha": UPSTREAM_COMMIT, "commit_date": UPSTREAM_COMMIT_DATE,
+             "file_blob_sha1": dict(UPSTREAM_FILE_BLOBS), "path": "reference_reimplementation",
             "assumed_parameters": sorted(k for k, v in PARAMS.items() if v[2] == "assumed")}
 
 

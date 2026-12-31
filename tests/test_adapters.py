@@ -164,10 +164,18 @@ class TestAdapterRegistry(unittest.TestCase):
             self.assertIn("pinned", fn())
 
     def test_pinned_table_covers_every_adapter(self):
+        """T1 契约：pin 必须是不可变 commit SHA（40 位十六进制），
+        并逐文件记录当时的 git blob SHA。main@日期 这种可变引用一律不允许。"""
         self.assertEqual(set(adapters.PINNED), {"CDSI", "hoptether", "cavewire",
                                                  "garden-simulator"})
         for name, pin in adapters.PINNED.items():
-            self.assertRegex(pin, r"main@2026-\d\d-\d\d.*\.(py|md)", name)
+            self.assertIsInstance(pin, dict, name)
+            self.assertRegex(pin["commit"], r"^[0-9a-f]{40}$", name)
+            self.assertTrue(pin["files"], name)
+            for path, blob in pin["files"].items():
+                self.assertRegex(blob, r"^[0-9a-f]{40}$", "%s/%s" % (name, path))
+        self.assertNotIn("main@", str(adapters.PINNED),
+                         "PINNED 里不允许再出现可变引用 main@…")
 
 
 if __name__ == "__main__":

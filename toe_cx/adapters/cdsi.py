@@ -25,7 +25,17 @@ import math
 
 UPSTREAM_REPO = "YIMENGLAOSHI/CDSI"
 UPSTREAM_FILES = ("cdsi/mechanics.py", "cdsi/geometry.py", "docs/M1_SYMBOL_CONTRACT.md")
-UPSTREAM_PIN = "main@2026-12-25"
+# T1: 上游引用必须是**不可变 commit SHA**。此前为 `main@日期` 标签——同名分支会继续前进，
+# 于是"已固定快照"只是措辞：同一份适配器声明会随上游新提交指向不同代码，
+# 历史实验无法长期复现。日期保留为注释性元数据，不再充当身份。
+UPSTREAM_COMMIT = "54771ce03a537ceb3085fbe607ad6b60b47d5e56"
+UPSTREAM_COMMIT_DATE = "2026-12-25T13:55:03Z"
+UPSTREAM_FILE_BLOBS = {
+    "cdsi/geometry.py": "11e89a9a41269102bc3182224dbbd46f5acb72e6",
+    "cdsi/mechanics.py": "2b03cd97374b73c360d6f6028c9d4bb3294579ac",
+    "docs/M1_SYMBOL_CONTRACT.md": "3d039c76b2747241e404386c91b3fcc00a1d8e62"
+}
+UPSTREAM_PIN = UPSTREAM_COMMIT
 ZERO_TOL = 1e-10
 CLOSURE_TOL = 1e-12
 
@@ -34,10 +44,14 @@ def cdsi_provenance() -> dict:
     try:                                            # prefer the authoritative upstream code
         import cdsi  # type: ignore  # noqa: F401
         return {"path": "upstream_import", "upstream_repo": UPSTREAM_REPO,
-                "files": list(UPSTREAM_FILES), "pinned": UPSTREAM_PIN}
+                "files": list(UPSTREAM_FILES), "pinned": UPSTREAM_PIN, "pin_kind": "immutable_commit",
+             "commit_sha": UPSTREAM_COMMIT, "commit_date": UPSTREAM_COMMIT_DATE,
+             "file_blob_sha1": dict(UPSTREAM_FILE_BLOBS)}
     except Exception:
         return {"path": "reference_reimplementation", "upstream_repo": UPSTREAM_REPO,
-                "files": list(UPSTREAM_FILES), "pinned": UPSTREAM_PIN,
+                "files": list(UPSTREAM_FILES), "pinned": UPSTREAM_PIN, "pin_kind": "immutable_commit",
+             "commit_sha": UPSTREAM_COMMIT, "commit_date": UPSTREAM_COMMIT_DATE,
+             "file_blob_sha1": dict(UPSTREAM_FILE_BLOBS),
                 "warning": "upstream not importable in this environment; results carry "
                            "model_id suffix .reference and must not be read as CDSI runs"}
 
