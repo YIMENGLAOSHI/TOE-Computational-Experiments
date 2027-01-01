@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 786 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 801 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 217 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 219 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -187,6 +187,7 @@ python3 -m experiments.E30.run_e30               # E30：给读数加逐条噪�
 python3 -m experiments.E31.run_e31               # E31：把噪声改成按行相关（丢行 / 错行）——丢行 4824 复本零误报、存在性 q=0.2 仍 36/36；错行 q=1% 只 6.0%（独立噪声是 57%）；环长等式两臂都 0/12（~131 s；判决 FAIL）
 python3 -m experiments.E32.run_e32               # E32：第三种相关失败——方向翻转（真边记反）——单条翻转 64.8% 就在无环图上造出环，而单条凭空加边也 56.9%（我赌 ≤30%）；环族单翻转 100% 仍"有环"（~152 s；判决 FAIL）
 python3 -m experiments.E33.run_e33               # E33：把误报拆成"恰好 k 条假边 + 漏检率 d"——k=1/2/3 是 56.6/81.6/92.1%，逐格对上并集律 1-(1-0.566)^k；漏检只值 3.1 pp（我赌 ≥10 pp）（~50 s；判决 FAIL）
+python3 -m experiments.E35.run_e35               # E35：误报率能不能在跑之前算出来——零自由参数的闭式 c/N 复现 56.35%（模型 56.71%）、并外推 k=2/3 到 0.85/0.55 pp；但把比例反解回"几条假边"，最坏一格误差 1.24 条（我赌 ≤0.90）（~56 s；判决 FAIL）
 python3 -c "from experiments.E22.decide import decide; print(decide({\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]}, 3))"  # 第三方入口：只吃影响矩阵
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
@@ -242,6 +243,14 @@ E33（见 §4ba）把误报拆开——**恰好 $k$ 条假边**与**漏检率 $d
 - 假边是**并集**不是叠加：$k=1,2,3$ 实测 **56.6 / 81.6 / 92.1 %**，逐格对上 $1-(1-0.566)^k$（81.1 / 91.8）。
 - **漏检几乎不管用**：固定 $k=1$，$d=5\%$ 只把误报压低 **3.1 pp**（我赌 ≥10 pp，FAIL）——删真边拆不掉归路，图太密（$m$ 均值 79.1）。
 - E30 那个 57% 有解（事后）：每图期望 1.32 条假边，按逐图 $K\sim\mathrm{Bin}(132,1\%)$ 平均并集律得 **52.7%**，实测 57.0%。
+
+E35（见 §4bb）换个方向：**不跑就把误报率算出来**。无环图上"加 $u\to v$ 造环"等价于"图里已有 $v\rightsquigarrow u$ 的路"，
+数这种有序对的占比 $c/N$ 就得到零自由参数的闭式 $P_k=1-\binom{N-c}{k}/\binom{N}{k}$：
+
+- $c/N$ 的族均 **0.567**（逐图 0.333–0.835），$k=1$ 实测 **56.35%**，模型 **56.71%**（差 0.36 pp）——那个 0.566 是**算得出来的**。
+- 同一条闭式外推 $k=2,3$：预测 80.09 / 90.39%，实测 **80.94 / 90.94%**（差 0.85 / 0.55 pp），**没有喂过任何数据**。
+- 逐图秩相关 $\rho=0.801$：误报的**大小**由 $c/N$ 决定，不是判据的笼统脾气。
+- 两条 FAIL：$k\ge2$ 上"不放回"修正反而比并集律差 0.24 pp（假边自环的漏项抵消了并集的高估）；把比例**反解**回假边条数，均值 0.318 过线但最坏一格 1.24（$r\to1$ 时 $\hat k$ 的一倍标准差就 0.87——阈值没先估分辨率，设计错）。
 
 ## 已知的自我约束
 

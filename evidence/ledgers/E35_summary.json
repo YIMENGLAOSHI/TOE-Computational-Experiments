@@ -1,0 +1,1341 @@
+{
+ "experiment": "E35",
+ "state": "FAIL",
+ "prereg_sha256": "973fe361091e11bd7c61677132f9db72f2552e0db8857e15c6e401bbf5b13ffe",
+ "preregistration_sha256": "973fe361091e11bd7c61677132f9db72f2552e0db8857e15c6e401bbf5b13ffe",
+ "instrument": {
+  "eps": 0.05,
+  "theta": 1e-09,
+  "replicas": 40,
+  "noise": "exactly k invented edges drawn without replacement"
+ },
+ "model": {
+  "exact": "1 - C(N-c,k)/C(N,k)",
+  "union": "1 - (1-c/N)^k",
+  "c_on": "measured noiseless base M",
+  "free_parameters": 0
+ },
+ "ks": [
+  1,
+  2,
+  3
+ ],
+ "graphs": [
+  {
+   "tag": "TWIN-14-3-0",
+   "n": 14,
+   "N": 103,
+   "c": 53,
+   "p": 0.514563
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "n": 14,
+   "N": 93,
+   "c": 63,
+   "p": 0.677419
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "n": 14,
+   "N": 105,
+   "c": 51,
+   "p": 0.485714
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "n": 14,
+   "N": 97,
+   "c": 62,
+   "p": 0.639175
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "n": 14,
+   "N": 99,
+   "c": 57,
+   "p": 0.575758
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "n": 14,
+   "N": 110,
+   "c": 46,
+   "p": 0.418182
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "n": 14,
+   "N": 106,
+   "c": 50,
+   "p": 0.471698
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "n": 14,
+   "N": 106,
+   "c": 50,
+   "p": 0.471698
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "n": 14,
+   "N": 107,
+   "c": 49,
+   "p": 0.457944
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "n": 14,
+   "N": 92,
+   "c": 65,
+   "p": 0.706522
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "n": 14,
+   "N": 85,
+   "c": 71,
+   "p": 0.835294
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "n": 14,
+   "N": 117,
+   "c": 39,
+   "p": 0.333333
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "n": 16,
+   "N": 133,
+   "c": 84,
+   "p": 0.631579
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "n": 16,
+   "N": 131,
+   "c": 79,
+   "p": 0.603053
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "n": 16,
+   "N": 147,
+   "c": 63,
+   "p": 0.428571
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "n": 16,
+   "N": 132,
+   "c": 88,
+   "p": 0.666667
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "n": 16,
+   "N": 139,
+   "c": 77,
+   "p": 0.553957
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "n": 16,
+   "N": 131,
+   "c": 79,
+   "p": 0.603053
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "n": 16,
+   "N": 122,
+   "c": 88,
+   "p": 0.721311
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "n": 16,
+   "N": 139,
+   "c": 72,
+   "p": 0.517986
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "n": 16,
+   "N": 124,
+   "c": 86,
+   "p": 0.693548
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "n": 16,
+   "N": 129,
+   "c": 81,
+   "p": 0.627907
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "n": 16,
+   "N": 148,
+   "c": 62,
+   "p": 0.418919
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "n": 16,
+   "N": 135,
+   "c": 75,
+   "p": 0.555556
+  }
+ ],
+ "closure_mean_p": 0.567059,
+ "pure_noise_cycles_total": 21,
+ "cells": [
+  {
+   "k": 1,
+   "reps": 960,
+   "detected": 541,
+   "share": 0.5635,
+   "pred_exact": 0.5671,
+   "pred_union": 0.5671,
+   "pure_noise_cycles": 0,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 24,
+     "of": 40,
+     "share": 0.6,
+     "r_clipped": 0.6,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 24,
+     "p": 0.514563,
+     "kh": 1.2679
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 28,
+     "of": 40,
+     "share": 0.7,
+     "r_clipped": 0.7,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 28,
+     "p": 0.677419,
+     "kh": 1.0641
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 15,
+     "of": 40,
+     "share": 0.375,
+     "r_clipped": 0.375,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 15,
+     "p": 0.485714,
+     "kh": 0.7068
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 25,
+     "of": 40,
+     "share": 0.625,
+     "r_clipped": 0.625,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 25,
+     "p": 0.639175,
+     "kh": 0.9622
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 26,
+     "of": 40,
+     "share": 0.65,
+     "r_clipped": 0.65,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 26,
+     "p": 0.575758,
+     "kh": 1.2244
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 16,
+     "of": 40,
+     "share": 0.4,
+     "r_clipped": 0.4,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 16,
+     "p": 0.418182,
+     "kh": 0.9432
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 17,
+     "of": 40,
+     "share": 0.425,
+     "r_clipped": 0.425,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 17,
+     "p": 0.471698,
+     "kh": 0.8673
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 17,
+     "of": 40,
+     "share": 0.425,
+     "r_clipped": 0.425,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 17,
+     "p": 0.471698,
+     "kh": 0.8673
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 22,
+     "of": 40,
+     "share": 0.55,
+     "r_clipped": 0.55,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 22,
+     "p": 0.457944,
+     "kh": 1.3039
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 28,
+     "of": 40,
+     "share": 0.7,
+     "r_clipped": 0.7,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 28,
+     "p": 0.706522,
+     "kh": 0.9821
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 35,
+     "of": 40,
+     "share": 0.875,
+     "r_clipped": 0.875,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 35,
+     "p": 0.835294,
+     "kh": 1.1529
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 18,
+     "of": 40,
+     "share": 0.45,
+     "r_clipped": 0.45,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 18,
+     "p": 0.333333,
+     "kh": 1.4744
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 25,
+     "of": 40,
+     "share": 0.625,
+     "r_clipped": 0.625,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 25,
+     "p": 0.631579,
+     "kh": 0.9823
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 26,
+     "of": 40,
+     "share": 0.65,
+     "r_clipped": 0.65,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 26,
+     "p": 0.603053,
+     "kh": 1.1362
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 18,
+     "of": 40,
+     "share": 0.45,
+     "r_clipped": 0.45,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 18,
+     "p": 0.428571,
+     "kh": 1.0683
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 26,
+     "of": 40,
+     "share": 0.65,
+     "r_clipped": 0.65,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 26,
+     "p": 0.666667,
+     "kh": 0.9556
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 25,
+     "of": 40,
+     "share": 0.625,
+     "r_clipped": 0.625,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 25,
+     "p": 0.553957,
+     "kh": 1.2149
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 23,
+     "of": 40,
+     "share": 0.575,
+     "r_clipped": 0.575,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 23,
+     "p": 0.603053,
+     "kh": 0.9261
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 23,
+     "of": 40,
+     "share": 0.575,
+     "r_clipped": 0.575,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 23,
+     "p": 0.721311,
+     "kh": 0.6697
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 22,
+     "of": 40,
+     "share": 0.55,
+     "r_clipped": 0.55,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 22,
+     "p": 0.517986,
+     "kh": 1.0942
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 24,
+     "of": 40,
+     "share": 0.6,
+     "r_clipped": 0.6,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 24,
+     "p": 0.693548,
+     "kh": 0.7747
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 26,
+     "of": 40,
+     "share": 0.65,
+     "r_clipped": 0.65,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 26,
+     "p": 0.627907,
+     "kh": 1.0619
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 13,
+     "of": 40,
+     "share": 0.325,
+     "r_clipped": 0.325,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 13,
+     "p": 0.418919,
+     "kh": 0.724
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 19,
+     "of": 40,
+     "share": 0.475,
+     "r_clipped": 0.475,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 19,
+     "p": 0.555556,
+     "kh": 0.7946
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "reps": 960,
+   "detected": 777,
+   "share": 0.8094,
+   "pred_exact": 0.8009,
+   "pred_union": 0.7988,
+   "pure_noise_cycles": 10,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 30,
+     "of": 40,
+     "share": 0.75,
+     "r_clipped": 0.75,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 29,
+     "p": 0.514563,
+     "kh": 1.9182
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 38,
+     "of": 40,
+     "share": 0.95,
+     "r_clipped": 0.95,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 38,
+     "p": 0.677419,
+     "kh": 2.6478
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 30,
+     "of": 40,
+     "share": 0.75,
+     "r_clipped": 0.75,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 30,
+     "p": 0.485714,
+     "kh": 2.0847
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 38,
+     "of": 40,
+     "share": 0.95,
+     "r_clipped": 0.95,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 37,
+     "p": 0.639175,
+     "kh": 2.9388
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 32,
+     "of": 40,
+     "share": 0.8,
+     "r_clipped": 0.8,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 31,
+     "p": 0.575758,
+     "kh": 1.877
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 29,
+     "of": 40,
+     "share": 0.725,
+     "r_clipped": 0.725,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 29,
+     "p": 0.418182,
+     "kh": 2.3837
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 28,
+     "of": 40,
+     "share": 0.7,
+     "r_clipped": 0.7,
+     "clipped": false,
+     "pure_noise_cycles": 3,
+     "closed_by_invented": 25,
+     "p": 0.471698,
+     "kh": 1.8868
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 29,
+     "of": 40,
+     "share": 0.725,
+     "r_clipped": 0.725,
+     "clipped": false,
+     "pure_noise_cycles": 3,
+     "closed_by_invented": 26,
+     "p": 0.471698,
+     "kh": 2.0232
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 31,
+     "of": 40,
+     "share": 0.775,
+     "r_clipped": 0.775,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 31,
+     "p": 0.457944,
+     "kh": 2.4358
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 39,
+     "of": 40,
+     "share": 0.975,
+     "r_clipped": 0.975,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 39,
+     "p": 0.706522,
+     "kh": 3.009
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.835294,
+     "kh": 2.4296
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 21,
+     "of": 40,
+     "share": 0.525,
+     "r_clipped": 0.525,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 20,
+     "p": 0.333333,
+     "kh": 1.836
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 35,
+     "of": 40,
+     "share": 0.875,
+     "r_clipped": 0.875,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 35,
+     "p": 0.631579,
+     "kh": 2.0825
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 32,
+     "of": 40,
+     "share": 0.8,
+     "r_clipped": 0.8,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 32,
+     "p": 0.603053,
+     "kh": 1.7419
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 24,
+     "of": 40,
+     "share": 0.6,
+     "r_clipped": 0.6,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 24,
+     "p": 0.428571,
+     "kh": 1.6374
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 33,
+     "of": 40,
+     "share": 0.825,
+     "r_clipped": 0.825,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 33,
+     "p": 0.666667,
+     "kh": 1.5865
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 35,
+     "of": 40,
+     "share": 0.875,
+     "r_clipped": 0.875,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 35,
+     "p": 0.553957,
+     "kh": 2.5757
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 34,
+     "of": 40,
+     "share": 0.85,
+     "r_clipped": 0.85,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 34,
+     "p": 0.603053,
+     "kh": 2.0533
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 39,
+     "of": 40,
+     "share": 0.975,
+     "r_clipped": 0.975,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 39,
+     "p": 0.721311,
+     "kh": 2.8872
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 33,
+     "of": 40,
+     "share": 0.825,
+     "r_clipped": 0.825,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 33,
+     "p": 0.517986,
+     "kh": 2.3883
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 34,
+     "of": 40,
+     "share": 0.85,
+     "r_clipped": 0.85,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 34,
+     "p": 0.693548,
+     "kh": 1.6041
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 30,
+     "of": 40,
+     "share": 0.75,
+     "r_clipped": 0.75,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 30,
+     "p": 0.627907,
+     "kh": 1.4023
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 27,
+     "of": 40,
+     "share": 0.675,
+     "r_clipped": 0.675,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 27,
+     "p": 0.418919,
+     "kh": 2.0704
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 36,
+     "of": 40,
+     "share": 0.9,
+     "r_clipped": 0.9,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 36,
+     "p": 0.555556,
+     "kh": 2.8394
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "reps": 960,
+   "detected": 873,
+   "share": 0.9094,
+   "pred_exact": 0.9039,
+   "pred_union": 0.9013,
+   "pure_noise_cycles": 11,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 31,
+     "of": 40,
+     "share": 0.775,
+     "r_clipped": 0.775,
+     "clipped": false,
+     "pure_noise_cycles": 2,
+     "closed_by_invented": 29,
+     "p": 0.514563,
+     "kh": 2.064
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.677419,
+     "kh": 3.8731
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 34,
+     "of": 40,
+     "share": 0.85,
+     "r_clipped": 0.85,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 34,
+     "p": 0.485714,
+     "kh": 2.8529
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.639175,
+     "kh": 4.2988
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 38,
+     "of": 40,
+     "share": 0.95,
+     "r_clipped": 0.95,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 38,
+     "p": 0.575758,
+     "kh": 3.4938
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 31,
+     "of": 40,
+     "share": 0.775,
+     "r_clipped": 0.775,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 30,
+     "p": 0.418182,
+     "kh": 2.7542
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 29,
+     "of": 40,
+     "share": 0.725,
+     "r_clipped": 0.725,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 28,
+     "p": 0.471698,
+     "kh": 2.0232
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 33,
+     "of": 40,
+     "share": 0.825,
+     "r_clipped": 0.825,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 32,
+     "p": 0.471698,
+     "kh": 2.7316
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 34,
+     "of": 40,
+     "share": 0.85,
+     "r_clipped": 0.85,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 34,
+     "p": 0.457944,
+     "kh": 3.0979
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 39,
+     "of": 40,
+     "share": 0.975,
+     "r_clipped": 0.975,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 39,
+     "p": 0.706522,
+     "kh": 3.009
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.835294,
+     "kh": 2.4296
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 30,
+     "of": 40,
+     "share": 0.75,
+     "r_clipped": 0.75,
+     "clipped": false,
+     "pure_noise_cycles": 3,
+     "closed_by_invented": 27,
+     "p": 0.333333,
+     "kh": 3.419
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 39,
+     "of": 40,
+     "share": 0.975,
+     "r_clipped": 0.975,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 39,
+     "p": 0.631579,
+     "kh": 3.6943
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 38,
+     "of": 40,
+     "share": 0.95,
+     "r_clipped": 0.95,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 38,
+     "p": 0.603053,
+     "kh": 3.2423
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 34,
+     "of": 40,
+     "share": 0.85,
+     "r_clipped": 0.85,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 34,
+     "p": 0.428571,
+     "kh": 3.39
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.666667,
+     "kh": 3.9887
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 38,
+     "of": 40,
+     "share": 0.95,
+     "r_clipped": 0.95,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 37,
+     "p": 0.553957,
+     "kh": 3.7106
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 37,
+     "of": 40,
+     "share": 0.925,
+     "r_clipped": 0.925,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 36,
+     "p": 0.603053,
+     "kh": 2.8035
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.721311,
+     "kh": 3.4297
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 35,
+     "of": 40,
+     "share": 0.875,
+     "r_clipped": 0.875,
+     "clipped": false,
+     "pure_noise_cycles": 1,
+     "closed_by_invented": 34,
+     "p": 0.517986,
+     "kh": 2.8494
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 39,
+     "of": 40,
+     "share": 0.975,
+     "r_clipped": 0.975,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 39,
+     "p": 0.693548,
+     "kh": 3.119
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 40,
+     "of": 40,
+     "share": 1.0,
+     "r_clipped": 0.9875,
+     "clipped": true,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 40,
+     "p": 0.627907,
+     "kh": 4.4325
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 36,
+     "of": 40,
+     "share": 0.9,
+     "r_clipped": 0.9,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 36,
+     "p": 0.418919,
+     "kh": 4.2415
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 38,
+     "of": 40,
+     "share": 0.95,
+     "r_clipped": 0.95,
+     "clipped": false,
+     "pure_noise_cycles": 0,
+     "closed_by_invented": 38,
+     "p": 0.555556,
+     "kh": 3.6942
+    }
+   ]
+  }
+ ],
+ "claims": {
+  "W1": {
+   "pooled_obs": 0.5635,
+   "pooled_pred": 0.5671,
+   "gap": 0.0036,
+   "threshold_gap": 0.05,
+   "in_band": 23,
+   "of_graphs": 24,
+   "threshold_in_band": 20,
+   "band": 0.12,
+   "pass": true
+  },
+  "W2": {
+   "ladder": [
+    {
+     "k": 1,
+     "obs": 0.5635,
+     "pred": 0.5671,
+     "gap": 0.0036
+    },
+    {
+     "k": 2,
+     "obs": 0.8094,
+     "pred": 0.8009,
+     "gap": 0.0085
+    },
+    {
+     "k": 3,
+     "obs": 0.9094,
+     "pred": 0.9039,
+     "gap": 0.0055
+    }
+   ],
+   "threshold_gap": 0.05,
+   "strictly_increasing": true,
+   "pass": true
+  },
+  "W3": {
+   "k_ge_2": [
+    2,
+    3
+   ],
+   "err_exact": 0.007,
+   "err_union": 0.0094,
+   "advantage": 0.0024,
+   "threshold": 0.02,
+   "pass": false
+  },
+  "W4": {
+   "cells_used": 20,
+   "cells_skipped": 28,
+   "clipped_cells": 0,
+   "mean_err": 0.3176,
+   "max_err": 1.2415,
+   "threshold_mean": 0.35,
+   "threshold_max": 0.9,
+   "worst": [
+    {
+     "tag": "TWIN-16-5-2",
+     "k": 3,
+     "kh": 4.2415,
+     "err": 1.2415,
+     "clipped": false
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "k": 2,
+     "kh": 2.8394,
+     "err": 0.8394,
+     "clipped": false
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "k": 2,
+     "kh": 2.5757,
+     "err": 0.5757,
+     "clipped": false
+    }
+   ],
+   "pass": false
+  },
+  "W5": {
+   "rho": 0.8008,
+   "threshold": 0.6,
+   "n": 24,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0,
+   "graphs": 24
+  },
+  "C2_empty_dose": {
+   "ok": true,
+   "reps_per_graph": 5,
+   "residual_false_alarms": 0,
+   "detail": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 0,
+     "of": 5
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 0,
+     "of": 5
+    }
+   ]
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "973fe361091e11bd7c61677132f9db72f2552e0db8857e15c6e401bbf5b13ffe"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e35.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "graph": "TWIN-14-3-3"
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": [],
+   "sums_consistent": true,
+   "checked": 24
+  },
+  "C7_cost": {
+   "seconds": 55.56,
+   "kicks_total": 336,
+   "decide_calls": 2880,
+   "ok": true
+  }
+ }
+}
