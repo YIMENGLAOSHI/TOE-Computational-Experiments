@@ -1,0 +1,1924 @@
+{
+ "experiment": "E32",
+ "state": "FAIL",
+ "prereg_sha256": "3b3ea6a5d2df45c7032ee5112553b1a563cd3c9e097f7367db36c3828176c23d",
+ "preregistration_sha256": "3b3ea6a5d2df45c7032ee5112553b1a563cd3c9e097f7367db36c3828176c23d",
+ "instrument": {
+  "eps": 0.05,
+  "theta": 1e-09,
+  "noise": "direction flip: single-edge probes + per-edge rate f"
+ },
+ "rates": [
+  0.0,
+  0.005,
+  0.01,
+  0.02,
+  0.05
+ ],
+ "replicas": 40,
+ "probe": 40,
+ "family": "A=E23 SEG (12), B=E29 RING (24), T=E29 TWIN (24)",
+ "curves": {
+  "false_alarm": [
+   {
+    "f": 0.0,
+    "reps": 24,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "f": 0.005,
+    "reps": 960,
+    "false_alarms": 222,
+    "share": 0.2313
+   },
+   {
+    "f": 0.01,
+    "reps": 960,
+    "false_alarms": 305,
+    "share": 0.3177
+   },
+   {
+    "f": 0.02,
+    "reps": 960,
+    "false_alarms": 479,
+    "share": 0.499
+   },
+   {
+    "f": 0.05,
+    "reps": 960,
+    "false_alarms": 892,
+    "share": 0.9292
+   }
+  ],
+  "detect": [
+   {
+    "f": 0.0,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "f": 0.005,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "f": 0.01,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "f": 0.02,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "f": 0.05,
+    "graphs": 36,
+    "detected": 36
+   }
+  ],
+  "length_famA": [
+   {
+    "f": 0.0,
+    "right": 12,
+    "of": 12
+   },
+   {
+    "f": 0.005,
+    "right": 12,
+    "of": 12
+   },
+   {
+    "f": 0.01,
+    "right": 12,
+    "of": 12
+   },
+   {
+    "f": 0.02,
+    "right": 12,
+    "of": 12
+   },
+   {
+    "f": 0.05,
+    "right": 3,
+    "of": 12
+   }
+  ],
+  "length_famB": [
+   {
+    "f": 0.0,
+    "right": 4,
+    "of": 24
+   },
+   {
+    "f": 0.005,
+    "right": 4,
+    "of": 24
+   },
+   {
+    "f": 0.01,
+    "right": 4,
+    "of": 24
+   },
+   {
+    "f": 0.02,
+    "right": 4,
+    "of": 24
+   },
+   {
+    "f": 0.05,
+    "right": 4,
+    "of": 24
+   }
+  ]
+ },
+ "probes": [
+  {
+   "kind": "flip",
+   "tag": "SEG-13-0",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-13-0",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-13-1",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-13-1",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-13-2",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-13-2",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-13-3",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-13-3",
+   "fam": "A",
+   "n": 13,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-16-0",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-16-0",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-16-1",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-16-1",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-16-2",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-16-2",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-16-3",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-16-3",
+   "fam": "A",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-19-0",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-19-0",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-19-1",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-19-1",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-19-2",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-19-2",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "SEG-19-3",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "SEG-19-3",
+   "fam": "A",
+   "n": 19,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-3-0",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 40,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-3-0",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 29,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-3-1",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-3-1",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-3-2",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-3-2",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-3-3",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-3-3",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-4-0",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-4-0",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-4-1",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 40,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-4-1",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 30,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-4-2",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-4-2",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-4-3",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 40,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-4-3",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 22,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-5-0",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-5-0",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-5-1",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-5-1",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-5-2",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-5-2",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-14-5-3",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-14-5-3",
+   "fam": "B",
+   "n": 14,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-3-0",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-3-0",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-3-1",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-3-1",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-3-2",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-3-2",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-3-3",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 40,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-3-3",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 28,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-4-0",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-4-0",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-4-1",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-4-1",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-4-2",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-4-2",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-4-3",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-4-3",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-5-0",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-5-0",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-5-1",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-5-1",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-5-2",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-5-2",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "RING-16-5-3",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "add",
+   "tag": "RING-16-5-3",
+   "fam": "B",
+   "n": 16,
+   "trials": 40,
+   "cycles": 40,
+   "keep_k": 0,
+   "share": 1.0
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-3-0",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 26,
+   "keep_k": 0,
+   "share": 0.65
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-3-0",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 23,
+   "keep_k": 0,
+   "share": 0.575
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-3-1",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 29,
+   "keep_k": 0,
+   "share": 0.725
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-3-1",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 29,
+   "keep_k": 0,
+   "share": 0.725
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-3-2",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 25,
+   "keep_k": 0,
+   "share": 0.625
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-3-2",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 24,
+   "keep_k": 0,
+   "share": 0.6
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-3-3",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 28,
+   "keep_k": 0,
+   "share": 0.7
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-3-3",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 25,
+   "keep_k": 0,
+   "share": 0.625
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-4-0",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 26,
+   "keep_k": 0,
+   "share": 0.65
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-4-0",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 29,
+   "keep_k": 0,
+   "share": 0.725
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-4-1",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 19,
+   "keep_k": 0,
+   "share": 0.475
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-4-1",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 13,
+   "keep_k": 0,
+   "share": 0.325
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-4-2",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 24,
+   "keep_k": 0,
+   "share": 0.6
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-4-2",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 21,
+   "keep_k": 0,
+   "share": 0.525
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-4-3",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 22,
+   "keep_k": 0,
+   "share": 0.55
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-4-3",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 15,
+   "keep_k": 0,
+   "share": 0.375
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-5-0",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 28,
+   "keep_k": 0,
+   "share": 0.7
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-5-0",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 19,
+   "keep_k": 0,
+   "share": 0.475
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-5-1",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 24,
+   "keep_k": 0,
+   "share": 0.6
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-5-1",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 22,
+   "keep_k": 0,
+   "share": 0.55
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-5-2",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 25,
+   "keep_k": 0,
+   "share": 0.625
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-5-2",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 33,
+   "keep_k": 0,
+   "share": 0.825
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-14-5-3",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 24,
+   "keep_k": 0,
+   "share": 0.6
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-14-5-3",
+   "fam": "T",
+   "n": 14,
+   "trials": 40,
+   "cycles": 13,
+   "keep_k": 0,
+   "share": 0.325
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-3-0",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 35,
+   "keep_k": 0,
+   "share": 0.875
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-3-0",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 24,
+   "keep_k": 0,
+   "share": 0.6
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-3-1",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 29,
+   "keep_k": 0,
+   "share": 0.725
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-3-1",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 27,
+   "keep_k": 0,
+   "share": 0.675
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-3-2",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 19,
+   "keep_k": 0,
+   "share": 0.475
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-3-2",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 18,
+   "keep_k": 0,
+   "share": 0.45
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-3-3",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 30,
+   "keep_k": 0,
+   "share": 0.75
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-3-3",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 27,
+   "keep_k": 0,
+   "share": 0.675
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-4-0",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 23,
+   "keep_k": 0,
+   "share": 0.575
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-4-0",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 24,
+   "keep_k": 0,
+   "share": 0.6
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-4-1",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 26,
+   "keep_k": 0,
+   "share": 0.65
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-4-1",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 21,
+   "keep_k": 0,
+   "share": 0.525
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-4-2",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 29,
+   "keep_k": 0,
+   "share": 0.725
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-4-2",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 26,
+   "keep_k": 0,
+   "share": 0.65
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-4-3",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 27,
+   "keep_k": 0,
+   "share": 0.675
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-4-3",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 17,
+   "keep_k": 0,
+   "share": 0.425
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-5-0",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 25,
+   "keep_k": 0,
+   "share": 0.625
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-5-0",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 31,
+   "keep_k": 0,
+   "share": 0.775
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-5-1",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 31,
+   "keep_k": 0,
+   "share": 0.775
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-5-1",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 22,
+   "keep_k": 0,
+   "share": 0.55
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-5-2",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 21,
+   "keep_k": 0,
+   "share": 0.525
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-5-2",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 16,
+   "keep_k": 0,
+   "share": 0.4
+  },
+  {
+   "kind": "flip",
+   "tag": "TWIN-16-5-3",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 27,
+   "keep_k": 0,
+   "share": 0.675
+  },
+  {
+   "kind": "add",
+   "tag": "TWIN-16-5-3",
+   "fam": "T",
+   "n": 16,
+   "trials": 40,
+   "cycles": 27,
+   "keep_k": 0,
+   "share": 0.675
+  }
+ ],
+ "claims": {
+  "W1": {
+   "cycles": 622,
+   "trials": 960,
+   "share": 0.6479,
+   "threshold": 0.7,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "cycles": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "cycles": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "cycles": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "cycles": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "cycles": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "cycles": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "cycles": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "cycles": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "cycles": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "cycles": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "cycles": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "cycles": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "cycles": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "cycles": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "cycles": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "cycles": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "cycles": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "cycles": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "cycles": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "cycles": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "cycles": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "cycles": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "cycles": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "cycles": 27,
+     "of": 40
+    }
+   ],
+   "pass": false
+  },
+  "W2": {
+   "cycles": 546,
+   "trials": 960,
+   "share": 0.5687,
+   "threshold": 0.3,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "cycles": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "cycles": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "cycles": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "cycles": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "cycles": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "cycles": 13,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "cycles": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "cycles": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "cycles": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "cycles": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "cycles": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "cycles": 13,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "cycles": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "cycles": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "cycles": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "cycles": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "cycles": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "cycles": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "cycles": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "cycles": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "cycles": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "cycles": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "cycles": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "cycles": 27,
+     "of": 40
+    }
+   ],
+   "pass": false
+  },
+  "W3": {
+   "false_alarms": 892,
+   "reps": 960,
+   "threshold": 0.5,
+   "share": 0.9292,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 39,
+     "of": 40
+    }
+   ],
+   "pass": true
+  },
+  "W4": {
+   "detected": 36,
+   "n": 36,
+   "threshold": 30,
+   "missed": [],
+   "pass": true
+  },
+  "W5": {
+   "right": 4,
+   "of": 24,
+   "threshold": 5,
+   "per_graph": [
+    {
+     "tag": "RING-14-3-0",
+     "keep_k": 40,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-3-1",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-3-2",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-3-3",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-4-0",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-4-1",
+     "keep_k": 40,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-4-2",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-4-3",
+     "keep_k": 40,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-5-0",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-5-1",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-5-2",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-14-5-3",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-3-0",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-3-1",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-3-2",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-3-3",
+     "keep_k": 40,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-4-0",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-4-1",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-4-2",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-4-3",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-5-0",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-5-1",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-5-2",
+     "keep_k": 0,
+     "of": 40
+    },
+    {
+     "tag": "RING-16-5-3",
+     "keep_k": 0,
+     "of": 40
+    }
+   ],
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0,
+   "graphs": 60
+  },
+  "C2_upstream_pin": {
+   "famA_detected": 12,
+   "famA_expected": 12,
+   "famA_segments_right": 12,
+   "famA_segments_expected": 12,
+   "famB_is_k": 4,
+   "famB_expected": 4,
+   "ok": true
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "3b3ea6a5d2df45c7032ee5112553b1a563cd3c9e097f7367db36c3828176c23d"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e32.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "kind": "flip_rate",
+     "identical": true
+    },
+    {
+     "tag": "SEG-13-0",
+     "kind": "flip_one",
+     "identical": true
+    },
+    {
+     "tag": "RING-14-3-1",
+     "kind": "flip_rate",
+     "identical": true
+    },
+    {
+     "tag": "RING-14-3-1",
+     "kind": "flip_one",
+     "identical": true
+    }
+   ]
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 152.47,
+   "kicks_total": 852,
+   "decide_calls": 14460,
+   "ok": true
+  }
+ },
+ "n_graphs": 60,
+ "n_rows": 300
+}

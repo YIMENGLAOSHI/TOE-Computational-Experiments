@@ -1,0 +1,28 @@
+E32: a direction flip - one is enough, and one invented edge is nearly as bad (FAIL on W1/W2)
+
+Third correlated failure E30/E31 both named as untested: the reading files u->v as v->u. Minimal dose,
+same 60 graphs, same seeds:
+
+- W1 FAIL  one flipped edge closes a cycle on 64.8% of the acyclic twins (622/960); I bet >=70%
+- W2 FAIL  one invented edge closes one on 56.9% (546/960); I bet <=30%
+- W3 PASS  false alarms at f=5%: 892/960 = 92.9%
+- W4 PASS  existence on the ring families at f=1%: 36/36
+- W5 PASS  ring readout survives a single flip: 4/24 - but the baseline is 4/24, so this PASS has no
+          discriminating power (my own threshold-setting flaw, disclosed in the receipt)
+
+The line is not "flip vs invented edge" but "does it create a backward edge": in these families the true
+edges only point forward, so about half of the complement is already backward. On the ring families a
+single flip leaves a cycle 100% of the time (480/480, 960/960): the closure supplies another way round.
+
+Dose: twin false alarms 0 / 23.1 / 31.8 / 49.9 / 92.9 %; ring existence 36/36 at every level.
+Cost 152 s, 852 kicks, 14 460 decide calls.
+
+Self-disclosed: (1) implementation error - the f=0 control loop broke on `rep > 0`, so it ran two
+replicas and C2 went red; fixed, whole round re-run, the four headline numbers unchanged, no threshold
+moved. (2) design error - W5's threshold 5/24 against a 4/24 baseline. (3) unexplained coincidence
+noted, not claimed: E30's p=1% was 57.0%, E32's single invented edge 56.9%.
+
+CN: E32 是第三种相关失败（方向翻转）。单条翻转 64.8% 造环、单条凭空加边 56.9%（我赌 ≤30%，错）；
+分界线是"有没有产生后向边"。环族单翻转 100% 仍有环。判决 FAIL（W1、W2）。
+披露：对照档实现错（已整轮重跑）、W5 阈值与基线只差一张图（无判别力）。
+数字同步 765 测试 / 215 项一致性。
