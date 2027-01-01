@@ -1,0 +1,46 @@
+{
+  "figure": "fig4_e33_ladder",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T16:19:07.495793+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_e33.json": "262ca655043255359d0d3fef649ef7dd3ab2b2ce6442aaddf5b4f6783772ab4e"
+  },
+  "git_head": "af222d9b8304177d96c478f442d2a76bb69d0707",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "k=0": 0,
+    "k=1": 56.56,
+    "k=2": 81.56,
+    "k=3": 92.08
+  },
+  "artifacts": {
+    "pdf": "fig4_e33_ladder.pdf",
+    "png": "fig4_e33_ladder.png",
+    "pdf_sha256": "bc64ed1c21733e63fe7595427c262238a1ac7eb6f214254e005d01685cf88c66",
+    "png_sha256": "c6c1f71daebcb48519ce99a27dd1eb17c458bc9c14b79c62636e68ef5d56c77d"
+  },
+  "assertions": [
+    {
+      "check": "keys == ['k=0', 'k=1', 'k=2', 'k=3']",
+      "pass": true,
+      "measured": "['k=0', 'k=1', 'k=2', 'k=3']"
+    },
+    {
+      "check": "equals ['k=0', 'k=1', 'k=2', 'k=3']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "4"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "figure": "fig2_e30_curve",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T16:19:06.949528+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_e30.json": "5ad4888361fc5ec51148c5d3f18ee8bed5a64006fc640a8abff4ecad9da2231c"
+  },
+  "git_head": "af222d9b8304177d96c478f442d2a76bb69d0707",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "0": 0,
+    "1%": 56.98,
+    "2%": 78.12,
+    "5%": 96.88,
+    "10%": 99.38,
+    "20%": 100
+  },
+  "artifacts": {
+    "pdf": "fig2_e30_curve.pdf",
+    "png": "fig2_e30_curve.png",
+    "pdf_sha256": "57ce9137e3c8218b962589630f231e7f7fab508d99b4bdab394646cddb4c2829",
+    "png_sha256": "1e5b4f28ccd9b07dcf0e1aa4c6d0fe91e8770e47d05fa56a576c1ea6ae89514f"
+  },
+  "assertions": [
+    {
+      "check": "keys == ['0', '1%', '2%', '5%', '10%', '20%']",
+      "pass": true,
+      "measured": "['0', '1%', '10%', '2%', '20%', '5%']"
+    },
+    {
+      "check": "equals ['0', '1%', '2%', '5%', '10%', '20%']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "6"
+    }
+  ]
+}

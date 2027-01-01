@@ -1,0 +1,25 @@
+{
+ "figure": "fig1_schematic",
+ "repo_head": "af222d9",
+ "source_sha256": {
+  "facts.json": "78f6fdd9fabb",
+  "fig_e30.json": "5ad4888361fc",
+  "fig_e33.json": "262ca6550432",
+  "fig_invert.json": "8611f090a61c",
+  "fig_pred.json": "c9dd47216c08",
+  "fig_rank.json": "603fbb16cb1e",
+  "fig_three.json": "7878342e16be"
+ },
+ "environment": {
+  "python": "3.13.16",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei"
+ },
+ "measured": {
+  "mechanism": "fake edge closes an existing path"
+ },
+ "assertions": {
+  "mechanism": "PASS"
+ },
+ "note": "bespoke figure (figpipe covers bar/hbar/line/pie only)"
+}

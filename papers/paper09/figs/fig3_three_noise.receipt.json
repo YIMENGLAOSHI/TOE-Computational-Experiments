@@ -1,0 +1,40 @@
+{
+  "figure": "fig3_three_noise",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T16:19:07.228457+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_three.json": "7878342e16be47aa14971523cd6ca1ce8b820d00cde4929e7bc586dd8c326819"
+  },
+  "git_head": "af222d9b8304177d96c478f442d2a76bb69d0707",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "独立翻转 p=1%": 56.98,
+    "按行错位 q=1%": 6.04,
+    "方向翻转 f=1%": 64.79
+  },
+  "artifacts": {
+    "pdf": "fig3_three_noise.pdf",
+    "png": "fig3_three_noise.png",
+    "pdf_sha256": "30ad4205ca39eb610585fd02ebd53e13f1502cc9cf1a07820d7223d2b12328b7",
+    "png_sha256": "4fd52deddd37536b8a959b070d59b834e15d68b008475a85487ad09a6b492499"
+  },
+  "assertions": [
+    {
+      "check": "equals ['独立翻转 p=1%', '按行错位 q=1%', '方向翻转 f=1%']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "3"
+    }
+  ]
+}

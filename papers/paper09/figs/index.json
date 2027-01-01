@@ -1,0 +1,17 @@
+{
+  "figures": [
+    "fig2_e30_curve",
+    "fig3_three_noise",
+    "fig4_e33_ladder"
+  ],
+  "spec": "spec.json",
+  "git_head": "af222d9b8304177d96c478f442d2a76bb69d0707",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "all_gates_pass": true
+}

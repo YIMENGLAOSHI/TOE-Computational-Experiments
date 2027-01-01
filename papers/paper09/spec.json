@@ -1,0 +1,43 @@
+{
+  "figures": [
+    {
+      "name": "fig2_e30_curve",
+      "type": "bar",
+      "source": {"file": "data/fig_e30.json"},
+      "title": "加一点噪声：误报率随 p 一路爬到 100%",
+      "xlabel": "每条有序对的翻转概率 p", "ylabel": "无环孪生的误报率 (%)",
+      "colors": ["#2e6b4f", "#1f4e79", "#1f4e79", "#b02a2a", "#b02a2a", "#b02a2a"],
+      "refline": {"y": 100.0, "label": "100%（永远说有环）"},
+      "assert": [
+        {"keys": ["0", "1%", "2%", "5%", "10%", "20%"]},
+        {"equals": {"0": 0.0, "1%": 56.98, "2%": 78.12, "5%": 96.88, "10%": 99.38, "20%": 100.0}},
+        {"nonempty": true}
+      ]
+    },
+    {
+      "name": "fig3_three_noise",
+      "type": "bar",
+      "source": {"file": "data/fig_three.json"},
+      "title": "三种相关噪声，同一 1% 剂量，三种完全不同的后果",
+      "xlabel": "", "ylabel": "无环孪生的误报率 (%)",
+      "colors": ["#1f4e79", "#2e6b4f", "#b02a2a"],
+      "assert": [
+        {"equals": {"独立翻转 p=1%": 56.98, "按行错位 q=1%": 6.04, "方向翻转 f=1%": 64.79}},
+        {"nonempty": true}
+      ]
+    },
+    {
+      "name": "fig4_e33_ladder",
+      "type": "bar",
+      "source": {"file": "data/fig_e33.json"},
+      "title": "恰好 k 条假边：并集律 1-(1-0.566)^k，不是 k 倍剂量",
+      "xlabel": "凭空加进去的假边条数 k", "ylabel": "无环孪生的误报率 (%)",
+      "colors": ["#2e6b4f", "#1f4e79", "#1f4e79", "#b02a2a"],
+      "assert": [
+        {"keys": ["k=0", "k=1", "k=2", "k=3"]},
+        {"equals": {"k=0": 0.0, "k=1": 56.56, "k=2": 81.56, "k=3": 92.08}},
+        {"nonempty": true}
+      ]
+    }
+  ]
+}
