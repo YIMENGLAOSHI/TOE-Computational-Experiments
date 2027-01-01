@@ -1,0 +1,31 @@
+{
+ "figure": "fig7_ruler",
+ "repo_head": "55e2b7c",
+ "source_sha256": {
+  "facts.json": "f7fc4f7dd9bb",
+  "fig_exists.json": "ae6250c56660",
+  "fig_length.json": "082a9bc8aa2c",
+  "fig_mstar.json": "55aab48fd33e",
+  "fig_price.json": "94a5c1cd4130",
+  "fig_ruler.json": "87a0bb2a43f4",
+  "fig_twins.json": "c594f7811d8a"
+ },
+ "environment": {
+  "python": "3.13.16",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei"
+ },
+ "measured": {
+  "peak_fine": 0.0033,
+  "peak_coarse": 0.013,
+  "theta": 0.1,
+  "coarse_detections": 0
+ },
+ "assertions": {
+  "theta": "PASS",
+  "coarse_detections": "PASS",
+  "peak_fine": "PASS",
+  "peak_coarse": "PASS"
+ },
+ "note": "bespoke figure (figpipe covers bar/hbar/line/pie only)"
+}

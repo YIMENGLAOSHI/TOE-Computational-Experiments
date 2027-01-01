@@ -1,0 +1,41 @@
+{
+  "figure": "fig5_mstar",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T04:09:13.913779+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_mstar.json": "55aab48fd33ef08d1a2c0fe65d2d54e208dd75d4b0f05e3f6999377963a89f64"
+  },
+  "git_head": "unknown",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "m*=2": 27.4,
+    "m*=3": 41.8,
+    "m*=4": 26.7,
+    "m*=5": 4.2
+  },
+  "artifacts": {
+    "pdf": "fig5_mstar.pdf",
+    "png": "fig5_mstar.png",
+    "pdf_sha256": "3f9039de8bd48c2da9569c2faaeafc3aa82bb264fb65e8507825f4dbf32f540f",
+    "png_sha256": "354381ce7dd1f2b33ca90b7e8d76029fd13f247263749098daa7ecea52bdd923"
+  },
+  "assertions": [
+    {
+      "check": "equals ['m*=2', 'm*=3', 'm*=4', 'm*=5']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "4"
+    }
+  ]
+}

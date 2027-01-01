@@ -1,0 +1,33 @@
+{
+ "figure": "fig6_ring_configs",
+ "repo_head": "55e2b7c",
+ "source_sha256": {
+  "facts.json": "f7fc4f7dd9bb",
+  "fig_exists.json": "ae6250c56660",
+  "fig_length.json": "082a9bc8aa2c",
+  "fig_mstar.json": "55aab48fd33e",
+  "fig_price.json": "94a5c1cd4130",
+  "fig_ruler.json": "87a0bb2a43f4",
+  "fig_twins.json": "c594f7811d8a"
+ },
+ "environment": {
+  "python": "3.13.16",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei"
+ },
+ "measured": {
+  "k_disjoint": [
+   3,
+   4
+  ],
+  "union_shared_hub": 7,
+  "E23": 100.0,
+  "E29b_rate": 16.7
+ },
+ "assertions": {
+  "union_shared_hub": "PASS",
+  "E23": "PASS",
+  "E29b_rate": "PASS"
+ },
+ "note": "bespoke figure (figpipe covers bar/hbar/line/pie only)"
+}

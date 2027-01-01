@@ -1,0 +1,67 @@
+{
+  "figures": [
+    {
+      "name": "fig1_existence_rate",
+      "type": "bar",
+      "source": {"file": "data/fig_exists.json"},
+      "title": "存在性：有环就判得出（每族检出率 %）",
+      "xlabel": "实验", "ylabel": "检出率 (%)",
+      "colors": ["#1f4e79", "#1f4e79", "#2e6b4f", "#1f4e79", "#2e6b4f", "#b02a2a"],
+      "refline": {"y": 100.0, "label": "100%"},
+      "assert": [
+        {"equals": {"E22": 100.0, "E23": 100.0, "E25": 100.0, "E26": 100.0, "E29b": 100.0, "E29": 0.0}},
+        {"nonempty": true}
+      ]
+    },
+    {
+      "name": "fig2_length_rate",
+      "type": "bar",
+      "source": {"file": "data/fig_length.json"},
+      "title": "环长读数：块大小 = 构造预期（%）",
+      "xlabel": "实验", "ylabel": "读对比例 (%)",
+      "colors": ["#1f4e79", "#1f4e79", "#1f4e79", "#2e6b4f", "#b02a2a"],
+      "refline": {"y": 100.0, "label": "100%"},
+      "assert": [
+        {"equals": {"E23": 100.0, "E25": 100.0, "E27": 100.0, "E26": 100.0, "E29b": 16.7}},
+        {"nonempty": true}
+      ]
+    },
+    {
+      "name": "fig3_twin_rate",
+      "type": "bar",
+      "source": {"file": "data/fig_twins.json"},
+      "title": "无环孪生：一次也不误报（%）",
+      "xlabel": "实验", "ylabel": "洁净率 (%)",
+      "colors": ["#2e6b4f", "#2e6b4f", "#2e6b4f", "#2e6b4f", "#2e6b4f", "#2e6b4f"],
+      "refline": {"y": 100.0, "label": "100%"},
+      "assert": [
+        {"equals": {"E22": 100.0, "E23": 100.0, "E26": 100.0, "E27": 100.0, "E29b": 100.0, "E29": 100.0}},
+        {"nonempty": true}
+      ]
+    },
+    {
+      "name": "fig4_price",
+      "type": "line",
+      "source": {"file": "data/fig_price.json"},
+      "title": "价格的形状：互推对数随推动预算（12 张图均值）",
+      "xlabel": "探针预算 m", "ylabel": "互推对数",
+      "colors": ["#1f4e79"],
+      "assert": [
+        {"keys": ["m = 2", "m = 3", "m = half", "m = n-1"]},
+        {"equals": {"m = n-1": 63.58}}
+      ]
+    },
+    {
+      "name": "fig5_mstar",
+      "type": "bar",
+      "source": {"file": "data/fig_mstar.json"},
+      "title": "存在性的价格分布（2400 个随机探针顺序，%）",
+      "xlabel": "首次判出有环的预算 m*", "ylabel": "占比 (%)",
+      "colors": ["#c98a2b", "#1f4e79", "#1f4e79", "#5a5a5a"],
+      "assert": [
+        {"equals": {"m*=2": 27.4, "m*=3": 41.8, "m*=4": 26.7, "m*=5": 4.2}},
+        {"nonempty": true}
+      ]
+    }
+  ]
+}

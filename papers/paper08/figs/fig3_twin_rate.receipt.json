@@ -1,0 +1,43 @@
+{
+  "figure": "fig3_twin_rate",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T04:09:13.458301+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_twins.json": "c594f7811d8abfc08a7abc1a9b63c959fe5c41ec8f3d92f50adfe4e687f98f4e"
+  },
+  "git_head": "unknown",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "E22": 100,
+    "E23": 100,
+    "E26": 100,
+    "E27": 100,
+    "E29b": 100,
+    "E29": 100
+  },
+  "artifacts": {
+    "pdf": "fig3_twin_rate.pdf",
+    "png": "fig3_twin_rate.png",
+    "pdf_sha256": "4a6fa63247879f2dca9ee229ec047920d46b8eb7884160e519e8c7c1ac8166e1",
+    "png_sha256": "a4df58c1ed6f6c69b3996802c98f2988e98c482f59da1c721789abb56ae4bc8d"
+  },
+  "assertions": [
+    {
+      "check": "equals ['E22', 'E23', 'E26', 'E27', 'E29b', 'E29']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "6"
+    }
+  ]
+}

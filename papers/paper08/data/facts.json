@@ -1,0 +1,214 @@
+{
+ "repo_head": "55e2b7c",
+ "sources": {},
+ "existence": [
+  {
+   "exp": "E22",
+   "detected": 12,
+   "n": 12,
+   "sha": "cdd200c24e2c",
+   "rate": 100.0
+  },
+  {
+   "exp": "E23",
+   "detected": 12,
+   "n": 12,
+   "sha": "87c76fbca574",
+   "rate": 100.0
+  },
+  {
+   "exp": "E25",
+   "detected": 32,
+   "n": 32,
+   "sha": "a8f29b4952fd",
+   "rate": 100.0
+  },
+  {
+   "exp": "E26",
+   "detected": 12,
+   "n": 12,
+   "sha": "0b19bf961fcd",
+   "rate": 100.0
+  },
+  {
+   "exp": "E29b",
+   "detected": 24,
+   "n": 24,
+   "sha": "7303e8d8d6b2",
+   "rate": 100.0
+  },
+  {
+   "exp": "E29",
+   "detected": 0,
+   "n": 24,
+   "sha": "4d5f31fe1069",
+   "rate": 0.0
+  }
+ ],
+ "length": [
+  {
+   "exp": "E23",
+   "note": "逐段环长，块大小 = 段长",
+   "correct": 40,
+   "n": 40,
+   "sha": "87c76fbca574",
+   "rate": 100.0
+  },
+  {
+   "exp": "E25",
+   "note": "逐段环长，四档工作点",
+   "correct": 96,
+   "n": 96,
+   "sha": "a8f29b4952fd",
+   "rate": 100.0
+  },
+  {
+   "exp": "E27",
+   "note": "全额预算下的逐段环长",
+   "correct": 36,
+   "n": 36,
+   "sha": "2f409a305219",
+   "rate": 100.0
+  },
+  {
+   "exp": "E26",
+   "note": "并块大小 = k1+k2-1",
+   "correct": 12,
+   "n": 12,
+   "sha": "bba6cb4ca019",
+   "rate": 100.0
+  },
+  {
+   "exp": "E29b",
+   "note": "环长 = k（环点散落）",
+   "correct": 4,
+   "n": 24,
+   "sha": "7303e8d8d6b2",
+   "rate": 16.7
+  }
+ ],
+ "twins": [
+  {
+   "exp": "E22",
+   "claim": "V4",
+   "clean": 12,
+   "n": 12,
+   "sha": "1d5e234b98fe",
+   "rate": 100.0
+  },
+  {
+   "exp": "E23",
+   "claim": "W5",
+   "clean": 12,
+   "n": 12,
+   "sha": "b35d359d3cca",
+   "rate": 100.0
+  },
+  {
+   "exp": "E26",
+   "claim": "F4",
+   "clean": 3,
+   "n": 3,
+   "sha": "0b19bf961fcd",
+   "rate": 100.0
+  },
+  {
+   "exp": "E27",
+   "claim": "Q6",
+   "clean": 12,
+   "n": 12,
+   "sha": "2f409a305219",
+   "rate": 100.0
+  },
+  {
+   "exp": "E29b",
+   "claim": "V2",
+   "clean": 24,
+   "n": 24,
+   "sha": "7303e8d8d6b2",
+   "rate": 100.0
+  },
+  {
+   "exp": "E29",
+   "claim": "U2",
+   "clean": 24,
+   "n": 24,
+   "sha": "4d5f31fe1069",
+   "rate": 100.0
+  }
+ ],
+ "price": {
+  "mean_pairs": {
+   "m2": 1.17,
+   "m3": 2.58,
+   "mhalf": 16.92,
+   "mfull": 63.58
+  },
+  "min_pairs": {
+   "m2": 1,
+   "m3": 1,
+   "mhalf": 9,
+   "mfull": 41
+  },
+  "max_pairs": {
+   "m2": 2,
+   "m3": 3,
+   "mhalf": 25,
+   "mfull": 97
+  },
+  "graphs": 12,
+  "sha": "92cb78c4bf00"
+ },
+ "mstar": {
+  "counts": {
+   "2": 657,
+   "3": 1003,
+   "4": 640,
+   "5": 100
+  },
+  "total": 2400,
+  "share": {
+   "2": 27.4,
+   "3": 41.8,
+   "4": 26.7,
+   "5": 4.2
+  },
+  "mean": 3.08,
+  "median": 3,
+  "sha": "a3eedaf06787",
+  "graphs": 12,
+  "orders": 200
+ },
+ "ruler": {
+  "eps_coarse": 0.2,
+  "theta_coarse": 0.1,
+  "detected_coarse": 0,
+  "n_coarse": 24,
+  "peak_fine": 0.0033,
+  "peak_coarse": 0.013,
+  "median": 0.0,
+  "sha": "4d5f31fe1069"
+ },
+ "prereg": {
+  "E22": "bcbc5f86be59",
+  "E23": "2dd0ddb36d26",
+  "E25": "1c208e3a2b40",
+  "E26": "a52e3790e9c5",
+  "E27": "c11752ba80ba",
+  "E28": "30df2e5cc4eb",
+  "E29": "6262e6a2cf96",
+  "E29b": "673cf13f0754"
+ },
+ "verdicts": {
+  "E22": "FAIL",
+  "E23": "FAIL",
+  "E25": "FAIL",
+  "E26": "PASS",
+  "E27": "FAIL",
+  "E28": "PASS",
+  "E29": "FAIL",
+  "E29b": "FAIL"
+ },
+ "n_pass": 2,
+ "n_fail": 6
+}

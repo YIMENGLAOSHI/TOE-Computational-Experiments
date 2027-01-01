@@ -1,0 +1,41 @@
+{
+  "figure": "fig4_price",
+  "type": "line",
+  "generated_at_utc": "2027-01-01T04:09:13.696786+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_price.json": "94a5c1cd41301ecbd0e01b9d909895fa51656b28e825c91c15f9b6706041f1b7"
+  },
+  "git_head": "unknown",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "m = 2": 1.17,
+    "m = 3": 2.58,
+    "m = half": 16.92,
+    "m = n-1": 63.58
+  },
+  "artifacts": {
+    "pdf": "fig4_price.pdf",
+    "png": "fig4_price.png",
+    "pdf_sha256": "fb9a449111060554ee5a93d2f87879768db7b90b01c07fcc8760f22acd166e81",
+    "png_sha256": "03e5df3a037adb5bd5c93f50e613766a2ac82bce2724e67ad9cb25a462d93cd1"
+  },
+  "assertions": [
+    {
+      "check": "keys == ['m = 2', 'm = 3', 'm = half', 'm = n-1']",
+      "pass": true,
+      "measured": "['m = 2', 'm = 3', 'm = half', 'm = n-1']"
+    },
+    {
+      "check": "equals ['m = n-1']",
+      "pass": true,
+      "measured": "all match"
+    }
+  ]
+}

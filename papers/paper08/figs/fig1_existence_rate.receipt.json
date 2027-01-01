@@ -1,0 +1,43 @@
+{
+  "figure": "fig1_existence_rate",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T04:09:13.011582+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_exists.json": "ae6250c566607b00e92b698fb77b97c6d7e33502195565be6ceca4762e4e2e7e"
+  },
+  "git_head": "unknown",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "E22": 100,
+    "E23": 100,
+    "E25": 100,
+    "E26": 100,
+    "E29b": 100,
+    "E29": 0
+  },
+  "artifacts": {
+    "pdf": "fig1_existence_rate.pdf",
+    "png": "fig1_existence_rate.png",
+    "pdf_sha256": "b9d81cc40e37270502aac467cb89a45352cfa124b2b6abdfd4db4f68d39cdd51",
+    "png_sha256": "5c9f3d7c609d742894852510f00104ab15135e90b6153a1c3ffd0f592ad98b84"
+  },
+  "assertions": [
+    {
+      "check": "equals ['E22', 'E23', 'E25', 'E26', 'E29b', 'E29']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "6"
+    }
+  ]
+}

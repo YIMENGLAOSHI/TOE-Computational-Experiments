@@ -1,0 +1,42 @@
+{
+  "figure": "fig2_length_rate",
+  "type": "bar",
+  "generated_at_utc": "2027-01-01T04:09:13.230145+00:00",
+  "style_profile": "classic_academic_rigor",
+  "sources": {
+    "data/fig_length.json": "082a9bc8aa2c5adec7092f0a548170a850d23094597d4e9d90a71abf1aa808bc"
+  },
+  "git_head": "unknown",
+  "environment": {
+    "python": "3.13.16",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "font": "Microsoft YaHei",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "measured": {
+    "E23": 100,
+    "E25": 100,
+    "E27": 100,
+    "E26": 100,
+    "E29b": 16.7
+  },
+  "artifacts": {
+    "pdf": "fig2_length_rate.pdf",
+    "png": "fig2_length_rate.png",
+    "pdf_sha256": "34dc614e65d058775f56eb1d5bdcc793ad91e268108adbcd59a4d97ae19e5e4c",
+    "png_sha256": "47d3baffca20ab70e73cb0bdbfab90bc3610a4a867c91ef1b608cdbc06b81d6c"
+  },
+  "assertions": [
+    {
+      "check": "equals ['E23', 'E25', 'E27', 'E26', 'E29b']",
+      "pass": true,
+      "measured": "all match"
+    },
+    {
+      "check": "nonempty",
+      "pass": true,
+      "measured": "5"
+    }
+  ]
+}
