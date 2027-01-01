@@ -1,0 +1,105 @@
+{
+ "protocol": "E25",
+ "prereg_sha256": "1c208e3a2b40452720be33afae9a80a327a9a2134b302903104e9d6b5c01bd8f",
+ "preregistration_sha256": "1c208e3a2b40452720be33afae9a80a327a9a2134b302903104e9d6b5c01bd8f",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "fanout": 1,
+ "lambdas": [
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "lengths": [
+  4,
+  5,
+  6
+ ],
+ "per_cell": 8,
+ "families": {
+  "SEG": 32,
+  "TWIN": 4
+ },
+ "claims": {
+  "Z1": {
+   "sums_by_lambda": {
+    "1.0": 0,
+    "1.5": 0,
+    "2.0": 0,
+    "3.0": 0
+   },
+   "monotone_nonincreasing": true,
+   "strict_drop_somewhere": false,
+   "pass": false
+  },
+  "Z2": {
+   "missing_pairs_at_3": 0,
+   "graphs": 8,
+   "segments": 24,
+   "pass": true
+  },
+  "Z3": {
+   "detected": 32,
+   "n": 32,
+   "pass": true
+  },
+  "Z4": {
+   "spearman_missing_vs_xstar": 0.0,
+   "n": 32,
+   "pass": false
+  },
+  "Z5": {
+   "acyclic": 4,
+   "n": 4,
+   "pass": true
+  },
+  "Z6": {
+   "x_star_max_mean_by_lambda": {
+    "1.0": 0.9853,
+    "1.5": 0.9776,
+    "2.0": 0.982,
+    "3.0": 0.8353
+   },
+   "drop_1_to_3": 0.15,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 4
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "1c208e3a2b40452720be33afae9a80a327a9a2134b302903104e9d6b5c01bd8f"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "decide(M, n) takes the matrix only"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "(f=1,L=1.0)-0": true,
+    "(f=1,L=3.0)-0": true
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "kicks_per_graph": 15,
+   "seconds": 157.18
+  }
+ },
+ "state": "FAIL",
+ "seconds": 157.18,
+ "note": "operating-point dose-response; leaves never kicked."
+}
