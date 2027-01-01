@@ -1,0 +1,27 @@
+E31: correlated (per-row) noise - same damage, opposite directions (FAIL on W3/W4)
+
+E30's prereg named its own weakest assumption: noise was per-ordered-pair, while a real
+detector fails per row. E31 turns that assumption into the experiment, with two frozen arms:
+
+  arm A  row drop (edges can only disappear)   arm B  row swap (edges move)
+
+- W1 PASS  lost rows never manufacture a cycle: 0 false alarms in 4824 replicas
+- W2 PASS  existence holds under lost rows at q=0.01: 36/36
+- W3 FAIL  the length equality dies at q=1%: 0/12 graphs with every segment right
+- W4 FAIL  swapped rows fire far more slowly than I bet: 6.0% at q=1% (bet was >=20%)
+- W5 PASS  existence under swapped rows at q=0.05: 36/36
+
+Curves: drop false alarm 0/0/0/0/0/0 %, drop detection 36/36 at every level;
+swap false alarm 0/6.0/12.5/29.1/40.4/62.5 %, swap detection 36/36 at every level.
+E30's independent flip at p=1% was 57.0%, so the noise *direction* sets the scale of the
+null-model baseline (57% / 0 / 6%), not its magnitude alone.
+
+Cost 131 s, 852 kicks, 24 120 decide calls, 60 graphs x 6 levels x 2 arms; ledgers
+evidence/ledgers/E31_{summary,raw}.json, receipt reports/E31_receipts.md, tests 11.
+Self-disclosed: W1's denominator in the prereg was mis-stated (5760 vs actual 4824, q=0 is a
+single-replica control); thresholds unchanged.
+
+CN: E31 把 E30 自陈的"逐条独立噪声"弱点做成实验：按行相关的丢行/错行两臂。
+丢行 4824 复本零误报、存在性到 q=0.2 仍 36/36；错行 q=1% 只 6.0%（独立噪声是 57%）；
+环长等式两臂都在 q=1% 归零。判决 FAIL（W3、W4）。另披露预注册里 W1 分母写错。
+数字同步为 754 测试 / 213 项一致性。

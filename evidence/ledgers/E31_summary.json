@@ -1,0 +1,480 @@
+{
+ "experiment": "E31",
+ "state": "FAIL",
+ "prereg_sha256": "0ec3b89cf87a97fa119558ea1832858e7aef2c2698291b3941a64cf3f5e9d693",
+ "preregistration_sha256": "0ec3b89cf87a97fa119558ea1832858e7aef2c2698291b3941a64cf3f5e9d693",
+ "instrument": {
+  "eps": 0.05,
+  "theta": 1e-09,
+  "noise": "per-row: drop (A) or swap (B), prob q"
+ },
+ "levels": [
+  0.0,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "replicas": 40,
+ "arms": [
+  "drop",
+  "swap"
+ ],
+ "family": "A=E23 SEG (12), B=E29 RING (24), T=E29 TWIN (24)",
+ "curves": {
+  "drop_detect": [
+   {
+    "q": 0.0,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.01,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.02,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.05,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.1,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.2,
+    "graphs": 36,
+    "detected": 36
+   }
+  ],
+  "drop_false_alarm": [
+   {
+    "q": 0.0,
+    "reps": 24,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "q": 0.01,
+    "reps": 960,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "q": 0.02,
+    "reps": 960,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "q": 0.05,
+    "reps": 960,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "q": 0.1,
+    "reps": 960,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "q": 0.2,
+    "reps": 960,
+    "false_alarms": 0,
+    "share": 0.0
+   }
+  ],
+  "swap_detect": [
+   {
+    "q": 0.0,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.01,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.02,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.05,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.1,
+    "graphs": 36,
+    "detected": 36
+   },
+   {
+    "q": 0.2,
+    "graphs": 36,
+    "detected": 36
+   }
+  ],
+  "swap_false_alarm": [
+   {
+    "q": 0.0,
+    "reps": 24,
+    "false_alarms": 0,
+    "share": 0.0
+   },
+   {
+    "q": 0.01,
+    "reps": 960,
+    "false_alarms": 58,
+    "share": 0.0604
+   },
+   {
+    "q": 0.02,
+    "reps": 960,
+    "false_alarms": 120,
+    "share": 0.125
+   },
+   {
+    "q": 0.05,
+    "reps": 960,
+    "false_alarms": 279,
+    "share": 0.2906
+   },
+   {
+    "q": 0.1,
+    "reps": 960,
+    "false_alarms": 388,
+    "share": 0.4042
+   },
+   {
+    "q": 0.2,
+    "reps": 960,
+    "false_alarms": 600,
+    "share": 0.625
+   }
+  ]
+ },
+ "claims": {
+  "W1": {
+   "false_alarms": 0,
+   "reps": 4824,
+   "threshold": 0,
+   "per_level": {
+    "0.0": {
+     "reps": 24,
+     "false_alarms": 0
+    },
+    "0.01": {
+     "reps": 960,
+     "false_alarms": 0
+    },
+    "0.02": {
+     "reps": 960,
+     "false_alarms": 0
+    },
+    "0.05": {
+     "reps": 960,
+     "false_alarms": 0
+    },
+    "0.1": {
+     "reps": 960,
+     "false_alarms": 0
+    },
+    "0.2": {
+     "reps": 960,
+     "false_alarms": 0
+    }
+   },
+   "pass": true
+  },
+  "W2": {
+   "detected": 36,
+   "n": 36,
+   "threshold": 35,
+   "missed": [],
+   "pass": true
+  },
+  "W3": {
+   "right": 0,
+   "of": 12,
+   "threshold": 10,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "ok": false
+    },
+    {
+     "tag": "SEG-13-1",
+     "ok": false
+    },
+    {
+     "tag": "SEG-13-2",
+     "ok": false
+    },
+    {
+     "tag": "SEG-13-3",
+     "ok": false
+    },
+    {
+     "tag": "SEG-16-0",
+     "ok": false
+    },
+    {
+     "tag": "SEG-16-1",
+     "ok": false
+    },
+    {
+     "tag": "SEG-16-2",
+     "ok": false
+    },
+    {
+     "tag": "SEG-16-3",
+     "ok": false
+    },
+    {
+     "tag": "SEG-19-0",
+     "ok": false
+    },
+    {
+     "tag": "SEG-19-1",
+     "ok": false
+    },
+    {
+     "tag": "SEG-19-2",
+     "ok": false
+    },
+    {
+     "tag": "SEG-19-3",
+     "ok": false
+    }
+   ],
+   "pass": false
+  },
+  "W4": {
+   "false_alarms": 58,
+   "reps": 960,
+   "threshold": 0.2,
+   "share": 0.0604,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 1,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 1,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 2,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 3,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 1,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 2,
+     "of": 40
+    }
+   ],
+   "pass": false
+  },
+  "W5": {
+   "detected": 36,
+   "n": 36,
+   "threshold": 30,
+   "missed": [],
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0,
+   "graphs": 60
+  },
+  "C2_upstream_pin": {
+   "per_arm": {
+    "drop": {
+     "famA_detected": 12,
+     "famA_expected": 12,
+     "famA_segments_right": 12,
+     "famA_segments_expected": 12,
+     "famB_is_k": 4,
+     "famB_expected": 4,
+     "ok": true
+    },
+    "swap": {
+     "famA_detected": 12,
+     "famA_expected": 12,
+     "famA_segments_right": 12,
+     "famA_segments_expected": 12,
+     "famB_is_k": 4,
+     "famB_expected": 4,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "0ec3b89cf87a97fa119558ea1832858e7aef2c2698291b3941a64cf3f5e9d693"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e31.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "arm": "drop",
+     "q": 0.05,
+     "identical": true
+    },
+    {
+     "tag": "SEG-13-0",
+     "arm": "swap",
+     "q": 0.05,
+     "identical": true
+    },
+    {
+     "tag": "RING-14-3-1",
+     "arm": "drop",
+     "q": 0.05,
+     "identical": true
+    },
+    {
+     "tag": "RING-14-3-1",
+     "arm": "swap",
+     "q": 0.05,
+     "identical": true
+    }
+   ]
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 131.35,
+   "kicks_total": 852,
+   "decide_calls": 24120,
+   "ok": true
+  }
+ },
+ "n_graphs": 60,
+ "n_rows": 720
+}
