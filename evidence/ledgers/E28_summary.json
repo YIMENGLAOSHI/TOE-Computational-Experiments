@@ -1,0 +1,758 @@
+{
+ "experiment": "E28",
+ "state": "PASS",
+ "prereg_sha256": "30df2e5cc4eb446d71e59167f4da3aff9a73bb0f9518c759555bc8738433717d",
+ "preregistration_sha256": "30df2e5cc4eb446d71e59167f4da3aff9a73bb0f9518c759555bc8738433717d",
+ "n_orders": 200,
+ "source_ledger": "evidence/ledgers/E27_raw.json",
+ "source_sha256": "e0961294142c263e626eff21a97e238f0a52cb7b3f4022c29d68bcfd02bc8d5b",
+ "claims": {
+  "R1": {
+   "median_below_half": 12,
+   "n": 12,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "median_m": 3.0,
+     "half": 6
+    },
+    {
+     "tag": "SEG-13-1",
+     "median_m": 3.0,
+     "half": 6
+    },
+    {
+     "tag": "SEG-13-2",
+     "median_m": 3.0,
+     "half": 6
+    },
+    {
+     "tag": "SEG-13-3",
+     "median_m": 3.0,
+     "half": 6
+    },
+    {
+     "tag": "SEG-16-0",
+     "median_m": 3.0,
+     "half": 8
+    },
+    {
+     "tag": "SEG-16-1",
+     "median_m": 3.0,
+     "half": 8
+    },
+    {
+     "tag": "SEG-16-2",
+     "median_m": 3.0,
+     "half": 8
+    },
+    {
+     "tag": "SEG-16-3",
+     "median_m": 3.0,
+     "half": 8
+    },
+    {
+     "tag": "SEG-19-0",
+     "median_m": 3.0,
+     "half": 9
+    },
+    {
+     "tag": "SEG-19-1",
+     "median_m": 3.0,
+     "half": 9
+    },
+    {
+     "tag": "SEG-19-2",
+     "median_m": 3.0,
+     "half": 9
+    },
+    {
+     "tag": "SEG-19-3",
+     "median_m": 3.0,
+     "half": 9
+    }
+   ],
+   "pass": true
+  },
+  "R2": {
+   "median_le4": 12,
+   "n": 12,
+   "threshold": 9,
+   "pass": true
+  },
+  "R3": {
+   "twins_clean_orders": 12,
+   "n": 12,
+   "detections_in_twins": 0,
+   "pass": true
+  },
+  "R4": {
+   "min_at_least_2": 12,
+   "n": 12,
+   "pass": true
+  },
+  "R5": {
+   "graphs_with_m_star_2": 12,
+   "n": 12,
+   "threshold": 3,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-13-1",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-13-2",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-13-3",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-16-0",
+     "k_min": 4,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-16-1",
+     "k_min": 4,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-16-2",
+     "k_min": 4,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-16-3",
+     "k_min": 4,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-19-0",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-19-1",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-19-2",
+     "k_min": 3,
+     "min_m": 2
+    },
+    {
+     "tag": "SEG-19-3",
+     "k_min": 3,
+     "min_m": 2
+    }
+   ],
+   "pass": true
+  },
+  "R6": {
+   "audit_ok": 2,
+   "n": 2,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "order_seed_index": 5,
+     "m_star": 2,
+     "at_m_minus_1": false,
+     "at_m_star": true,
+     "movers_match_offline": true
+    },
+    {
+     "tag": "SEG-16-1",
+     "order_seed_index": 5,
+     "m_star": 3,
+     "at_m_minus_1": false,
+     "at_m_star": true,
+     "movers_match_offline": true
+    }
+   ],
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_ledger": {
+   "ok": true,
+   "e27_raw_sha256": "e0961294142c263e626eff21a97e238f0a52cb7b3f4022c29d68bcfd02bc8d5b"
+  },
+  "C2_induced_consistency": {
+   "ok": true,
+   "note": "induced M_m is a key/column restriction of the stored M; C6 re-derives it by kicking"
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "30df2e5cc4eb446d71e59167f4da3aff9a73bb0f9518c759555bc8738433717d"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "decide() takes M and a count only; tests/test_e28.py pins by AST"
+  },
+  "C5_recompute": {
+   "ok": true
+  },
+  "C6_audit_movers": {
+   "ok": true
+  },
+  "C7_cost": {
+   "seconds": 2.24,
+   "kicks_audit": 8,
+   "ok": true
+  }
+ },
+ "rows": [
+  {
+   "tag": "SEG-13-0",
+   "kind": "SEG",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": 3,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 66,
+    "3": 86,
+    "4": 48
+   }
+  },
+  {
+   "tag": "SEG-13-1",
+   "kind": "SEG",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": 3,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 60,
+    "3": 90,
+    "4": 50
+   }
+  },
+  {
+   "tag": "SEG-13-2",
+   "kind": "SEG",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": 3,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 50,
+    "3": 99,
+    "4": 51
+   }
+  },
+  {
+   "tag": "SEG-13-3",
+   "kind": "SEG",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": 3,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 68,
+    "3": 98,
+    "4": 34
+   }
+  },
+  {
+   "tag": "SEG-16-0",
+   "kind": "SEG",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": 4,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 57,
+    "3": 85,
+    "4": 58
+   }
+  },
+  {
+   "tag": "SEG-16-1",
+   "kind": "SEG",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": 4,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 61,
+    "3": 82,
+    "4": 57
+   }
+  },
+  {
+   "tag": "SEG-16-2",
+   "kind": "SEG",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": 4,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 58,
+    "3": 85,
+    "4": 57
+   }
+  },
+  {
+   "tag": "SEG-16-3",
+   "kind": "SEG",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": 4,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 4,
+   "frac_le4": 1.0,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 60,
+    "3": 90,
+    "4": 50
+   }
+  },
+  {
+   "tag": "SEG-19-0",
+   "kind": "SEG",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": 3,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 5,
+   "frac_le4": 0.885,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 46,
+    "3": 67,
+    "4": 64,
+    "5": 23
+   }
+  },
+  {
+   "tag": "SEG-19-1",
+   "kind": "SEG",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": 3,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 5,
+   "frac_le4": 0.895,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 49,
+    "3": 78,
+    "4": 52,
+    "5": 21
+   }
+  },
+  {
+   "tag": "SEG-19-2",
+   "kind": "SEG",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": 3,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 5,
+   "frac_le4": 0.835,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 42,
+    "3": 62,
+    "4": 63,
+    "5": 33
+   }
+  },
+  {
+   "tag": "SEG-19-3",
+   "kind": "SEG",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": 3,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": 3.0,
+   "min_m": 2,
+   "max_m": 5,
+   "frac_le4": 0.885,
+   "detected": 200,
+   "undetected": 0,
+   "hist": {
+    "2": 40,
+    "3": 81,
+    "4": 56,
+    "5": 23
+   }
+  },
+  {
+   "tag": "CHAIN-13-0",
+   "kind": "CHAIN",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": null,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-13-1",
+   "kind": "CHAIN",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": null,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-13-2",
+   "kind": "CHAIN",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": null,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-13-3",
+   "kind": "CHAIN",
+   "n": 13,
+   "lengths": [
+    3,
+    4,
+    5
+   ],
+   "k_min": null,
+   "nmax": 12,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-16-0",
+   "kind": "CHAIN",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-16-1",
+   "kind": "CHAIN",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-16-2",
+   "kind": "CHAIN",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-16-3",
+   "kind": "CHAIN",
+   "n": 16,
+   "lengths": [
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 15,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-19-0",
+   "kind": "CHAIN",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-19-1",
+   "kind": "CHAIN",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-19-2",
+   "kind": "CHAIN",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  },
+  {
+   "tag": "CHAIN-19-3",
+   "kind": "CHAIN",
+   "n": 19,
+   "lengths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "k_min": null,
+   "nmax": 18,
+   "n_orders": 200,
+   "median_m": null,
+   "min_m": null,
+   "max_m": null,
+   "frac_le4": 0.0,
+   "detected": 0,
+   "undetected": 200,
+   "hist": {}
+  }
+ ],
+ "note": "offline re-analysis of E27's committed matrix, plus a 2-graph kick audit"
+}
