@@ -128,7 +128,7 @@ facts["ruler"] = {"eps_coarse": s29["instrument"]["eps"], "theta_coarse": s29["i
 
 # ---- prereg + verdicts ---------------------------------------------------
 pre, tal = {}, {}
-for exp in ("E22", "E23", "E25", "E26", "E27", "E28", "E29", "E29b"):
+for exp in ("E22", "E23", "E25", "E26", "E27", "E28", "E29", "E29b", "E30"):
     s, _p = rd("%s_summary.json" % exp)
     pre[exp] = (s.get("preregistration_sha256") or s.get("prereg_sha256") or "")[:12]
     tal[exp] = s["state"]
@@ -136,6 +136,21 @@ facts["prereg"] = pre
 facts["verdicts"] = tal
 facts["n_pass"] = sum(1 for v in tal.values() if v == "PASS")
 facts["n_fail"] = sum(1 for v in tal.values() if v == "FAIL")
+
+# ---- E30: the noise round (added after the first draft) -------------------
+e30, _p30 = rd("E30_summary.json")
+alarm = {c["p"]: c["false_alarm_share"] for c in e30["specificity_curve"]}
+curve = {c["p"]: (c["detected"], c["graphs"]) for c in e30["claims"]["W4"]["curve"]}
+facts["noise"] = {
+    "alarm": {"%g" % k: round(v * 100, 1) if v is not None else None for k, v in alarm.items()},
+    "detect": {"%g" % k: {"hit": v[0], "n": v[1]} for k, v in curve.items()},
+    "state": e30["state"],
+    "twin_reps": e30["claims"]["W2"]["reps"],
+    "twin_fired": e30["claims"]["W2"]["false_alarms"],
+    "famA_p01": e30["claims"]["W3"]["famA_per_level"]["0.01"]["right"],
+    "famB_p01": e30["claims"]["W3"]["famB_per_level"]["0.01"]["same"],
+    "prereg": e30["prereg_sha256"][:12],
+}
 
 OUT.mkdir(exist_ok=True)
 (OUT / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -160,3 +175,4 @@ print("length   ", [(e["exp"], e["correct"], e["n"], e["rate"]) for e in length]
 print("twins    ", [(e["exp"], e["clean"], e["n"], e["rate"]) for e in tw])
 print("price    ", facts["price"]["mean_pairs"], facts["price"]["min_pairs"], facts["price"]["max_pairs"])
 print("mstar    ", facts["mstar"]["share"], facts["mstar"]["mean"], facts["mstar"]["total"])
+print("noise    ", facts["noise"]["alarm"], facts["noise"]["detect"], facts["noise"]["state"])

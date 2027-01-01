@@ -45,6 +45,16 @@ TOK = {
 for k, v in facts["prereg"].items():
     TOK["pre_%s" % k] = v
 
+NZ = facts["noise"]
+AL = NZ["alarm"]
+TOK["a0"], TOK["a1"], TOK["a2"], TOK["a5"] = AL["0"], AL["0.01"], AL["0.02"], AL["0.05"]
+TOK["a10"], TOK["a20"] = AL["0.1"], AL["0.2"]
+D02 = NZ["detect"]["0.02"]
+TOK["d_pct"] = "%.0f" % (100.0 * D02["hit"] / D02["n"])
+TOK["d_hit"], TOK["d_n"] = str(D02["hit"]), str(D02["n"])
+TOK["twfire"], TOK["twreps"] = str(NZ["twin_fired"]), str(NZ["twin_reps"])
+TOK["famA01"], TOK["famB01"] = str(NZ["famA_p01"]), str(NZ["famB_p01"])
+
 
 def fill(s):
     def sub(m):

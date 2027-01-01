@@ -1,0 +1,14 @@
+paper 08 rev.: add §7.1 noise bound from E30 (13 pages, 7 tables)
+
+- §7.1 "噪声下的界": row-wise independent edge noise, p in {0,0.01,0.02,0.05,0.10,0.20},
+  40 replicas per graph; table of two curves (cycle detection 100% at every level;
+  twin false-alarm 0/57.0/78.1/96.9/99.4/100%)
+- §8 adds E30 as the ninth round (FAIL) and the E30 implementation-error rerun
+- abstract / §9 "不声称" / §10 counts / appendix table numbers synced
+- all noise numbers come from evidence/ledgers/E30_summary.json via extract_data.py
+  (facts["noise"]); no hand-typed figures; repo_head now fee01be
+- papers/paper08/README.md and root README / PROGRAM_STATUS updated to the new
+  page/table count and the "always says cycle" conclusion
+
+CN: 论文 08 修订：补第 7.1 节噪声界（E30），13 页 7 表；诚实清单加第九轮；
+README 与 PROGRAM_STATUS 同步口径。
