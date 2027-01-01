@@ -1,0 +1,26 @@
+# Line endings are part of the evidence chain here.
+#
+# Reason (observed on a Windows checkout, 2027-01-01): an editor/sync process
+# rewrote experiments/E01/PREREGISTRATION.md from LF to CRLF. That changed the
+# file's SHA-256, which is frozen into every E01 contract as
+# prediction_freeze.preregistration_sha256 - so receipts would be refused as
+# "preregistration edited after the run", and committing the flip would look
+# exactly like post-hoc tampering with a frozen protocol.
+#
+# Forcing LF means an accidental CRLF conversion on any clone produces no diff
+# and cannot silently alter a frozen hash.
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+*.sh text eol=lf
+
+# Never normalise binary artefacts.
+*.png binary
+*.jpg binary
+*.npz binary
+*.gz binary
