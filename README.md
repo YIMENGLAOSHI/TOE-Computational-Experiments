@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 733 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 743 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 209 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 211 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -183,6 +183,7 @@ python3 -m experiments.E27.run_e27               # E27：读数的价格——�
 python3 -m experiments.E28.run_e28               # E28：存在性值多少次推动——中位 3 次、范围 2–5，与环大小和规模都无关；孪生 2400/2400 不误报（~2 s；判决 PASS）
 python3 -m experiments.E29.run_e29               # E29：把尺换粗（ε=0.2、θ=10%）——整轮归零，判据只能读到"变了一点点"（~107 s；判决 FAIL）
 python3 -m experiments.E29b.run_e29b             # E29b：只换族（环点散落 + 噪声边）——存在性 24/24，环长塌成 4/24：读的是闭环闭包（~100 s；判决 FAIL）
+python3 -m experiments.E30.run_e30               # E30：给读数加逐条噪声——存在性 36/36 六档不变，孪生误报 p=1% 就 57%、p=20% 到 100%：判据不再区分"有环"与"有噪声"（~128 s；判决 FAIL）
 python3 -c "from experiments.E22.decide import decide; print(decide({\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]}, 3))"  # 第三方入口：只吃影响矩阵
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
@@ -215,6 +216,9 @@ D3 为可选域后端（scipy / mujoco），不参与核心裁决。
 
 八轮预注册实验两 PASS（E26、E28）六 FAIL，失败原因与两次公开撤回都写在正文与 `reports/E2*_receipts.md` 里；
 本仓不因论文需要而改任何判据、阈值或断言。
+
+论文留下的那条"抗噪性尚未测量"已在 E30 里填了第一笔（见 §4ax）：逐条噪声下，$p=1\%$ 时 24 张无环孪生
+有 57% 被读成有环，而存在性一档没掉——**判据不是变瞎，是变成"永远说有环"**。真数据上用它必须先带零模型基线。
 
 ## 已知的自我约束
 

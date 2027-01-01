@@ -1,0 +1,398 @@
+{
+ "experiment": "E30",
+ "state": "FAIL",
+ "prereg_sha256": "612f16d2c8795073a186a1d248789477e52a3d0c387586fcd44cc111d12e31a3",
+ "preregistration_sha256": "612f16d2c8795073a186a1d248789477e52a3d0c387586fcd44cc111d12e31a3",
+ "instrument": {
+  "eps": 0.05,
+  "theta": 1e-09,
+  "noise": "per-ordered-pair flip, prob p"
+ },
+ "levels": [
+  0.0,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "replicas": 40,
+ "specificity_curve": [
+  {
+   "p": 0.0,
+   "graphs": 24,
+   "reps": 24,
+   "false_alarms": 0,
+   "false_alarm_share": 0.0
+  },
+  {
+   "p": 0.01,
+   "graphs": 24,
+   "reps": 960,
+   "false_alarms": 547,
+   "false_alarm_share": 0.5698
+  },
+  {
+   "p": 0.02,
+   "graphs": 24,
+   "reps": 960,
+   "false_alarms": 750,
+   "false_alarm_share": 0.7812
+  },
+  {
+   "p": 0.05,
+   "graphs": 24,
+   "reps": 960,
+   "false_alarms": 930,
+   "false_alarm_share": 0.9688
+  },
+  {
+   "p": 0.1,
+   "graphs": 24,
+   "reps": 960,
+   "false_alarms": 954,
+   "false_alarm_share": 0.9938
+  },
+  {
+   "p": 0.2,
+   "graphs": 24,
+   "reps": 960,
+   "false_alarms": 960,
+   "false_alarm_share": 1.0
+  }
+ ],
+ "family": "A=E23 SEG (12), B=E29 RING (24), T=E29 TWIN (24)",
+ "claims": {
+  "W1": {
+   "ok": 36,
+   "n": 36,
+   "threshold": 34,
+   "level": 0.02,
+   "per_level": {
+    "0.0": {
+     "detected": 36,
+     "of": 36
+    },
+    "0.01": {
+     "detected": 36,
+     "of": 36
+    },
+    "0.02": {
+     "detected": 36,
+     "of": 36
+    },
+    "0.05": {
+     "detected": 36,
+     "of": 36
+    },
+    "0.1": {
+     "detected": 36,
+     "of": 36
+    },
+    "0.2": {
+     "detected": 36,
+     "of": 36
+    }
+   },
+   "missed": [],
+   "pass": true
+  },
+  "W2": {
+   "false_alarms": 547,
+   "reps": 960,
+   "share": 0.5698,
+   "threshold": 0.05,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 13,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 20,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 27,
+     "of": 40
+    }
+   ],
+   "pass": false
+  },
+  "W3": {
+   "famA_per_level": {
+    "0.01": {
+     "right": 0,
+     "of": 12
+    },
+    "0.02": {
+     "right": 0,
+     "of": 12
+    }
+   },
+   "famB_per_level": {
+    "0.01": {
+     "same": 24,
+     "of": 24
+    },
+    "0.02": {
+     "same": 22,
+     "of": 24
+    }
+   },
+   "famA_threshold": 11,
+   "famB_threshold": 22,
+   "famB_changed": [
+    {
+     "tag": "RING-14-4-1",
+     "p": 0.02,
+     "best": 0,
+     "base": 4
+    },
+    {
+     "tag": "RING-14-4-3",
+     "p": 0.02,
+     "best": 0,
+     "base": 4
+    }
+   ],
+   "famA_pass": false,
+   "famB_pass": true,
+   "pass": false
+  },
+  "W4": {
+   "curve": [
+    {
+     "p": 0.0,
+     "graphs": 36,
+     "detected": 36,
+     "share": 1.0
+    },
+    {
+     "p": 0.01,
+     "graphs": 36,
+     "detected": 36,
+     "share": 1.0
+    },
+    {
+     "p": 0.02,
+     "graphs": 36,
+     "detected": 36,
+     "share": 1.0
+    },
+    {
+     "p": 0.05,
+     "graphs": 36,
+     "detected": 36,
+     "share": 1.0
+    },
+    {
+     "p": 0.1,
+     "graphs": 36,
+     "detected": 36,
+     "share": 1.0
+    },
+    {
+     "p": 0.2,
+     "graphs": 36,
+     "detected": 36,
+     "share": 1.0
+    }
+   ],
+   "steps": [
+    {
+     "from": 0.0,
+     "to": 0.01,
+     "ok": true
+    },
+    {
+     "from": 0.01,
+     "to": 0.02,
+     "ok": true
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "ok": true
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "ok": true
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  "W5": {
+   "detected": 36,
+   "n": 36,
+   "threshold": 18,
+   "share": 1.0,
+   "pass": false
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0,
+   "graphs": 60
+  },
+  "C2_upstream_pin": {
+   "famA_detected": 12,
+   "famA_expected": 12,
+   "famA_segments_right": 12,
+   "famA_segments_expected": 12,
+   "famB_is_k": 4,
+   "famB_expected": 4,
+   "ok": true
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "612f16d2c8795073a186a1d248789477e52a3d0c387586fcd44cc111d12e31a3"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e30.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "p": 0.05,
+     "identical": true
+    },
+    {
+     "tag": "RING-14-3-1",
+     "p": 0.05,
+     "identical": true
+    }
+   ]
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 127.73,
+   "kicks_total": 852,
+   "decide_calls": 14400,
+   "ok": true
+  }
+ },
+ "n_graphs": 60,
+ "n_rows": 360
+}
