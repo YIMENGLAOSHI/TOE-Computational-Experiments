@@ -1,0 +1,181 @@
+{
+ "protocol": "E26",
+ "prereg_sha256": "a52e3790e9c58a6b6615872f531b60b0a5775ef49fe77a9a932a0fa0567b2099",
+ "preregistration_sha256": "a52e3790e9c58a6b6615872f531b60b0a5775ef49fe77a9a932a0fa0567b2099",
+ "eps": 0.05,
+ "theta": 1e-09,
+ "pairs": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   6
+  ]
+ ],
+ "families": {
+  "FIG": 12,
+  "OPEN": 3
+ },
+ "claims": {
+  "F1": {
+   "detected": 12,
+   "n": 12,
+   "pass": true
+  },
+  "F2": {
+   "merged": 12,
+   "n": 12,
+   "threshold": 10,
+   "detail": [
+    {
+     "tag": "FIG-33-0",
+     "union_size": 5,
+     "block_sizes": [
+      5
+     ]
+    },
+    {
+     "tag": "FIG-33-1",
+     "union_size": 5,
+     "block_sizes": [
+      5
+     ]
+    },
+    {
+     "tag": "FIG-33-2",
+     "union_size": 5,
+     "block_sizes": [
+      5
+     ]
+    },
+    {
+     "tag": "FIG-33-3",
+     "union_size": 5,
+     "block_sizes": [
+      5
+     ]
+    },
+    {
+     "tag": "FIG-35-0",
+     "union_size": 7,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "FIG-35-1",
+     "union_size": 7,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "FIG-35-2",
+     "union_size": 7,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "FIG-35-3",
+     "union_size": 7,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "FIG-46-0",
+     "union_size": 9,
+     "block_sizes": [
+      9
+     ]
+    },
+    {
+     "tag": "FIG-46-1",
+     "union_size": 9,
+     "block_sizes": [
+      9
+     ]
+    },
+    {
+     "tag": "FIG-46-2",
+     "union_size": 9,
+     "block_sizes": [
+      9
+     ]
+    },
+    {
+     "tag": "FIG-46-3",
+     "union_size": 9,
+     "block_sizes": [
+      9
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "F3": {
+   "no_single_cycle_block": 12,
+   "n": 12,
+   "threshold": 10,
+   "pass": true
+  },
+  "F4": {
+   "acyclic": 3,
+   "n": 3,
+   "pass": true
+  },
+  "F5": {
+   "witness_nonempty": 12,
+   "n": 12,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "n": 3
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "a52e3790e9c58a6b6615872f531b60b0a5775ef49fe77a9a932a0fa0567b2099"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "value": "decide(M, n) takes the matrix only"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": {
+    "FIG-33-0": true,
+    "FIG-46-1": true
+   }
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "fail_tags": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "kicks_per_graph": [
+    5,
+    7,
+    9
+   ],
+   "seconds": 8.83
+  }
+ },
+ "state": "PASS",
+ "seconds": 8.83,
+ "note": "two cycles sharing exactly one hub; structure by construction."
+}
