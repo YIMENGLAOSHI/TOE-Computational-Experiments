@@ -1,0 +1,476 @@
+{
+ "experiment": "E29b",
+ "state": "FAIL",
+ "prereg_sha256": "673cf13f0754d93f9be86d17a3b17d937c86a7b1a6e44839e6889c3dfa87c07d",
+ "preregistration_sha256": "673cf13f0754d93f9be86d17a3b17d937c86a7b1a6e44839e6889c3dfa87c07d",
+ "instrument": {
+  "eps": 0.05,
+  "theta": 1e-09
+ },
+ "family": "E29b planted_ring (RING / TWIN), E23 SEG cross-check",
+ "claims": {
+  "V1": {
+   "detected": 24,
+   "n": 24,
+   "pass": true
+  },
+  "V2": {
+   "clean": 24,
+   "n": 24,
+   "pass": true
+  },
+  "V3": {
+   "right": 4,
+   "n": 24,
+   "threshold": 22,
+   "detail": [
+    {
+     "tag": "RING-14-3-0",
+     "k": 3,
+     "best_on_ring": 3,
+     "block_sizes": [
+      3
+     ]
+    },
+    {
+     "tag": "RING-14-3-1",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": [
+      9
+     ]
+    },
+    {
+     "tag": "RING-14-3-2",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "RING-14-3-3",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": [
+      9
+     ]
+    },
+    {
+     "tag": "RING-14-4-0",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": [
+      6
+     ]
+    },
+    {
+     "tag": "RING-14-4-1",
+     "k": 4,
+     "best_on_ring": 4,
+     "block_sizes": [
+      4
+     ]
+    },
+    {
+     "tag": "RING-14-4-2",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": [
+      8
+     ]
+    },
+    {
+     "tag": "RING-14-4-3",
+     "k": 4,
+     "best_on_ring": 4,
+     "block_sizes": [
+      4
+     ]
+    },
+    {
+     "tag": "RING-14-5-0",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      8
+     ]
+    },
+    {
+     "tag": "RING-14-5-1",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      11
+     ]
+    },
+    {
+     "tag": "RING-14-5-2",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      8
+     ]
+    },
+    {
+     "tag": "RING-14-5-3",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      8
+     ]
+    },
+    {
+     "tag": "RING-16-3-0",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": [
+      9
+     ]
+    },
+    {
+     "tag": "RING-16-3-1",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": [
+      6
+     ]
+    },
+    {
+     "tag": "RING-16-3-2",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "RING-16-3-3",
+     "k": 3,
+     "best_on_ring": 3,
+     "block_sizes": [
+      3
+     ]
+    },
+    {
+     "tag": "RING-16-4-0",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": [
+      12
+     ]
+    },
+    {
+     "tag": "RING-16-4-1",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "RING-16-4-2",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": [
+      13
+     ]
+    },
+    {
+     "tag": "RING-16-4-3",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "RING-16-5-0",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      12
+     ]
+    },
+    {
+     "tag": "RING-16-5-1",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      7
+     ]
+    },
+    {
+     "tag": "RING-16-5-2",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      6
+     ]
+    },
+    {
+     "tag": "RING-16-5-3",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": [
+      9
+     ]
+    }
+   ],
+   "pass": false
+  },
+  "V4": {
+   "no_fake": 24,
+   "n": 24,
+   "pass": true
+  },
+  "V5": {
+   "segments_ok": 6,
+   "n": 6,
+   "segments": 20,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      3,
+      4,
+      5
+     ],
+     "ok": true,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-13-2",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      3,
+      4,
+      5
+     ],
+     "ok": true,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-16-0",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      4,
+      5,
+      6
+     ],
+     "ok": true,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-16-3",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      4,
+      5,
+      6
+     ],
+     "ok": true,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-19-1",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "ok": true,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-19-2",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "ok": true,
+     "coverage_ok": true
+    }
+   ],
+   "pass": true
+  },
+  "V6": {
+   "median_le5": 22,
+   "n": 24,
+   "threshold": 20,
+   "detail": [
+    {
+     "tag": "RING-14-3-0",
+     "median_m": 8.0
+    },
+    {
+     "tag": "RING-14-3-1",
+     "median_m": 2.0
+    },
+    {
+     "tag": "RING-14-3-2",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-14-3-3",
+     "median_m": 3.5
+    },
+    {
+     "tag": "RING-14-4-0",
+     "median_m": 4.0
+    },
+    {
+     "tag": "RING-14-4-1",
+     "median_m": 5.0
+    },
+    {
+     "tag": "RING-14-4-2",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-14-4-3",
+     "median_m": 5.0
+    },
+    {
+     "tag": "RING-14-5-0",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-14-5-1",
+     "median_m": 2.0
+    },
+    {
+     "tag": "RING-14-5-2",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-14-5-3",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-16-3-0",
+     "median_m": 4.0
+    },
+    {
+     "tag": "RING-16-3-1",
+     "median_m": 5.0
+    },
+    {
+     "tag": "RING-16-3-2",
+     "median_m": 4.0
+    },
+    {
+     "tag": "RING-16-3-3",
+     "median_m": 8.5
+    },
+    {
+     "tag": "RING-16-4-0",
+     "median_m": 4.0
+    },
+    {
+     "tag": "RING-16-4-1",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-16-4-2",
+     "median_m": 2.0
+    },
+    {
+     "tag": "RING-16-4-3",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-16-5-0",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-16-5-1",
+     "median_m": 3.0
+    },
+    {
+     "tag": "RING-16-5-2",
+     "median_m": 4.5
+    },
+    {
+     "tag": "RING-16-5-3",
+     "median_m": 3.0
+    }
+   ],
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "checked": 2
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "673cf13f0754d93f9be86d17a3b17d937c86a7b1a6e44839e6889c3dfa87c07d"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "decide() takes M and a count only; tests/test_e29.py pins by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": [
+    {
+     "tag": "RING-14-4-0",
+     "identical": true
+    },
+    {
+     "tag": "RING-16-5-1",
+     "identical": true
+    }
+   ]
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 109.09,
+   "kicks_total": 672,
+   "ok": true
+  }
+ },
+ "n_graphs": 48
+}

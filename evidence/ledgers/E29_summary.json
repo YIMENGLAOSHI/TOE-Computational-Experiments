@@ -1,0 +1,428 @@
+{
+ "experiment": "E29",
+ "state": "FAIL",
+ "prereg_sha256": "6262e6a2cf96ec737b7acbf83914362bf7de425523c0fa523247a9734fc767e5",
+ "preregistration_sha256": "6262e6a2cf96ec737b7acbf83914362bf7de425523c0fa523247a9734fc767e5",
+ "instrument": {
+  "eps": 0.2,
+  "theta": 0.1
+ },
+ "family": "E29 planted_ring (RING / TWIN), E23 SEG cross-check",
+ "claims": {
+  "U1": {
+   "detected": 0,
+   "n": 24,
+   "pass": false
+  },
+  "U2": {
+   "clean": 24,
+   "n": 24,
+   "pass": true
+  },
+  "U3": {
+   "right": 0,
+   "n": 24,
+   "threshold": 22,
+   "detail": [
+    {
+     "tag": "RING-14-3-0",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-3-1",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-3-2",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-3-3",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-4-0",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-4-1",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-4-2",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-4-3",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-5-0",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-5-1",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-5-2",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-14-5-3",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-3-0",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-3-1",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-3-2",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-3-3",
+     "k": 3,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-4-0",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-4-1",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-4-2",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-4-3",
+     "k": 4,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-5-0",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-5-1",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-5-2",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    },
+    {
+     "tag": "RING-16-5-3",
+     "k": 5,
+     "best_on_ring": 0,
+     "block_sizes": []
+    }
+   ],
+   "pass": false
+  },
+  "U4": {
+   "no_fake": 24,
+   "n": 24,
+   "pass": true
+  },
+  "U5": {
+   "segments_ok": 0,
+   "n": 6,
+   "segments": 20,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-13-2",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "read": [
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-16-0",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-16-3",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "read": [
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-19-1",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "coverage_ok": true
+    },
+    {
+     "tag": "SEG-19-2",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "read": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "coverage_ok": true
+    }
+   ],
+   "pass": false
+  },
+  "U6": {
+   "median_le5": 0,
+   "n": 24,
+   "threshold": 20,
+   "detail": [
+    {
+     "tag": "RING-14-3-0",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-3-1",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-3-2",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-3-3",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-4-0",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-4-1",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-4-2",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-4-3",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-5-0",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-5-1",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-5-2",
+     "median_m": null
+    },
+    {
+     "tag": "RING-14-5-3",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-3-0",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-3-1",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-3-2",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-3-3",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-4-0",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-4-1",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-4-2",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-4-3",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-5-0",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-5-1",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-5-2",
+     "median_m": null
+    },
+    {
+     "tag": "RING-16-5-3",
+     "median_m": null
+    }
+   ],
+   "pass": false
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "checked": 2
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "6262e6a2cf96ec737b7acbf83914362bf7de425523c0fa523247a9734fc767e5"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "decide() takes M and a count only; tests/test_e29.py pins by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": [
+    {
+     "tag": "RING-14-4-0",
+     "identical": true
+    },
+    {
+     "tag": "RING-16-5-1",
+     "identical": true
+    }
+   ]
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 106.63,
+   "kicks_total": 672,
+   "ok": true
+  }
+ },
+ "n_graphs": 48
+}
