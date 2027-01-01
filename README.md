@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 754 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 747 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 213 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 210 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -184,7 +184,6 @@ python3 -m experiments.E28.run_e28               # E28：存在性值多少次�
 python3 -m experiments.E29.run_e29               # E29：把尺换粗（ε=0.2、θ=10%）——整轮归零，判据只能读到"变了一点点"（~107 s；判决 FAIL）
 python3 -m experiments.E29b.run_e29b             # E29b：只换族（环点散落 + 噪声边）——存在性 24/24，环长塌成 4/24：读的是闭环闭包（~100 s；判决 FAIL）
 python3 -m experiments.E30.run_e30               # E30：给读数加逐条噪声——存在性 36/36 六档不变，孪生误报 p=1% 就 57%、p=20% 到 100%：判据不再区分"有环"与"有噪声"（~128 s；判决 FAIL）
-python3 -m experiments.E31.run_e31               # E31：把噪声改成按行相关（丢行 / 错行）——丢行 4824 复本零误报、存在性 q=0.2 仍 36/36；错行 q=1% 只 6.0%（独立噪声是 57%）；环长等式两臂都 0/12（~131 s；判决 FAIL）
 python3 -c "from experiments.E22.decide import decide; print(decide({\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]}, 3))"  # 第三方入口：只吃影响矩阵
 python3 -m experiments.E13.probe_front_profile --T 12 --m 64   # E13 探针：每层峰值/种子（不出回执，不主张任何事）
 python3 ci/check_support_numbers.py              # 机器核验：文档表格里的每个 sup_R/速度/整数比/天花板都必须是算出来的
@@ -209,6 +208,7 @@ D3 为可选域后端（scipy / mujoco），不参与核心裁决。
 `papers/paper08/` 是 `E18`–`E30` 这条证据线的成文结果，一篇**方法／协议论文**（不是理论物理论文），
 成稿 `08_从干预响应矩阵读出因果环.docx`（13 页、7 图 7 表），源 `paper08.md`，图与 receipt 在 `figs/`，
 全部数字由 `extract_data.py` 从台账重算（无手写数）。四句话：
+
 - **有没有回路**：2–5 次推动判出（E28 中位 3、最大 5；六族 92/92 张有环图全判出，87 张无环孪生 0 误报）。
 - **回路多长**：满额 `n−1` 次推动；块大小 = 环长当且仅当该环的闭包等于环节点集本身（E23/E25 136/136 段、E26 `k1+k2−1` 12/12、E29b 4/24、E24/E25 孔洞尾巴）。
 - **次序**分三档：方向站得住（E21 225/225），环序可用（E22 11/12；E21 事后非预注册 216/225），预注册的完整次序重建没做成（E21 T3）。
@@ -219,13 +219,6 @@ D3 为可选域后端（scipy / mujoco），不参与核心裁决。
 
 论文留下的那条"抗噪性尚未测量"已在 E30 里填了第一笔（见 §4ax）：逐条噪声下，$p=1\%$ 时 24 张无环孪生
 有 57% 被读成有环，而存在性一档没掉——**判据不是变瞎，是变成"永远说有环"**。真数据上用它必须先带零模型基线。
-
-E31（见 §4ay）把 E30 自己写下的那条适用条件做成实验——**按行相关**的噪声，两个方向：
-
-- **丢行**（整行读丢，只能删边）：4824 个复本**零误报**，存在性到 $q=0.20$ 仍 36/36（冗余旁路替它挡漏检）。
-- **错行**（整行挂错源点，会挪边）：$q=1\%$ 时孪生误报只有 **6.0%**，$q=20\%$ 才 62.5%——比独立噪声的 57%/100% 慢一个量级。
-- 唯一在两个方向上都立刻碎的仍是**环长乘性等式**（$q=1\%$ 时族 A 0/12）。
-- 于是"零模型基线"必须**按噪声方向配**：同是 1% 损坏，本底是 57% / 0 / 6% 三种，跨方向搬会错判。
 
 ## 已知的自我约束
 

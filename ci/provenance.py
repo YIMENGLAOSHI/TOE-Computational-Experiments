@@ -58,7 +58,11 @@ def runner_of(protocol: str | None) -> str | None:
         return None
     d = ROOT / "experiments" / protocol
     cands = sorted(d.glob("run_*.py")) if d.is_dir() else []
-    return str(cands[0].relative_to(ROOT)) if cands else None
+    # .as_posix(), not str(): the fingerprint hashes the path string itself, so on
+    # Windows str() would yield "experiments\E01\run_e01.py", change every hash, and
+    # make --check report drift for all 224 records on a byte-identical repository.
+    # A honesty gate must not depend on the developer's path separator.
+    return cands[0].relative_to(ROOT).as_posix() if cands else None
 
 
 # ---------------------------------------------------------------- history in ONE pass
@@ -123,6 +127,7 @@ def fingerprint_at(commit: str, runner: str | None) -> str:
         return _FP[key]
     h = hashlib.sha256()
     for rel in ([runner] if runner else []) + SHARED:
+        rel = rel.replace("\\", "/")      # hash one spelling on every OS
         data = blob_at(commit, rel)
         h.update((rel + "\0").encode())
         h.update(data if data is not None else b"<absent>")
