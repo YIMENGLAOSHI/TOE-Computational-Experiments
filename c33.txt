@@ -1,0 +1,26 @@
+E33: decompose the false-alarm rate - invented edges are a union, missed edges barely matter (FAIL on W2/W5)
+
+E30/E31/E32 all coupled "add a fake edge" with "drop a true edge" in one parameter, so none could say
+whether the 57% at p=1% was one invented edge, two, or partly cancelled by misses. This round sets the
+two doses independently on the 24 acyclic twins: exactly k invented edges (k=0..3) x drop rate d (0,1%,2%,5%).
+
+- W1 PASS  ladder at d=0: 0 / 56.6 / 81.6 / 92.1 % for k=0..3, matching the union law 1-(1-0.566)^k
+          (56.6 / 81.1 / 91.8) cell by cell - invented edges are independent chances, not additive dose
+- W2 FAIL  at k=1, d=5% lowers false alarms by only 3.1 pp (56.6 -> 53.4); I bet >= 10 pp
+- W3 PASS  k=1, d=0 reproduces E32's single invented edge: 56.6% against 56.9% (0.3 pp)
+- W4 PASS  E30's p=1% point (57.0%) sits 0.8 pp from (k=1, d=1%) and 25.3 pp from (k=2, d=1%)
+- W5 FAIL  "monotone in d" violated 5 times, all in the d direction, all within 2.2 pp - the dimension
+          has no resolvable trend; my threshold sat on the noise scale (single-cell s.e. ~1.6 pp)
+
+Post-hoc, not a preregistered claim: with |non-edges| = 131.9 the expected invented edges at p=1% is
+1.32 per graph; averaging the union law over K ~ Bin(132, 1%) gives 52.7%, against 57.0% measured.
+Using the mean dose 1.32 directly gives 66.7%, i.e. overstates by 10 pp - a concave law cannot be fed
+a mean dose.
+
+Cost 50 s, 336 kicks, 14 424 decide calls. Self-disclosed: my mechanism story for W2 was wrong (dropping
+true edges does not tear up the way home: the graphs are dense, m = 79.1 on average - redundancy keeps
+protecting the criterion), and W5's threshold was set without estimating the effect size or the noise.
+
+CN: E33 把误报拆成"恰好 k 条假边 + 漏检率 d"的 4x4 表。假边是并集（k=1,2,3 → 56.6/81.6/92.1%，
+对上 1-(1-0.566)^k）；漏检只值 3.1 pp（我赌 ≥10 pp，FAIL）；W5 的单调被 ±2 pp 抖动撞破（阈值定在噪声上）。
+E30 的 57% 事后有解（逐图二项平均 52.7%）。判决 FAIL（W2、W5）。数字同步 775 测试 / 217 项。

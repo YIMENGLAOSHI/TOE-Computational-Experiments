@@ -1,0 +1,2069 @@
+{
+ "experiment": "E33",
+ "cells": [
+  {
+   "k": 0,
+   "d": 0.0,
+   "reps": 24,
+   "false_alarms": 0,
+   "share": 0.0,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 0,
+     "of": 1
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 0,
+     "of": 1
+    }
+   ]
+  },
+  {
+   "k": 0,
+   "d": 0.01,
+   "reps": 960,
+   "false_alarms": 0,
+   "share": 0.0,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 0,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 0,
+   "d": 0.02,
+   "reps": 960,
+   "false_alarms": 0,
+   "share": 0.0,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 0,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 0,
+   "d": 0.05,
+   "reps": 960,
+   "false_alarms": 0,
+   "share": 0.0,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 0,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 0,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 1,
+   "d": 0.0,
+   "reps": 960,
+   "false_alarms": 543,
+   "share": 0.5656,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 13,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 25,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 1,
+   "d": 0.01,
+   "reps": 960,
+   "false_alarms": 539,
+   "share": 0.5615,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 20,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 23,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 1,
+   "d": 0.02,
+   "reps": 960,
+   "false_alarms": 552,
+   "share": 0.575,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 21,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 24,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 1,
+   "d": 0.05,
+   "reps": 960,
+   "false_alarms": 513,
+   "share": 0.5344,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 22,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 17,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 12,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 12,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 16,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 14,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 15,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 20,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 18,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 20,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 12,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 23,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "d": 0.0,
+   "reps": 960,
+   "false_alarms": 783,
+   "share": 0.8156,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 25,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 35,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "d": 0.01,
+   "reps": 960,
+   "false_alarms": 790,
+   "share": 0.8229,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 23,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 35,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "d": 0.02,
+   "reps": 960,
+   "false_alarms": 800,
+   "share": 0.8333,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 29,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 28,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 24,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 37,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "d": 0.05,
+   "reps": 960,
+   "false_alarms": 783,
+   "share": 0.8156,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 30,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 19,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 26,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 36,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "d": 0.0,
+   "reps": 960,
+   "false_alarms": 884,
+   "share": 0.9208,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 40,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "d": 0.01,
+   "reps": 960,
+   "false_alarms": 878,
+   "share": 0.9146,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 39,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "d": 0.02,
+   "reps": 960,
+   "false_alarms": 883,
+   "share": 0.9198,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 32,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 27,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 33,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 39,
+     "of": 40
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "d": 0.05,
+   "reps": 960,
+   "false_alarms": 885,
+   "share": 0.9219,
+   "per_graph": [
+    {
+     "tag": "TWIN-14-3-0",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-2",
+     "detected": 37,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-3-3",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-0",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-1",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-2",
+     "detected": 34,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-4-3",
+     "detected": 35,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-0",
+     "detected": 36,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-1",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-2",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-14-5-3",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-0",
+     "detected": 40,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-2",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-3-3",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-0",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-2",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-4-3",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-0",
+     "detected": 39,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-1",
+     "detected": 38,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-2",
+     "detected": 31,
+     "of": 40
+    },
+    {
+     "tag": "TWIN-16-5-3",
+     "detected": 38,
+     "of": 40
+    }
+   ]
+  }
+ ]
+}
