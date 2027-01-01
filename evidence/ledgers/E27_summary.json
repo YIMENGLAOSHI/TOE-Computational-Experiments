@@ -1,0 +1,540 @@
+{
+ "experiment": "E27",
+ "state": "FAIL",
+ "prereg_sha256": "c11752ba80ba7d77eeb30cf4650b834261ef91b7bcba3adc6b7f982d846c54f4",
+ "family": "E23 segments_chain (SEG closed / CHAIN twin), fresh seeds",
+ "budgets": [
+  "m2",
+  "m3",
+  "mhalf",
+  "mfull"
+ ],
+ "claims": {
+  "Q1": {
+   "graphs_right": 12,
+   "n": 12,
+   "threshold": 12,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "full_blocks": [
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-13-1",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "full_blocks": [
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-13-2",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "full_blocks": [
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-13-3",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "full_blocks": [
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-16-0",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4
+     ]
+    },
+    {
+     "tag": "SEG-16-1",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4
+     ]
+    },
+    {
+     "tag": "SEG-16-2",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4
+     ]
+    },
+    {
+     "tag": "SEG-16-3",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4
+     ]
+    },
+    {
+     "tag": "SEG-19-0",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-19-1",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-19-2",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-19-3",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "full_blocks": [
+      6,
+      5,
+      4,
+      3
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "Q2": {
+   "read_small": 12,
+   "n": 12,
+   "threshold": 9,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "m_half": 6,
+     "half_blocks": [
+      3,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-13-1",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "m_half": 6,
+     "half_blocks": [
+      3,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-13-2",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "m_half": 6,
+     "half_blocks": [
+      3,
+      3
+     ]
+    },
+    {
+     "tag": "SEG-13-3",
+     "lengths": [
+      3,
+      4,
+      5
+     ],
+     "m_half": 6,
+     "half_blocks": [
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-16-0",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "m_half": 8,
+     "half_blocks": [
+      4,
+      2,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-16-1",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "m_half": 8,
+     "half_blocks": [
+      3,
+      3,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-16-2",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "m_half": 8,
+     "half_blocks": [
+      4,
+      2,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-16-3",
+     "lengths": [
+      4,
+      5,
+      6
+     ],
+     "m_half": 8,
+     "half_blocks": [
+      3,
+      3,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-19-0",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "m_half": 9,
+     "half_blocks": [
+      3,
+      3,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-19-1",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "m_half": 9,
+     "half_blocks": [
+      4,
+      2,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-19-2",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "m_half": 9,
+     "half_blocks": [
+      3,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "tag": "SEG-19-3",
+     "lengths": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "m_half": 9,
+     "half_blocks": [
+      3,
+      3,
+      2
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "Q3": {
+   "monotone": 12,
+   "n": 12,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "pairs": [
+      1,
+      2,
+      9,
+      41
+     ]
+    },
+    {
+     "tag": "SEG-13-1",
+     "pairs": [
+      1,
+      3,
+      12,
+      48
+     ]
+    },
+    {
+     "tag": "SEG-13-2",
+     "pairs": [
+      1,
+      3,
+      13,
+      44
+     ]
+    },
+    {
+     "tag": "SEG-13-3",
+     "pairs": [
+      2,
+      3,
+      11,
+      45
+     ]
+    },
+    {
+     "tag": "SEG-16-0",
+     "pairs": [
+      1,
+      3,
+      21,
+      73
+     ]
+    },
+    {
+     "tag": "SEG-16-1",
+     "pairs": [
+      1,
+      3,
+      19,
+      60
+     ]
+    },
+    {
+     "tag": "SEG-16-2",
+     "pairs": [
+      1,
+      3,
+      18,
+      63
+     ]
+    },
+    {
+     "tag": "SEG-16-3",
+     "pairs": [
+      2,
+      3,
+      20,
+      70
+     ]
+    },
+    {
+     "tag": "SEG-19-0",
+     "pairs": [
+      1,
+      2,
+      18,
+      77
+     ]
+    },
+    {
+     "tag": "SEG-19-1",
+     "pairs": [
+      1,
+      2,
+      25,
+      97
+     ]
+    },
+    {
+     "tag": "SEG-19-2",
+     "pairs": [
+      1,
+      1,
+      18,
+      66
+     ]
+    },
+    {
+     "tag": "SEG-19-3",
+     "pairs": [
+      1,
+      3,
+      19,
+      79
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "Q4": {
+   "detected_at_m3": 7,
+   "n": 12,
+   "threshold": 10,
+   "pass": false
+  },
+  "Q5": {
+   "subset_of_full": 12,
+   "n": 12,
+   "violations": [],
+   "pass": true
+  },
+  "Q6": {
+   "twins_clean": 12,
+   "n": 12,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_coverage": {
+   "ok": true,
+   "bad": [],
+   "worst_end": 0.0
+  },
+  "C2_null_kick": {
+   "ok": true,
+   "bad": [],
+   "checked": 2
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "c11752ba80ba7d77eeb30cf4650b834261ef91b7bcba3adc6b7f982d846c54f4"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "decide() takes M and a count only; tests/test_e27.py pins by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "detail": [
+    {
+     "tag": "SEG-13-0",
+     "identical": true
+    },
+    {
+     "tag": "SEG-16-1",
+     "identical": true
+    }
+   ]
+  },
+  "C6_ledger_selfconsistent": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 53.11,
+   "kicks_total": 360,
+   "ok": true
+  }
+ },
+ "n_graphs": 24,
+ "preregistration_sha256": "c11752ba80ba7d77eeb30cf4650b834261ef91b7bcba3adc6b7f982d846c54f4"
+}
