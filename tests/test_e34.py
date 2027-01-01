@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.E34 import run_e32 as e32                                    # noqa: E402
+from experiments.E34 import run_e34 as e32                                    # noqa: E402
 
 
 class TestInvariants(unittest.TestCase):
@@ -78,7 +78,7 @@ class TestInvariants(unittest.TestCase):
 class TestFrozenDesign(unittest.TestCase):
     def test_no_family_label_enters_the_criteria(self):
         """判据只能由边集算出：源码里不得出现 族名 -> 期望值 的映射。"""
-        src = (ROOT / "experiments" / "E34" / "run_e32.py").read_text("utf-8")
+        src = (ROOT / "experiments" / "E34" / "run_e34.py").read_text("utf-8")
         tree = ast.parse(src)
         for node in ast.walk(tree):
             if isinstance(node, ast.Dict):
@@ -92,7 +92,7 @@ class TestFrozenDesign(unittest.TestCase):
         self.assertGreater(len(f.read_bytes()), 1500, "预注册被截断？")
 
     def test_seed_is_explicit(self):
-        src = (ROOT / "experiments" / "E34" / "run_e32.py").read_text("utf-8")
+        src = (ROOT / "experiments" / "E34" / "run_e34.py").read_text("utf-8")
         self.assertIn("SEED_BASE", src)
         self.assertNotIn("random.seed()", src)
 
@@ -129,10 +129,10 @@ class TestReverseControls(unittest.TestCase):
 
 class TestDeterminism(unittest.TestCase):
     def test_quick_mode_is_reproducible_and_writes_no_verdict(self):
-        a = subprocess.run([sys.executable, "-m", "experiments.E34.run_e32",
+        a = subprocess.run([sys.executable, "-m", "experiments.E34.run_e34",
                             "--mode", "quick"], cwd=ROOT, capture_output=True,
                            text=True, timeout=1800)
-        b = subprocess.run([sys.executable, "-m", "experiments.E34.run_e32",
+        b = subprocess.run([sys.executable, "-m", "experiments.E34.run_e34",
                             "--mode", "quick"], cwd=ROOT, capture_output=True,
                            text=True, timeout=1800)
         import re as _re
