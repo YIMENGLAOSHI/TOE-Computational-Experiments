@@ -69,7 +69,10 @@ def load_contracts() -> tuple[list[dict], dict, list[str]]:
     de-duplicated by the contract prefix that leads their filename rather than by path.
     """
     bars, palette, prefixes = [], {}, []
-    for p in sorted(CONTRACTS.glob("*contract.json")):
+    # sort by POSIX relative path, not by Path object: on Windows str(Path) uses backslashes, which
+    # reorders ties ("T12" vs "degree_preserving") and makes --check report stale for byte-identical
+    # evidence. A report gate must not depend on the developer's path separator.
+    for p in sorted(CONTRACTS.glob("*contract.json"), key=lambda q: q.relative_to(ROOT).as_posix()):
         prefix = p.name.split("_", 1)[0]
         if prefix in prefixes:
             continue
@@ -130,7 +133,7 @@ def interval_rows() -> list[dict]:
     # skipped every protocol registered after it - including E09e, i.e. the very run whose
     # delta_f=0.240706 closes the swallow zone this audit exists to expose. A hardcoded list here is
     # the same class of bug as a gate that cannot fail.
-    for p in sorted(LEDGERS.glob("*_summary.json")):
+    for p in sorted(LEDGERS.glob("*_summary.json"), key=lambda q: q.relative_to(ROOT).as_posix()):
         name = p.stem.replace("_summary", "")
         d = _rd(p)
         branches = {}

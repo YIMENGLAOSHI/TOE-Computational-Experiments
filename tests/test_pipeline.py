@@ -97,17 +97,21 @@ class TestPipeline(unittest.TestCase):
         """Thresholds may not move after the run: a changed pre-registration must make the
         adapter refuse the receipt, not merely warn."""
         pre = ROOT / "experiments" / "E01" / "PREREGISTRATION.md"
-        original = pre.read_text("utf-8")
+        # Bytes, not text: `Path.write_text` translates "\n" to os.linesep, so the restore below
+        # would hand back a CRLF copy on Windows and leave the frozen pre-registration altered
+        # after the test ends (its sha then stops matching the contract, and every later receipt
+        # is refused). A test must not damage the artefact it is testing.
+        original = pre.read_bytes()
         rec = json.loads(next(p for p in (self.tmp / "evidence" / "receipts").glob("*.json")
                               if not p.name.endswith(".contract.json")).read_text("utf-8"))
         try:
-            pre.write_text(original + "\n<!-- edited after results were seen -->\n", "utf-8")
+            pre.write_bytes(original + b"\n<!-- edited after results were seen -->\n")
             ev = EvidenceAdapter(self.contract, falsified_dir=self.tmp / "FALSIFIED_CLAIMS",
                                   negative_ledger=self.tmp / "evidence" / "ledgers" / "neg.jsonl")
             with self.assertRaises(Exception):
                 ev.write_receipt(rec, out_dir=self.tmp / "evidence" / "receipts")
         finally:
-            pre.write_text(original, "utf-8")
+            pre.write_bytes(original)
 
 
     def test_gatekeeper_consumes_the_receipts(self):
