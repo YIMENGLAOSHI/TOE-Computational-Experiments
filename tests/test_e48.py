@@ -94,13 +94,18 @@ class TestFrozenDesign(unittest.TestCase):
 
 class TestReverseControl(unittest.TestCase):
     def test_phenotype_as_size_must_show_zero_gap(self):
-        """把表型换成规模，重连与翻转都不该改变它 —— 否则统计在空转。"""
-        chg = 0
+        """表型换成边数（与接法、符号都无关）：重连与翻转都必须恒不改它。
+
+        第一版我写成 `n != len(rewire(...))` —— 边数恒为 2n，那条断言从一开始就在
+        拿规模和一个常量比，是测试自己的算错，不是仪器的错。
+        """
         for j in range(10):
             n = 6
             e = e48.gen_net(n, e48.SEED_BASE + 60 + j)
-            chg += int(n != len(e48.rewire(n, e, j)))
-        self.assertEqual(chg, 0, "表型=规模时仍有改变：C5 的反向对照没有真的塌")
+            self.assertEqual(len(e), len(e48.rewire(n, e, j)),
+                             "度保持重连改变了边数：P1 的前提不成立")
+            self.assertEqual(len(e), len(e48.flip_sign(e, j)),
+                             "符号翻转改变了边数：P2 的前提不成立")
 
 
 if __name__ == "__main__":
