@@ -1,0 +1,70 @@
+{
+ "experiment": "E48-GRN-TOPOLOGY-VS-PARAMETER",
+ "mode": "full",
+ "claims": {
+  "Z1": {
+   "bar": "background-switch changes phenotype in [0.20,0.80]",
+   "observed": 0.4025
+  },
+  "Z2": {
+   "bar": "rewire-change-rate minus sign-flip-change-rate >= 0.10",
+   "observed": {
+    "rewire": 0.6275,
+    "signflip": 0.3858,
+    "gap": 0.2417
+   }
+  },
+  "Z3": {
+   "bar": "agreement non-increasing in k and exactly 1 at k=0",
+   "observed": {
+    "monotone": false,
+    "k0_all_identical": true,
+    "mean_by_k": [
+     1.0,
+     0.483,
+     0.483,
+     0.383,
+     0.367,
+     0.4,
+     0.317
+    ]
+   }
+  },
+  "Z4": {
+   "bar": "regeneration-change-rate >= rewire-change-rate",
+   "observed": [
+    0.925,
+    0.6275
+   ]
+  }
+ },
+ "controls": {
+  "C1_two_attractor_impls": {
+   "expected": "0 disagreements",
+   "observed": 0,
+   "ok": true
+  },
+  "C4_identity_same_background": {
+   "expected": "identical phenotype",
+   "observed": 1,
+   "ok": true
+  },
+  "C3_degenerate_refuses": {
+   "expected": "n<3 -> None",
+   "observed": "None",
+   "ok": true
+  },
+  "C5_reverse_control_collapses": {
+   "expected": "gap == 0 when phenotype = network size",
+   "observed": 0.0,
+   "ok": true
+  }
+ },
+ "seeds": [
+  20261225
+ ],
+ "preregistration_sha256": "d0f9269352420364ed43be3f18f88f2f34bd6ac4b5269e77fb226ff59a40e100",
+ "instances": 1200,
+ "state": "FAIL",
+ "runtime_s": 5.32
+}
