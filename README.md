@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 892 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 903 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 231 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 233 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -296,6 +296,12 @@ E42（见 §4bi）把 E41 的两条判据用正确量纲重冻，**判决 FAIL**
 - **两个量纲都算准了**（W1、W2 PASS）：联合 **0.019020** 对 0.020573（差 **0.001553**，阈 0.002）；条件 **0.216657** 对 0.214070（差 **0.002587**，阈 0.005）。$k=3$ 的纯份额由"闭合对 + 闭合三元组"结构解释，**没有余项归给仪器**。
 - **三条合谋只占 2.1%**（W4 PASS）：130 577 个闭合三元组里 **127 775** 个（**97.85%**）已经含一个闭合对——这就是 E41"3 倍外推高估 2.16 倍"的原因。
 - **纯池阶梯单调但密档整档空**（W3 FAIL）：$m_{\min}=3$ 占比 0.0821 → 0.0253 → 0.0099，幅度只有 0.082（要求 0.15）；边数 9–20 的 200 张图**纯池全部不足 3 条**，一张都没抽成。恒等式守住了：纯池上 $m_{\min}=1$ 恒为 0。
+
+E43（见 §4bj）把 $k$ 轴补到 5，**判决 FAIL**（W3 抽样天花板）：
+
+- **$k=4,5$ 也被结构式算准**（W1 PASS）：$k=4$ **0.016652** 对 0.015278（差 0.001374）、$k=5$ **0.012353** 对 0.013542（差 0.001189）。连同 E40（$k=2$ 差 8e-5）与 E42（$k=3$ 差 0.0016），**$k=2,3,4,5$ 全部落在 1.6 个千分点内，零自由参数**。
+- **并集界倍数 $k\,p_2/\text{obs}_k$ 单调爬升**（W2 PASS）：**1.99 → 2.38 → 3.91 → 5.52**——$k$ 越大线性外推错得越离谱，原因是纯度概率按 $(|P|/N)^k$ 指数衰减。
+- **W3 FAIL 是抽样天花板**：改按纯池大小分档后三档都不空（跳过 0 张），但池 3–4 只有 1–4 个三元组，"每图 300 个"不可能，小档塌到 4020 / 512 个样本，占比差 0.0277（要求 0.05）。恒等式仍守住：纯池上 $m_{\min}=1$ 恒为 0。
 
 ## 成文结果：论文 09
 
