@@ -1,0 +1,92 @@
+{
+ "experiment": "E37-CROSS-ERA-COMPARABILITY",
+ "mode": "full",
+ "seeds": [
+  20261225
+ ],
+ "claims": {
+  "Y1": {
+   "bar": "both b!=0 eras show |bias| > 3 sigma (0.15)",
+   "observed": 2,
+   "detail": {
+    "era1": 1.3291,
+    "era2": -2.3563,
+    "era0_reference": 1.0272
+   }
+  },
+  "Y2": {
+   "bar": "all 3 O eras within |alpha-2.5|<=0.15",
+   "observed": 3,
+   "alpha_hat": [
+    2.4925,
+    2.5112,
+    2.505
+   ]
+  },
+  "Y3": {
+   "bar": "all 6 (N,D) within |alpha-2.5|<=0.15",
+   "observed": 6,
+   "alpha_hat": [
+    [
+     2.5412,
+     2.4912
+    ],
+    [
+     2.5116,
+     2.5088
+    ],
+    [
+     2.4978,
+     2.4888
+    ]
+   ]
+  },
+  "Y4": {
+   "bar": "both alpha-shifted eras miss |alpha-2.5|<=0.15",
+   "observed": 2,
+   "alpha_hat": [
+    2.2088,
+    2.7962
+   ]
+  },
+  "Y5": {
+   "bar": "at k=3.0: false alarms == 0 and hits >= 75%",
+   "observed": {
+    "false_alarms": 0,
+    "detected": 20,
+    "pairs": 20
+   }
+  }
+ },
+ "controls": {
+  "C1_noiseless_exact": {
+   "expected": "|alpha-2.5| <= 1e-6",
+   "observed": 0.0,
+   "ok": true
+  },
+  "C3_reverse_control_must_collapse": {
+   "expected": "0 detections at k=50",
+   "observed": 0,
+   "ok": true
+  },
+  "C4_interval_coverage": {
+   "expected": "coverage >= 0.80",
+   "observed": 0.825,
+   "ok": true
+  },
+  "C6_p_refuses_single_rung": {
+   "expected": "1 x rung -> None",
+   "observed": "None",
+   "ok": true
+  },
+  "C6b_D_refuses_single_rung": {
+   "expected": "1 x rung -> None",
+   "observed": "None",
+   "ok": true
+  }
+ },
+ "preregistration_sha256": "d7007a07fe9ed539339c0b98c5cda07a37a41156d3ec093b3cf4b0cc7af2f51c",
+ "commit_at_run": "a6d279d06143508b87a8ecca1e451593518a895a",
+ "state": "PASS",
+ "runtime_s": 40.85
+}

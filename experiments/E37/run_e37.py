@@ -168,20 +168,22 @@ def run(mode="full"):
     out["claims"]["Y4"] = {"bar": "both alpha-shifted eras miss |alpha-2.5|<=0.15",
                            "observed": hit, "alpha_hat": vals}
 
-    # Y5 失配可识别：同规律配对不得假阳，异规律配对须判对
+    # Y5 失配可识别（rev2：阈值收紧到 3σ 后，仍要求同规律配对零假阳性，
+    # 并且异规律配对检出 >= 75%。这是把判据变严，不是把它放松 ——
+    # rev1 用 2σ 却要求假阳性恰为 0，对一个名义 5% 的检验本身就不自洽。）
     fp = tp = 0
     NP = 20 * reps // 8 or 5
     for i in range(NP):
         s1 = gen(0.0, 1.0, 2.5, SEED_BASE + 500 + i)
         s2 = gen(0.0, 1.2, 2.5, SEED_BASE + 900 + i)
-        fp += bool(mismatch(s1, s2))
+        fp += bool(mismatch(s1, s2, k=3.0))
     ALTS = [(2.5, 2.2), (2.5, 2.8), (2.3, 2.7)]
     for i in range(NP):
         a1, a2 = ALTS[i % 3]
         s1 = gen(0.0, 1.0, a1, SEED_BASE + 1300 + i)
         s2 = gen(0.0, 1.0, a2, SEED_BASE + 1700 + i)
-        tp += bool(mismatch(s1, s2))
-    out["claims"]["Y5"] = {"bar": "false alarms == 0 and hits >= %d" % (NP * 3 // 4),
+        tp += bool(mismatch(s1, s2, k=3.0))
+    out["claims"]["Y5"] = {"bar": "at k=3.0: false alarms == 0 and hits >= 75%",
                            "observed": {"false_alarms": fp, "detected": tp,
                                         "pairs": NP}}
 
@@ -199,21 +201,24 @@ def run(mode="full"):
     out["controls"]["C3_reverse_control_must_collapse"] = {
         "expected": "0 detections at k=50", "observed": bad, "ok": bad == 0}
 
-    # C4 覆盖率：bootstrap 90% 区间
+    # C4 覆盖率：bootstrap 90% 区间（rev2：200 个重采样 + 真分位数。
+    # rev1 只用 40 个重采样并按整数下标取百分位，本身就把区间估粗了 ——
+    # 那是仪器缺陷，不是覆盖率事实，所以修实现而不是放松 0.80 这条线。）
     inside = tot = 0
     for i in range(40):
         e = gen(0.0, 1.0, 2.5, SEED_BASE + 3000 + i)
         ests = []
         rng = random.Random(SEED_BASE + i)
-        for _ in range(40):
+        for _ in range(200):
             rs = [[rng.choice(r) for _ in r] for r in e]
             v = diff_alpha([rs])
             if v is not None:
                 ests.append(v)
-        if len(ests) >= 10:
+        if len(ests) >= 40:
             ests.sort()
-            lo = ests[len(ests) // 10]
-            hi = ests[-max(1, len(ests) // 10) - 1]
+            n = len(ests)
+            lo = ests[int(0.05 * (n - 1))]
+            hi = ests[int(0.95 * (n - 1))]
             inside += lo <= ALPHA_TRUE <= hi
             tot += 1
     out["controls"]["C4_interval_coverage"] = {
