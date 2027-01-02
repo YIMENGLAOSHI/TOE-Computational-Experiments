@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 869 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 881 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 227 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 229 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -283,6 +283,13 @@ E40（见 §4bg）把 E39 留下的两条通道数成了数字，**判决 FAIL**
 - **这条通道不稀薄**（W4 FAIL）：24 张图平均 $D/(S+q)=0.110$、最坏 **0.467**，只有 14 张低于 0.10。它不是边缘修正，在最挑的图上相当于链对通道的一半。
 - **"两条假边就够"只对 $|F|=2$ 成立**（W1 FAIL）：$|F|=3$ 的反例里 $n=4$ 是 144/144 全要三条，$n=5$ 是 106/130 要三条——一旦允许三条，三边合谋比两边合谋更常见。
 - **两条假边的反例形状被钉死**（W2 PASS）：31 个全是"不相交 + 两条非零真路"，零长连接 31/31、共用节点 0 个。
+
+E41（见 §4bh）把 $k=3$ 的倍数量化，并给"越稀越要三条"分档，**判决 FAIL**：
+
+- **$k=3$ 上 3 倍外推高估 2.16 倍**（W2 PASS）：$3\times\langle p_2\rangle=0.044371$ 对实测 **0.020573**，比值 **2.1568**——三条抽样边里"出现闭合对"的事件强烈重叠，不能按 $k$ 线性放大。
+- **越稀越要三条（均值）**：$m_{\min}=3$ 的比例随底图变密单调下降 **0.0326 → 0.0018 → 0.00015 → 0**（W4 PASS）；稀疏档 $\langle m_{\min}\rangle=1.4319$ 对密档 $1.0000$，差 0.43。
+- **W1 FAIL 的原因是我设计错**：从"任意三条非边"里统计，稠密底图上 90% 以上的三元组本身含 c 边，$m_{\min}=1$ 占绝对多数，比例差只有 0.033（要求 0.20）。要看"三条合谋"，得像 E40 那样只看**纯池**。
+- **W3 FAIL 是我量纲串了**：拿"纯池内的条件成环率" 0.2167 去比仪器的**联合**纯份额 0.020573（差一个 $P(\text{pure})\approx0.096$）。同量纲复算：联合口径结构式 **0.01902** 对实测 0.020573（差 0.0016），条件口径 0.2167 对 $0.020573/0.0961=0.2141$（差 0.0026）——两个口径都对得上，但这条只能记 FAIL，下一轮用正确量纲重冻。
 
 ## 成文结果：论文 09
 

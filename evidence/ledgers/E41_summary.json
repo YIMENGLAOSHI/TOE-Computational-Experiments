@@ -1,0 +1,610 @@
+{
+ "experiment": "E41",
+ "state": "FAIL",
+ "prereg_sha256": "f5dc85a3ea3dcc1b73392cee05d6adaabb5fab08733ae39e6a146f93467637a8",
+ "preregistration_sha256": "f5dc85a3ea3dcc1b73392cee05d6adaabb5fab08733ae39e6a146f93467637a8",
+ "model": {
+  "m_min": "fewest invented edges that can close a cycle on the base",
+  "pure_pool": "non-edges that are not c-set (the pool E38 samples when pure)",
+  "p2_new": "(S + q + D)/C(N_pool,2) from E40, joint convention"
+ },
+ "bands": [
+  {
+   "band": [
+    0,
+    2
+   ],
+   "graphs": 200,
+   "sampled": 60000,
+   "cycles": 33354,
+   "m_hist": {
+    "3": 1088,
+    "2": 12230,
+    "1": 20036
+   },
+   "mean_m_min": 1.431912,
+   "frac_m3": 0.03262,
+   "mean_edges": 1.895
+  },
+  {
+   "band": [
+    3,
+    5
+   ],
+   "graphs": 200,
+   "sampled": 60000,
+   "cycles": 54001,
+   "m_hist": {
+    "1": 48747,
+    "2": 5157,
+    "3": 97
+   },
+   "mean_m_min": 1.099091,
+   "frac_m3": 0.001796,
+   "mean_edges": 4.56
+  },
+  {
+   "band": [
+    6,
+    8
+   ],
+   "graphs": 200,
+   "sampled": 56000,
+   "cycles": 55175,
+   "m_hist": {
+    "1": 54176,
+    "2": 991,
+    "3": 8
+   },
+   "mean_m_min": 1.018251,
+   "frac_m3": 0.000145,
+   "mean_edges": 6.76
+  },
+  {
+   "band": [
+    9,
+    20
+   ],
+   "graphs": 200,
+   "sampled": 31830,
+   "cycles": 31830,
+   "m_hist": {
+    "1": 31830
+   },
+   "mean_m_min": 1.0,
+   "frac_m3": 0.0,
+   "mean_edges": 9.13
+  }
+ ],
+ "twins": [
+  {
+   "tag": "TWIN-14-3-0",
+   "n": 14,
+   "N_pool": 103,
+   "N_pure": 50,
+   "c": 53,
+   "q": 25,
+   "S": 75,
+   "D": 10,
+   "p2": 0.02094,
+   "subsets": 19600,
+   "closing": 4698,
+   "closing_gate": 4698,
+   "share": 0.239694,
+   "share_joint": 0.02656474,
+   "pure_fraction": 0.110828
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "n": 14,
+   "N_pool": 93,
+   "N_pure": 30,
+   "c": 63,
+   "q": 15,
+   "S": 29,
+   "D": 1,
+   "p2": 0.010519,
+   "subsets": 4060,
+   "closing": 1100,
+   "closing_gate": 1100,
+   "share": 0.270936,
+   "share_joint": 0.0084768,
+   "pure_fraction": 0.031287
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "n": 14,
+   "N_pool": 105,
+   "N_pure": 54,
+   "c": 51,
+   "q": 27,
+   "S": 39,
+   "D": 2,
+   "p2": 0.012454,
+   "subsets": 24804,
+   "closing": 3456,
+   "closing_gate": 3456,
+   "share": 0.139332,
+   "share_joint": 0.01843593,
+   "pure_fraction": 0.132316
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "n": 14,
+   "N_pool": 97,
+   "N_pure": 35,
+   "c": 62,
+   "q": 16,
+   "S": 28,
+   "D": 2,
+   "p2": 0.00988,
+   "subsets": 6545,
+   "closing": 1378,
+   "closing_gate": 1378,
+   "share": 0.210542,
+   "share_joint": 0.00934617,
+   "pure_fraction": 0.044391
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "n": 14,
+   "N_pool": 99,
+   "N_pure": 42,
+   "c": 57,
+   "q": 21,
+   "S": 45,
+   "D": 19,
+   "p2": 0.017522,
+   "subsets": 11480,
+   "closing": 3059,
+   "closing_gate": 3059,
+   "share": 0.266463,
+   "share_joint": 0.01950283,
+   "pure_fraction": 0.073191
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "n": 14,
+   "N_pool": 110,
+   "N_pure": 64,
+   "c": 46,
+   "q": 32,
+   "S": 73,
+   "D": 0,
+   "p2": 0.017515,
+   "subsets": 41664,
+   "closing": 6299,
+   "closing_gate": 6299,
+   "share": 0.151186,
+   "share_joint": 0.02918636,
+   "pure_fraction": 0.19305
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "n": 14,
+   "N_pool": 106,
+   "N_pure": 56,
+   "c": 50,
+   "q": 28,
+   "S": 85,
+   "D": 3,
+   "p2": 0.020845,
+   "subsets": 27720,
+   "closing": 5784,
+   "closing_gate": 5784,
+   "share": 0.208658,
+   "share_joint": 0.02998134,
+   "pure_fraction": 0.143687
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "n": 14,
+   "N_pool": 106,
+   "N_pure": 56,
+   "c": 50,
+   "q": 28,
+   "S": 84,
+   "D": 30,
+   "p2": 0.025517,
+   "subsets": 27720,
+   "closing": 6697,
+   "closing_gate": 6697,
+   "share": 0.241595,
+   "share_joint": 0.03471387,
+   "pure_fraction": 0.143687
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "n": 14,
+   "N_pool": 107,
+   "N_pure": 58,
+   "c": 49,
+   "q": 29,
+   "S": 91,
+   "D": 36,
+   "p2": 0.027508,
+   "subsets": 30856,
+   "closing": 7513,
+   "closing_gate": 7513,
+   "share": 0.243486,
+   "share_joint": 0.03785173,
+   "pure_fraction": 0.155458
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "n": 14,
+   "N_pool": 92,
+   "N_pure": 27,
+   "c": 65,
+   "q": 13,
+   "S": 27,
+   "D": 6,
+   "p2": 0.010989,
+   "subsets": 2925,
+   "closing": 943,
+   "closing_gate": 943,
+   "share": 0.322393,
+   "share_joint": 0.00750916,
+   "pure_fraction": 0.023292
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "n": 14,
+   "N_pool": 85,
+   "N_pure": 14,
+   "c": 71,
+   "q": 7,
+   "S": 5,
+   "D": 0,
+   "p2": 0.003361,
+   "subsets": 364,
+   "closing": 136,
+   "closing_gate": 136,
+   "share": 0.373626,
+   "share_joint": 0.00137694,
+   "pure_fraction": 0.003685
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "n": 14,
+   "N_pool": 117,
+   "N_pure": 78,
+   "c": 39,
+   "q": 39,
+   "S": 128,
+   "D": 78,
+   "p2": 0.036104,
+   "subsets": 76076,
+   "closing": 16923,
+   "closing_gate": 16923,
+   "share": 0.222449,
+   "share_joint": 0.06505593,
+   "pure_fraction": 0.292454
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "n": 16,
+   "N_pool": 133,
+   "N_pure": 49,
+   "c": 84,
+   "q": 21,
+   "S": 54,
+   "D": 14,
+   "p2": 0.010139,
+   "subsets": 18424,
+   "closing": 3652,
+   "closing_gate": 3652,
+   "share": 0.19822,
+   "share_joint": 0.00952764,
+   "pure_fraction": 0.048066
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "n": 16,
+   "N_pool": 131,
+   "N_pure": 52,
+   "c": 79,
+   "q": 26,
+   "S": 90,
+   "D": 1,
+   "p2": 0.01374,
+   "subsets": 22100,
+   "closing": 5125,
+   "closing_gate": 5125,
+   "share": 0.2319,
+   "share_joint": 0.01399719,
+   "pure_fraction": 0.060359
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "n": 16,
+   "N_pool": 147,
+   "N_pure": 84,
+   "c": 63,
+   "q": 42,
+   "S": 127,
+   "D": 2,
+   "p2": 0.015935,
+   "subsets": 95284,
+   "closing": 13458,
+   "closing_gate": 13458,
+   "share": 0.141241,
+   "share_joint": 0.02594738,
+   "pure_fraction": 0.18371
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "n": 16,
+   "N_pool": 132,
+   "N_pure": 44,
+   "c": 88,
+   "q": 17,
+   "S": 31,
+   "D": 3,
+   "p2": 0.005899,
+   "subsets": 13244,
+   "closing": 1991,
+   "closing_gate": 1991,
+   "share": 0.150332,
+   "share_joint": 0.00531415,
+   "pure_fraction": 0.035349
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "n": 16,
+   "N_pool": 139,
+   "N_pure": 62,
+   "c": 77,
+   "q": 28,
+   "S": 78,
+   "D": 19,
+   "p2": 0.013033,
+   "subsets": 37820,
+   "closing": 6773,
+   "closing_gate": 6773,
+   "share": 0.179085,
+   "share_joint": 0.01546386,
+   "pure_fraction": 0.086349
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "n": 16,
+   "N_pool": 131,
+   "N_pure": 52,
+   "c": 79,
+   "q": 26,
+   "S": 79,
+   "D": 2,
+   "p2": 0.012566,
+   "subsets": 22100,
+   "closing": 4802,
+   "closing_gate": 4802,
+   "share": 0.217285,
+   "share_joint": 0.01311502,
+   "pure_fraction": 0.060359
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "n": 16,
+   "N_pool": 122,
+   "N_pure": 34,
+   "c": 88,
+   "q": 17,
+   "S": 33,
+   "D": 9,
+   "p2": 0.007993,
+   "subsets": 5984,
+   "closing": 1625,
+   "closing_gate": 1625,
+   "share": 0.271557,
+   "share_joint": 0.005504,
+   "pure_fraction": 0.020268
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "n": 16,
+   "N_pool": 139,
+   "N_pure": 67,
+   "c": 72,
+   "q": 33,
+   "S": 116,
+   "D": 29,
+   "p2": 0.018559,
+   "subsets": 47905,
+   "closing": 10302,
+   "closing_gate": 10302,
+   "share": 0.215051,
+   "share_joint": 0.02352114,
+   "pure_fraction": 0.109375
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "n": 16,
+   "N_pool": 124,
+   "N_pure": 38,
+   "c": 86,
+   "q": 19,
+   "S": 33,
+   "D": 2,
+   "p2": 0.007081,
+   "subsets": 8436,
+   "closing": 1746,
+   "closing_gate": 1746,
+   "share": 0.20697,
+   "share_joint": 0.00563001,
+   "pure_fraction": 0.027202
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "n": 16,
+   "N_pool": 129,
+   "N_pure": 48,
+   "c": 81,
+   "q": 24,
+   "S": 46,
+   "D": 3,
+   "p2": 0.008842,
+   "subsets": 17296,
+   "closing": 3173,
+   "closing_gate": 3173,
+   "share": 0.183453,
+   "share_joint": 0.00907858,
+   "pure_fraction": 0.049487
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "n": 16,
+   "N_pool": 148,
+   "N_pure": 86,
+   "c": 62,
+   "q": 43,
+   "S": 119,
+   "D": 7,
+   "p2": 0.015536,
+   "subsets": 102340,
+   "closing": 13804,
+   "closing_gate": 13804,
+   "share": 0.134884,
+   "share_joint": 0.026075,
+   "pure_fraction": 0.193315
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "n": 16,
+   "N_pool": 135,
+   "N_pure": 60,
+   "c": 75,
+   "q": 30,
+   "S": 80,
+   "D": 3,
+   "p2": 0.012493,
+   "subsets": 34220,
+   "closing": 6140,
+   "closing_gate": 6140,
+   "share": 0.179427,
+   "share_joint": 0.01531191,
+   "pure_fraction": 0.085338
+  }
+ ],
+ "k2_observed": 0.01502,
+ "k3_observed": 0.020573,
+ "diagnostics": {
+  "k3_share_joint_mean": 0.01902,
+  "k3_pure_fraction_mean": 0.096104,
+  "k3_conditional_observed_estimate": 0.21407,
+  "note": "post-hoc, same-unit comparison; the frozen W3 compared a conditional number with the joint measurement"
+ },
+ "claims": {
+  "W1": {
+   "sparse": {
+    "band": [
+     0,
+     2
+    ],
+    "graphs": 200,
+    "sampled": 60000,
+    "cycles": 33354,
+    "m_hist": {
+     "3": 1088,
+     "2": 12230,
+     "1": 20036
+    },
+    "mean_m_min": 1.431912,
+    "frac_m3": 0.03262,
+    "mean_edges": 1.895
+   },
+   "dense": {
+    "band": [
+     9,
+     20
+    ],
+    "graphs": 200,
+    "sampled": 31830,
+    "cycles": 31830,
+    "m_hist": {
+     "1": 31830
+    },
+    "mean_m_min": 1.0,
+    "frac_m3": 0.0,
+    "mean_edges": 9.13
+   },
+   "gap_mean": 0.431912,
+   "gap_frac_m3": 0.03262,
+   "need_mean": 0.3,
+   "need_frac": 0.2,
+   "pass": false
+  },
+  "W2": {
+   "mean_p2_new": 0.01479,
+   "prediction_3x": 0.044371,
+   "k3_observed": 0.020573,
+   "factor": 2.1568,
+   "need_factor": 2.0,
+   "need_prediction": 0.041146,
+   "pass": true
+  },
+  "W3": {
+   "mean_share": 0.216657,
+   "k3_observed": 0.020573,
+   "diff": 0.196084,
+   "tol": 0.002,
+   "subsets_total": 698967,
+   "unit": "conditional (inside the pure pool) versus the measured joint pure share",
+   "pass": false
+  },
+  "W4": {
+   "frac_m3": [
+    0.03262,
+    0.001796,
+    0.000145,
+    0.0
+   ],
+   "monotone_nonincreasing": true,
+   "mean_m_min": [
+    1.431912,
+    1.099091,
+    1.018251,
+    1.0
+   ],
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_census": {
+   "ok": false,
+   "graphs_total": 800,
+   "triples_total": 207830,
+   "twins": 24
+  },
+  "C2_empty_F": {
+   "ok": true,
+   "empty_cycle_reports": 0
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "f5dc85a3ea3dcc1b73392cee05d6adaabb5fab08733ae39e6a146f93467637a8",
+   "frozen": "f5dc85a3ea3dcc1b73392cee05d6adaabb5fab08733ae39e6a146f93467637a8"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e22.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "graphs": 50,
+   "seed": 411000
+  },
+  "C6_independent_predicate": {
+   "ok": true,
+   "graphs": 24,
+   "subsets": 698967,
+   "mismatches": []
+  },
+  "C7_cost": {
+   "ok": true,
+   "seconds": 101.78,
+   "kicks_total": 336,
+   "d_compared": 24
+  }
+ }
+}
