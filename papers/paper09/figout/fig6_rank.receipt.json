@@ -1,8 +1,8 @@
 {
  "figure": "fig6_rank",
- "repo_head": "124af1e",
+ "repo_head": "648dc1d",
  "source_sha256": {
-  "facts.json": "c3b4015b0337",
+  "facts.json": "0ebdbf9cebd0",
   "fig_e30.json": "5ad4888361fc",
   "fig_e33.json": "262ca6550432",
   "fig_invert.json": "8611f090a61c",

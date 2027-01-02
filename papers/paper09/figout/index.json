@@ -5,7 +5,7 @@
     "fig4_e33_ladder"
   ],
   "spec": "spec.json",
-  "git_head": "124af1e18e8fe60b5c578eeef3c2bf196ba97f70",
+  "git_head": "648dc1dff5e0b727c7b60fc23a7c2ed7d227ddb0",
   "environment": {
     "python": "3.13.16",
     "matplotlib": "3.11.2",
