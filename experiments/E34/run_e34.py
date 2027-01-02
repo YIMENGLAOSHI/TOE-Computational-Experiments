@@ -316,11 +316,11 @@ def run(mode: str = "full"):
                         (b == 0 and lam == 1)
                         or (b >= 1 and 2 <= lam <= b + 1))]
     gaps = {}
-    for b in range(0, 9):
+    for b in range(0, 25):     # rev3：构造性覆盖从 b<=8 推到 b<=24（只加严，判据一字未动）
         for lam in (range(2, b + 2) if b >= 1 else [1]):
             if (b, lam) not in pairs_seen and _seek(b, lam) is None:
                 gaps.setdefault(b, []).append(lam)
-    cells["X4"] = {"bar": "observations inside P, P fully constructed for b<=8, "
+    cells["X4"] = {"bar": "observations inside P, P fully constructed for b<=24, "
                           "nothing above the bound",
                    "observed": {"above_bound": outside_bound,
                                 "outside_predicted": sorted(outside_pred)[:6],

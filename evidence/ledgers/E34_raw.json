@@ -2,7 +2,7 @@
  "experiment": "E34-HOLE-REDUNDANCY-BOUND",
  "mode": "full",
  "preregistration_sha256": "016684a1bb09d3d403b19e734f196d542ce955a17aa85e507d7b18bd4297d9e0",
- "commit_at_run": "63e889533af812571c94af27695baf0333d647b6",
+ "commit_at_run": "a85306faf990c8a06896e5531d5e47a6559d0c6a",
  "seeds": [
   20261232,
   20261233,
@@ -161,7 +161,7 @@
    }
   },
   "X4": {
-   "bar": "observations inside P, P fully constructed for b<=8, nothing above the bound",
+   "bar": "observations inside P, P fully constructed for b<=24, nothing above the bound",
    "observed": {
     "above_bound": 0,
     "outside_predicted": [],
@@ -197,5 +197,5 @@
   }
  },
  "state": "PASS",
- "runtime_s": 30.75
+ "runtime_s": 31.86
 }
