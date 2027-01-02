@@ -1,12 +1,12 @@
 {
   "figure": "fig4_e33_ladder",
   "type": "bar",
-  "generated_at_utc": "2027-01-02T10:10:40.887077+00:00",
+  "generated_at_utc": "2027-01-02T11:18:01.097209+00:00",
   "style_profile": "classic_academic_rigor",
   "sources": {
     "data/fig_e33.json": "262ca655043255359d0d3fef649ef7dd3ab2b2ce6442aaddf5b4f6783772ab4e"
   },
-  "git_head": "542544055b2e872d0625da5bf9c9e750e8ae2328",
+  "git_head": "86b371cd0a3908b641b69a09182ce340120bca41",
   "environment": {
     "python": "3.13.16",
     "matplotlib": "3.11.2",
@@ -23,7 +23,7 @@
   "artifacts": {
     "pdf": "fig4_e33_ladder.pdf",
     "png": "fig4_e33_ladder.png",
-    "pdf_sha256": "7ab79d87d08f3a887439905d732ef73b40681f1e63bc7ca9670362870be0fa8e",
+    "pdf_sha256": "2abb97913b6347e7c806663e69cd96b26b1bc4619fe7cd8b711ce6a82474dde6",
     "png_sha256": "c6c1f71daebcb48519ce99a27dd1eb17c458bc9c14b79c62636e68ef5d56c77d"
   },
   "assertions": [

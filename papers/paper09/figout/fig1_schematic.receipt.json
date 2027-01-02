@@ -1,8 +1,8 @@
 {
  "figure": "fig1_schematic",
- "repo_head": "5425440",
+ "repo_head": "86b371c",
  "source_sha256": {
-  "facts.json": "51a303e8817e",
+  "facts.json": "7c5ae900567d",
   "fig_e30.json": "5ad4888361fc",
   "fig_e33.json": "262ca6550432",
   "fig_invert.json": "8611f090a61c",
