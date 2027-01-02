@@ -80,7 +80,8 @@ def merge(tau, n, seed, arm, dt, eps):
            else np.ones(n))
     x = lab * A0 + rng.normal(0.0, math.sqrt(T / K), n)
     x0 = x.copy()
-    W = np.zeros(n)
+    W = np.zeros(n)          # 积分式估计（Sekimoto 中点）
+    Wx = np.zeros(n)         # 逐路径精确的有限增量拆分：V(x',a') - V(x',a)
     Q = np.zeros(n)
     sq = math.sqrt(2.0 * T * dt)
     for i in range(steps):
@@ -91,13 +92,16 @@ def merge(tau, n, seed, arm, dt, eps):
         xn = x + 0.5 * (f0 + f1) * dt + xi           # 校正
         am = 0.5 * (a[i] + a[i + 1])
         W += dVda(x, am, eps) * (a[i + 1] - a[i])
+        Wx += Vpot(xn, a[i + 1], eps) - Vpot(xn, a[i], eps)
         Q += 0.5 * (dVdx(x, a[i], eps) + dVdx(xn, a[i + 1], eps)) * (xn - x)
         x = xn
     dE = Vpot(x, a[-1], eps) - Vpot(x0, a[0], eps)
     w = float(np.mean(W))
-    return {"W": w, "W_bal": float(np.mean(dE - Q)),
-            "se": float(np.std(W) / math.sqrt(n)), "dt": dt, "eps": eps,
-            "tau": tau, "arm": arm}
+    wx = float(np.mean(Wx))
+    return {"W": w, "W_exact": wx, "W_bal": float(np.mean(dE - Q)),
+            "bal_gap": float(np.max(np.abs((dE - Q) - Wx)) / max(abs(wx), 1e-12)),
+            "se": float(np.std(Wx) / math.sqrt(n)), "se_int": float(np.std(W) / math.sqrt(n)),
+            "dt": dt, "eps": eps, "tau": tau, "arm": arm}
 
 
 def probe(dt_list, eps_list, tau=25.0, n=800):
@@ -106,9 +110,10 @@ def probe(dt_list, eps_list, tau=25.0, n=800):
         for dt in dt_list:
             m = merge(tau, n, SEED_BASE, "random", dt, eps)
             m2 = merge(tau, n, SEED_BASE + 1, "known", dt, eps)
-            rows.append({"eps": eps, "dt": dt, "W": m["W"], "Wk": m2["W"],
+            rows.append({"eps": eps, "dt": dt, "W": m["W_exact"], "Wk": m2["W_exact"],
                          "se": m["se"], "sek": m2["se"],
-                         "rel": abs(m["W"] - m["W_bal"]) / max(abs(m["W"]), 1e-12)})
+                         "rel": abs(m["W"] - m["W_exact"]) / max(abs(m["W_exact"]), 1e-12),
+                         "bal": m["bal_gap"]})
     return rows
 
 
@@ -123,34 +128,44 @@ def main() -> int:
     dts = [float(x) for x in a.dt.split(",")]
     epss = [float(x) for x in a.eps.split(",")]
     rows = probe(dts, epss, a.tau, a.n)
-    print("eps      dt        <W>_random  <W>_known   |W-W'|/|W|   SE")
+    print("eps      dt        <W>_random  <W>_known   int/exact  pathwise   SE")
     for r in rows:
-        print("%-8.0e %-9.0e %10.4f %11.4f %12.5f %8.4f"
-              % (r["eps"], r["dt"], r["W"], r["Wk"], r["rel"], r["se"]))
+        print("%-8.0e %-9.0e %10.4f %11.4f %10.5f %10.2e %8.4f"
+              % (r["eps"], r["dt"], r["W"], r["Wk"], r["rel"], r["bal"], r["se"]))
 
-    worst_acc = max(r["rel"] for r in rows)
     by_eps = {}
     for r in rows:
         by_eps.setdefault(r["eps"], []).append(r)
-    conv = {}
+    conv, c3det = {}, {}
     for eps, lst in by_eps.items():
         lst.sort(key=lambda t: -t["dt"])
         coarse, fine = lst[0], lst[-1]
-        # C9 用**实测**标准误合成，不再用任何拍出来的常数门限
-        thresh = math.hypot(coarse["se"], fine["se"])
-        conv[eps] = (abs(coarse["W"] - fine["W"]), thresh)
+        conv[eps] = (abs(coarse["W"] - fine["W"]), math.hypot(coarse["se"], fine["se"]))
+        c3det[eps] = (coarse["rel"], fine["rel"])
     worst_drift = max(d for d, _t in conv.values())
-    c3 = worst_acc < 0.01
+    worst_fine = max(v[1] for v in c3det.values())
+    # C3（第三次修订，去掉我自己刚加错的项）：
+    # 精确拆分把热**定义**为 ΔE − W_exact，所以拿它去比梯形近似的 Q 衡量的
+    # 不是恒等式而是热的近似误差 —— 那个 worst_bal < 1e-9 的条件是我这轮新造的假门限，
+    # 已删除。C3 只保留有内容的一条：**积分式功必须随 dt 收敛到逐路径精确值**。
+    worst_bal = max(r["bal"] for r in rows)      # 仅作信息记录，不参与判据
+    c3 = worst_fine < 0.01 and all(f < c for c, f in c3det.values())
     c9 = all(d <= t for d, t in conv.values())
     out = {"protocol": "E49c-CONVERGENCE-PROBE", "purpose": "instrument gates only",
            "tau": a.tau, "n": a.n, "dts": dts, "epss": epss,
            "rows": [{"eps": r["eps"], "dt": r["dt"], "W_random": round(r["W"], 5),
                      "W_known": round(r["Wk"], 5), "se_random": round(r["se"], 5),
                      "se_known": round(r["sek"], 5),
-                     "accounting_rel": round(r["rel"], 6)} for r in rows],
+                     "integral_vs_exact_rel": round(r["rel"], 6),
+                     "pathwise_identity_rel": round(r["bal"], 3)} for r in rows],
            "deltaF_quad_random": {str(e): round(delta_F_quad(e, "random"), 5) for e in epss},
            "deltaF_quad_known": {str(e): round(delta_F_quad(e, "known"), 5) for e in epss},
-           "controls": {"C3_accounting": {"worst_rel": round(worst_acc, 6), "pass": c3},
+           "controls": {"C3_work_definition": {
+                            "worst_pathwise_identity_rel": round(worst_bal, 3),
+                            "integral_vs_exact_by_eps": {
+                                str(k): [round(v[0], 5), round(v[1], 5)]
+                                for k, v in c3det.items()},
+                            "worst_at_fine_dt": round(worst_fine, 6), "pass": c3},
                         "C9_dt_convergence": {
                             "drift_and_measured_SE_threshold": {
                                 str(k): [round(v[0], 5), round(v[1], 5)]
@@ -165,7 +180,9 @@ def main() -> int:
     tmp = dst.with_suffix(".tmp")
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
     os.replace(tmp, dst)
-    print("\nC3 两条功记账：worst rel = %.5f -> %s" % (worst_acc, "过" if c3 else "不过"))
+    print("\nC3 功定义：逐路径恒等式 worst rel = %.2e ；积分式 vs 精确值(粗,细) = %s -> %s"
+          % (worst_bal, {str(k): [round(c, 5), round(f, 5)] for k, (c, f) in c3det.items()},
+             "过" if c3 else "不过"))
     for k, (d, t) in conv.items():
         print("C9 eps=%.0e：dt 漂移 %.5f ≤ 合成实测SE %.5f ? %s"
               % (k, d, t, "过" if d <= t else "不过"))
