@@ -1,12 +1,12 @@
 {
   "figure": "fig2_e30_curve",
   "type": "bar",
-  "generated_at_utc": "2027-01-02T09:15:57.449344+00:00",
+  "generated_at_utc": "2027-01-02T10:10:40.385084+00:00",
   "style_profile": "classic_academic_rigor",
   "sources": {
     "data/fig_e30.json": "5ad4888361fc5ec51148c5d3f18ee8bed5a64006fc640a8abff4ecad9da2231c"
   },
-  "git_head": "648dc1dff5e0b727c7b60fc23a7c2ed7d227ddb0",
+  "git_head": "542544055b2e872d0625da5bf9c9e750e8ae2328",
   "environment": {
     "python": "3.13.16",
     "matplotlib": "3.11.2",
@@ -25,7 +25,7 @@
   "artifacts": {
     "pdf": "fig2_e30_curve.pdf",
     "png": "fig2_e30_curve.png",
-    "pdf_sha256": "d90ef72df3cb5dd74e14e52adf8732f59549e53725216fa5e9af89e29cb482e9",
+    "pdf_sha256": "6833a1ce7c591f21d404186699e8c0ad143220204d037160a33bc25703083cea",
     "png_sha256": "1e5b4f28ccd9b07dcf0e1aa4c6d0fe91e8770e47d05fa56a576c1ea6ae89514f"
   },
   "assertions": [

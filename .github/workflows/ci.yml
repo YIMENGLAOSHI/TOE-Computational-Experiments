@@ -101,6 +101,12 @@ jobs:
         run: python ci/verify_receipts.py --dir evidence/receipts
       - name: Backward-compatibility probe (model edits must not move E01 numbers)
         run: python ci/check_no_drift.py
+      - name: No tracked text file may be empty (truncated artefacts must not pass as agreement)
+        # Commit 5425440 pushed run_e47.py, the E47 ledgers, reports/E47_receipts.md and - by overwrite -
+        # README.md, reports/PROGRAM_STATUS.md and papers/paper09/paper09.md as 0-byte files, and every
+        # gate below passed: a checker that compares quoted numbers has nothing to disagree with in an
+        # empty document. This step is the cheapest way to make that state impossible to ship.
+        run: python ci/check_no_empty_files.py
       - name: Cross-protocol consistency probe (quotes between protocols must still agree)
         run: python ci/check_cross_protocol.py
       - name: Support-front numbers must be the computed ones, cell by cell
