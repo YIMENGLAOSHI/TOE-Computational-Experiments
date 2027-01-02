@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 805 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 821 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 219 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 221 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -251,6 +251,14 @@ E35（见 §4bb）换个方向：**不跑就把误报率算出来**。无环图�
 - 同一条闭式外推 $k=2,3$：预测 80.09 / 90.39%，实测 **80.94 / 90.94%**（差 0.85 / 0.55 pp），**没有喂过任何数据**。
 - 逐图秩相关 $\rho=0.801$：误报的**大小**由 $c/N$ 决定，不是判据的笼统脾气。
 - 两条 FAIL：$k\ge2$ 上"不放回"修正反而比并集律差 0.24 pp（假边自环的漏项抵消了并集的高估）；把比例**反解**回假边条数，均值 0.318 过线但最坏一格 1.24（$r\to1$ 时 $\hat k$ 的一倍标准差就 0.87——阈值没先估分辨率，设计错）。
+
+E36（见 §4bd）把这两条 FAIL 拆成两件可判的事：**漏掉的那条通道有多大**、**分辨率能不能买**。
+
+- 漏掉的通道是"假边自己拼环"，最小的那一支由**反向对**数 $q$ 算：缺口 $\approx q\binom{N-2}{k-2}/\binom{N}{k}$。
+  $k=3$ 上预测 0.0114、实测 **0.0115（差 $1\times10^{-5}$）**；$k=2$ 上算小了 2.7 倍（更长假环没算），$k=4$ 上算大了 15%。
+- 补上缺口后 $k=4$ 误差从 **2.32 pp** 降到 **0.03 pp**（并集律在 2.58 pp）：E35 的 W3 FAIL 应读作"闭式漏了一项"，不是"闭式不如并集"。
+- **$k\ge5$ 出现封顶**：纯噪声环不能超过"抽不到 c 边"的概率 $(1-c/N)^k$——$k=5$ 实测 1.56% 正压在上限 1.52% 上，于是"饱和"不是必然（W3 预注册 FAIL：$k=5$ 池化 0.9865 $<0.995$）。
+- **分辨率买得回来**：三格各 10 批 × 300 复本，$\hat k$ 的 sd 0.209/0.173/0.054 对公式 0.241/0.149/0.072（比值 0.87/1.16/0.76），平均误差 **0.196**、最大 **0.675**——同样的格，E35 在 40 复本上是 1.24。W4 预注册 PASS。
 
 ## 成文结果：论文 09
 
