@@ -32,12 +32,12 @@
      2.4912
     ],
     [
-     2.5116,
-     2.5088
+     2.5075,
+     2.5063
     ],
     [
-     2.4978,
-     2.4888
+     2.4915,
+     2.4837
     ]
    ]
   },
@@ -85,8 +85,8 @@
    "ok": true
   }
  },
- "preregistration_sha256": "d7007a07fe9ed539339c0b98c5cda07a37a41156d3ec093b3cf4b0cc7af2f51c",
- "commit_at_run": "a6d279d06143508b87a8ecca1e451593518a895a",
+ "preregistration_sha256": "7aab12d194979ba480a39ba950d1eec2e2762b55a89e0b733fa610512978e322",
+ "commit_at_run": "29f5c5145f6664650479714ad1335f70aa086047",
  "state": "PASS",
- "runtime_s": 40.85
+ "runtime_s": 56.51
 }

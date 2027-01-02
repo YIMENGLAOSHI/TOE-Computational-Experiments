@@ -29,10 +29,16 @@ FAMS = {                       # 族 -> 三个年代的 (b, g, alpha)
 
 
 def gen(b, g, alpha, seed, sigma=SIGMA, runs=RUNS):
+    """Y = g · A · x^α + b + ε。
+
+    rev3 修正：rev1/rev2 写成 `A·x^α + b·g`，增益乘在**零点**上而不是信号上，
+    于是族 G（b=0）里 g 完全不起作用 —— 那批 Y3 的 6/6 是空转通过，不是证据。
+    增益必须作用在信号上，"乘性增益不改 log-log 斜率"这句才有内容。
+    """
     rng = random.Random(seed)
     out = []
     for x in XS:
-        reps = [max(1e-9, A_TRUE * x ** alpha + b * g + rng.gauss(0.0, sigma))
+        reps = [max(1e-9, g * A_TRUE * x ** alpha + b + rng.gauss(0.0, sigma))
                 for _ in range(runs)]
         out.append(reps)
     return out
