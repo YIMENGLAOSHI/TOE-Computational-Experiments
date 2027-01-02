@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 821 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 842 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 221 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 223 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -259,6 +259,16 @@ E36（见 §4bd）把这两条 FAIL 拆成两件可判的事：**漏掉的那条
 - 补上缺口后 $k=4$ 误差从 **2.32 pp** 降到 **0.03 pp**（并集律在 2.58 pp）：E35 的 W3 FAIL 应读作"闭式漏了一项"，不是"闭式不如并集"。
 - **$k\ge5$ 出现封顶**：纯噪声环不能超过"抽不到 c 边"的概率 $(1-c/N)^k$——$k=5$ 实测 1.56% 正压在上限 1.52% 上，于是"饱和"不是必然（W3 预注册 FAIL：$k=5$ 池化 0.9865 $<0.995$）。
 - **分辨率买得回来**：三格各 10 批 × 300 复本，$\hat k$ 的 sd 0.209/0.173/0.054 对公式 0.241/0.149/0.072（比值 0.87/1.16/0.76），平均误差 **0.196**、最大 **0.675**——同样的格，E35 在 40 复本上是 1.24。W4 预注册 PASS。
+
+E38（见 §4be）把 E36 留下的 $k=2$ 缺口（实测 1.04% 对反向对闭式 0.38%，算小 2.7 倍）查到底了，**判决 PASS**：
+
+- **被当成"无噪声基准"的 $M$ 不是 DAG**：24 张图每张恰好带 $n-1$ 个自环（14 节点 13 个、16 节点 15 个，无一例外），
+  `decide()` 在 `_adjacency` 里把自环剥掉，所以判决从不显示它们；剥掉后 24/24 无环。
+- **"纯噪声环"不是环，是链**：两条假边共用节点 $y\to z$、$z\to x$，再由底图里一条路 $x\Rightarrow y$ 接上（$x=y$ 即反向对）；
+  三边以上的纯假环在 DAG 上不存在。冻结预测 $(S+q)/\binom{N}{2}$：$k=2$ 预测 **0.01317**、实测 **0.01502**（差 0.00184，阈 0.004），
+  逐图 Spearman **0.882**；比反向对闭式高 3.94 倍——E36 那句"更长的假环没算"其实是"链没算"。
+- **逐对核验**：316 个共用节点的非边组合里，被公式计数的 104 对**全部**真的造出环，未被计数的造环反例 **0** 个。
+- **纯份额峰在 $k=3$**（0.0150 → **0.0188** → 0.0153 → 0.0135）：链对随 $k$ 变多，而"抽到的 $k$ 条边全不在 c 集"的概率按 $(1-c/N)^k$ 掉，交点落在 $k=3$。
 
 ## 成文结果：论文 09
 
