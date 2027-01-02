@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 903 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 920 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 233 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 235 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -302,6 +302,13 @@ E43（见 §4bj）把 $k$ 轴补到 5，**判决 FAIL**（W3 抽样天花板）�
 - **$k=4,5$ 也被结构式算准**（W1 PASS）：$k=4$ **0.016652** 对 0.015278（差 0.001374）、$k=5$ **0.012353** 对 0.013542（差 0.001189）。连同 E40（$k=2$ 差 8e-5）与 E42（$k=3$ 差 0.0016），**$k=2,3,4,5$ 全部落在 1.6 个千分点内，零自由参数**。
 - **并集界倍数 $k\,p_2/\text{obs}_k$ 单调爬升**（W2 PASS）：**1.99 → 2.38 → 3.91 → 5.52**——$k$ 越大线性外推错得越离谱，原因是纯度概率按 $(|P|/N)^k$ 指数衰减。
 - **W3 FAIL 是抽样天花板**：改按纯池大小分档后三档都不空（跳过 0 张），但池 3–4 只有 1–4 个三元组，"每图 300 个"不可能，小档塌到 4020 / 512 个样本，占比差 0.0277（要求 0.05）。恒等式仍守住：纯池上 $m_{\min}=1$ 恒为 0。
+
+E44（见 §4bk）把 E43 的抽样天花板改成穷举、给 $D$ 找出闭式、并去探 $k=6$，**判决 FAIL**（W2 口径、W3 超阈）：
+
+- **小池穷举下阶梯站住了**（W1 PASS）：五档（纯池 3–4/5/6/7/$\ge8$，各 150 张 $n=5$ 无环图）$m_{\min}=3$ 占比 **0 → 0 → 0.0015 → 0.0025 → 0.0265**，单调不减、差 0.0265（阈 0.02），$m_{\min}=1$ 五档全 0。前四档是**把 150 张图的全部三元组枚举完**（387/1 500/3 000/5 250 个）得到的 0，不再是 E43 那种 512 个抽样点的 0。
+- **$D$ 有组合闭式了**（W2 的 $D$ 半条成立）：$D=\tfrac12\sum_{z,w}R_0(z,w)\sum R_0(x,y)$ 用协议集算基数，与 E40 逐对枚举 **281 = 281、24/24 整数 0 差**；$S$ 也 24/24 一致。
+- **W2 的 $p_2$ 半条 FAIL 在我自己换了口径**：E44 把 $q$ 算在纯池上（0.014790），冻结参照 0.014939 算在全池上，差 0.00014855 > 1e-6。同一套 $S$、$D$ 代入全池 $q$ 复算得 **0.01493908**，差额 0.00014863 与观测差对得上——**数学没错，定义没钉住**，按纪律记 FAIL、诊断单列，不重跑求绿。
+- **$k=6$ 还没到底**（W3 FAIL，超阈 4%）：$k=6$ 联合份额 **0.008338**（阈 $\le0.008$），纯度 $P(\text{pure})=0.013229$（阈 $\le0.03$ 过）。所以"$k\le5$ 是分辨率边界"被否掉，正确说法是"$k\le5$ 是冻结带宽全部达成的范围"。
 
 ## 成文结果：论文 09
 

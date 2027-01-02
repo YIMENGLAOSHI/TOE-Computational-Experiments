@@ -1,0 +1,519 @@
+{
+ "experiment": "E44",
+ "twins": [
+  {
+   "tag": "TWIN-14-3-0",
+   "N_pool": 103,
+   "N_pure": 50,
+   "q": 25,
+   "S": 75,
+   "D_ref": 10,
+   "D_new": 10,
+   "D_equal": true,
+   "p2": 0.02094042,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "N_pool": 93,
+   "N_pure": 30,
+   "q": 15,
+   "S": 29,
+   "D_ref": 1,
+   "D_new": 1,
+   "D_equal": true,
+   "p2": 0.01051893,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "N_pool": 105,
+   "N_pure": 54,
+   "q": 27,
+   "S": 39,
+   "D_ref": 2,
+   "D_new": 2,
+   "D_equal": true,
+   "p2": 0.01245421,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "N_pool": 97,
+   "N_pure": 35,
+   "q": 16,
+   "S": 28,
+   "D_ref": 2,
+   "D_new": 2,
+   "D_equal": true,
+   "p2": 0.00987973,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "N_pool": 99,
+   "N_pure": 42,
+   "q": 21,
+   "S": 45,
+   "D_ref": 19,
+   "D_new": 19,
+   "D_equal": true,
+   "p2": 0.01752216,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "N_pool": 110,
+   "N_pure": 64,
+   "q": 32,
+   "S": 73,
+   "D_ref": 0,
+   "D_new": 0,
+   "D_equal": true,
+   "p2": 0.0175146,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "N_pool": 106,
+   "N_pure": 56,
+   "q": 28,
+   "S": 85,
+   "D_ref": 3,
+   "D_new": 3,
+   "D_equal": true,
+   "p2": 0.02084456,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "N_pool": 106,
+   "N_pure": 56,
+   "q": 28,
+   "S": 84,
+   "D_ref": 30,
+   "D_new": 30,
+   "D_equal": true,
+   "p2": 0.02551662,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "N_pool": 107,
+   "N_pure": 58,
+   "q": 29,
+   "S": 91,
+   "D_ref": 36,
+   "D_new": 36,
+   "D_equal": true,
+   "p2": 0.02750838,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "N_pool": 92,
+   "N_pure": 27,
+   "q": 13,
+   "S": 27,
+   "D_ref": 6,
+   "D_new": 6,
+   "D_equal": true,
+   "p2": 0.01098901,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "N_pool": 85,
+   "N_pure": 14,
+   "q": 7,
+   "S": 5,
+   "D_ref": 0,
+   "D_new": 0,
+   "D_equal": true,
+   "p2": 0.00336134,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "N_pool": 117,
+   "N_pure": 78,
+   "q": 39,
+   "S": 128,
+   "D_ref": 78,
+   "D_new": 78,
+   "D_equal": true,
+   "p2": 0.03610374,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "N_pool": 133,
+   "N_pure": 49,
+   "q": 21,
+   "S": 54,
+   "D_ref": 14,
+   "D_new": 14,
+   "D_equal": true,
+   "p2": 0.01013898,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "N_pool": 131,
+   "N_pure": 52,
+   "q": 26,
+   "S": 90,
+   "D_ref": 1,
+   "D_new": 1,
+   "D_equal": true,
+   "p2": 0.01374046,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "N_pool": 147,
+   "N_pure": 84,
+   "q": 42,
+   "S": 127,
+   "D_ref": 2,
+   "D_new": 2,
+   "D_equal": true,
+   "p2": 0.01593514,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "N_pool": 132,
+   "N_pure": 44,
+   "q": 17,
+   "S": 31,
+   "D_ref": 3,
+   "D_new": 3,
+   "D_equal": true,
+   "p2": 0.00589868,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "N_pool": 139,
+   "N_pure": 62,
+   "q": 28,
+   "S": 78,
+   "D_ref": 19,
+   "D_new": 19,
+   "D_equal": true,
+   "p2": 0.01303305,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "N_pool": 131,
+   "N_pure": 52,
+   "q": 26,
+   "S": 79,
+   "D_ref": 2,
+   "D_new": 2,
+   "D_equal": true,
+   "p2": 0.01256606,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "N_pool": 122,
+   "N_pure": 34,
+   "q": 17,
+   "S": 33,
+   "D_ref": 9,
+   "D_new": 9,
+   "D_equal": true,
+   "p2": 0.0079935,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "N_pool": 139,
+   "N_pure": 67,
+   "q": 33,
+   "S": 116,
+   "D_ref": 29,
+   "D_new": 29,
+   "D_equal": true,
+   "p2": 0.01855907,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "N_pool": 124,
+   "N_pure": 38,
+   "q": 19,
+   "S": 33,
+   "D_ref": 2,
+   "D_new": 2,
+   "D_equal": true,
+   "p2": 0.00708104,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "N_pool": 129,
+   "N_pure": 48,
+   "q": 24,
+   "S": 46,
+   "D_ref": 3,
+   "D_new": 3,
+   "D_equal": true,
+   "p2": 0.00884205,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "N_pool": 148,
+   "N_pure": 86,
+   "q": 43,
+   "S": 119,
+   "D_ref": 7,
+   "D_new": 7,
+   "D_equal": true,
+   "p2": 0.01553594,
+   "raw": null
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "N_pool": 135,
+   "N_pure": 60,
+   "q": 30,
+   "S": 80,
+   "D_ref": 3,
+   "D_new": 3,
+   "D_equal": true,
+   "p2": 0.01249309,
+   "raw": null
+  }
+ ],
+ "bins": [
+  {
+   "bin": [
+    3,
+    4
+   ],
+   "graphs": 150,
+   "sampled": 387,
+   "cycles": 116,
+   "m_hist": {
+    "2": 116
+   },
+   "exhausted_graphs": 150,
+   "frac_m3": 0.0,
+   "frac_m1": 0.0
+  },
+  {
+   "bin": [
+    5,
+    5
+   ],
+   "graphs": 150,
+   "sampled": 1500,
+   "cycles": 633,
+   "m_hist": {
+    "2": 633
+   },
+   "exhausted_graphs": 150,
+   "frac_m3": 0.0,
+   "frac_m1": 0.0
+  },
+  {
+   "bin": [
+    6,
+    6
+   ],
+   "graphs": 150,
+   "sampled": 3000,
+   "cycles": 1357,
+   "m_hist": {
+    "2": 1355,
+    "3": 2
+   },
+   "exhausted_graphs": 150,
+   "frac_m3": 0.001474,
+   "frac_m1": 0.0
+  },
+  {
+   "bin": [
+    7,
+    7
+   ],
+   "graphs": 150,
+   "sampled": 5250,
+   "cycles": 2441,
+   "m_hist": {
+    "2": 2435,
+    "3": 6
+   },
+   "exhausted_graphs": 150,
+   "frac_m3": 0.002458,
+   "frac_m1": 0.0
+  },
+  {
+   "bin": [
+    8,
+    99
+   ],
+   "graphs": 150,
+   "sampled": 18608,
+   "cycles": 8598,
+   "m_hist": {
+    "2": 8370,
+    "3": 228
+   },
+   "exhausted_graphs": 139,
+   "frac_m3": 0.026518,
+   "frac_m1": 0.0
+  }
+ ],
+ "k6": [
+  {
+   "tag": "TWIN-14-3-0",
+   "share_joint_6": 0.00793735,
+   "sampled": 40000,
+   "pure_fraction": 0.01111362
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "share_joint_6": 0.00060519,
+   "sampled": 40000,
+   "pure_fraction": 0.00077898
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "share_joint_6": 0.00888953,
+   "sampled": 40000,
+   "pure_fraction": 0.01604826
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "share_joint_6": 0.0011078,
+   "sampled": 40000,
+   "pure_fraction": 0.00164259
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "share_joint_6": 0.00357177,
+   "sampled": 40000,
+   "pure_fraction": 0.00468153
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "share_joint_6": 0.02007156,
+   "sampled": 40000,
+   "pure_fraction": 0.03500446
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "share_joint_6": 0.01279825,
+   "sampled": 40000,
+   "pure_fraction": 0.01903297
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "share_joint_6": 0.01344822,
+   "sampled": 40000,
+   "pure_fraction": 0.01903297
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "share_joint_6": 0.01575906,
+   "sampled": 40000,
+   "pure_fraction": 0.02239616
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "share_joint_6": 0.00033938,
+   "sampled": 40000,
+   "pure_fraction": 0.00041512
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "share_joint_6": 6.51e-06,
+   "sampled": 40000,
+   "pure_fraction": 6.87e-06
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "share_joint_6": 0.05559405,
+   "sampled": 40000,
+   "pure_fraction": 0.08212431
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "share_joint_6": 0.00124709,
+   "sampled": 40000,
+   "pure_fraction": 0.00203947
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "share_joint_6": 0.00225805,
+   "sampled": 40000,
+   "pure_fraction": 0.00325754
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "share_joint_6": 0.01711441,
+   "sampled": 40000,
+   "pure_fraction": 0.03216239
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "share_joint_6": 0.00057423,
+   "sampled": 40000,
+   "pure_fraction": 0.00107817
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "share_joint_6": 0.00402886,
+   "sampled": 40000,
+   "pure_fraction": 0.00684598
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "share_joint_6": 0.00221228,
+   "sampled": 40000,
+   "pure_fraction": 0.00325754
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "share_joint_6": 0.00025423,
+   "sampled": 40000,
+   "pure_fraction": 0.00033272
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "share_joint_6": 0.00737633,
+   "sampled": 40000,
+   "pure_fraction": 0.01111354
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "share_joint_6": 0.0004125,
+   "sampled": 40000,
+   "pure_fraction": 0.00061823
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "share_joint_6": 0.00137678,
+   "sampled": 40000,
+   "pure_fraction": 0.00215737
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "share_joint_6": 0.01896424,
+   "sampled": 40000,
+   "pure_fraction": 0.03569235
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "share_joint_6": 0.00415542,
+   "sampled": 40000,
+   "pure_fraction": 0.00666466
+  }
+ ]
+}

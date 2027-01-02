@@ -139,16 +139,22 @@ def heading(text, level):
 
 
 def add_rich(p, text, size=10.5, color=None, font=None):
-    """Add runs to p, honouring **bold** spans."""
+    """Add runs to p, honouring **bold** spans and $inline math$ (rendered italic, dollars dropped)."""
     for i, seg in enumerate(text.split("**")):
         if not seg:
             continue
-        r = p.add_run(seg)
-        r.font.size = Pt(size)
-        r.bold = (i % 2 == 1)
-        if color is not None:
-            r.font.color.rgb = color
-        cjk(r, font) if font else cjk(r)
+        for j, piece in enumerate(seg.split("$")):
+            if not piece:
+                continue
+            r = p.add_run(piece)
+            r.font.size = Pt(size)
+            r.bold = (i % 2 == 1)
+            if color is not None:
+                r.font.color.rgb = color
+            cjk(r, font) if font else cjk(r)
+            if j % 2 == 1:
+                r.italic = True
+                r.font.name = "Cambria Math"
 
 
 def para(text):
