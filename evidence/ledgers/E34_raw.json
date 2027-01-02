@@ -1,0 +1,201 @@
+{
+ "experiment": "E34-HOLE-REDUNDANCY-BOUND",
+ "mode": "full",
+ "preregistration_sha256": "016684a1bb09d3d403b19e734f196d542ce955a17aa85e507d7b18bd4297d9e0",
+ "commit_at_run": "63e889533af812571c94af27695baf0333d647b6",
+ "seeds": [
+  20261232,
+  20261233,
+  20261234,
+  20261235
+ ],
+ "claims": {
+  "X1": {
+   "bar": "violations == 0",
+   "observed": 0,
+   "graphs_checked": 43587,
+   "per_source_viol": {
+    "exhaustive": 0,
+    "sample": 0,
+    "families": 0
+   }
+  },
+  "X2": {
+   "bar": ">=2 families attain equality at every rung n>=8",
+   "observed": [
+    "bundle",
+    "cycle"
+   ],
+   "per_family": {
+    "cycle": [
+     38,
+     38,
+     0
+    ],
+    "complete": [
+     10,
+     1,
+     0
+    ],
+    "bundle": [
+     1,
+     1,
+     0
+    ],
+    "lattice": [
+     25,
+     3,
+     0
+    ],
+    "tree_path": [
+     38,
+     38,
+     0
+    ]
+   }
+  },
+  "X3": {
+   "bar": "every beta1 class has a single lambda",
+   "observed": "underdetermined",
+   "counterexample_betas": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "example": {
+    "beta1": 2,
+    "lambdas": [
+     2,
+     3
+    ],
+    "witness_low": [
+     5,
+     [
+      [
+       [
+        0,
+        1
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       1
+      ],
+      [
+       [
+        1,
+        4
+       ],
+       1
+      ],
+      [
+       [
+        2,
+        3
+       ],
+       1
+      ]
+     ]
+    ],
+    "witness_high": [
+     4,
+     [
+      [
+       [
+        0,
+        1
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       1
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       1
+      ],
+      [
+       [
+        1,
+        3
+       ],
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "X4": {
+   "bar": "observations inside P, P fully constructed for b<=8, nothing above the bound",
+   "observed": {
+    "above_bound": 0,
+    "outside_predicted": [],
+    "unconstructed_in_P": {}
+   }
+  },
+  "X5": {
+   "bar": ">=0.20 of degree-preserving rewires change lambda",
+   "observed": 0.2425,
+   "compared": 15706
+  }
+ },
+ "controls": {
+  "C1_independent_lambda": {
+   "expected": "0 disagreements",
+   "observed": 0,
+   "ok": true
+  },
+  "C2_beta1_identity": {
+   "expected": "0 disagreements",
+   "observed": 0,
+   "ok": true
+  },
+  "C3_degenerate": {
+   "expected": "empty graph -> None with reason",
+   "observed": "None",
+   "ok": true
+  },
+  "C5_reverse_control_must_fire": {
+   "expected": ">0 violations of the WRONG bound lambda<=beta1",
+   "observed": 42,
+   "ok": true
+  }
+ },
+ "state": "PASS",
+ "runtime_s": 30.75
+}

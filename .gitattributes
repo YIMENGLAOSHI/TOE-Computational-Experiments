@@ -1,0 +1,14 @@
+# Only the frozen-protocol documents are pinned here, and deliberately so.
+#
+# Reason (observed on a Windows checkout, 2027-01-01): an editor/sync process
+# rewrote experiments/E01/PREREGISTRATION.md from LF to CRLF, twice. That file's
+# SHA-256 is frozen into every E01 contract as
+# prediction_freeze.preregistration_sha256, so a silent line-ending flip either
+# makes valid receipts refuse, or - if committed - looks exactly like editing a
+# preregistration after the run.
+#
+# Scope note: this file intentionally does NOT use "* text=auto eol=lf". A
+# repo-wide rule retroactively rewrites files that were already committed with
+# CRLF (papers/**/figout/*.json and others), producing a huge diff on other
+# people's artefacts. A line-ending rule must not become a content clobber.
+**/PREREGISTRATION.md text eol=lf

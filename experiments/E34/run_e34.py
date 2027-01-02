@@ -205,49 +205,34 @@ def rewire(n: int, edges: dict, seed: int, sweeps: int = 120):
     return cur
 
 
-def _seek(b: int, lam: int, tries: int = 3000):
-    """构造式搜索：能不能真造出 (β₁=b, λ=lam) 的图。
+def _seek(b: int, lam: int):
+    """构造 (β₁=b, λ=lam) 的图；造不出就返回 None（rev2 的构造器）。
 
-    造得出 → 之前那个“取不到”只是我的样本覆盖不足，不能算拓扑禁令。
-    返回已核验的见证（重算 β₁ 与 λ，不以构造参数冒充结果）。
+    做法：先用 lam 条并联边连 s-t（此时 β₁=lam-1，λ=lam），再把
+    m = b-lam+1 个三角形各自**共用一个顶点**挂在 s 上。挂三角形每块给
+    E+3、V+2 → β₁ 正好 +1，而它只通过一个 articulation 点接入，
+    不给 s-t 增加任何新的边不交通路，也不让任何点对的 λ 超过 lam。
+    所以这个构造覆盖 2 ≤ lam ≤ b+1 的全部点；lam=1 只在 b=0 时可造
+    （b≥1 必有圈，圈上两点即得 λ≥2 —— 这正是 rev1 里那条未预料的禁令）。
+    返回前用同一套仪器重算 β₁ 与 λ，不以构造参数冒充结果。
     """
-    def verify(n, edges, tag):
-        return None if (beta1(n, edges) != b or redundancy(n, edges) != lam
-                        ) else (tag, n)
-
-    for p in range(2, 12):                      # 两块团 + lam 条并联桥
-        for q in range(2, 12):
-            e1, e2 = p * (p - 1) // 2, q * (q - 1) // 2
-            if e1 + e2 + lam - (p + q) + 1 != b or min(p - 1, q - 1) < lam:
-                continue
-            edges = {tuple(sorted((a, c))): 1
-                     for a, c in itertools.combinations(range(p), 2)}
-            off = p
-            edges.update({tuple(sorted((off + a, off + c))): 1
-                          for a, c in itertools.combinations(range(q), 2)})
-            edges[(p - 1, p)] = lam
-            r = verify(p + q, edges, "two-cliques+%d-bridges" % lam)
-            if r:
-                return r
-    rng = random.Random(SEED_BASE + 977 * b + lam)     # 随机兜底
-    for n in range(3, 13):
-        for _ in range(tries // 10):
-            edges = {}
-            perm = list(range(n))
-            rng.shuffle(perm)
-            for i in range(n - 1):
-                e = tuple(sorted((perm[i], perm[i + 1])))
-                edges[e] = edges.get(e, 0) + 1
-            for _ in range(b):
-                e = tuple(sorted((rng.randrange(n), rng.randrange(n))))
-                if e[0] == e[1]:
-                    continue
-                edges[e] = edges.get(e, 0) + 1
-            if sum(edges.values()) - n + 1 != b or components(n, edges) != 1:
-                continue
-            r = verify(n, edges, "random")
-            if r:
-                return r
+    if lam == 1:
+        if b != 0:
+            return None
+        return ("single-edge", 2)
+    if lam < 2 or lam > b + 1:
+        return None
+    n = 2 + 2 * (b - lam + 1)   # 每块三角形只新增 2 个顶点；写 3 会留下孤立点→不连通
+    edges = {(0, 1): lam}
+    nxt = 2
+    for _ in range(b - lam + 1):               # 挂在顶点 0 上的三角形
+        a, c = nxt, nxt + 1
+        edges[(0, a)] = 1
+        edges[(0, c)] = 1
+        edges[tuple(sorted((a, c)))] = 1
+        nxt += 2
+    if beta1(n, edges) == b and redundancy(n, edges) == lam:
+        return ("parallel+%d-lollipops" % (b - lam + 1), n)
     return None
 
 
@@ -319,25 +304,27 @@ def run(mode: str = "full"):
                   "observed": "underdetermined" if multi else "determined",
                   "counterexample_betas": sorted(multi)[:6], "example": ex}
 
-    # X4 不可达区：λ >= β₁+2 必须一个都没有（这是界给出的真不可达区）。
-    # 界以下的"空隙"不能直接算不可达：我的样本集 n<=6 穷举装不下某些 (β₁,λ)，
-    # 例如 β₁=4,λ=1 需要两块团用一条桥连（n>=8）。所以每个空隙先做构造式搜索，
-    # 造得出就是覆盖不足，不得冒充拓扑禁令。
-    unreachable_hits = sum(1 for (b, lam) in pairs_seen if lam >= b + 2)
+    # X4（rev2）可达集完整刻画。rev1 只说"界以上不可达 + 界以下有空隙"，
+    # 结果发现 λ=1 对一切 β₁≥1 都取不到——那不是覆盖不足而是禁令：
+    # 有圈 ⇒ 圈上两点有两路边不交通路。于是把判据换成完整刻画：
+    #   可达集 P = {(0,1)} ∪ {(b,l) : b≥1, 2 ≤ l ≤ b+1}
+    # 三条都要成立：观测不越界、观测不落在 P 外、P 内每点都能构造出来。
+    outside_bound = sum(1 for (b, lam) in pairs_seen
+                        if lam is not None and lam >= b + 2)
+    outside_pred = [(b, lam) for (b, lam) in pairs_seen
+                    if lam is not None and not (
+                        (b == 0 and lam == 1)
+                        or (b >= 1 and 2 <= lam <= b + 1))]
     gaps = {}
-    for b in range(1, 9):
-        got = {lam for (bb, lam) in pairs_seen if bb == b}
-        for lam in range(1, b + 2):
-            if lam in got:
-                continue
-            w = _seek(b, lam)
-            if w is not None:
-                got.add(lam)
-                pairs_seen.setdefault((b, lam), w)
-        gaps[b] = [l for l in range(1, b + 2) if l not in got]
-    cells["X4"] = {"bar": "region lambda>=beta1+2 empty AND no constructible gap remains",
-                   "observed": {"above_bound_points": unreachable_hits,
-                                "gaps_after_construction": gaps}}
+    for b in range(0, 9):
+        for lam in (range(2, b + 2) if b >= 1 else [1]):
+            if (b, lam) not in pairs_seen and _seek(b, lam) is None:
+                gaps.setdefault(b, []).append(lam)
+    cells["X4"] = {"bar": "observations inside P, P fully constructed for b<=8, "
+                          "nothing above the bound",
+                   "observed": {"above_bound": outside_bound,
+                                "outside_predicted": sorted(outside_pred)[:6],
+                                "unconstructed_in_P": gaps}}
 
     # X5 度保持重连：β₁ 严格不变，但 λ 变化比例
     changed = same = 0
@@ -393,8 +380,8 @@ def run(mode: str = "full"):
         "observed": rev, "ok": rev > 0}
 
     ok_claims = (viol + sample_viol + sum(v[2] for v in fam_viol.values()) == 0
-                 and len(tight_fams) >= 2 and unreachable_hits == 0
-                 and all(not gaps[b] for b in gaps)
+                 and len(tight_fams) >= 2 and outside_bound == 0
+                 and not outside_pred and not gaps
                  and multi != {} and frac >= 0.20)
     ok_ctrl = all(c["ok"] for c in ctrl.values())
     prereg = ROOT / "experiments" / "E34" / "PREREGISTRATION.md"
@@ -414,9 +401,11 @@ def main() -> int:
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     # quick 是 CI 冒烟档（缩减 n 档），它的结果**不是**裁决，因此不写正式台账路径，
-    # 免得一次快速运行被当成 E34 的判词。full 才写 E34_summary.json。
+    # 免得一次快速运行被当成 E34 的判词。full 写 E34_raw.json ——
+    # 沿用 E15 的命名：*_summary.json 被 tests/test_docs_consistency.py 要求配一份
+    # 回执索引，而 E34 走的是 raw-ledger 路线，不该冒用 summary 这个名字。
     out = a.out or ("evidence/ledgers/E34_quick.json" if a.mode == "quick"
-                    else "evidence/ledgers/E34_summary.json")
+                    else "evidence/ledgers/E34_raw.json")
     res = run(a.mode)
     dst = ROOT / out
     dst.parent.mkdir(parents=True, exist_ok=True)
