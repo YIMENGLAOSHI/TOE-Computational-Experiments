@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""E49c — 合并段擦除的**收敛探针**（不是裁决）。
+
+E49/E49b 的教训是：协议可以是对的，而积分器在不连续力上悄悄压低功。
+本脚本只做一件事 —— 量出 `dt` 与 `eps` 对 ⟨W⟩ 的影响，并跑 C3/C9 两道门。
+两道门任一不过，**不允许**产生 state 字段（写成 state = "NO-VERDICT"）。
+
+势：V(x; a) = 0.5k( sqrt(x²+eps²) - a )²   —— x=0 处力被 eps 光滑化
+积分：加性噪声 Heun（预测–校正，噪声只计一份）
+功账：W = Σ ∂V/∂a · Δa ；对账 W' = ΔE - Q，Q = Σ ∂V/∂x · Δx
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+SEED_BASE = 20261225
+K = 1.0
+T = 1.0
+A0 = 3.0
+LN2 = math.log(2.0)
+
+
+def s_of(x, eps):
+    return np.sqrt(x * x + eps * eps)
+
+
+def dVdx(x, a, eps):
+    return K * (x / s_of(x, eps)) * (s_of(x, eps) - a)
+
+
+def dVda(x, a, eps):
+    return -K * (s_of(x, eps) - a)
+
+
+def Vpot(x, a, eps):
+    return 0.5 * K * (s_of(x, eps) - a) ** 2
+
+
+def a_of_s(s):
+    return A0 * 0.5 * (1.0 + math.cos(math.pi * min(max(s, 0.0), 1.0)))
+
+
+def delta_F_quad(eps, arm):
+    """独立于轨迹的自由能差。
+
+    已知臂修正：初态是**该盆内**的平衡（半轴积分），但末态 a=0 是
+    跨越两侧的单阱，必须用**全轴**积分 —— 上一版两端都用半轴，
+    等于把"把粒子约束在半轴"这件事本身的 ln2 误记成擦除的代价。
+    随机臂两端都用全轴。
+    """
+    full = np.linspace(-8.0, 8.0, 800001)
+    half = np.linspace(0.0, 8.0, 400001)
+
+    def logZ(xs, a):
+        V = Vpot(xs, a, eps)
+        return math.log(float(np.trapezoid(np.exp(-(V - V.min()) / T), xs))) - V.min() / T
+
+    if arm == "random":
+        return -T * (logZ(full, 0.0) - logZ(full, A0))
+    return -T * (logZ(full, 0.0) - logZ(half, A0))
+
+
+def merge(tau, n, seed, arm, dt, eps):
+    if tau / dt < 4 or n < 100:
+        return None
+    rng = np.random.default_rng(seed)
+    steps = int(round(tau / dt))
+    a = np.array([a_of_s(i / steps) for i in range(steps + 1)])
+    lab = (np.where(rng.random(n) < 0.5, -1.0, 1.0) if arm == "random"
+           else np.ones(n))
+    x = lab * A0 + rng.normal(0.0, math.sqrt(T / K), n)
+    x0 = x.copy()
+    W = np.zeros(n)
+    Q = np.zeros(n)
+    sq = math.sqrt(2.0 * T * dt)
+    for i in range(steps):
+        xi = sq * rng.normal(size=n)                 # 噪声只有一份
+        f0 = -dVdx(x, a[i], eps)
+        xp = x + f0 * dt + xi                        # 预测
+        f1 = -dVdx(xp, a[i + 1], eps)
+        xn = x + 0.5 * (f0 + f1) * dt + xi           # 校正
+        am = 0.5 * (a[i] + a[i + 1])
+        W += dVda(x, am, eps) * (a[i + 1] - a[i])
+        Q += 0.5 * (dVdx(x, a[i], eps) + dVdx(xn, a[i + 1], eps)) * (xn - x)
+        x = xn
+    dE = Vpot(x, a[-1], eps) - Vpot(x0, a[0], eps)
+    w = float(np.mean(W))
+    return {"W": w, "W_bal": float(np.mean(dE - Q)),
+            "se": float(np.std(W) / math.sqrt(n)), "dt": dt, "eps": eps,
+            "tau": tau, "arm": arm}
+
+
+def probe(dt_list, eps_list, tau=25.0, n=800):
+    rows = []
+    for eps in eps_list:
+        for dt in dt_list:
+            m = merge(tau, n, SEED_BASE, "random", dt, eps)
+            m2 = merge(tau, n, SEED_BASE + 1, "known", dt, eps)
+            rows.append({"eps": eps, "dt": dt, "W": m["W"], "Wk": m2["W"],
+                         "se": m["se"], "sek": m2["se"],
+                         "rel": abs(m["W"] - m["W_bal"]) / max(abs(m["W"]), 1e-12)})
+    return rows
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dt", default="2e-3,2e-4,2e-5")
+    ap.add_argument("--eps", default="1e-3,1e-2")
+    ap.add_argument("--tau", type=float, default=25.0)
+    ap.add_argument("--n", type=int, default=800)
+    a = ap.parse_args()
+    t0 = time.time()
+    dts = [float(x) for x in a.dt.split(",")]
+    epss = [float(x) for x in a.eps.split(",")]
+    rows = probe(dts, epss, a.tau, a.n)
+    print("eps      dt        <W>_random  <W>_known   |W-W'|/|W|   SE")
+    for r in rows:
+        print("%-8.0e %-9.0e %10.4f %11.4f %12.5f %8.4f"
+              % (r["eps"], r["dt"], r["W"], r["Wk"], r["rel"], r["se"]))
+
+    worst_acc = max(r["rel"] for r in rows)
+    by_eps = {}
+    for r in rows:
+        by_eps.setdefault(r["eps"], []).append(r)
+    conv = {}
+    for eps, lst in by_eps.items():
+        lst.sort(key=lambda t: -t["dt"])
+        coarse, fine = lst[0], lst[-1]
+        # C9 用**实测**标准误合成，不再用任何拍出来的常数门限
+        thresh = math.hypot(coarse["se"], fine["se"])
+        conv[eps] = (abs(coarse["W"] - fine["W"]), thresh)
+    worst_drift = max(d for d, _t in conv.values())
+    c3 = worst_acc < 0.01
+    c9 = all(d <= t for d, t in conv.values())
+    out = {"protocol": "E49c-CONVERGENCE-PROBE", "purpose": "instrument gates only",
+           "tau": a.tau, "n": a.n, "dts": dts, "epss": epss,
+           "rows": [{"eps": r["eps"], "dt": r["dt"], "W_random": round(r["W"], 5),
+                     "W_known": round(r["Wk"], 5), "se_random": round(r["se"], 5),
+                     "se_known": round(r["sek"], 5),
+                     "accounting_rel": round(r["rel"], 6)} for r in rows],
+           "deltaF_quad_random": {str(e): round(delta_F_quad(e, "random"), 5) for e in epss},
+           "deltaF_quad_known": {str(e): round(delta_F_quad(e, "known"), 5) for e in epss},
+           "controls": {"C3_accounting": {"worst_rel": round(worst_acc, 6), "pass": c3},
+                        "C9_dt_convergence": {
+                            "drift_and_measured_SE_threshold": {
+                                str(k): [round(v[0], 5), round(v[1], 5)]
+                                for k, v in conv.items()},
+                            "worst_drift": round(worst_drift, 5), "pass": c9}},
+           "state": "PASS" if (c3 and c9) else "NO-VERDICT",
+           "runtime_s": round(time.time() - t0, 1)}
+    pr = ROOT / "experiments" / "E49b" / "PREREGISTRATION.md"
+    out["governing_prereg_sha256"] = hashlib.sha256(pr.read_bytes()).hexdigest()
+    dst = ROOT / "evidence" / "ledgers" / "E49c_probe.json"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
+    os.replace(tmp, dst)
+    print("\nC3 两条功记账：worst rel = %.5f -> %s" % (worst_acc, "过" if c3 else "不过"))
+    for k, (d, t) in conv.items():
+        print("C9 eps=%.0e：dt 漂移 %.5f ≤ 合成实测SE %.5f ? %s"
+              % (k, d, t, "过" if d <= t else "不过"))
+    print("独立求积 ΔF_random =", out["deltaF_quad_random"])
+    print("独立求积 ΔF_known  =", out["deltaF_quad_known"])
+    print("state =", out["state"], "| %.1fs" % out["runtime_s"])
+    return 0 if (c3 and c9) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

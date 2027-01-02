@@ -1,0 +1,83 @@
+{
+ "protocol": "E49c-CONVERGENCE-PROBE",
+ "purpose": "instrument gates only",
+ "tau": 100.0,
+ "n": 600,
+ "dts": [
+  0.002,
+  0.0002
+ ],
+ "epss": [
+  0.001,
+  0.01
+ ],
+ "rows": [
+  {
+   "eps": 0.001,
+   "dt": 0.002,
+   "W_random": 0.76047,
+   "W_known": 0.76323,
+   "se_random": 0.01504,
+   "se_known": 0.01508,
+   "accounting_rel": 0.12533
+  },
+  {
+   "eps": 0.001,
+   "dt": 0.0002,
+   "W_random": 0.73673,
+   "W_known": 0.73485,
+   "se_random": 0.01584,
+   "se_known": 0.01566,
+   "accounting_rel": 0.0536
+  },
+  {
+   "eps": 0.01,
+   "dt": 0.002,
+   "W_random": 0.75888,
+   "W_known": 0.76322,
+   "se_random": 0.0151,
+   "se_known": 0.01507,
+   "accounting_rel": 0.11855
+  },
+  {
+   "eps": 0.01,
+   "dt": 0.0002,
+   "W_random": 0.73692,
+   "W_known": 0.7359,
+   "se_random": 0.01583,
+   "se_known": 0.01561,
+   "accounting_rel": 0.012112
+  }
+ ],
+ "deltaF_quad_random": {
+  "0.001": 0.6918,
+  "0.01": 0.69186
+ },
+ "deltaF_quad_known": {
+  "0.001": -0.00135,
+  "0.01": -0.00129
+ },
+ "controls": {
+  "C3_accounting": {
+   "worst_rel": 0.12533,
+   "pass": false
+  },
+  "C9_dt_convergence": {
+   "drift_and_measured_SE_threshold": {
+    "0.001": [
+     0.02374,
+     0.02184
+    ],
+    "0.01": [
+     0.02196,
+     0.02188
+    ]
+   },
+   "worst_drift": 0.02374,
+   "pass": false
+  }
+ },
+ "state": "NO-VERDICT",
+ "runtime_s": 159.0,
+ "governing_prereg_sha256": "f10df94088411c9fb2411389bdbaf5020464c8c93bbe20d12ae678fcd5ffb40c"
+}
