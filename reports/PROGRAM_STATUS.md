@@ -24,7 +24,7 @@
 
 合计 **165 张现行回执**（本文件末尾有两次对我自己的公开勘误：凭空写数、乱编因果）（另有整批被取代执行归档：E03e rev1 12 张 `b76e7b22/`、E05 字段修订 5 张 `8177add5/`，加上 `EvidenceAdapter` 自动保留的 `*.vN` 历史件；布局见 `evidence/receipts/superseded/INDEX.md`），`ci/verify_receipts.py` 全通过（`failed: []`），
 五维验收闸 `python -m toe_cx.gatekeeper --dir evidence/receipts` = **GREEN**，
-CI（`sanity` + `e01-smoke` + `gate`）在 `main` 上为 **绿色**；测试 938 项（1 个**预期失败**：E06 位移代理的已知缺陷，故意留着而不是删断言换绿）；另有两个探针脚本常驻 CI —— `ci/check_cross_protocol.py`（237 项跨工件一致性）与 `ci/check_e06_status.py`（断言 E06 仍未执行）。
+CI（`sanity` + `e01-smoke` + `gate`）在 `main` 上为 **绿色**；测试 949 项（1 个**预期失败**：E06 位移代理的已知缺陷，故意留着而不是删断言换绿）；另有两个探针脚本常驻 CI —— `ci/check_cross_protocol.py`（237 项跨工件一致性）与 `ci/check_e06_status.py`（断言 E06 仍未执行）。
 
 ## 2. 证据链的形状
 
