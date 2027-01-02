@@ -1,12 +1,12 @@
 {
   "figure": "fig3_three_noise",
   "type": "bar",
-  "generated_at_utc": "2027-01-02T11:18:00.781942+00:00",
+  "generated_at_utc": "2027-01-02T11:47:00.861684+00:00",
   "style_profile": "classic_academic_rigor",
   "sources": {
     "data/fig_three.json": "7878342e16be47aa14971523cd6ca1ce8b820d00cde4929e7bc586dd8c326819"
   },
-  "git_head": "86b371cd0a3908b641b69a09182ce340120bca41",
+  "git_head": "a32c979af23284f6e4f02dadc2920cb2ef0371f8",
   "environment": {
     "python": "3.13.16",
     "matplotlib": "3.11.2",
@@ -22,7 +22,7 @@
   "artifacts": {
     "pdf": "fig3_three_noise.pdf",
     "png": "fig3_three_noise.png",
-    "pdf_sha256": "f95e013fe6609192b42911ebddb217b9d382b62c0d2046b437d14a3bb897fe01",
+    "pdf_sha256": "1c238d12305a8c05732eb72993b3c5eb6c8327ad3bf3ec9a10fbde94f0956e49",
     "png_sha256": "4fd52deddd37536b8a959b070d59b834e15d68b008475a85487ad09a6b492499"
   },
   "assertions": [
