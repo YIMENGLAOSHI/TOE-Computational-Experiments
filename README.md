@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 931 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 938 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 235 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 237 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -309,6 +309,12 @@ E44（见 §4bk）把 E43 的抽样天花板改成穷举、给 $D$ 找出闭式�
 - **$D$ 有组合闭式了**（W2 的 $D$ 半条成立）：$D=\tfrac12\sum_{z,w}R_0(z,w)\sum R_0(x,y)$ 用协议集算基数，与 E40 逐对枚举 **281 = 281、24/24 整数 0 差**；$S$ 也 24/24 一致。
 - **W2 的 $p_2$ 半条 FAIL 在我自己换了口径**：E44 把 $q$ 算在纯池上（0.014790），冻结参照 0.014939 算在全池上，差 0.00014855 > 1e-6。同一套 $S$、$D$ 代入全池 $q$ 复算得 **0.01493908**，差额 0.00014863 与观测差对得上——**数学没错，定义没钉住**，按纪律记 FAIL、诊断单列，不重跑求绿。
 - **$k=6$ 还没到底**（W3 FAIL，超阈 4%）：$k=6$ 联合份额 **0.008338**（阈 $\le0.008$），纯度 $P(\text{pure})=0.013229$（阈 $\le0.03$ 过）。所以"$k\le5$ 是分辨率边界"被否掉，正确说法是"$k\le5$ 是冻结带宽全部达成的范围"。
+
+E45（见 §4bl）把 $q$ 的口径钉死、让仪器第一次在 $k=6,7$ 上读数、并把小池阶梯搬到 $n=6$，**判决 FAIL**（W3 阈值不随 $n$ 变）：
+
+- **口径差就是全部差额，残差 0**（W1 PASS）：同一套 $S$、$D$，全池 $q$ 得 **0.01493908**（复现 E40 差 $8\times10^{-8}$，离实测 0.015017 差 0.000078），纯池 $q$ 得 **0.01479045**（差 0.000227）；两版均值差 0.00014863，与 $\langle(q_{\text{pool}}-q_{\text{pure}})/\binom{N}{2}\rangle$ **完全相等，残差 $0$**（阈 $10^{-9}$）。E44 那个 FAIL 至此分解成一句：差额全在 $q$ 的计数范围，不在数学。
+- **仪器在 $k=6,7$ 上认了结构式**（W2 PASS）：每图 20 000 复本注入，$k=6$ 读 **0.008133** 对结构 0.008358（差 **0.000225**）；$k=7$ 读 **0.005262** 对 0.005316（差 **0.000054**，全线最紧）。E44 只算出的 0.008338 现在有了读数，同一格。
+- **$n=6$ 的阶梯单调、恒等式守住，但幅度掉到 0.0155**（W3 FAIL）：五档 $m_{\min}=3$ 占比 0 / 0 / 0 / 0.0029 / 0.0155（各 150 张图，前四档全枚举），单调、$m_{\min}=1$ 五档全 0，但差 0.0155 < 0.02。原因不是机制变了：**同样大小的纯池，$n$ 越大底图越密**，"三条真合谋"的尾巴更细，$n=5$ 是 0.0265、$n=6$ 是 0.0155——阈值 0.02 是在 $n=5$ 上冻的，不该拿它要求 $n=6$。
 
 ## 成文结果：论文 09
 
