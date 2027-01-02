@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 881 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 892 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 229 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 231 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -290,6 +290,12 @@ E41（见 §4bh）把 $k=3$ 的倍数量化，并给"越稀越要三条"分档�
 - **越稀越要三条（均值）**：$m_{\min}=3$ 的比例随底图变密单调下降 **0.0326 → 0.0018 → 0.00015 → 0**（W4 PASS）；稀疏档 $\langle m_{\min}\rangle=1.4319$ 对密档 $1.0000$，差 0.43。
 - **W1 FAIL 的原因是我设计错**：从"任意三条非边"里统计，稠密底图上 90% 以上的三元组本身含 c 边，$m_{\min}=1$ 占绝对多数，比例差只有 0.033（要求 0.20）。要看"三条合谋"，得像 E40 那样只看**纯池**。
 - **W3 FAIL 是我量纲串了**：拿"纯池内的条件成环率" 0.2167 去比仪器的**联合**纯份额 0.020573（差一个 $P(\text{pure})\approx0.096$）。同量纲复算：联合口径结构式 **0.01902** 对实测 0.020573（差 0.0016），条件口径 0.2167 对 $0.020573/0.0961=0.2141$（差 0.0026）——两个口径都对得上，但这条只能记 FAIL，下一轮用正确量纲重冻。
+
+E42（见 §4bi）把 E41 的两条判据用正确量纲重冻，**判决 FAIL**（W3 档位设计错）：
+
+- **两个量纲都算准了**（W1、W2 PASS）：联合 **0.019020** 对 0.020573（差 **0.001553**，阈 0.002）；条件 **0.216657** 对 0.214070（差 **0.002587**，阈 0.005）。$k=3$ 的纯份额由"闭合对 + 闭合三元组"结构解释，**没有余项归给仪器**。
+- **三条合谋只占 2.1%**（W4 PASS）：130 577 个闭合三元组里 **127 775** 个（**97.85%**）已经含一个闭合对——这就是 E41"3 倍外推高估 2.16 倍"的原因。
+- **纯池阶梯单调但密档整档空**（W3 FAIL）：$m_{\min}=3$ 占比 0.0821 → 0.0253 → 0.0099，幅度只有 0.082（要求 0.15）；边数 9–20 的 200 张图**纯池全部不足 3 条**，一张都没抽成。恒等式守住了：纯池上 $m_{\min}=1$ 恒为 0。
 
 ## 成文结果：论文 09
 
