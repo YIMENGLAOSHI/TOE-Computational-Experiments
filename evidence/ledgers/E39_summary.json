@@ -1,0 +1,805 @@
+{
+ "experiment": "E39",
+ "state": "FAIL",
+ "prereg_sha256": "438acee65db3266d59094e37412898b52c3c6511b2436086d924e2d27f57ee2b",
+ "preregistration_sha256": "438acee65db3266d59094e37412898b52c3c6511b2436086d924e2d27f57ee2b",
+ "model": {
+  "biconditional": "cycle <=> (a c-set edge in F) or (a chain pair in F)",
+  "scope": "|F| <= 2 on a DAG (enumerated); fails at |F| = 3",
+  "m_chain": "chain of m invented edges closed through base reachability",
+  "free_parameters": 0
+ },
+ "enumeration_n4": {
+  "n": 4,
+  "graphs_total": 4096,
+  "dags": 543,
+  "combos": 58078
+ },
+ "dags_n4": 543,
+ "combos_n4": 58078,
+ "n4_bands": {
+  "1": {
+   "tested": 4500,
+   "cyc": 2484,
+   "bad_total": 0
+  },
+  "2": {
+   "tested": 16734,
+   "cyc": 13662,
+   "bad_total": 12
+  },
+  "3": {
+   "tested": 36844,
+   "cyc": 34388,
+   "bad_total": 144
+  }
+ },
+ "n5": {
+  "graphs": 300,
+  "seed": 391000,
+  "bands": {
+   "1": {
+    "tested": 4206,
+    "cyc": 2366,
+    "bad_total": 0
+   },
+   "2": {
+    "tested": 27704,
+    "cyc": 22667,
+    "bad_total": 19
+   },
+   "3": {
+    "tested": 101225,
+    "cyc": 95242,
+    "bad_total": 137
+   }
+  }
+ },
+ "graphs": [
+  {
+   "tag": "TWIN-14-3-0",
+   "n": 14,
+   "N": 103,
+   "c": 53,
+   "p": 0.514563,
+   "q": 25
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "n": 14,
+   "N": 93,
+   "c": 63,
+   "p": 0.677419,
+   "q": 15
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "n": 14,
+   "N": 105,
+   "c": 51,
+   "p": 0.485714,
+   "q": 27
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "n": 14,
+   "N": 97,
+   "c": 62,
+   "p": 0.639175,
+   "q": 19
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "n": 14,
+   "N": 99,
+   "c": 57,
+   "p": 0.575758,
+   "q": 21
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "n": 14,
+   "N": 110,
+   "c": 46,
+   "p": 0.418182,
+   "q": 32
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "n": 14,
+   "N": 106,
+   "c": 50,
+   "p": 0.471698,
+   "q": 28
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "n": 14,
+   "N": 106,
+   "c": 50,
+   "p": 0.471698,
+   "q": 28
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "n": 14,
+   "N": 107,
+   "c": 49,
+   "p": 0.457944,
+   "q": 29
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "n": 14,
+   "N": 92,
+   "c": 65,
+   "p": 0.706522,
+   "q": 14
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "n": 14,
+   "N": 85,
+   "c": 71,
+   "p": 0.835294,
+   "q": 7
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "n": 14,
+   "N": 117,
+   "c": 39,
+   "p": 0.333333,
+   "q": 39
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "n": 16,
+   "N": 133,
+   "c": 84,
+   "p": 0.631579,
+   "q": 28
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "n": 16,
+   "N": 131,
+   "c": 79,
+   "p": 0.603053,
+   "q": 26
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "n": 16,
+   "N": 147,
+   "c": 63,
+   "p": 0.428571,
+   "q": 42
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "n": 16,
+   "N": 132,
+   "c": 88,
+   "p": 0.666667,
+   "q": 27
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "n": 16,
+   "N": 139,
+   "c": 77,
+   "p": 0.553957,
+   "q": 34
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "n": 16,
+   "N": 131,
+   "c": 79,
+   "p": 0.603053,
+   "q": 26
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "n": 16,
+   "N": 122,
+   "c": 88,
+   "p": 0.721311,
+   "q": 17
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "n": 16,
+   "N": 139,
+   "c": 72,
+   "p": 0.517986,
+   "q": 34
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "n": 16,
+   "N": 124,
+   "c": 86,
+   "p": 0.693548,
+   "q": 19
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "n": 16,
+   "N": 129,
+   "c": 81,
+   "p": 0.627907,
+   "q": 24
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "n": 16,
+   "N": 148,
+   "c": 62,
+   "p": 0.418919,
+   "q": 43
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "n": 16,
+   "N": 135,
+   "c": 75,
+   "p": 0.555556,
+   "q": 30
+  }
+ ],
+ "chain_pairs": [
+  {
+   "tag": "TWIN-14-3-0",
+   "S": 75,
+   "q": 25,
+   "N": 103,
+   "p2": 0.019037
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "S": 29,
+   "q": 15,
+   "N": 93,
+   "p2": 0.010285
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "S": 39,
+   "q": 27,
+   "N": 105,
+   "p2": 0.012088
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "S": 28,
+   "q": 19,
+   "N": 97,
+   "p2": 0.010095
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "S": 45,
+   "q": 21,
+   "N": 99,
+   "p2": 0.013605
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "S": 73,
+   "q": 32,
+   "N": 110,
+   "p2": 0.017515
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "S": 85,
+   "q": 28,
+   "N": 106,
+   "p2": 0.020305
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "S": 84,
+   "q": 28,
+   "N": 106,
+   "p2": 0.020126
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "S": 91,
+   "q": 29,
+   "N": 107,
+   "p2": 0.02116
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "S": 27,
+   "q": 14,
+   "N": 92,
+   "p2": 0.009795
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "S": 5,
+   "q": 7,
+   "N": 85,
+   "p2": 0.003361
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "S": 128,
+   "q": 39,
+   "N": 117,
+   "p2": 0.024609
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "S": 54,
+   "q": 28,
+   "N": 133,
+   "p2": 0.009342
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "S": 90,
+   "q": 26,
+   "N": 131,
+   "p2": 0.013623
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "S": 127,
+   "q": 42,
+   "N": 147,
+   "p2": 0.015749
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "S": 31,
+   "q": 27,
+   "N": 132,
+   "p2": 0.006708
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "S": 78,
+   "q": 34,
+   "N": 139,
+   "p2": 0.011678
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "S": 79,
+   "q": 26,
+   "N": 131,
+   "p2": 0.012331
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "S": 33,
+   "q": 17,
+   "N": 122,
+   "p2": 0.006774
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "S": 116,
+   "q": 34,
+   "N": 139,
+   "p2": 0.01564
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "S": 33,
+   "q": 19,
+   "N": 124,
+   "p2": 0.006819
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "S": 46,
+   "q": 24,
+   "N": 129,
+   "p2": 0.008479
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "S": 119,
+   "q": 43,
+   "N": 148,
+   "p2": 0.014892
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "S": 80,
+   "q": 30,
+   "N": 135,
+   "p2": 0.012161
+  }
+ ],
+ "cells": [
+  {
+   "k": 3,
+   "instrument": 0.921181,
+   "ideal": 0.921181,
+   "pure_instrument": 0.020573,
+   "pure_ideal": 0.020573,
+   "reps": 480,
+   "seed": 860000
+  }
+ ],
+ "claims": {
+  "W1": {
+   "n4_dags": 543,
+   "n4_combos": 58078,
+   "n5_graphs": 300,
+   "n5_combos_small": 31910,
+   "counterexamples_m_le_2": 31,
+   "n4_band1": {
+    "tested": 4500,
+    "cyc": 2484,
+    "bad_total": 0
+   },
+   "n4_band2": {
+    "tested": 16734,
+    "cyc": 13662,
+    "bad_total": 12
+   },
+   "n4_band1_bad": [],
+   "n4_band2_bad": [
+    {
+     "n": 4,
+     "graph_mask": 20,
+     "F": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "cycle": true,
+     "predicted": false,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "zero_links": 0
+     }
+    },
+    {
+     "n": 4,
+     "graph_mask": 34,
+     "F": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "cycle": true,
+     "predicted": false,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "zero_links": 0
+     }
+    },
+    {
+     "n": 4,
+     "graph_mask": 96,
+     "F": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "cycle": true,
+     "predicted": false,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "zero_links": 0
+     }
+    }
+   ],
+   "n5_band1_bad_total": 0,
+   "n5_band2_bad_total": 19,
+   "pass": false
+  },
+  "W2": {
+   "n4_band3_tested": 36844,
+   "n4_band3_cyc": 34388,
+   "n4_band3_bad_total": 144,
+   "n5_band3_tested": 101225,
+   "n5_band3_bad_total": 137,
+   "counterexamples_total": 281,
+   "certificates_ok": false,
+   "pure_fake_loops": 39,
+   "checkable": 50,
+   "examples": [
+    {
+     "n": 4,
+     "graph_mask": 0,
+     "F": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "cycle": true,
+     "predicted": false,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "zero_links": 3
+     }
+    },
+    {
+     "n": 4,
+     "graph_mask": 0,
+     "F": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "cycle": true,
+     "predicted": false,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "zero_links": 3
+     }
+    },
+    {
+     "n": 4,
+     "graph_mask": 0,
+     "F": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "cycle": true,
+     "predicted": false,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "zero_links": 3
+     }
+    },
+    {
+     "graph_mask": 327904,
+     "F": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "cycle": true,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "zero_links": 3
+     }
+    },
+    {
+     "graph_mask": 327904,
+     "F": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "cycle": true,
+     "certificate": {
+      "ok": true,
+      "order": [
+       [
+        0,
+        3
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "zero_links": 3
+     }
+    }
+   ],
+   "pass": false
+  },
+  "W3": {
+   "reps_per_graph": 480,
+   "total": 11520,
+   "instrument_share": 0.921181,
+   "ideal_share": 0.921181,
+   "pure_instrument": 0.020573,
+   "pure_ideal": 0.020573,
+   "diff": 0.0,
+   "threshold": 0.004,
+   "pass": true
+  },
+  "W4": {
+   "mean_p2": 0.013174,
+   "extrapolation_3x": 0.039522,
+   "pure_observed": 0.020573,
+   "gap": 0.018949,
+   "margin": 0.01,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_graph_census": {
+   "ok": true,
+   "n4_graphs_total": 4096,
+   "n4_dags": 543,
+   "n4_combos": 58078,
+   "n5_graphs": 300
+  },
+  "C2_empty_F": {
+   "ok": true,
+   "empty_cycle_reports": 0
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "438acee65db3266d59094e37412898b52c3c6511b2436086d924e2d27f57ee2b",
+   "frozen": "438acee65db3266d59094e37412898b52c3c6511b2436086d924e2d27f57ee2b"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e22.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "seed": 391000,
+   "replayed_graphs": 2
+  },
+  "C6_independent_recount": {
+   "ok": true,
+   "bad": []
+  },
+  "C7_cost": {
+   "seconds": 45.26,
+   "kicks_total": 336,
+   "decide_calls": 11520,
+   "combos_total": 191213,
+   "ok": true
+  }
+ }
+}

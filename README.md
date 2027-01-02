@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 842 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 855 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 223 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 225 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -269,6 +269,13 @@ E38（见 §4be）把 E36 留下的 $k=2$ 缺口（实测 1.04% 对反向对闭�
   逐图 Spearman **0.882**；比反向对闭式高 3.94 倍——E36 那句"更长的假环没算"其实是"链没算"。
 - **逐对核验**：316 个共用节点的非边组合里，被公式计数的 104 对**全部**真的造出环，未被计数的造环反例 **0** 个。
 - **纯份额峰在 $k=3$**（0.0150 → **0.0188** → 0.0153 → 0.0135）：链对随 $k$ 变多，而"抽到的 $k$ 条边全不在 c 集"的概率按 $(1-c/N)^k$ 掉，交点落在 $k=3$。
+
+E39（见 §4bf）把上一段那句"环的形状只有一种"放到**全部小 DAG 上穷举**，**判决 FAIL**——它只对 $|F|=1$ 成立：
+
+- $n=4$ 的 4096 张有向图筛出无环者、每张穷举非边子集：$|F|=1$ 反例 **0**、$|F|=2$ 反例 **12**、$|F|=3$ 反例 **144**；$n=5$ 抽样 300 张：$|F|=2$ 反例 **19**、$|F|=3$ 反例 **137**。
+- **反例甲**：底图 `0→3,1→2`、假边 `2→0,3→1`——两条假边各占半圈、被两条真路分别接上，**不共用节点**（E38 的链对判不出它）。
+- **反例乙**：底图无任何边、假边 `0→1,1→2,2→0`——**纯假环真的存在**（E38 那句"三边以上纯假环不存在"是错的：拓扑序论证只在假边全上升时成立，而环里必有升有降）。
+- 站得住的部分照旧：$|F|=1$ 时"成环 $\Leftrightarrow$ c 边"8 706 例零反例；$k=3$ 的纯份额**不是仪器加出来的**（理想 Kahn 与 `decide()` 逐档相同 0.020573，差 0.000000）；只按链对外推会高估 $k=3$ 0.0189（阈 0.010）。
 
 ## 成文结果：论文 09
 
