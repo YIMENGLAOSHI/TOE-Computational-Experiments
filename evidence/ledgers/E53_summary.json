@@ -1,0 +1,423 @@
+{
+ "experiment": "E53",
+ "state": "FAIL",
+ "prereg_sha256": "f1d7d6e8b2b27c56c45ab68ae819d13fe4b0bf02bb9ea9a1c510e00cb18c9578",
+ "preregistration_sha256": "f1d7d6e8b2b27c56c45ab68ae819d13fe4b0bf02bb9ea9a1c510e00cb18c9578",
+ "rungs": {
+  "5": {
+   "n": 5,
+   "graphs": 150,
+   "mask_tries": 17199,
+   "m": 682,
+   "pairs": 6636,
+   "triples": 18843,
+   "no_pair": 10375,
+   "TC": 8710,
+   "T3": 242,
+   "T3_tri": 180,
+   "T3_chain": 62,
+   "reach_pairs": 856,
+   "node_pairs": 3000,
+   "pure_min": 8,
+   "pure_max": 16,
+   "rho": 0.227333,
+   "R": 0.285333,
+   "B": 0.023325,
+   "f3": 0.027784,
+   "tertiles": [
+    0.258,
+    0.29,
+    0.308
+   ],
+   "matched_graphs": 150,
+   "R_matched": 0.285333,
+   "m_matched": 4.5467,
+   "pure_matched": 9.7467
+  },
+  "6": {
+   "n": 6,
+   "graphs": 150,
+   "mask_tries": 84417,
+   "m": 1193,
+   "pairs": 8681,
+   "triples": 30361,
+   "no_pair": 20163,
+   "TC": 10400,
+   "T3": 202,
+   "T3_tri": 148,
+   "T3_chain": 54,
+   "reach_pairs": 1670,
+   "node_pairs": 4500,
+   "pure_min": 8,
+   "pure_max": 23,
+   "rho": 0.265111,
+   "R": 0.371111,
+   "B": 0.010018,
+   "f3": 0.019423,
+   "tertiles": [
+    0.340667,
+    0.382667,
+    0.39
+   ],
+   "matched_graphs": 143,
+   "R_matched": 0.378788,
+   "m_matched": 8.0769,
+   "pure_matched": 10.5594
+  },
+  "7": {
+   "n": 7,
+   "graphs": 150,
+   "mask_tries": 602982,
+   "m": 1750,
+   "pairs": 12981,
+   "triples": 57654,
+   "no_pair": 43468,
+   "TC": 14378,
+   "T3": 192,
+   "T3_tri": 128,
+   "T3_chain": 64,
+   "reach_pairs": 2583,
+   "node_pairs": 6300,
+   "pure_min": 8,
+   "pure_max": 23,
+   "rho": 0.277778,
+   "R": 0.41,
+   "B": 0.004417,
+   "f3": 0.013354,
+   "tertiles": [
+    0.372381,
+    0.407619,
+    0.45
+   ],
+   "matched_graphs": 118,
+   "R_matched": 0.430791,
+   "m_matched": 12.2797,
+   "pure_matched": 11.6271
+  },
+  "8": {
+   "n": 8,
+   "graphs": 150,
+   "mask_tries": 12784010,
+   "m": 2355,
+   "pairs": 20956,
+   "triples": 123399,
+   "no_pair": 100387,
+   "TC": 23370,
+   "T3": 358,
+   "T3_tri": 188,
+   "T3_chain": 170,
+   "reach_pairs": 3575,
+   "node_pairs": 8400,
+   "pure_min": 8,
+   "pure_max": 34,
+   "rho": 0.280357,
+   "R": 0.425595,
+   "B": 0.003566,
+   "f3": 0.015319,
+   "tertiles": [
+    0.389286,
+    0.430357,
+    0.457143
+   ],
+   "matched_graphs": 84,
+   "R_matched": 0.461735,
+   "m_matched": 17.1429,
+   "pure_matched": 13.0
+  }
+ },
+ "claims": {
+  "W1": {
+   "rungs": {
+    "5": {
+     "tertiles": [
+      0.258,
+      0.29,
+      0.308
+     ],
+     "monotone": true,
+     "graphs": 150
+    },
+    "6": {
+     "tertiles": [
+      0.340667,
+      0.382667,
+      0.39
+     ],
+     "monotone": true,
+     "graphs": 150
+    },
+    "7": {
+     "tertiles": [
+      0.372381,
+      0.407619,
+      0.45
+     ],
+     "monotone": true,
+     "graphs": 150
+    },
+    "8": {
+     "tertiles": [
+      0.389286,
+      0.430357,
+      0.457143
+     ],
+     "monotone": true,
+     "graphs": 150
+    }
+   },
+   "pass": true
+  },
+  "W2": {
+   "band": [
+    8,
+    16
+   ],
+   "min_per_rung": 10,
+   "bar": -0.15,
+   "rungs": {
+    "5": {
+     "graphs_in_band": 150,
+     "R_matched": 0.285333,
+     "m_matched": 4.5467,
+     "pure_matched": 9.7467
+    },
+    "6": {
+     "graphs_in_band": 143,
+     "R_matched": 0.378788,
+     "m_matched": 8.0769,
+     "pure_matched": 10.5594
+    },
+    "7": {
+     "graphs_in_band": 118,
+     "R_matched": 0.430791,
+     "m_matched": 12.2797,
+     "pure_matched": 11.6271
+    },
+    "8": {
+     "graphs_in_band": 84,
+     "R_matched": 0.461735,
+     "m_matched": 17.1429,
+     "pure_matched": 13.0
+    }
+   },
+   "enough": true,
+   "rising": true,
+   "b_matched": -0.240667,
+   "steep_enough": true,
+   "pass": true
+  },
+  "W3": {
+   "rho": {
+    "5": 0.227333,
+    "6": 0.265111,
+    "7": 0.277778,
+    "8": 0.280357
+   },
+   "R": {
+    "5": 0.285333,
+    "6": 0.371111,
+    "7": 0.41,
+    "8": 0.425595
+   },
+   "b_rho": -0.104824,
+   "b_R": -0.199916,
+   "rho_falling": false,
+   "signs_opposed": false,
+   "pass": false
+  }
+ },
+ "controls": {
+  "C1_census": {
+   "ok": true,
+   "graphs": {
+    "5": 150,
+    "6": 150,
+    "7": 150,
+    "8": 150
+   },
+   "triples": {
+    "5": 18843,
+    "6": 30361,
+    "7": 57654,
+    "8": 123399
+   },
+   "no_pair": {
+    "5": 10375,
+    "6": 20163,
+    "7": 43468,
+    "8": 100387
+   },
+   "T3": {
+    "5": 242,
+    "6": 202,
+    "7": 192,
+    "8": 358
+   },
+   "mask_tries": {
+    "5": 17199,
+    "6": 84417,
+    "7": 602982,
+    "8": 12784010
+   },
+   "twins": 24
+  },
+  "C2_empty_dose": {
+   "ok": true,
+   "false_rings": 0
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "f1d7d6e8b2b27c56c45ab68ae819d13fe4b0bf02bb9ea9a1c510e00cb18c9578",
+   "frozen": "f1d7d6e8b2b27c56c45ab68ae819d13fe4b0bf02bb9ea9a1c510e00cb18c9578"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e22.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "graphs": 40,
+   "same_masks": true
+  },
+  "C6_independent_predicate": {
+   "checked": 1000,
+   "mismatches": 0,
+   "ok": true
+  },
+  "C7_cost": {
+   "ok": true,
+   "seconds": 409.23,
+   "kicks_total": 336,
+   "triples_enumerated": 230257,
+   "pairs_enumerated": 49254,
+   "mask_tries": {
+    "5": 17199,
+    "6": 84417,
+    "7": 602982,
+    "8": 12784010
+   }
+  }
+ },
+ "coverage": [
+  {
+   "tag": "TWIN-14-3-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  }
+ ]
+}

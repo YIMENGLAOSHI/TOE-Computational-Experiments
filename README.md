@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 1085 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 1108 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 247 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 249 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -347,6 +347,14 @@ E52（见 §4br 与 §7 收束段）把 E51 那句"合谋率每格掉十倍"劈�
 - **我押错了方向（W2 FAIL）**：预注册押"链式要额外一条返回路、所以掉得更快"，实测 $b(B_{\mathrm{tri}})=1.229578$ 对 $b(B_{\mathrm{chain}})=0.924576$，比值 **0.7519**（阈 1.5）——**三角形掉得更快**。$B$ 的十倍不是哪一半的独家功劳：分母（无闭合对三元组）涨 9.2 倍，两半分子几乎不动。
 - **返回路不是瓶颈（W3 FAIL）**：可达性份额反而随格子**上升**（0.277667 → 0.423929，$b_R=-0.211572$），与 $b(B_{\mathrm{chain}})$ 差 1.136（阈 0.30）。路越变越便宜，链式闭合却仍在掉——瓶颈在"三条纯边同时落到位"，不在"有没有路"。
 - **形状归分母、水平归分子（第二次现形）**：$B$ 的单调靠分母撑（$N$ 10 956 → 101 275），分子本身不单调（$T_{3,\mathrm{chain}}$ 38 → 96 回升；$f_3$ 在这份抽样里也停成 0.010292 → 0.010951）。
+
+E53（见 §4bs）只查一件事：E52 那条"可达份额随格子上升"到底是**格子**的性质，还是我们钉死纯池 $[8,99]$ 这个 bin 造成的假象。**判决 FAIL**（W1、W2 PASS，W3 符号押反）：
+
+- **档内 $R$ 确实跟边数走（W1 PASS）**：四档各按基图边数三分位，$R$ 全部严格递增（$n=8$：0.389286 < 0.430357 < 0.457143）。
+- **控制纯池后仍在升（W2 PASS，但打折）**：带内（纯对 $\in[8,16]$）均值 0.285333 → 0.378788 → 0.430791 → 0.461735，$b=-0.240667$。可这条对照只**部分匹配**：带内平均纯对数仍从 9.7467 升到 13.0、平均边数从 4.5467 升到 17.1429，两端并不是同一个纯池高度在比——回执 §2 已把这条打折写清。
+- **密度不是降而是升（W3 FAIL）**：预注册押"格子变大 ⇒ 每点出边更稀"，实测 $\rho$ 0.227333 → 0.280357（$b_\rho=-0.104824$），基图边数 682 → 2 355。要维持"纯池 $\le99$"，节点变多就必须让基图更密。
+- **于是 E52 那句要改口径**：路确实越变越便宜，但原因是 **bin 把基图逼密**，不是格子几何；$R$ 在密度没钉死之前不能当几何指标引用。
+
 
 
 
