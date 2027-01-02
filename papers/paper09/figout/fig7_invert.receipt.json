@@ -1,8 +1,8 @@
 {
  "figure": "fig7_invert",
- "repo_head": "0d1c86f",
+ "repo_head": "124af1e",
  "source_sha256": {
-  "facts.json": "1d65e820f6ae",
+  "facts.json": "c3b4015b0337",
   "fig_e30.json": "5ad4888361fc",
   "fig_e33.json": "262ca6550432",
   "fig_invert.json": "8611f090a61c",

@@ -1,0 +1,611 @@
+{
+ "experiment": "E46",
+ "state": "PASS",
+ "prereg_sha256": "5b84b04c5f26cbc615d6e1295676e95bba819ae84d53f74c60e4b4478c2d1ee7",
+ "preregistration_sha256": "5b84b04c5f26cbc615d6e1295676e95bba819ae84d53f74c60e4b4478c2d1ee7",
+ "baseline": {
+  "f3_n5": 0.026518,
+  "f3_n6": 0.015487,
+  "pred_n7": 0.00904
+ },
+ "reader_k8": {
+  "k": 8,
+  "reps": 20000,
+  "calls": 480000,
+  "detected": 479686,
+  "pure_total": 1572,
+  "pure_share": 0.003275,
+  "per_graph": [
+   {
+    "tag": "TWIN-14-3-0",
+    "detected": 19993,
+    "pure": 45,
+    "of": 20000,
+    "pure_share": 0.00225
+   },
+   {
+    "tag": "TWIN-14-3-1",
+    "detected": 20000,
+    "pure": 0,
+    "of": 20000,
+    "pure_share": 0.0
+   },
+   {
+    "tag": "TWIN-14-3-2",
+    "detected": 19987,
+    "pure": 45,
+    "of": 20000,
+    "pure_share": 0.00225
+   },
+   {
+    "tag": "TWIN-14-3-3",
+    "detected": 19999,
+    "pure": 2,
+    "of": 20000,
+    "pure_share": 0.0001
+   },
+   {
+    "tag": "TWIN-14-4-0",
+    "detected": 20000,
+    "pure": 12,
+    "of": 20000,
+    "pure_share": 0.0006
+   },
+   {
+    "tag": "TWIN-14-4-1",
+    "detected": 19957,
+    "pure": 183,
+    "of": 20000,
+    "pure_share": 0.00915
+   },
+   {
+    "tag": "TWIN-14-4-2",
+    "detected": 19989,
+    "pure": 90,
+    "of": 20000,
+    "pure_share": 0.0045
+   },
+   {
+    "tag": "TWIN-14-4-3",
+    "detected": 19986,
+    "pure": 82,
+    "of": 20000,
+    "pure_share": 0.0041
+   },
+   {
+    "tag": "TWIN-14-5-0",
+    "detected": 19981,
+    "pure": 125,
+    "of": 20000,
+    "pure_share": 0.00625
+   },
+   {
+    "tag": "TWIN-14-5-1",
+    "detected": 20000,
+    "pure": 0,
+    "of": 20000,
+    "pure_share": 0.0
+   },
+   {
+    "tag": "TWIN-14-5-2",
+    "detected": 20000,
+    "pure": 0,
+    "of": 20000,
+    "pure_share": 0.0
+   },
+   {
+    "tag": "TWIN-14-5-3",
+    "detected": 19903,
+    "pure": 551,
+    "of": 20000,
+    "pure_share": 0.02755
+   },
+   {
+    "tag": "TWIN-16-3-0",
+    "detected": 20000,
+    "pure": 5,
+    "of": 20000,
+    "pure_share": 0.00025
+   },
+   {
+    "tag": "TWIN-16-3-1",
+    "detected": 19999,
+    "pure": 8,
+    "of": 20000,
+    "pure_share": 0.0004
+   },
+   {
+    "tag": "TWIN-16-3-2",
+    "detected": 19952,
+    "pure": 146,
+    "of": 20000,
+    "pure_share": 0.0073
+   },
+   {
+    "tag": "TWIN-16-3-3",
+    "detected": 19999,
+    "pure": 3,
+    "of": 20000,
+    "pure_share": 0.00015
+   },
+   {
+    "tag": "TWIN-16-4-0",
+    "detected": 19994,
+    "pure": 21,
+    "of": 20000,
+    "pure_share": 0.00105
+   },
+   {
+    "tag": "TWIN-16-4-1",
+    "detected": 19998,
+    "pure": 10,
+    "of": 20000,
+    "pure_share": 0.0005
+   },
+   {
+    "tag": "TWIN-16-4-2",
+    "detected": 20000,
+    "pure": 0,
+    "of": 20000,
+    "pure_share": 0.0
+   },
+   {
+    "tag": "TWIN-16-4-3",
+    "detected": 19996,
+    "pure": 40,
+    "of": 20000,
+    "pure_share": 0.002
+   },
+   {
+    "tag": "TWIN-16-5-0",
+    "detected": 20000,
+    "pure": 0,
+    "of": 20000,
+    "pure_share": 0.0
+   },
+   {
+    "tag": "TWIN-16-5-1",
+    "detected": 19999,
+    "pure": 7,
+    "of": 20000,
+    "pure_share": 0.00035
+   },
+   {
+    "tag": "TWIN-16-5-2",
+    "detected": 19956,
+    "pure": 178,
+    "of": 20000,
+    "pure_share": 0.0089
+   },
+   {
+    "tag": "TWIN-16-5-3",
+    "detected": 19998,
+    "pure": 19,
+    "of": 20000,
+    "pure_share": 0.00095
+   }
+  ]
+ },
+ "structure_k8": [
+  {
+   "tag": "TWIN-14-3-0",
+   "cond": 0.89025,
+   "pure_fraction": 0.00225805,
+   "structure": 0.00201023,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "cond": 0.9381,
+   "pure_fraction": 5.747e-05,
+   "structure": 5.391e-05,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "cond": 0.78035,
+   "pure_fraction": 0.00373169,
+   "structure": 0.00291202,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "cond": 0.87485,
+   "pure_fraction": 0.00016285,
+   "structure": 0.00014247,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "cond": 0.9227,
+   "pure_fraction": 0.00068943,
+   "structure": 0.00063613,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "cond": 0.7988,
+   "pure_fraction": 0.01080328,
+   "structure": 0.00862966,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "cond": 0.868075,
+   "pure_fraction": 0.00471018,
+   "structure": 0.00408879,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "cond": 0.8845,
+   "pure_fraction": 0.00471018,
+   "structure": 0.00416615,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "cond": 0.877275,
+   "pure_fraction": 0.00588065,
+   "structure": 0.00515895,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "cond": 0.95215,
+   "pure_fraction": 2.385e-05,
+   "structure": 2.271e-05,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "cond": 1.0,
+   "pure_fraction": 6e-08,
+   "structure": 6e-08,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "cond": 0.8623,
+   "pure_fraction": 0.03438325,
+   "structure": 0.02964868,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "cond": 0.81285,
+   "pure_fraction": 0.00023018,
+   "structure": 0.0001871,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "cond": 0.8809,
+   "pure_fraction": 0.00043504,
+   "structure": 0.00038323,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "cond": 0.758775,
+   "pure_fraction": 0.00978558,
+   "structure": 0.00742505,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "cond": 0.747625,
+   "pure_fraction": 9.625e-05,
+   "structure": 7.196e-05,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "cond": 0.795875,
+   "pure_fraction": 0.00120105,
+   "structure": 0.00095589,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "cond": 0.87035,
+   "pure_fraction": 0.00043504,
+   "structure": 0.00037864,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "cond": 0.9256,
+   "pure_fraction": 1.886e-05,
+   "structure": 1.745e-05,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "cond": 0.853325,
+   "pure_fraction": 0.0023169,
+   "structure": 0.00197707,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "cond": 0.86755,
+   "pure_fraction": 4.442e-05,
+   "structure": 3.854e-05,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "cond": 0.85095,
+   "pure_fraction": 0.00024757,
+   "structure": 0.00021067,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "cond": 0.753825,
+   "pure_fraction": 0.01126639,
+   "structure": 0.00849289,
+   "calls": 40000
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "cond": 0.82935,
+   "pure_fraction": 0.00115518,
+   "structure": 0.00095804,
+   "calls": 40000
+  }
+ ],
+ "n7_bin": {
+  "bin": [
+   8,
+   99
+  ],
+  "n": 7,
+  "graphs": 150,
+  "sampled": 31508,
+  "cycles": 7580,
+  "m_hist": {
+   "2": 7514,
+   "3": 66
+  },
+  "exhausted_graphs": 96,
+  "frac_m3": 0.008707,
+  "frac_m1": 0.0
+ },
+ "claims": {
+  "W1": {
+   "k": 8,
+   "pred": 0.0032736,
+   "obs": 0.003275,
+   "diff": 1.4e-06,
+   "tol": 0.0008,
+   "reps": 20000,
+   "cond": 0.85818,
+   "pure_fraction": 0.00394348,
+   "pass": true
+  },
+  "W2": {
+   "fit": {
+    "b": 0.5378,
+    "a": 0.390309,
+    "n5": 0.026518,
+    "n6": 0.015487
+   },
+   "pred_n7_frozen": 0.00904,
+   "pred_n7_recomputed": 0.009045,
+   "obs_n7": 0.008707,
+   "diff": 0.000333,
+   "tol": 0.003,
+   "direction_ok": true,
+   "no_m1": true,
+   "bin": {
+    "bin": [
+     8,
+     99
+    ],
+    "n": 7,
+    "graphs": 150,
+    "sampled": 31508,
+    "cycles": 7580,
+    "m_hist": {
+     "2": 7514,
+     "3": 66
+    },
+    "exhausted_graphs": 96,
+    "frac_m3": 0.008707,
+    "frac_m1": 0.0
+   },
+   "mask_tries": 670692,
+   "graphs": 150,
+   "pass": true
+  },
+  "W3": {
+   "want": {
+    "p2_pool": "0.01493908",
+    "p2_pure": "0.01479045",
+    "gap": "0.00014863"
+   },
+   "ledger": {
+    "p2_pool": "0.01493908",
+    "p2_pure": "0.01479045",
+    "gap": "0.00014863"
+   },
+   "ledger_matches": true,
+   "hits": {
+    "p2_pool": 1,
+    "p2_pure": 1,
+    "gap": 1
+   },
+   "mentions_convention": true,
+   "pass": true
+  }
+ },
+ "controls": {
+  "C1_census": {
+   "ok": true,
+   "k8_calls": 480000,
+   "n7_graphs": 150,
+   "n7_sampled": 31508,
+   "n7_mask_tries": 670692,
+   "twins": 24
+  },
+  "C2_empty_dose": {
+   "ok": true,
+   "false_rings": 0
+  },
+  "C3_prereg": {
+   "ok": true,
+   "sha256": "5b84b04c5f26cbc615d6e1295676e95bba819ae84d53f74c60e4b4478c2d1ee7",
+   "frozen": "5b84b04c5f26cbc615d6e1295676e95bba819ae84d53f74c60e4b4478c2d1ee7"
+  },
+  "C4_gate_no_labels": {
+   "ok": true,
+   "note": "tests/test_e22.py pins decide() by AST"
+  },
+  "C5_determinism": {
+   "ok": true,
+   "graphs": 40,
+   "same_masks": true
+  },
+  "C6_independent_predicate": {
+   "checked": 1000,
+   "mismatches": 0,
+   "ok": true
+  },
+  "C7_cost": {
+   "ok": true,
+   "seconds": 128.24,
+   "kicks_total": 336,
+   "decide_calls": 480000,
+   "mask_tries": 670692
+  }
+ },
+ "coverage": [
+  {
+   "tag": "TWIN-14-3-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-3-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-3-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-3-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-4-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-14-5-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-3-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-4-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-0",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-1",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-2",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  },
+  {
+   "tag": "TWIN-16-5-3",
+   "coverage_ok": true,
+   "end_delta": 0.0
+  }
+ ],
+ "paper_hits": {
+  "p2_pool": 1,
+  "p2_pure": 1,
+  "gap": 1
+ }
+}
