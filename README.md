@@ -115,7 +115,7 @@ tests/       unittest（stdlib），含反向对照
 ## 复现
 
 ```bash
-python -m unittest discover -s tests -v               # 855 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
+python -m unittest discover -s tests -v               # 869 项，含反向对照（1 个预期失败：E06 代理的已知缺陷）
 python -m experiments.E01.run_e01 --mode quick        # 小矩阵，不落回执
 python -m experiments.E01.run_e01 --mode full         # 全矩阵 + 回执 + 报告
 python -m experiments.E02.run_e02 --mode full         # E02：离散索网 ↔ 膜极限
@@ -128,7 +128,7 @@ python -m experiments.E05.run_e05 --mode quick          # E05 T1 算子证书（
 python -m experiments.E03f.run_e03f --mode quick        # E03f 估计器精确性闸门
 python -u experiments/E07/probe_delay.py                # 首达律 t(d)=(d-1)+1/m
 python3 ci/check_e06_status.py                          # 断言 E06 仍未执行
-python3 ci/check_cross_protocol.py                      # 225 项跨工件一致性
+python3 ci/check_cross_protocol.py                      # 227 项跨工件一致性
 python3 ci/check_power_coherence.py --check            # 功效线/判决点自洽（报告 reports/power_coherence.md）
 python3 ci/check_hist_equivalence.py --m 128         # 历史环形缓冲 vs 已入库的 m=128 缓存（逐位）
 python3 ci/check_hist_equivalence.py --m 512         # 同上，m=512（27 层，约 16 min）
@@ -276,6 +276,13 @@ E39（见 §4bf）把上一段那句"环的形状只有一种"放到**全部小 
 - **反例甲**：底图 `0→3,1→2`、假边 `2→0,3→1`——两条假边各占半圈、被两条真路分别接上，**不共用节点**（E38 的链对判不出它）。
 - **反例乙**：底图无任何边、假边 `0→1,1→2,2→0`——**纯假环真的存在**（E38 那句"三边以上纯假环不存在"是错的：拓扑序论证只在假边全上升时成立，而环里必有升有降）。
 - 站得住的部分照旧：$|F|=1$ 时"成环 $\Leftrightarrow$ c 边"8 706 例零反例；$k=3$ 的纯份额**不是仪器加出来的**（理想 Kahn 与 `decide()` 逐档相同 0.020573，差 0.000000）；只按链对外推会高估 $k=3$ 0.0189（阈 0.010）。
+
+E40（见 §4bg）把 E39 留下的两条通道数成了数字，**判决 FAIL**，但拿到一句最要紧的：
+
+- **$k=2$ 那个 0.0018 的缺口就是不相交通道。** 把"两条假边各占半圈"的对数 $D$ 加进闭式，$\langle(S+q+D)/\binom{N}{2}\rangle=\textbf{0.014939}$，对实测 **0.01502**，差 **0.000081**（相对 0.54%）——缺口砍掉 96%，公式仍有零自由参数。
+- **这条通道不稀薄**（W4 FAIL）：24 张图平均 $D/(S+q)=0.110$、最坏 **0.467**，只有 14 张低于 0.10。它不是边缘修正，在最挑的图上相当于链对通道的一半。
+- **"两条假边就够"只对 $|F|=2$ 成立**（W1 FAIL）：$|F|=3$ 的反例里 $n=4$ 是 144/144 全要三条，$n=5$ 是 106/130 要三条——一旦允许三条，三边合谋比两边合谋更常见。
+- **两条假边的反例形状被钉死**（W2 PASS）：31 个全是"不相交 + 两条非零真路"，零长连接 31/31、共用节点 0 个。
 
 ## 成文结果：论文 09
 
