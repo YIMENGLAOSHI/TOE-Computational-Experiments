@@ -123,6 +123,7 @@ def main() -> int:
     ap.add_argument("--eps", default="1e-3,1e-2")
     ap.add_argument("--tau", type=float, default=25.0)
     ap.add_argument("--n", type=int, default=800)
+    ap.add_argument("--out", default="evidence/ledgers/E49c_probe.json")
     a = ap.parse_args()
     t0 = time.time()
     dts = [float(x) for x in a.dt.split(",")]
@@ -175,7 +176,7 @@ def main() -> int:
            "runtime_s": round(time.time() - t0, 1)}
     pr = ROOT / "experiments" / "E49b" / "PREREGISTRATION.md"
     out["governing_prereg_sha256"] = hashlib.sha256(pr.read_bytes()).hexdigest()
-    dst = ROOT / "evidence" / "ledgers" / "E49c_probe.json"
+    dst = ROOT / a.out
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_suffix(".tmp")
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
